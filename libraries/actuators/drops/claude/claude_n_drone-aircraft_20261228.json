@@ -1,0 +1,7264 @@
+{
+"drop": "claude_n_drone-aircraft_20261228",
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"searched": [
+"21 web searches for makers of large direct-drive aircraft motors and their data sheets",
+"https://geigerengineering.de",
+"https://plettenbergmotors.com",
+"https://mgm-compro.com",
+"https://www.rotexelectric.eu",
+"https://front-electric-sustainer.com",
+"https://www.easa.europa.eu",
+"https://evolito.aero",
+"https://openppg.com",
+"https://www.freerchobby.cc",
+"https://uav-en.tmotor.com",
+"https://launchpointeps.com",
+"https://emrax.com",
+"https://beta.team",
+"https://lindinger.at",
+"https://yasa.com",
+"https://www.electronicspecifier.com"
+],
+"blocked": [
+"https://www.freerchobby.cc: HTTP 429 on the first product page; one more page already queued in the same run was answered (MP10850), then the host was left alone",
+"https://hobbyking.com/robots.txt: HTTP 403 (Turnigy RotoMax)",
+"https://www.hacker-motor-shop.com/robots.txt: HTTP 403 (Hacker Q150)",
+"https://alienpowersystem.com/robots.txt: HTTP 403",
+"https://mgm-compro.com: full data sheets sit behind a form; only the open tables were used",
+"http://www.jobymotors.com: no answer",
+"https://www.robotshop.com/robots.txt: HTTP 403 (T-Motor U15XXL price)"
+],
+"leads": [
+"Freerchobby MP12070 to MP240150, 13 to 100 kW: pages list them, not read after the 429",
+"Plettenberg NOVA 15-50-B4 P30 WK iMST 80-240: same motor with a built-in controller, 3.8 kg",
+"Plettenberg ADVANCE 1 and ADVANCE 5: not read here",
+"EMRAX announces new 2026/2027 models, no numbers yet",
+"YASA 750 older data sheet (790/400 N·m, 33 kg) at electronicspecifier.com is not the 750R on file, so not merged",
+"Beta Technologies H500A, H500B and V600A: 70 to 75 kg with inverters, power and torque printed at https://beta.team/motor",
+"magniX magni350 (128 kg) and magni650 (206 kg): press figures only"
+],
+"coverage": [
+{
+"space": "light-aircraft and paramotor motors",
+"queries": 21,
+"new_records": 93,
+"saturated": false,
+"notes": "Few makers print resistance: Geiger, Plettenberg and part of MGM Compro do; Rotex prints speed constant only"
+}
+],
+"records": [
+{
+"id": "geiger_hpd08_12_s_60_42_n_n_43kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD08-12-S-60-42-N-N 43KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 43.0,
+"mass_g": 2900.0,
+"Kv_rpm_per_V": 43.0,
+"Kt_motor_NmA": 0.246311,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"I_rated_A": 155.0,
+"I_peak_A": 240.0,
+"I_basis": "rms",
+"power_rated_W": 8060,
+"power_peak_W": 12480.0,
+"T_rated_Nm": 38.0,
+"T_peak_Nm": 59.0,
+"J_rotor_kgm2": 0.01,
+"speed_rated_rpm": 2016,
+"speed_max_rpm": 4500,
+"efficiency_pct": 93,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 7.0,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 39,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+},
+{
+"key": "resistance_line_to_line_as_printed",
+"value": 4.7,
+"unit": "mΩ",
+"basis": "phase to phase; does not fit the printed speed constant",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input",
+"unit slip in the manual: input power printed as 8060 and 12480 kW, read as W",
+"doubt:Kv_rpm_per_V R_ohm left out: 13 turns at 4.7 mΩ belong to a much faster winding (its longer 13-turn sisters run 63 to 74 rpm/V), and rated torque at rated speed would need 99.5 % efficiency against the 93 % printed"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd12_16_s_60_42_n_n_47kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD12-16-S-60-42-N-N 47KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 53.0,
+"mass_g": 3900.0,
+"Kv_rpm_per_V": 47.0,
+"R_ohm": 0.0065,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.22,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"I_rated_A": 230.0,
+"I_peak_A": 260.0,
+"I_basis": "rms",
+"power_rated_W": 12000,
+"power_peak_W": 15000.0,
+"T_rated_Nm": 50.6,
+"T_peak_Nm": 57.2,
+"J_rotor_kgm2": 0.0135,
+"speed_rated_rpm": 2184,
+"speed_max_rpm": 4500,
+"efficiency_pct": 94,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 9.75,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 42,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd12_16_s_120_42_n_n_28p5kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD12-16-S-120-42-N-N 28.5KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 53.0,
+"mass_g": 3900.0,
+"Kv_rpm_per_V": 28.5,
+"R_ohm": 0.0195,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.39,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 120.0,
+"I_rated_A": 130.0,
+"I_peak_A": 180.0,
+"I_basis": "rms",
+"power_rated_W": 12000,
+"power_peak_W": 18000.0,
+"T_rated_Nm": 50.7,
+"T_peak_Nm": 70.2,
+"J_rotor_kgm2": 0.0135,
+"speed_rated_rpm": 2444,
+"speed_max_rpm": 4500,
+"efficiency_pct": 95,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "star",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 9.75,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 23.5,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input",
+"nominal voltage printed as 120 V while its ratings are given at 104 V",
+"doubt:T_rated_Nm printed torque at the printed rated speed gives 108 % of the printed input power; they cannot all hold at once"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd14_18_s_60_42_n_n_63kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD14-18-S-60-42-N-N 63KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 53.0,
+"mass_g": 3900.0,
+"Kv_rpm_per_V": 63.0,
+"R_ohm": 0.0056,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.16,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"I_rated_A": 270.0,
+"I_peak_A": 350.0,
+"I_basis": "rms",
+"power_rated_W": 14000,
+"power_peak_W": 18000.0,
+"T_rated_Nm": 43.2,
+"T_peak_Nm": 56.0,
+"J_rotor_kgm2": 0.0135,
+"speed_rated_rpm": 2756,
+"speed_max_rpm": 4500,
+"efficiency_pct": 94,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 8.4,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 53,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd14_18_x_60_30_n_n_74kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD14-18-X-60-30-N-N 74KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 53.0,
+"mass_g": 3900.0,
+"Kv_rpm_per_V": 74.0,
+"R_ohm": 0.0056,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.135,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"I_rated_A": 270.0,
+"I_peak_A": 350.0,
+"I_basis": "rms",
+"power_rated_W": 14000,
+"power_peak_W": 18000.0,
+"T_rated_Nm": 36.45,
+"T_peak_Nm": 47.25,
+"J_rotor_kgm2": 0.0135,
+"speed_rated_rpm": 3172,
+"speed_max_rpm": 4500,
+"efficiency_pct": 93,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 8.4,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 61,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input",
+"type code says 30 poles while its table says 21 pole pairs; the table is used"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd14_18_x_60_30_n_w11_87kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD14-18-X-60-30-N-W11 87KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 53.0,
+"mass_g": 3900.0,
+"Kv_rpm_per_V": 87.0,
+"R_ohm": 0.003,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.11,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"I_rated_A": 260.0,
+"I_peak_A": 350.0,
+"I_basis": "rms",
+"power_rated_W": 14000,
+"power_peak_W": 18000.0,
+"T_rated_Nm": 28.6,
+"T_peak_Nm": 38.5,
+"J_rotor_kgm2": 0.0135,
+"speed_rated_rpm": 3744,
+"speed_max_rpm": 4500,
+"efficiency_pct": 91,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 4.5,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 72,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input",
+"type code says 30 poles while its table says 21 pole pairs; the table is used"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd16_20_s_60_42_n_n_49kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD16-20-S-60-42-N-N 49KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 63.0,
+"mass_g": 5200.0,
+"Kv_rpm_per_V": 49.0,
+"R_ohm": 0.005,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.2,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"I_rated_A": 300.0,
+"I_peak_A": 380.0,
+"I_basis": "rms",
+"power_rated_W": 16000,
+"power_peak_W": 20000.0,
+"T_rated_Nm": 60.0,
+"T_peak_Nm": 76.0,
+"J_rotor_kgm2": 0.017,
+"speed_rated_rpm": 2288,
+"speed_max_rpm": 4500,
+"efficiency_pct": 93,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 7.5,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 44,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd16_20_s_120_42_n_n_30kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD16-20-S-120-42-N-N 30KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 63.0,
+"mass_g": 5300.0,
+"Kv_rpm_per_V": 30.0,
+"R_ohm": 0.014,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.4,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 104.0,
+"I_rated_A": 173.0,
+"I_peak_A": 250.0,
+"I_basis": "rms",
+"power_rated_W": 18000,
+"power_peak_W": 26000.0,
+"T_rated_Nm": 69.2,
+"T_peak_Nm": 100.0,
+"J_rotor_kgm2": 0.017,
+"speed_rated_rpm": 2340,
+"speed_max_rpm": 4500,
+"efficiency_pct": 94,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "star",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 7,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 22.5,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd16_20_s_120_42_n_w22_35kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD16-20-S-120-42-N-W22 35KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 63.0,
+"mass_g": 5300.0,
+"Kv_rpm_per_V": 35.0,
+"R_ohm": 0.012,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.34,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 104.0,
+"I_rated_A": 173.0,
+"I_peak_A": 250.0,
+"I_basis": "rms",
+"power_rated_W": 18000,
+"power_peak_W": 26000.0,
+"T_rated_Nm": 58.82,
+"T_peak_Nm": 85.0,
+"J_rotor_kgm2": 0.017,
+"speed_rated_rpm": 2704,
+"speed_max_rpm": 4500,
+"efficiency_pct": 94,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "star",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 6,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 26,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd20_30_s_60_42_h_n_60kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD20-30-S-60-42-H-N 60KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 63.0,
+"mass_g": 5400.0,
+"Kv_rpm_per_V": 60.0,
+"R_ohm": 0.0032,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.18,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"I_rated_A": 380.0,
+"I_peak_A": 570.0,
+"I_basis": "rms",
+"power_rated_W": 20000,
+"power_peak_W": 30000.0,
+"T_rated_Nm": 68.4,
+"T_peak_Nm": 102.6,
+"J_rotor_kgm2": 0.017,
+"speed_rated_rpm": 2652,
+"speed_max_rpm": 4500,
+"efficiency_pct": 92,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 4.8,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 51,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd25_40_s_60_42_h_n_58kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD25-40-S-60-42-H-N 58KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 73.0,
+"mass_g": 6500.0,
+"Kv_rpm_per_V": 58.0,
+"R_ohm": 0.0034,
+"R_basis": "LL",
+"Kt_motor_NmA": 0.21,
+"Kt_basis": "out_Arms",
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"I_rated_A": 490.0,
+"I_peak_A": 760.0,
+"I_basis": "rms",
+"power_rated_W": 25000,
+"power_peak_W": 40000.0,
+"T_rated_Nm": 102.9,
+"T_peak_Nm": 159.6,
+"J_rotor_kgm2": 0.021,
+"speed_rated_rpm": 2340,
+"speed_max_rpm": 4500,
+"efficiency_pct": 93,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "motor data table",
+"src": 0
+},
+{
+"key": "strand_resistance",
+"value": 5.1,
+"unit": "mΩ",
+"basis": "one winding strand",
+"src": 0
+},
+{
+"key": "speed_constant_loaded",
+"value": 45,
+"unit": "rpm/V",
+"basis": "at nominal load",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/0/d/0/f/0d0f5be59dce608aaea115754d50c41bbe360548/Single%20Motor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for electric paramotors, trikes and ultralight aircraft, with 42 cooling holes that pull air over the winding.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the maker’s nominal and maximum torque at the printed phase currents, with the maker’s cooling-air flow",
+"I_rated_A and I_peak_A are phase currents (A rms), not supply current",
+"power_rated_W and power_peak_W are electrical input",
+"doubt:T_rated_Nm printed torque at the printed rated speed gives 101 % of the printed input power; they cannot all hold at once"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd32_40_d_60_42_h_n_49kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD32-40-D-60-42-H-N 49KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 126.0,
+"mass_g": 11000.0,
+"Kv_rpm_per_V": 49.0,
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"power_rated_W": 32000,
+"power_peak_W": 46000.0,
+"T_rated_Nm": 120.0,
+"T_peak_Nm": 180.0,
+"J_rotor_kgm2": 0.034,
+"speed_rated_rpm": 2288,
+"speed_max_rpm": 4500,
+"efficiency_pct": 93,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "each half",
+"src": 0
+},
+{
+"key": "resistance_line_to_line_each_half",
+"value": 5,
+"unit": "mΩ",
+"basis": "phase to phase, one of two halves",
+"src": 0
+},
+{
+"key": "torque_constant_each_half",
+"value": 0.2,
+"unit": "N·m/A rms",
+"basis": "phase current, one of two halves",
+"src": 0
+},
+{
+"key": "rated_current_each_half",
+"value": 300,
+"unit": "A rms",
+"basis": "phase current",
+"src": 0
+},
+{
+"key": "max_current_each_half",
+"value": 450,
+"unit": "A rms",
+"basis": "phase current",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/5/9/9/6/5996ccc7408054189e182ae5e6cf2ab7d13ef72d/Duplexmotor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Two electrically separate direct-drive outrunner halves on one shaft for light aircraft, so one half keeps pulling if the other fails.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the sum of two identical halves, printed as 60+60 and 90+90 N·m",
+"power_rated_W and power_peak_W are electrical input, summed over the two halves",
+"R_ohm left out: the manual gives one half only (see specs_extra); the two halves share the shaft"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd40_60_d_60_42_h_n_60kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD40-60-D-60-42-H-N 60KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 126.0,
+"mass_g": 11000.0,
+"Kv_rpm_per_V": 60.0,
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"power_rated_W": 40000,
+"power_peak_W": 60000.0,
+"T_rated_Nm": 136.8,
+"T_peak_Nm": 205.2,
+"J_rotor_kgm2": 0.034,
+"speed_rated_rpm": 2652,
+"speed_max_rpm": 4500,
+"efficiency_pct": 92,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "each half",
+"src": 0
+},
+{
+"key": "resistance_line_to_line_each_half",
+"value": 3.2,
+"unit": "mΩ",
+"basis": "phase to phase, one of two halves",
+"src": 0
+},
+{
+"key": "torque_constant_each_half",
+"value": 0.18,
+"unit": "N·m/A rms",
+"basis": "phase current, one of two halves",
+"src": 0
+},
+{
+"key": "rated_current_each_half",
+"value": 380,
+"unit": "A rms",
+"basis": "phase current",
+"src": 0
+},
+{
+"key": "max_current_each_half",
+"value": 570,
+"unit": "A rms",
+"basis": "phase current",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/5/9/9/6/5996ccc7408054189e182ae5e6cf2ab7d13ef72d/Duplexmotor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Two electrically separate direct-drive outrunner halves on one shaft for light aircraft, so one half keeps pulling if the other fails.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the sum of two identical halves, printed as 68.4+68.4 and 102.6+102.6 N·m",
+"power_rated_W and power_peak_W are electrical input, summed over the two halves",
+"R_ohm left out: the manual gives one half only (see specs_extra); the two halves share the shaft"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "geiger_hpd50_80_d_60_42_h_n_58kv",
+"vendor": "Geiger Engineering",
+"name": "Geiger Engineering HPD50-80-D-60-42-H-N 58KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 218.0,
+"L_mm": 150.0,
+"mass_g": 15000.0,
+"Kv_rpm_per_V": 58.0,
+"pole_pairs": 21.0,
+"voltage_V": 52.0,
+"power_rated_W": 50000,
+"power_peak_W": 80000.0,
+"T_rated_Nm": 205.8,
+"T_peak_Nm": 319.2,
+"J_rotor_kgm2": 0.042,
+"speed_rated_rpm": 2340,
+"speed_max_rpm": 4500,
+"efficiency_pct": 93,
+"temp_max_C": 100,
+"ip_rating": "IP27",
+"sources": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/1/4/2/9/14297bd780aed1dca15168389f88b9c60888857a/Handbuch_Manual_E_Drive%20komplett_V1_2_30_DE_EN.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"J_rotor_kgm2": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"efficiency_pct": 0,
+"temp_max_C": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "delta",
+"unit": "",
+"basis": "each half",
+"src": 0
+},
+{
+"key": "resistance_line_to_line_each_half",
+"value": 3.4,
+"unit": "mΩ",
+"basis": "phase to phase, one of two halves",
+"src": 0
+},
+{
+"key": "torque_constant_each_half",
+"value": 0.21,
+"unit": "N·m/A rms",
+"basis": "phase current, one of two halves",
+"src": 0
+},
+{
+"key": "rated_current_each_half",
+"value": 490,
+"unit": "A rms",
+"basis": "phase current",
+"src": 0
+},
+{
+"key": "max_current_each_half",
+"value": 760,
+"unit": "A rms",
+"basis": "phase current",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://geigerengineering.de/_Resources/Persistent/5/9/9/6/5996ccc7408054189e182ae5e6cf2ab7d13ef72d/Duplexmotor.jpg",
+"page": "https://geigerengineering.de/e-drive/produkte",
+"kind": "product"
+}
+],
+"notes": "Two electrically separate direct-drive outrunner halves on one shaft for light aircraft, so one half keeps pulling if the other fails.",
+"flags": [
+"mass is without the connection leads",
+"T_rated_Nm and T_peak_Nm are the sum of two identical halves, printed as 102.9+102.9 and 159.6+159.6 N·m",
+"power_rated_W and power_peak_W are electrical input, summed over the two halves",
+"R_ohm left out: the manual gives one half only (see specs_extra); the two halves share the shaft",
+"doubt:T_rated_Nm printed torque at the printed rated speed gives 101 % of the printed input power; they cannot all hold at once"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_20_b4_p30_lw_255kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-20-B4 P30 LW 255KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 53.0,
+"mass_g": 1500.0,
+"Kv_rpm_per_V": 255.0,
+"R_ohm": 0.007,
+"R_basis": "LL",
+"L_mH": 0.009,
+"pole_pairs": 15.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 36.0,
+"power_peak_W": 6000.0,
+"T_peak_Nm": 16.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 4.2,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-20-B4-P30-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 4.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 31.0,
+"unit": "kg",
+"basis": "with a 32x10.6 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-20-LW-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-20-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it rises a little at middle speeds before it falls",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_20_b6_p30_lw_170kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-20-B6 P30 LW 170KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 53.0,
+"mass_g": 1500.0,
+"Kv_rpm_per_V": 170.0,
+"R_ohm": 0.014,
+"R_basis": "LL",
+"L_mH": 0.019,
+"pole_pairs": 15.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 50.0,
+"power_peak_W": 6000.0,
+"T_peak_Nm": 16.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 4.8,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-20-B6-P30-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 6.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 31.0,
+"unit": "kg",
+"basis": "with a 32x10.6 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-20-LW-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-20-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_25_b12_p30_lw_64kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-25-B12 P30 LW 64KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 65.0,
+"mass_g": 1860.0,
+"Kv_rpm_per_V": 64.0,
+"R_ohm": 0.063,
+"R_basis": "LL",
+"L_mH": 0.079,
+"pole_pairs": 15.0,
+"voltage_min_V": 40.0,
+"voltage_max_V": 120.0,
+"power_peak_W": 7000.0,
+"T_peak_Nm": 20.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 8.1,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-25-B12-P30-LW_Version-1.6.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 12.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 40.0,
+"unit": "kg",
+"basis": "with a 36x12 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_25_b6_p30_lw_133kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-25-B6 P30 LW 133KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 65.0,
+"mass_g": 1860.0,
+"Kv_rpm_per_V": 133.0,
+"R_ohm": 0.015,
+"R_basis": "LL",
+"L_mH": 0.022,
+"pole_pairs": 15.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 60.0,
+"power_peak_W": 7000.0,
+"T_peak_Nm": 20.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 5.7,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-25-B6-P30-LW_Version-1.5.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 6.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 40.0,
+"unit": "kg",
+"basis": "with a 36x12 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_30_b10_p30_lw_65kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-30-B10 P30 LW 65KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 70.0,
+"mass_g": 2040.0,
+"Kv_rpm_per_V": 65.0,
+"R_ohm": 0.044,
+"R_basis": "LL",
+"L_mH": 0.07,
+"pole_pairs": 15.0,
+"voltage_min_V": 30.0,
+"voltage_max_V": 120.0,
+"power_peak_W": 9000.0,
+"T_peak_Nm": 24.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 10.5,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-30-B10-P30-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 10.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 48.0,
+"unit": "kg",
+"basis": "with a 40x13.3 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_30_b6_p30_lw_111kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-30-B6 P30 LW 111KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 70.0,
+"mass_g": 2040.0,
+"Kv_rpm_per_V": 111.0,
+"R_ohm": 0.017,
+"R_basis": "LL",
+"L_mH": 0.026,
+"pole_pairs": 15.0,
+"voltage_min_V": 20.0,
+"voltage_max_V": 75.0,
+"power_peak_W": 9000.0,
+"T_peak_Nm": 24.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 9.6,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-30-B6-P30-LW_Version-1.5.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 6.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 48.0,
+"unit": "kg",
+"basis": "with a 40x13.3 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_40_b4_p30_lw_125kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-40-B4 P30 LW 125KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 80.0,
+"mass_g": 2460.0,
+"Kv_rpm_per_V": 125.0,
+"R_ohm": 0.01,
+"R_basis": "LL",
+"L_mH": 0.015,
+"pole_pairs": 15.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 60.0,
+"power_peak_W": 12000.0,
+"T_peak_Nm": 32.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 11.0,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-40-B4-P30-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 4.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 60.0,
+"unit": "kg",
+"basis": "with a 40x13.3 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_40_b8_p30_lw_62kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-40-B8 P30 LW 62KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 80.0,
+"mass_g": 2460.0,
+"Kv_rpm_per_V": 62.0,
+"R_ohm": 0.036,
+"R_basis": "LL",
+"L_mH": 0.058,
+"pole_pairs": 15.0,
+"voltage_min_V": 40.0,
+"voltage_max_V": 120.0,
+"power_peak_W": 12000.0,
+"T_peak_Nm": 32.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 13.1,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-40-B8-P30-LW_Version-1.5.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 8.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 60.0,
+"unit": "kg",
+"basis": "with a 40x13.3 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_50_b4_p30_lw_99kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-50-B4 P30 LW 99KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 90.0,
+"mass_g": 2860.0,
+"Kv_rpm_per_V": 99.0,
+"R_ohm": 0.013,
+"R_basis": "LL",
+"L_mH": 0.019,
+"pole_pairs": 15.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 80.0,
+"power_peak_W": 15000.0,
+"T_peak_Nm": 40.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 18.4,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-50-B4-P30-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 4.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 67.0,
+"unit": "kg",
+"basis": "with a 42x15.2 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_50_b4_p30_wk_99kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-50-B4 P30 WK 99KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 131.0,
+"L_mm": 97.0,
+"mass_g": 3200.0,
+"Kv_rpm_per_V": 99.0,
+"R_ohm": 0.013,
+"R_basis": "LL",
+"L_mH": 0.019,
+"pole_pairs": 15.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 80.0,
+"power_peak_W": 15000.0,
+"T_peak_Nm": 40.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 20.8,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-50-B4-P30-WK_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 4.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "water",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-WK-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-wk-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-WK-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-wk-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, water-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (water at 40 °C, 7 l/min); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_50_b6_p30_lw_65kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-50-B6 P30 LW 65KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 90.0,
+"mass_g": 2860.0,
+"Kv_rpm_per_V": 65.0,
+"R_ohm": 0.025,
+"R_basis": "LL",
+"L_mH": 0.041,
+"pole_pairs": 15.0,
+"voltage_min_V": 30.0,
+"voltage_max_V": 120.0,
+"power_peak_W": 15000.0,
+"T_peak_Nm": 40.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 17.2,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-50-B6-P30-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 6.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 67.0,
+"unit": "kg",
+"basis": "with a 42x15.2 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_50_b6_p30_wk_65kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-50-B6 P30 WK 65KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 131.0,
+"L_mm": 97.0,
+"mass_g": 3200.0,
+"Kv_rpm_per_V": 65.0,
+"R_ohm": 0.025,
+"R_basis": "LL",
+"L_mH": 0.041,
+"pole_pairs": 15.0,
+"voltage_min_V": 30.0,
+"voltage_max_V": 120.0,
+"power_peak_W": 15000.0,
+"T_peak_Nm": 40.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 19.5,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-50-B6-P30-WK_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 6.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "water",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-WK-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-wk-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-WK-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-wk-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, water-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (water at 40 °C, 7 l/min); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_50_b8_p30_lw_48kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-50-B8 P30 LW 48KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 90.0,
+"mass_g": 2860.0,
+"Kv_rpm_per_V": 48.0,
+"R_ohm": 0.043,
+"R_basis": "LL",
+"L_mH": 0.069,
+"pole_pairs": 15.0,
+"voltage_min_V": 30.0,
+"voltage_max_V": 160.0,
+"power_peak_W": 15000.0,
+"T_peak_Nm": 40.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 18.0,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-50-B8-P30-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 8.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 67.0,
+"unit": "kg",
+"basis": "with a 42x15.2 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_50_b8_p30_wk_48kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-50-B8 P30 WK 48KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 131.0,
+"L_mm": 97.0,
+"mass_g": 3200.0,
+"Kv_rpm_per_V": 48.0,
+"R_ohm": 0.043,
+"R_basis": "LL",
+"L_mH": 0.069,
+"pole_pairs": 15.0,
+"voltage_min_V": 30.0,
+"voltage_max_V": 160.0,
+"power_peak_W": 15000.0,
+"T_peak_Nm": 40.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 21.0,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-50-B8-P30-WK_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 8.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "water",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-WK-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-wk-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-WK-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-wk-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, water-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (water at 40 °C, 7 l/min); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_70_a2_p30_lw_83kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-70-A2 P30 LW 83KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 110.0,
+"mass_g": 3660.0,
+"Kv_rpm_per_V": 83.0,
+"R_ohm": 0.014,
+"R_basis": "LL",
+"L_mH": 0.019,
+"pole_pairs": 15.0,
+"voltage_min_V": 30.0,
+"voltage_max_V": 100.0,
+"power_peak_W": 20000.0,
+"T_peak_Nm": 55.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 18.3,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-70-A2-P30-LW_Version-1.5.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 2.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 90.0,
+"unit": "kg",
+"basis": "with a 48x16.4 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_15_70_b6_p30_lw_48kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 15-70-B6 P30 LW 48KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 138.0,
+"L_mm": 110.0,
+"mass_g": 3660.0,
+"Kv_rpm_per_V": 48.0,
+"R_ohm": 0.033,
+"R_basis": "LL",
+"L_mH": 0.057,
+"pole_pairs": 15.0,
+"voltage_min_V": 40.0,
+"voltage_max_V": 160.0,
+"power_peak_W": 20000.0,
+"T_peak_Nm": 55.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 21.7,
+"speed_max_rpm": 8000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-15-70-B6-P30-LW_Version-1.5.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 6.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 90.0,
+"unit": "kg",
+"basis": "with a 48x16.4 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Front-e1744792636875.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-15-50-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-15-lw/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_30_50_b10_p50_wk_15kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 30-50-B10 P50 WK 15KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 197.0,
+"L_mm": 96.0,
+"mass_g": 6250.0,
+"Kv_rpm_per_V": 15.0,
+"R_ohm": 0.085,
+"R_basis": "LL",
+"L_mH": 0.182,
+"pole_pairs": 25.0,
+"voltage_min_V": 100.0,
+"voltage_max_V": 350.0,
+"power_peak_W": 30000.0,
+"T_peak_Nm": 80.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 69.0,
+"speed_max_rpm": 5000.0,
+"ip_rating": "IP53",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-30-50-B10-P50-WK_Version-1.5.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 10.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "water",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-30-50-Front-e1744792477537.jpg",
+"page": "https://plettenbergmotors.com/product/nova-30-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-30-50-Back-e1744792401426.jpg",
+"page": "https://plettenbergmotors.com/product/nova-30-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, water-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (water at 40 °C, 7 l/min); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_30_50_b10_p50_15kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 30-50-B10 P50 15KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 198.0,
+"L_mm": 96.0,
+"mass_g": 5600.0,
+"Kv_rpm_per_V": 15.0,
+"R_ohm": 0.085,
+"R_basis": "LL",
+"L_mH": 0.182,
+"pole_pairs": 25.0,
+"voltage_min_V": 100.0,
+"voltage_max_V": 350.0,
+"power_peak_W": 30000.0,
+"T_peak_Nm": 80.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 49.5,
+"speed_max_rpm": 5000.0,
+"ip_rating": "IP53",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-30-50-B10-P50_Version-1.5.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 10.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 115.0,
+"unit": "kg",
+"basis": "with a 60x21 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-30-50-Front-e1744792477537.jpg",
+"page": "https://plettenbergmotors.com/product/nova-30-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-30-50-Back-e1744792401426.jpg",
+"page": "https://plettenbergmotors.com/product/nova-30-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_30_50_b4_p50_wk_37kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 30-50-B4 P50 WK 37KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 197.0,
+"L_mm": 96.0,
+"mass_g": 6250.0,
+"Kv_rpm_per_V": 37.0,
+"R_ohm": 0.015,
+"R_basis": "LL",
+"L_mH": 0.031,
+"pole_pairs": 25.0,
+"voltage_min_V": 30.0,
+"voltage_max_V": 120.0,
+"power_peak_W": 30000.0,
+"T_peak_Nm": 80.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 54.0,
+"speed_max_rpm": 5000.0,
+"ip_rating": "IP53",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-30-50-B4-P50-WK_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 4.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "water",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-30-50-Front-e1744792477537.jpg",
+"page": "https://plettenbergmotors.com/product/nova-30-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-30-50-Back-e1744792401426.jpg",
+"page": "https://plettenbergmotors.com/product/nova-30-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, water-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (water at 40 °C, 7 l/min); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_30_50_b4_p50_37kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 30-50-B4 P50 37KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 198.0,
+"L_mm": 96.0,
+"mass_g": 5600.0,
+"Kv_rpm_per_V": 37.0,
+"R_ohm": 0.015,
+"R_basis": "LL",
+"L_mH": 0.031,
+"pole_pairs": 25.0,
+"voltage_min_V": 30.0,
+"voltage_max_V": 120.0,
+"power_peak_W": 30000.0,
+"T_peak_Nm": 80.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 37.4,
+"speed_max_rpm": 5000.0,
+"ip_rating": "IP53",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-30-50-B4-P50_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 4.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 115.0,
+"unit": "kg",
+"basis": "with a 60x21 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-30-50-Front-e1744792477537.jpg",
+"page": "https://plettenbergmotors.com/product/nova-30-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-30-50-Back-e1744792401426.jpg",
+"page": "https://plettenbergmotors.com/product/nova-30-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_4_30_b12_p20_lw_186kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 4-30-B12 P20 LW 186KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 79.0,
+"L_mm": 61.0,
+"mass_g": 700.0,
+"Kv_rpm_per_V": 186.0,
+"R_ohm": 0.059,
+"R_basis": "LL",
+"L_mH": 0.065,
+"pole_pairs": 10.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 60.0,
+"power_peak_W": 2400.0,
+"T_peak_Nm": 4.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 2.5,
+"speed_max_rpm": 11000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-4-30-B12-P20-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 12.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 12.5,
+"unit": "kg",
+"basis": "with a 22x7.4 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-4-30-LW-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-4-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-4-30-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-4-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_4_30_b8_p20_lw_279kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 4-30-B8 P20 LW 279KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 79.0,
+"L_mm": 61.0,
+"mass_g": 700.0,
+"Kv_rpm_per_V": 279.0,
+"R_ohm": 0.027,
+"R_basis": "LL",
+"L_mH": 0.03,
+"pole_pairs": 10.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 36.0,
+"power_peak_W": 2400.0,
+"T_peak_Nm": 4.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 2.0,
+"speed_max_rpm": 11000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-4-30-B8-P20-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 8.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 12.5,
+"unit": "kg",
+"basis": "with a 22x7.4 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-4-30-LW-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-4-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-4-30-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-4-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_4_50_b4_p20_lw_330kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 4-50-B4 P20 LW 330KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 79.0,
+"L_mm": 81.0,
+"mass_g": 980.0,
+"Kv_rpm_per_V": 330.0,
+"R_ohm": 0.011,
+"R_basis": "LL",
+"L_mH": 0.013,
+"pole_pairs": 10.0,
+"voltage_min_V": 15.0,
+"voltage_max_V": 30.0,
+"power_peak_W": 4000.0,
+"T_peak_Nm": 6.5,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 3.5,
+"speed_max_rpm": 11000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-4-50-B4-P20-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 4.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 19.0,
+"unit": "kg",
+"basis": "with a 24x8.1 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-4-30-LW-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-4-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-4-30-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-4-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it rises a little at middle speeds before it falls",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_nova_4_50_b8_p20_lw_165kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg NOVA 4-50-B8 P20 LW 165KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 79.0,
+"L_mm": 81.0,
+"mass_g": 980.0,
+"Kv_rpm_per_V": 165.0,
+"R_ohm": 0.039,
+"R_basis": "LL",
+"L_mH": 0.046,
+"pole_pairs": 10.0,
+"voltage_min_V": 20.0,
+"voltage_max_V": 60.0,
+"power_peak_W": 4000.0,
+"T_peak_Nm": 6.5,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 4.3,
+"speed_max_rpm": 11000.0,
+"ip_rating": "IP54",
+"temp_max_C": 100,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_NOVA-4-50-B8-P20-LW_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"ip_rating": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 8.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 19.0,
+"unit": "kg",
+"basis": "with a 24x8.1 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-4-30-LW-Front.jpg",
+"page": "https://plettenbergmotors.com/product/nova-4-en/",
+"kind": "product"
+},
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2025/04/NOVA-4-30-LW-Back.jpg",
+"page": "https://plettenbergmotors.com/product/nova-4-en/",
+"kind": "product"
+}
+],
+"notes": "Closed-housing, air-cooled inrunner for uncrewed aircraft and other vehicles in dust, salt and rain.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it falls as speed rises",
+"T_peak_Nm is for 5 s at most with a sensor-guided controller; 10 to 20 % lower without sensors",
+"power_peak_W is output power",
+"photo shows another length of the same series"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_orbit_15_37_b6_p20_153kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg ORBIT 15-37-B6 P20 153KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 103.0,
+"L_mm": 84.5,
+"mass_g": 1900.0,
+"Kv_rpm_per_V": 153.0,
+"R_ohm": 0.01,
+"R_basis": "LL",
+"L_mH": 0.017,
+"pole_pairs": 10.0,
+"voltage_min_V": 20.0,
+"voltage_max_V": 45.0,
+"power_peak_W": 11000.0,
+"T_peak_Nm": 21.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 9.1,
+"speed_max_rpm": 7000.0,
+"temp_max_C": 120,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_ORBIT-15-37-B6-P20_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 6.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 44.0,
+"unit": "kg",
+"basis": "with a 36x12 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"notes": "Direct-drive outrunner for uncrewed aircraft that need high torque.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it rises a little at middle speeds before it falls",
+"T_peak_Nm is for 5 s at most",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "plettenberg_orbit_15_37_b8_p20_115kv",
+"vendor": "Plettenberg",
+"name": "Plettenberg ORBIT 15-37-B8 P20 115KV",
+"country": "DE",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 103.0,
+"L_mm": 84.5,
+"mass_g": 1900.0,
+"Kv_rpm_per_V": 115.0,
+"R_ohm": 0.016,
+"R_basis": "LL",
+"L_mH": 0.029,
+"pole_pairs": 10.0,
+"voltage_min_V": 20.0,
+"voltage_max_V": 60.0,
+"power_peak_W": 11000.0,
+"T_peak_Nm": 21.0,
+"T_peak_duration_s": 5,
+"T_rated_Nm": 9.8,
+"speed_max_rpm": 7000.0,
+"temp_max_C": 120,
+"sources": [
+{
+"url": "https://plettenbergmotors.com/wp-content/uploads/2026/06/Datasheet_ORBIT-15-37-B8-P20_Version-1.4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"T_rated_Nm": 0,
+"speed_max_rpm": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": 8.0,
+"unit": "",
+"basis": "as printed: number of windings",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 44.0,
+"unit": "kg",
+"basis": "with a 36x12 inch propeller",
+"src": 0
+},
+{
+"key": "cooling",
+"value": "air",
+"unit": "",
+"basis": "data sheet",
+"src": 0
+}
+],
+"notes": "Direct-drive outrunner for uncrewed aircraft that need high torque.",
+"flags": [
+"T_rated_Nm read from the edge of the continuous area on the maker’s operating map near standstill (25 °C, 10 m/s airflow); it rises a little at middle speeds before it falls",
+"T_peak_Nm is for 5 s at most",
+"power_peak_W is output power"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_reb_60_42p5kv",
+"vendor": "MGM Compro",
+"name": "MGM Compro REB 60 42.5KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 270.8,
+"L_mm": 100.0,
+"mass_g": 15300.0,
+"power_rated_W": 25000,
+"power_peak_W": 33500.0,
+"T_peak_Nm": 133.0,
+"speed_max_rpm": 4000,
+"Kv_rpm_per_V": 42.5,
+"R_ohm": 0.0038,
+"R_basis": "phase",
+"Kt_motor_NmA": 0.313195,
+"Kt_basis": "out_Arms",
+"L_mH": 0.0046,
+"pole_pairs": 35.0,
+"T_rated_Nm": 95.0,
+"J_rotor_kgm2": 0.03,
+"temp_max_C": 130,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/reb-60-60-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"speed_max_rpm": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"T_rated_Nm": 0,
+"J_rotor_kgm2": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "star",
+"unit": "",
+"basis": "data table",
+"src": 0
+},
+{
+"key": "phase_current_max",
+"value": 700,
+"unit": "A",
+"basis": "data table",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/05/reb60-kw-electric-motor.png",
+"page": "https://mgm-compro.com/electric-motor/reb-60-60-kw/",
+"kind": "product"
+},
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/05/reb60-kw-electric-motor-detail.png",
+"page": "https://mgm-compro.com/electric-motor/reb-60-60-kw/",
+"kind": "product"
+}
+],
+"notes": "Hybrid-cooled direct-drive outrunner for eVTOL lift and cruise propellers.",
+"flags": [
+"power and torque are for the 42.5 rpm/V winding in the data table; the headline for the family is 60 kW and 250 N·m",
+"voltage left out: the page prints 400 to 800 V for the family, which does not fit this low-voltage winding",
+"doubt:OD_mm 270.8 mm on the drawing and headline, 280 mm in the table",
+"doubt:L_mm table says 100 mm, drawing says 137 mm with the hub",
+"doubt:Kt_motor_NmA maker’s torque constant and speed constant do not match exactly"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_bldcin_17755_28kv",
+"vendor": "MGM Compro",
+"name": "MGM Compro BLDCin 17755 28KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 229.0,
+"L_mm": 134.0,
+"mass_g": 8000.0,
+"power_rated_W": 25000,
+"power_peak_W": 34000.0,
+"T_peak_Nm": 56.0,
+"voltage_max_V": 400,
+"speed_max_rpm": 7000,
+"Kv_rpm_per_V": 28.0,
+"R_ohm": 0.0187,
+"R_basis": "phase",
+"Kt_motor_NmA": 0.392,
+"Kt_basis": "out_Arms",
+"L_mH": 0.0066,
+"pole_pairs": 15.0,
+"T_rated_Nm": 40.0,
+"J_rotor_kgm2": 0.0073,
+"ip_rating": "IP67",
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/bldcin-17755/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"T_rated_Nm": 0,
+"J_rotor_kgm2": 0,
+"ip_rating": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "star",
+"unit": "",
+"basis": "data table",
+"src": 0
+},
+{
+"key": "phase_current_max",
+"value": 250,
+"unit": "A",
+"basis": "data table",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/08/electric-motor-117755-mgm-compro-34kw-front.png",
+"page": "https://mgm-compro.com/electric-motor/bldcin-17755/",
+"kind": "product"
+},
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/08/electric-motor-117755-mgm-compro-34kw-back.png",
+"page": "https://mgm-compro.com/electric-motor/bldcin-17755/",
+"kind": "product"
+}
+],
+"notes": "Sealed, liquid-cooled inrunner for aircraft propulsion.",
+"flags": [
+"doubt:OD_mm 229 mm on the drawing and headline, 200 mm in the table",
+"doubt:L_mm table says 134 mm, drawing says 126 mm without the shaft",
+"doubt:Kt_motor_NmA maker’s torque constant and speed constant do not match exactly"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_bldcin_200kw_13p4kv",
+"vendor": "MGM Compro",
+"name": "MGM Compro BLDCin 200kW 13.4KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 283.2,
+"L_mm": 110.5,
+"mass_g": 53500.0,
+"power_rated_W": 150000,
+"power_peak_W": 200000.0,
+"T_peak_Nm": 370.0,
+"voltage_max_V": 800,
+"speed_max_rpm": 6500,
+"Kv_rpm_per_V": 13.4,
+"R_ohm": 0.0071714,
+"R_basis": "phase",
+"Kt_motor_NmA": 0.7166,
+"Kt_basis": "out_Arms",
+"L_mH": 0.0225,
+"pole_pairs": 15.0,
+"T_rated_Nm": 240.0,
+"J_rotor_kgm2": 0.14,
+"temp_max_C": 150,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/mgm-bldcin-200kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"T_rated_Nm": 0,
+"J_rotor_kgm2": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "star",
+"unit": "",
+"basis": "data table",
+"src": 0
+},
+{
+"key": "phase_current_max",
+"value": 550,
+"unit": "A",
+"basis": "data table",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/08/electric-motor-200kw-mgm-compropng.png",
+"page": "https://mgm-compro.com/electric-motor/mgm-bldcin-200kw/",
+"kind": "product"
+}
+],
+"notes": "High-voltage liquid-cooled inrunner for large eVTOL and hybrid aircraft.",
+"flags": [
+"doubt:Kt_motor_NmA maker’s torque constant and speed constant do not match exactly",
+"doubt:L_mm 110.5 mm looks short for 53.5 kg; copied as printed"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_bldcin_400kw_20kv",
+"vendor": "MGM Compro",
+"name": "MGM Compro BLDCin 400kW 20KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 330.0,
+"L_mm": 457.0,
+"mass_g": 129700.0,
+"power_rated_W": 350000,
+"power_peak_W": 400000.0,
+"T_peak_Nm": 540.0,
+"voltage_max_V": 800,
+"speed_max_rpm": 8000,
+"Kv_rpm_per_V": 20.0,
+"R_ohm": 0.0085,
+"R_basis": "phase",
+"Kt_motor_NmA": 0.74628,
+"Kt_basis": "unknown",
+"L_mH": 0.0177,
+"pole_pairs": 24.0,
+"J_rotor_kgm2": 0.22,
+"temp_max_C": 130,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/mgm-bldcin-400kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"Kt_motor_NmA": 0,
+"L_mH": 0,
+"pole_pairs": 0,
+"J_rotor_kgm2": 0,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "winding_type",
+"value": "STAR",
+"unit": "",
+"basis": "data table",
+"src": 0
+},
+{
+"key": "phase_current_max",
+"value": 800,
+"unit": "A",
+"basis": "data table",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/08/electric-motor-400kw-mgm-compro.png",
+"page": "https://mgm-compro.com/electric-motor/mgm-bldcin-400kw/",
+"kind": "product"
+},
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/08/electric-motor-400kw-mgm-compro-side.png",
+"page": "https://mgm-compro.com/electric-motor/mgm-bldcin-400kw/",
+"kind": "product"
+}
+],
+"notes": "High-voltage liquid-cooled inrunner for large hybrid aircraft.",
+"flags": [
+"doubt:Kt_motor_NmA printed per A with no basis; far above what the speed constant gives",
+"doubt:Kv_rpm_per_V 540 N·m within the printed 800 A needs the printed torque constant, which means about 13 to 16 rpm/V, not 20; motor constant from it is unsafe"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_reb_30",
+"vendor": "MGM Compro",
+"name": "MGM Compro REB 30",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 267.0,
+"L_mm": 101.0,
+"mass_g": 8150.0,
+"power_rated_W": 25000,
+"power_peak_W": 40000.0,
+"T_peak_Nm": 150.0,
+"voltage_min_V": 63,
+"voltage_max_V": 800,
+"speed_max_rpm": 4000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/reb-30-40-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 30,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-reb-30-mgm-compro-40kw-side.png",
+"page": "https://mgm-compro.com/electric-motor/reb-30-40-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 25 to 30 kW",
+"L_mm read from the maker’s drawing, hub included"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_reb_50",
+"vendor": "MGM Compro",
+"name": "MGM Compro REB 50",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 121.0,
+"mass_g": 12000.0,
+"power_rated_W": 30000,
+"power_peak_W": 50000.0,
+"T_peak_Nm": 200.0,
+"voltage_min_V": 400,
+"voltage_max_V": 800,
+"speed_max_rpm": 4000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/reb-50-50-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 40,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-reb-50-mgm-compro-50kw-3.png",
+"page": "https://mgm-compro.com/electric-motor/reb-50-50-kw/",
+"kind": "product"
+},
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-reb-50-mgm-compro-50kw-2.png",
+"page": "https://mgm-compro.com/electric-motor/reb-50-50-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 30 to 40 kW",
+"L_mm is the drawing’s 127 mm less the 6 mm shaft stub, hub included"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_reb_90",
+"vendor": "MGM Compro",
+"name": "MGM Compro REB 90",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 270.2,
+"mass_g": 23800.0,
+"power_rated_W": 60000,
+"power_peak_W": 80000.0,
+"T_peak_Nm": 300.0,
+"voltage_min_V": 400,
+"voltage_max_V": 800,
+"speed_max_rpm": 4000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/reb-90-80-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 70,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2024/02/electric-motor-reb-90-mgm-compro-80kw-side.png",
+"page": "https://mgm-compro.com/electric-motor/reb-90-80-kw/",
+"kind": "product"
+},
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2024/02/electric-motor-reb-90-mgm-compro-80kw-front.png",
+"page": "https://mgm-compro.com/electric-motor/reb-90-80-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 60 to 70 kW"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_rex_30",
+"vendor": "MGM Compro",
+"name": "MGM Compro REX 30",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 216.0,
+"L_mm": 74.0,
+"mass_g": 5250.0,
+"power_rated_W": 15000,
+"power_peak_W": 25000.0,
+"T_peak_Nm": 70.0,
+"voltage_min_V": 63,
+"voltage_max_V": 800,
+"speed_max_rpm": 6000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/rex-30-25-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 17,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-rex-30-mgm-compro-25kw-side.png",
+"page": "https://mgm-compro.com/electric-motor/rex-30-25-kw/",
+"kind": "product"
+},
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-rex-30-mgm-compro-25kw-front.png",
+"page": "https://mgm-compro.com/electric-motor/rex-30-25-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 15 to 17 kW",
+"L_mm read from the maker’s drawing, hub included"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_rex_50",
+"vendor": "MGM Compro",
+"name": "MGM Compro REX 50",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 216.0,
+"L_mm": 94.0,
+"mass_g": 8000.0,
+"power_rated_W": 20000,
+"power_peak_W": 35000.0,
+"T_peak_Nm": 120.0,
+"voltage_min_V": 63,
+"voltage_max_V": 800,
+"speed_max_rpm": 6000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/rex-50-35-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 25,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-rex-50-mgm-compro-35kw-front.png",
+"page": "https://mgm-compro.com/electric-motor/rex-50-35-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 20 to 25 kW",
+"L_mm read from the maker’s drawing, hub included"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_rex_90",
+"vendor": "MGM Compro",
+"name": "MGM Compro REX 90",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 219.4,
+"L_mm": 203.0,
+"mass_g": 17300.0,
+"power_rated_W": 40000,
+"power_peak_W": 70000.0,
+"T_peak_Nm": 200.0,
+"voltage_min_V": 400,
+"voltage_max_V": 800,
+"speed_max_rpm": 4000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/rex-90-70-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 50,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/04/electric-motor-rex-90-mgm-compro-70kw-side.png",
+"page": "https://mgm-compro.com/electric-motor/rex-90-70-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 40 to 50 kW",
+"L_mm read from the maker’s drawing, hub included"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_ret_20",
+"vendor": "MGM Compro",
+"name": "MGM Compro RET 20",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 169.0,
+"L_mm": 58.0,
+"mass_g": 3100.0,
+"power_rated_W": 7000,
+"power_peak_W": 13000.0,
+"T_peak_Nm": 25.0,
+"voltage_min_V": 63,
+"voltage_max_V": 400,
+"speed_max_rpm": 8000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/ret-20-13kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 10,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/01/electric-motor-ret-20-mgm-compro-13kw-side.png",
+"page": "https://mgm-compro.com/electric-motor/ret-20-13kw/",
+"kind": "product"
+},
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/01/electric-motor-ret-20-mgm-compro-13kw-front.png",
+"page": "https://mgm-compro.com/electric-motor/ret-20-13kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 7 to 10 kW",
+"doubt:T_peak_Nm page headline says 25 N·m, its spec list says 35 N·m",
+"L_mm read from the maker’s drawing, hub included"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_ret_30",
+"vendor": "MGM Compro",
+"name": "MGM Compro RET 30",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 169.0,
+"L_mm": 74.0,
+"mass_g": 4000.0,
+"power_rated_W": 8000,
+"power_peak_W": 15000.0,
+"T_peak_Nm": 35.0,
+"voltage_min_V": 63,
+"voltage_max_V": 400,
+"speed_max_rpm": 8000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/ret-30-15-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 12,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-ret-30-mgm-compro-15kw-side.png",
+"page": "https://mgm-compro.com/electric-motor/ret-30-15-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 8 to 12 kW",
+"L_mm read from the maker’s drawing, hub included"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_ret_60",
+"vendor": "MGM Compro",
+"name": "MGM Compro RET 60",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 169.0,
+"L_mm": 117.0,
+"mass_g": 7500.0,
+"power_rated_W": 20000,
+"power_peak_W": 35000.0,
+"T_peak_Nm": 100.0,
+"voltage_min_V": 63,
+"voltage_max_V": 800,
+"speed_max_rpm": 8000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/ret-60-35-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 25,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-ret-60-mgm-compro-35kw-side.png",
+"page": "https://mgm-compro.com/electric-motor/ret-60-35-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 20 to 25 kW",
+"doubt:T_peak_Nm page headline says 100 N·m, its spec list says 150 N·m",
+"L_mm is 123.6 mm on the Rotex Electric drawing of the same motor less its 6.6 mm shaft stub"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "mgm_compro_reg_60",
+"vendor": "MGM Compro",
+"name": "MGM Compro REG 60",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 114.0,
+"L_mm": 94.0,
+"mass_g": 3750.0,
+"power_rated_W": 8000,
+"power_peak_W": 15000.0,
+"T_peak_Nm": 35.0,
+"voltage_min_V": 63,
+"voltage_max_V": 400,
+"speed_max_rpm": 12000,
+"sources": [
+{
+"url": "https://mgm-compro.com/electric-motor/reg-60-15-kw/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_max_rpm": 0
+},
+"specs_extra": [
+{
+"key": "continuous_power_max",
+"value": 12,
+"unit": "kW",
+"basis": "upper end of the printed range",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://mgm-compro.com/wp-content/uploads/2025/07/electric-motor-reg-60-mgm-compro-15kw-side.png",
+"page": "https://mgm-compro.com/electric-motor/reg-60-15-kw/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for light aircraft, eVTOL and heavy drones, wound to order.",
+"flags": [
+"wound to order: the maker prints no speed constant or resistance for this family",
+"power_rated_W is the lower end of the printed continuous range 8 to 12 kW",
+"L_mm read from the maker’s drawing, hub included"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_rex_30_64kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REX 30 64KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 216.0,
+"L_mm": 74.0,
+"mass_g": 5200.0,
+"Kv_rpm_per_V": 64.0,
+"power_rated_W": 8000,
+"power_peak_W": 20000.0,
+"speed_rated_rpm": 2700,
+"voltage_V": 63.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "2/3",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/03/rex_30_03.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders, hang gliders and small aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_rex_30_54kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REX 30 54KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 216.0,
+"L_mm": 74.0,
+"mass_g": 5200.0,
+"Kv_rpm_per_V": 54.0,
+"power_rated_W": 8000,
+"power_peak_W": 20000.0,
+"speed_rated_rpm": 2200,
+"voltage_V": 63.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "3",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/03/rex_30_03.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders, hang gliders and small aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_rex_30_40kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REX 30 40KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 216.0,
+"L_mm": 74.0,
+"mass_g": 5200.0,
+"Kv_rpm_per_V": 40.0,
+"power_rated_W": 8000,
+"power_peak_W": 20000.0,
+"speed_rated_rpm": 1800,
+"voltage_V": 63.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/03/rex_30_03.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders, hang gliders and small aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_rex_50_45kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REX 50 45KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 216.0,
+"L_mm": 94.0,
+"mass_g": 7900.0,
+"Kv_rpm_per_V": 45.0,
+"power_rated_W": 15000,
+"power_peak_W": 28000.0,
+"speed_rated_rpm": 4500,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "2",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders, hang gliders and small aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_rex_50_26kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REX 50 26KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 216.0,
+"L_mm": 94.0,
+"mass_g": 7900.0,
+"Kv_rpm_per_V": 26.0,
+"power_rated_W": 15000,
+"power_peak_W": 28000.0,
+"speed_rated_rpm": 3000,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "2/3",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders, hang gliders and small aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_rex_50_24kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REX 50 24KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 216.0,
+"L_mm": 94.0,
+"mass_g": 7900.0,
+"Kv_rpm_per_V": 24.0,
+"power_rated_W": 15000,
+"power_peak_W": 28000.0,
+"speed_rated_rpm": 2800,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "3",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders, hang gliders and small aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_rex_90_7p45kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REX 90 7.45KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"mass_g": 17000.0,
+"Kv_rpm_per_V": 7.45,
+"power_rated_W": 25000,
+"power_peak_W": 60000.0,
+"speed_rated_rpm": 2200,
+"voltage_V": 380.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/rex-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "6",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders, hang gliders and small aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_ret_30_65kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric RET 30 65KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 169.0,
+"L_mm": 74.0,
+"mass_g": 4100.0,
+"Kv_rpm_per_V": 65.0,
+"power_rated_W": 6000,
+"power_peak_W": 15000.0,
+"speed_rated_rpm": 2500,
+"voltage_V": 63.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/ret-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/03/RET_30_02.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/ret-series/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders and self-launching sailplanes.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_ret_30_26kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric RET 30 26KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 169.0,
+"L_mm": 74.0,
+"mass_g": 4100.0,
+"Kv_rpm_per_V": 26.0,
+"power_rated_W": 6000,
+"power_peak_W": 15000.0,
+"speed_rated_rpm": 2500,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/ret-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "10",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/03/RET_30_02.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/ret-series/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders and self-launching sailplanes.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_ret_60_25kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric RET 60 25KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 169.0,
+"L_mm": 117.0,
+"mass_g": 7000.0,
+"Kv_rpm_per_V": 25.0,
+"power_rated_W": 15000,
+"power_peak_W": 25000.0,
+"speed_rated_rpm": 4500,
+"voltage_V": 250.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/ret-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/03/RET_60_01-845x600.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/ret-series/",
+"kind": "product"
+}
+],
+"notes": "Air-cooled direct-drive outrunner for paragliders and self-launching sailplanes.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing",
+"L_mm is the drawing’s 123.6 mm less the 6.6 mm shaft stub"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_20_h_28kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 20 H 28KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"mass_g": 8500.0,
+"Kv_rpm_per_V": 28.0,
+"power_rated_W": 8000,
+"power_peak_W": 20000.0,
+"speed_rated_rpm": 3000,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "2",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_30_53kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 30 53KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 101.0,
+"mass_g": 8200.0,
+"Kv_rpm_per_V": 53.0,
+"power_rated_W": 15000,
+"power_peak_W": 30000.0,
+"speed_rated_rpm": 3000,
+"voltage_V": 58.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "2",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_30_34kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 30 34KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 101.0,
+"mass_g": 8200.0,
+"Kv_rpm_per_V": 34.0,
+"power_rated_W": 15000,
+"power_peak_W": 30000.0,
+"speed_rated_rpm": 4000,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "3",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_30_29kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 30 29KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 101.0,
+"mass_g": 8200.0,
+"Kv_rpm_per_V": 29.0,
+"power_rated_W": 15000,
+"power_peak_W": 30000.0,
+"speed_rated_rpm": 4000,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "3/4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing",
+"doubt:speed_rated_rpm printed working speed is above speed constant x voltage"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_30_25kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 30 25KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 101.0,
+"mass_g": 8200.0,
+"Kv_rpm_per_V": 25.0,
+"power_rated_W": 15000,
+"power_peak_W": 30000.0,
+"speed_rated_rpm": 4000,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing",
+"doubt:speed_rated_rpm printed working speed is above speed constant x voltage"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_30_23kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 30 23KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 101.0,
+"mass_g": 8200.0,
+"Kv_rpm_per_V": 23.0,
+"power_rated_W": 15000,
+"power_peak_W": 30000.0,
+"speed_rated_rpm": 4000,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4/5",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing",
+"doubt:speed_rated_rpm printed working speed is above speed constant x voltage"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_30_20kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 30 20KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 101.0,
+"mass_g": 8200.0,
+"Kv_rpm_per_V": 20.0,
+"power_rated_W": 15000,
+"power_peak_W": 30000.0,
+"speed_rated_rpm": 4000,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "5",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing",
+"doubt:speed_rated_rpm printed working speed is above speed constant x voltage"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_30_10kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 30 10KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 101.0,
+"mass_g": 8200.0,
+"Kv_rpm_per_V": 10.0,
+"power_rated_W": 15000,
+"power_peak_W": 30000.0,
+"speed_rated_rpm": 4000,
+"voltage_V": 120.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "10",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing",
+"doubt:speed_rated_rpm printed working speed is above speed constant x voltage"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_50_12kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 50 12KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 266.8,
+"L_mm": 121.0,
+"mass_g": 12500.0,
+"Kv_rpm_per_V": 12.0,
+"power_rated_W": 20000,
+"power_peak_W": 40000.0,
+"speed_rated_rpm": 3000,
+"voltage_V": 250.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing",
+"doubt:speed_rated_rpm printed working speed equals speed constant x voltage, which leaves nothing for load"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_90_8kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 90 8KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 270.2,
+"L_mm": 161.0,
+"mass_g": 23000.0,
+"Kv_rpm_per_V": 8.0,
+"power_rated_W": 30000,
+"power_peak_W": 80000.0,
+"speed_rated_rpm": 2800,
+"voltage_V": 350.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing",
+"doubt:speed_rated_rpm printed working speed equals speed constant x voltage, which leaves nothing for load"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reb_90_7p5kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REB 90 7.5KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 270.2,
+"L_mm": 161.0,
+"mass_g": 20000.0,
+"Kv_rpm_per_V": 7.5,
+"power_rated_W": 30000,
+"power_peak_W": 80000.0,
+"speed_rated_rpm": 2200,
+"voltage_V": 380.0,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reb-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4/5",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"notes": "Large-diameter direct-drive outrunner for ultralight and small electric aircraft.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque",
+"OD_mm and L_mm read from the maker’s drawing"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reg_20_213kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REG 20 213KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"mass_g": 1450.0,
+"Kv_rpm_per_V": 213.0,
+"power_rated_W": 3000,
+"power_peak_W": 7000.0,
+"speed_rated_rpm": 6000,
+"voltage_min_V": 35,
+"voltage_max_V": 45,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reg-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/04/REG_20-1030x773.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/reg-series/",
+"kind": "product"
+}
+],
+"notes": "Small air-cooled outrunner of the same family as the maker’s aircraft motors.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reg_20_164kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REG 20 164KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"mass_g": 1450.0,
+"Kv_rpm_per_V": 164.0,
+"power_rated_W": 3000,
+"power_peak_W": 7000.0,
+"speed_rated_rpm": 6000,
+"voltage_min_V": 40,
+"voltage_max_V": 50,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reg-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "5",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/04/REG_20-1030x773.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/reg-series/",
+"kind": "product"
+}
+],
+"notes": "Small air-cooled outrunner of the same family as the maker’s aircraft motors.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "rotex_reg_30_133kv",
+"vendor": "Rotex Electric",
+"name": "Rotex Electric REG 30 133KV",
+"country": "CZ",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"mass_g": 1950.0,
+"Kv_rpm_per_V": 133.0,
+"power_rated_W": 5000,
+"power_peak_W": 10000.0,
+"speed_rated_rpm": 6000,
+"voltage_min_V": 45,
+"voltage_max_V": 55,
+"sources": [
+{
+"url": "http://www.rotexelectric.eu/products/bldc-motors/reg-series/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"speed_rated_rpm": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0
+},
+"specs_extra": [
+{
+"key": "winding_turns",
+"value": "4",
+"unit": "",
+"basis": "as printed",
+"src": 0
+}
+],
+"images": [
+{
+"url": "http://www.rotexelectric.eu/wp-content/uploads/2017/04/REG_30-1030x773.jpg",
+"page": "http://www.rotexelectric.eu/products/bldc-motors/reg-series/",
+"kind": "product"
+}
+],
+"notes": "Small air-cooled outrunner of the same family as the maker’s aircraft motors.",
+"flags": [
+"power_rated_W and power_peak_W: the maker’s column is headed “Current continuous / max (kW)”; read as power",
+"the maker prints no resistance and no torque"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "lz_design_fes_lak_c100_45kv",
+"vendor": "LZ Design",
+"name": "LZ Design FES-LAK-C100 45KV",
+"country": "SI",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 177.0,
+"L_mm": 100.0,
+"mass_g": 7300.0,
+"Kv_rpm_per_V": 45.0,
+"voltage_max_V": 133,
+"I_peak_A": 280.0,
+"I_basis": "dc",
+"T_peak_Nm": 75.0,
+"power_rated_W": 20000,
+"power_peak_W": 22000.0,
+"temp_max_C": 90,
+"sources": [
+{
+"url": "https://front-electric-sustainer.com/wp-content/uploads/2024/10/FES-LAK-C100-MOTOR-manual-v1.6.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+},
+{
+"url": "https://front-electric-sustainer.com/fes/what-is-fes/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"voltage_max_V": 0,
+"I_peak_A": 0,
+"T_peak_Nm": 0,
+"power_rated_W": 1,
+"power_peak_W": 1,
+"temp_max_C": 0
+},
+"specs_extra": [
+{
+"key": "speed_with_1_m_propeller",
+"value": 5300,
+"unit": "rpm",
+"basis": "at up to 133 V",
+"src": 0
+},
+{
+"key": "no_load_current",
+"value": "18-20",
+"unit": "A",
+"basis": "at 6000 rpm, 133 V",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://front-electric-sustainer.com/wp-content/uploads/2021/12/FES-DIS-M100-Motor.jpg",
+"page": "https://front-electric-sustainer.com/fes/what-is-fes/",
+"kind": "product"
+}
+],
+"notes": "Nose-mounted direct-drive outrunner that turns a folding propeller on self-launching and sustainer sailplanes.",
+"flags": [
+"photo shows the FES-DIS-M100, a near-identical member of the family",
+"the maker prints no resistance",
+"power_rated_W and power_peak_W are the maker’s general figures for the family",
+"mass printed as approximate"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "lz_design_fes_dia_m100_45kv",
+"vendor": "LZ Design",
+"name": "LZ Design FES-DIA-M100 45KV",
+"country": "SI",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 182.0,
+"L_mm": 100.0,
+"mass_g": 8000.0,
+"Kv_rpm_per_V": 45.0,
+"voltage_max_V": 116,
+"I_peak_A": 250.0,
+"I_basis": "dc",
+"T_peak_Nm": 75.0,
+"power_rated_W": 20000,
+"power_peak_W": 22000.0,
+"sources": [
+{
+"url": "https://front-electric-sustainer.com/wp-content/uploads/2022/01/FES-DIA-M100-MOTOR-manual-v1.1.pdf",
+"kind": "manual",
+"accessed": "2026-12-28"
+},
+{
+"url": "https://front-electric-sustainer.com/fes/what-is-fes/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"voltage_max_V": 0,
+"I_peak_A": 0,
+"T_peak_Nm": 0,
+"power_rated_W": 1,
+"power_peak_W": 1
+},
+"specs_extra": [
+{
+"key": "speed_with_1_m_propeller",
+"value": 4700,
+"unit": "rpm",
+"basis": "at up to 116 V",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://front-electric-sustainer.com/wp-content/uploads/2021/12/FES-DIS-M100-Motor.jpg",
+"page": "https://front-electric-sustainer.com/fes/what-is-fes/",
+"kind": "product"
+}
+],
+"notes": "Nose-mounted direct-drive outrunner that turns a folding propeller on self-launching and sustainer sailplanes.",
+"flags": [
+"photo shows the FES-DIS-M100, a near-identical member of the family",
+"the maker prints no resistance",
+"power_rated_W and power_peak_W are the maker’s general figures for the family",
+"mass printed as approximate"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "pipistrel_e_811_268mvlc",
+"vendor": "Pipistrel",
+"name": "Pipistrel E-811 268MVLC",
+"country": "SI",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 268.0,
+"L_mm": 91.0,
+"mass_g": 22700.0,
+"T_rated_Nm": 200.0,
+"T_peak_Nm": 220.0,
+"T_peak_duration_s": 90,
+"power_rated_W": 49200,
+"power_peak_W": 57600.0,
+"I_rated_A": 160.0,
+"I_peak_A": 220.0,
+"I_basis": "rms",
+"voltage_min_V": 250,
+"voltage_max_V": 400,
+"speed_rated_rpm": 2350,
+"speed_max_rpm": 2500,
+"temp_max_C": 110,
+"sources": [
+{
+"url": "https://www.easa.europa.eu/en/downloads/114474/en",
+"kind": "certificate",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"I_rated_A": 0,
+"I_peak_A": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0,
+"speed_rated_rpm": 0,
+"speed_max_rpm": 0,
+"temp_max_C": 0
+},
+"notes": "Liquid-cooled axial flux motor of the Velis Electro trainer, the first electric engine certified by EASA; sold with its own controller.",
+"flags": [
+"mass is the motor alone; its controller adds 7 kg",
+"I_rated_A and I_peak_A are the certificate’s A rms limits (160 and 220); direct-current equivalents printed as 226 and 311 A",
+"T_peak_Nm and power_peak_W are for 90 s",
+"the certificate prints no speed constant or resistance"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "safran_engineus_100b1",
+"vendor": "Safran",
+"name": "Safran ENGINeUS 100B1",
+"country": "FR",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 394.0,
+"L_mm": 354.0,
+"mass_g": 51600.0,
+"T_rated_Nm": 613.0,
+"T_peak_Nm": 644.0,
+"T_peak_duration_s": 300,
+"power_rated_W": 114000,
+"power_peak_W": 125000.0,
+"voltage_min_V": 510,
+"voltage_max_V": 756.5,
+"sources": [
+{
+"url": "https://www.easa.europa.eu/sites/default/files/dfu/tcds_e.251_-_engineus100_series_0.pdf",
+"kind": "certificate",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"T_rated_Nm": 0,
+"T_peak_Nm": 0,
+"T_peak_duration_s": 0,
+"power_rated_W": 0,
+"power_peak_W": 0,
+"voltage_min_V": 0,
+"voltage_max_V": 0
+},
+"notes": "Certified air-cooled direct-drive engine for small aircraft with its power electronics built in.",
+"flags": [
+"the certificate says permanent-magnet motor and does not give the rotor layout",
+"mass and size include the built-in power electronics and the propeller mount",
+"T_peak_Nm is the certificate’s torque limit for take-off power (5 min), T_rated_Nm for continuous power",
+"the certificate prints no speed constant or resistance"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "evolito_d250",
+"vendor": "Evolito",
+"name": "Evolito D250",
+"country": "GB",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 370.0,
+"L_mm": 125.0,
+"mass_g": 14500.0,
+"power_peak_W": 180000.0,
+"speed_max_rpm": 10000,
+"sources": [
+{
+"url": "https://evolito.aero/products/d250/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_peak_W": 0,
+"speed_max_rpm": 0
+},
+"notes": "Liquid-cooled axial flux motor for aircraft propulsion and generation at high speed.",
+"flags": [
+"the maker prints no speed constant, resistance or voltage on this page"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "evolito_d500",
+"vendor": "Evolito",
+"name": "Evolito D500",
+"country": "GB",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 375.0,
+"L_mm": 128.0,
+"mass_g": 30000.0,
+"power_peak_W": 275000.0,
+"speed_max_rpm": 9000,
+"sources": [
+{
+"url": "https://evolito.aero/products/d500/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"power_peak_W": 0,
+"speed_max_rpm": 0
+},
+"images": [
+{
+"url": "https://evolito.aero/wp-content/uploads/2026/07/D500_3Q_01.jpg",
+"page": "https://evolito.aero/products/d500/",
+"kind": "product"
+}
+],
+"notes": "Liquid-cooled axial flux motor for hybrid aircraft and helicopters.",
+"flags": [
+"the maker prints no speed constant, resistance or voltage on this page"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "evolito_e800",
+"vendor": "Evolito",
+"name": "Evolito E800",
+"country": "GB",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"mass_g": 28300.0,
+"T_peak_Nm": 800.0,
+"power_rated_W": 110000,
+"speed_max_rpm": 3000,
+"speed_rated_rpm": 2000,
+"sources": [
+{
+"url": "https://evolito.aero/products/e800/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"mass_g": 0,
+"T_peak_Nm": 0,
+"power_rated_W": 0,
+"speed_max_rpm": 0,
+"speed_rated_rpm": 0
+},
+"images": [
+{
+"url": "https://evolito.aero/wp-content/uploads/2026/07/E800_Front.jpg",
+"page": "https://evolito.aero/products/e800/",
+"kind": "product"
+}
+],
+"notes": "Direct-drive aircraft engine: a liquid-cooled axial flux motor with its controls and propeller bearing in one unit.",
+"flags": [
+"the maker prints no speed constant, resistance or voltage on this page",
+"mass is the complete dry unit with controls and propeller bearing",
+"T_peak_Nm is printed as rated torque, transient"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "evolito_e1400",
+"vendor": "Evolito",
+"name": "Evolito E1400",
+"country": "GB",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"mass_g": 48000.0,
+"T_peak_Nm": 1400.0,
+"power_rated_W": 130000,
+"speed_max_rpm": 1500,
+"speed_rated_rpm": 1500,
+"sources": [
+{
+"url": "https://evolito.aero/products/e1400/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"mass_g": 0,
+"T_peak_Nm": 0,
+"power_rated_W": 0,
+"speed_max_rpm": 0,
+"speed_rated_rpm": 0
+},
+"images": [
+{
+"url": "https://evolito.aero/wp-content/uploads/2026/06/hero-e1400-1-scaled.jpg",
+"page": "https://evolito.aero/products/e1400/",
+"kind": "product"
+}
+],
+"notes": "Direct-drive aircraft engine: a liquid-cooled axial flux motor with its controls and propeller bearing in one unit.",
+"flags": [
+"the maker prints no speed constant, resistance or voltage on this page",
+"mass is the complete dry unit with controls and propeller bearing",
+"T_peak_Nm is printed as rated torque, transient"
+],
+"buy": "rfq",
+"price_route": "rfq"
+},
+{
+"id": "openppg_m50c35_eee_v2_34kv",
+"vendor": "OpenPPG",
+"name": "OpenPPG SP140 M50C35 EEE V2.0 34KV",
+"country": "CN",
+"seller_role": "reseller",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 191.0,
+"L_mm": 94.0,
+"Kv_rpm_per_V": 34.0,
+"pole_pairs": 31.0,
+"price_usd": 950.0,
+"price_date": "2026-12-28",
+"buy": "cc_direct",
+"sources": [
+{
+"url": "https://openppg.com/shop/electric-motor-parts/sp140-v2-electric-motor/",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"Kv_rpm_per_V": 0,
+"pole_pairs": 0,
+"price_usd": 0
+},
+"specs_extra": [
+{
+"key": "shaft_diameter",
+"value": 25,
+"unit": "mm",
+"basis": "shop page",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://openppg.com/products/sp140-v2-electric-motor/hero.webp",
+"page": "https://openppg.com/shop/electric-motor-parts/sp140-v2-electric-motor/",
+"kind": "product"
+},
+{
+"url": "https://openppg.com/products/sp140-v2-electric-motor/gallery-1.webp",
+"page": "https://openppg.com/shop/electric-motor-parts/sp140-v2-electric-motor/",
+"kind": "product"
+}
+],
+"notes": "Direct-drive outrunner of the SP140 electric paramotor, sold on its own by a US shop; it carries the MAD Torq mark.",
+"flags": [
+"made by MAD Components and sold by OpenPPG; the same motor may be on file under its maker",
+"doubt:L_mm printed as height, may include the propeller mount",
+"the shop prints no mass, resistance or torque"
+],
+"price_route": "shop"
+},
+{
+"id": "freerchobby_mp10850_50kv",
+"vendor": "Freerchobby",
+"name": "Freerchobby MP10850 50KV",
+"country": "CN",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 108.0,
+"L_mm": 50.0,
+"mass_g": 1500.0,
+"Kv_rpm_per_V": 50.0,
+"voltage_max_V": 75.6,
+"I_peak_A": 150.0,
+"I_basis": "dc",
+"power_peak_W": 7000.0,
+"T_peak_Nm": 15.0,
+"price_usd": 190.0,
+"price_date": "2026-12-28",
+"buy": "cc_direct",
+"sources": [
+{
+"url": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"voltage_max_V": 0,
+"I_peak_A": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"price_usd": 0
+},
+"specs_extra": [
+{
+"key": "resistance_as_printed",
+"value": 210,
+"unit": "mΩ",
+"basis": "one figure for all five windings",
+"src": 0
+},
+{
+"key": "no_load_current",
+"value": 1.1,
+"unit": "A",
+"basis": "at 20 V, winding not stated",
+"src": 0
+},
+{
+"key": "shaft_diameter",
+"value": 12,
+"unit": "mm",
+"basis": "product page",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0402/7747/5489/products/01_4f8f7fe7-e84b-4b52-a3b4-ec43589e2796.jpg",
+"page": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product"
+}
+],
+"notes": "Low-cost outrunner for heavy drones and paramotors.",
+"flags": [
+"R_ohm left out: the page prints one resistance, 210 mΩ, for five windings",
+"one torque, power and current limit is printed for all five windings; they cannot all be right for each",
+"price is for the version without sensors",
+"doubt:L_mm printed without the shaft; the photo shows a tall propeller hub",
+"voltage_max_V is a full 18S pack, the printed limit"
+],
+"price_route": "shop"
+},
+{
+"id": "freerchobby_mp10850_80kv",
+"vendor": "Freerchobby",
+"name": "Freerchobby MP10850 80KV",
+"country": "CN",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 108.0,
+"L_mm": 50.0,
+"mass_g": 1500.0,
+"Kv_rpm_per_V": 80.0,
+"voltage_max_V": 75.6,
+"I_peak_A": 150.0,
+"I_basis": "dc",
+"power_peak_W": 7000.0,
+"T_peak_Nm": 15.0,
+"price_usd": 190.0,
+"price_date": "2026-12-28",
+"buy": "cc_direct",
+"sources": [
+{
+"url": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"voltage_max_V": 0,
+"I_peak_A": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"price_usd": 0
+},
+"specs_extra": [
+{
+"key": "resistance_as_printed",
+"value": 210,
+"unit": "mΩ",
+"basis": "one figure for all five windings",
+"src": 0
+},
+{
+"key": "no_load_current",
+"value": 1.1,
+"unit": "A",
+"basis": "at 20 V, winding not stated",
+"src": 0
+},
+{
+"key": "shaft_diameter",
+"value": 12,
+"unit": "mm",
+"basis": "product page",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0402/7747/5489/products/01_4f8f7fe7-e84b-4b52-a3b4-ec43589e2796.jpg",
+"page": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product"
+}
+],
+"notes": "Low-cost outrunner for heavy drones and paramotors.",
+"flags": [
+"R_ohm left out: the page prints one resistance, 210 mΩ, for five windings",
+"one torque, power and current limit is printed for all five windings; they cannot all be right for each",
+"price is for the version without sensors",
+"doubt:L_mm printed without the shaft; the photo shows a tall propeller hub",
+"voltage_max_V is a full 18S pack, the printed limit"
+],
+"price_route": "shop"
+},
+{
+"id": "freerchobby_mp10850_130kv",
+"vendor": "Freerchobby",
+"name": "Freerchobby MP10850 130KV",
+"country": "CN",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 108.0,
+"L_mm": 50.0,
+"mass_g": 1500.0,
+"Kv_rpm_per_V": 130.0,
+"voltage_max_V": 75.6,
+"I_peak_A": 150.0,
+"I_basis": "dc",
+"power_peak_W": 7000.0,
+"T_peak_Nm": 15.0,
+"price_usd": 190.0,
+"price_date": "2026-12-28",
+"buy": "cc_direct",
+"sources": [
+{
+"url": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"voltage_max_V": 0,
+"I_peak_A": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"price_usd": 0
+},
+"specs_extra": [
+{
+"key": "resistance_as_printed",
+"value": 210,
+"unit": "mΩ",
+"basis": "one figure for all five windings",
+"src": 0
+},
+{
+"key": "no_load_current",
+"value": 1.1,
+"unit": "A",
+"basis": "at 20 V, winding not stated",
+"src": 0
+},
+{
+"key": "shaft_diameter",
+"value": 12,
+"unit": "mm",
+"basis": "product page",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0402/7747/5489/products/01_4f8f7fe7-e84b-4b52-a3b4-ec43589e2796.jpg",
+"page": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product"
+}
+],
+"notes": "Low-cost outrunner for heavy drones and paramotors.",
+"flags": [
+"R_ohm left out: the page prints one resistance, 210 mΩ, for five windings",
+"one torque, power and current limit is printed for all five windings; they cannot all be right for each",
+"price is for the version without sensors",
+"doubt:L_mm printed without the shaft; the photo shows a tall propeller hub",
+"voltage_max_V is a full 18S pack, the printed limit"
+],
+"price_route": "shop"
+},
+{
+"id": "freerchobby_mp10850_170kv",
+"vendor": "Freerchobby",
+"name": "Freerchobby MP10850 170KV",
+"country": "CN",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 108.0,
+"L_mm": 50.0,
+"mass_g": 1500.0,
+"Kv_rpm_per_V": 170.0,
+"voltage_max_V": 75.6,
+"I_peak_A": 150.0,
+"I_basis": "dc",
+"power_peak_W": 7000.0,
+"T_peak_Nm": 15.0,
+"price_usd": 190.0,
+"price_date": "2026-12-28",
+"buy": "cc_direct",
+"sources": [
+{
+"url": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"voltage_max_V": 0,
+"I_peak_A": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"price_usd": 0
+},
+"specs_extra": [
+{
+"key": "resistance_as_printed",
+"value": 210,
+"unit": "mΩ",
+"basis": "one figure for all five windings",
+"src": 0
+},
+{
+"key": "no_load_current",
+"value": 1.1,
+"unit": "A",
+"basis": "at 20 V, winding not stated",
+"src": 0
+},
+{
+"key": "shaft_diameter",
+"value": 12,
+"unit": "mm",
+"basis": "product page",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0402/7747/5489/products/01_4f8f7fe7-e84b-4b52-a3b4-ec43589e2796.jpg",
+"page": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product"
+}
+],
+"notes": "Low-cost outrunner for heavy drones and paramotors.",
+"flags": [
+"R_ohm left out: the page prints one resistance, 210 mΩ, for five windings",
+"one torque, power and current limit is printed for all five windings; they cannot all be right for each",
+"price is for the version without sensors",
+"doubt:L_mm printed without the shaft; the photo shows a tall propeller hub",
+"voltage_max_V is a full 18S pack, the printed limit"
+],
+"price_route": "shop"
+},
+{
+"id": "freerchobby_mp10850_198kv",
+"vendor": "Freerchobby",
+"name": "Freerchobby MP10850 198KV",
+"country": "CN",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 108.0,
+"L_mm": 50.0,
+"mass_g": 1500.0,
+"Kv_rpm_per_V": 198.0,
+"voltage_max_V": 75.6,
+"I_peak_A": 150.0,
+"I_basis": "dc",
+"power_peak_W": 7000.0,
+"T_peak_Nm": 15.0,
+"price_usd": 190.0,
+"price_date": "2026-12-28",
+"buy": "cc_direct",
+"sources": [
+{
+"url": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"voltage_max_V": 0,
+"I_peak_A": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0,
+"price_usd": 0
+},
+"specs_extra": [
+{
+"key": "resistance_as_printed",
+"value": 210,
+"unit": "mΩ",
+"basis": "one figure for all five windings",
+"src": 0
+},
+{
+"key": "no_load_current",
+"value": 1.1,
+"unit": "A",
+"basis": "at 20 V, winding not stated",
+"src": 0
+},
+{
+"key": "shaft_diameter",
+"value": 12,
+"unit": "mm",
+"basis": "product page",
+"src": 0
+}
+],
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0402/7747/5489/products/01_4f8f7fe7-e84b-4b52-a3b4-ec43589e2796.jpg",
+"page": "https://www.freerchobby.cc/products/mp10850-7kw-24kg-thrust-outrunner-brushless-motor-for-heavy-load-drone-paramotor-paraglider",
+"kind": "product"
+}
+],
+"notes": "Low-cost outrunner for heavy drones and paramotors.",
+"flags": [
+"R_ohm left out: the page prints one resistance, 210 mΩ, for five windings",
+"one torque, power and current limit is printed for all five windings; they cannot all be right for each",
+"price is for the version without sensors",
+"doubt:L_mm printed without the shaft; the photo shows a tall propeller hub",
+"voltage_max_V is a full 18S pack, the printed limit"
+],
+"price_route": "shop"
+},
+{
+"id": "t_motor_u15xxl_29kv",
+"vendor": "T-Motor",
+"name": "T-Motor U15XXL 29KV",
+"country": "CN",
+"seller_role": "maker",
+"gear": "direct",
+"ratio": 1,
+"OD_mm": 151.5,
+"L_mm": 106.0,
+"mass_g": 5130.0,
+"Kv_rpm_per_V": 29.0,
+"R_ohm": 0.02,
+"pole_pairs": 21.0,
+"voltage_V": 88.8,
+"I_peak_A": 210.0,
+"I_basis": "dc",
+"power_peak_W": 20089.0,
+"T_peak_Nm": 76.97,
+"sources": [
+{
+"url": "https://uav-en.tmotor.com/2019/Manned_Aircraft_0618/272.html",
+"kind": "product",
+"accessed": "2026-12-28"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"L_mm": 0,
+"mass_g": 0,
+"Kv_rpm_per_V": 0,
+"R_ohm": 0,
+"pole_pairs": 0,
+"voltage_V": 0,
+"I_peak_A": 0,
+"power_peak_W": 0,
+"T_peak_Nm": 0
+},
+"specs_extra": [
+{
+"key": "no_load_current",
+"value": 3.3,
+"unit": "A",
+"basis": "at 10 V",
+"src": 0
+},
+{
+"key": "speed_at_full_throttle_test",
+"value": 2203,
+"unit": "rpm",
+"basis": "propeller test at 100 % throttle, NS62x24",
+"src": 0
+},
+{
+"key": "max_thrust",
+"value": 101.449,
+"unit": "kg",
+"basis": "NS62x24 propeller, 96 V",
+"src": 0
+},
+{
+"key": "shaft_diameter",
+"value": 25,
+"unit": "mm",
+"basis": "product page",
+"src": 0
+},
+{
+"key": "rated_power",
+"value": 3300,
+"unit": "W",
+"basis": "product page",
+"src": 0
+}
+],
+"prop_test": {
+"prop": "62x24",
+"voltage_note": "24S",
+"esc": "Thunder 300A 24S",
+"src": 0,
+"rows": [
+[
+30,
+99,
+11.2,
+9.8,
+834
+],
+[
+35,
+98,
+18.15,
+14.01,
+996
+],
+[
+40,
+98,
+23.37,
+16.94,
+1122
+],
+[
+45,
+98,
+29.22,
+20.02,
+1212
+],
+[
+50,
+98,
+37.94,
+24.1,
+1296
+],
+[
+55,
+98,
+50.66,
+29.59,
+1437
+],
+[
+60,
+98,
+65.63,
+35.4,
+1560
+],
+[
+65,
+98,
+75.88,
+39.1,
+1635
+],
+[
+70,
+97,
+109.04,
+50.04,
+1800
+],
+[
+75,
+97,
+119.37,
+53.46,
+1890
+],
+[
+80,
+97,
+132.01,
+57.09,
+1950
+],
+[
+85,
+97,
+148.66,
+61.78,
+2010
+],
+[
+90,
+97,
+167.53,
+66.85,
+2085
+],
+[
+95,
+96,
+188.35,
+72.18,
+2130
+],
+[
+100,
+96,
+209.09,
+76.97,
+2203
+]
+]
+},
+"images": [
+{
+"url": "https://en.tmotor.com/uploadfile/2024/0719/1721383132563216.jpg",
+"page": "https://uav-en.tmotor.com/2019/Manned_Aircraft_0618/272.html",
+"kind": "product"
+}
+],
+"notes": "Large outrunner for people-carrying multirotors and heavy cargo drones, sold as a set with a 24S controller and propeller.",
+"flags": [
+"doubt:R_basis (maker prints one internal resistance)",
+"mass includes the cable",
+"voltage_V is the nominal voltage of the stated 24S LiPo pack",
+"T_peak_Nm is the torque in the maker’s full-throttle propeller test, not a rated limit",
+"winding reached 184 °C in 1 min at full throttle in this test (32 °C ambient)",
+"photo shows the motor with its propeller",
+"L_mm is the printed 106 mm with the 8 mm and 2 mm mounting faces; the body alone is 95.98 mm on the drawing, and 153.5 mm across the cooling fins"
+],
+"buy": "rfq",
+"price_route": "rfq"
+}
+],
+"corrections": [
+{
+"id": "geiger_hpd08_12_s_60_42_n_n_43kv",
+"field": "R_ohm",
+"old": 0.0047,
+"new": null,
+"why": "printed, but it cannot belong with the printed 43 rpm/V: the motor constant came out at twice its sisters (1.12 N·m/√W per kg). Printed figure kept in specs_extra"
+},
+{
+"id": "geiger_hpd12_16_s_120_42_n_n_28p5kv",
+"field": "flags",
+"old": null,
+"new": "doubt on T_rated_Nm",
+"why": "rated torque x rated speed is above the rated input power"
+},
+{
+"id": "geiger_hpd25_40_s_60_42_h_n_58kv",
+"field": "flags",
+"old": null,
+"new": "doubt on T_rated_Nm",
+"why": "rated torque x rated speed is above the rated input power"
+},
+{
+"id": "geiger_hpd50_80_d_60_42_h_n_58kv",
+"field": "flags",
+"old": null,
+"new": "doubt on T_rated_Nm",
+"why": "rated torque x rated speed is above the rated input power"
+},
+{
+"id": "plettenberg_nova_15_20_b4_p30_lw_255kv",
+"field": "flags",
+"old": "it falls as speed rises",
+"new": "it rises a little at middle speeds before it falls",
+"why": "read from the operating map"
+},
+{
+"id": "plettenberg_nova_4_50_b4_p20_lw_330kv",
+"field": "flags",
+"old": "it falls as speed rises",
+"new": "it rises a little at middle speeds before it falls",
+"why": "read from the operating map"
+},
+{
+"id": "plettenberg_orbit_15_37_b6_p20_153kv",
+"field": "flags",
+"old": "it falls as speed rises",
+"new": "it rises a little at middle speeds before it falls",
+"why": "read from the operating map"
+},
+{
+"id": "plettenberg_orbit_15_37_b8_p20_115kv",
+"field": "flags",
+"old": "it falls as speed rises",
+"new": "it rises a little at middle speeds before it falls",
+"why": "read from the operating map"
+},
+{
+"id": "mgm_compro_reb_50",
+"field": "L_mm",
+"old": 127,
+"new": 121,
+"why": "127 mm on the drawing includes the 6 mm shaft stub"
+},
+{
+"id": "mgm_compro_bldcin_400kw_20kv",
+"field": "flags",
+"old": null,
+"new": "doubt on Kv_rpm_per_V",
+"why": "speed constant and torque constant disagree; peak torque and current side with the torque constant"
+},
+{
+"id": "t_motor_u15xxl_29kv",
+"field": "flags",
+"old": "doubt:L_mm",
+"new": "settled from the drawing",
+"why": "95.98 + 8 + 2 = 106 mm"
+},
+{
+"id": "rotex_reb_50_12kv",
+"field": "flags",
+"old": null,
+"new": "doubt on speed_rated_rpm",
+"why": "working speed equals the no-load speed"
+},
+{
+"id": "rotex_reb_90_8kv",
+"field": "flags",
+"old": null,
+"new": "doubt on speed_rated_rpm",
+"why": "working speed equals the no-load speed"
+}
+]
+}

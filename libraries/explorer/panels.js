@@ -62,7 +62,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
    <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>${estHTML(r, F)}
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
-   ${curveHTML(r)}${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${riskHTML(r)}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
+   ${curveHTML(r)}${propHTML(r)}${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${riskHTML(r)}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${fwRow(r)}${kmRow(r)}${textSpecs(r, F)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
    ${doubts.length ? `<details><summary>Doubts <span class="pill ${doubts.some((x) => BAD_DOUBT.test(x)) ? "bad" : "warn"}">${doubts.length}</span></summary><ul class="doubts">${doubts.map((x) => `<li${BAD_DOUBT.test(x) ? ' class="bad"' : ""}>${esc(x)}</li>`).join("")}</ul></details>` : ""}
    <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
@@ -78,6 +78,11 @@ function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
     <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc((q.note || "").replace(/FoM1/g, "thermal FOM"))}</span></div></div></div></details>`;
 }
 const curveHTML = (r) => ((r.ts_curve || []).length && window.tsCurveHTML ? `<details open><summary>Torque against speed</summary><div>${tsCurveHTML(r, isMotor(r) ? "shaft" : "output")}</div></details>` : "");
+function propHTML(r) { // the maker's own propeller test, with the heat worked out from it (merit.km_test)
+  const p = r.prop_test; if (!p || !(p.rows || []).length) return "";
+  const n = (v, d = 3) => (typeof v === "number" ? fmt(v, d) : "–"), heat = ([, V, I, T, w]) => ([V, I, T, w].every((x) => typeof x === "number") ? V * I - (T * w) / 9.549 : null);
+  return `<details><summary>Propeller test <span class="muted">${esc([p.prop, p.voltage_note].filter(Boolean).join(", "))}</span></summary><div><div style="overflow-x:auto"><table class="pt"><thead><tr><th>N·m</th><th>rpm</th><th>V</th><th>A</th><th title="electrical power in, less shaft power out: motor and speed controller together">Heat, W</th></tr></thead><tbody>${p.rows.map((x) => `<tr><td>${n(x[3])}</td><td>${n(x[4], 4)}</td><td>${n(x[1])}</td><td>${n(x[2])}</td><td>${n(heat(x))}</td></tr>`).join("")}</tbody></table></div><p class="muted">From the maker's data sheet. Heat is power in less power out, speed controller included.${p.note ? " " + esc(p.note) : ""}</p></div></details>`;
+}
 const kmRow = (r) => (r.km_ways && window.kmWaysHead ? `<dt>Ways to Km</dt><dd>${kmWaysHead(r.km_ways)}</dd><dd style="grid-column:1/-1">${kmWaysList(r.km_ways)}</dd>` : "");
 const fwRow = (r) => { const d = r.derived; if (!isAct(r) || !d.driver) return ""; const w = r.fw; // the answer, the reason and where it stands
   return `<dt>Field weakening</dt><dd>${d.fw == null ? "not stated" : d.fw ? "yes" : "no"}${w ? `<br><small class="muted">${esc(w.note)}</small> ${link(w.url, "Source ↗")}` : ""}</dd>`; };

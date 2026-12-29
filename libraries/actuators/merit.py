@@ -265,6 +265,18 @@ def figures(d, km, mass_g, od, j):
             d["FoM3"] = _sig(d["FoM1"] * d["FoM2"])
 
 
+def km_test(m):
+    """Most torque per root watt lost in the maker's own propeller test (prop_test rows: throttle, V, A, N·m, rpm). All the loss counts: copper,
+    iron, bearings and the speed controller, on warm windings, so it sits well below the catalogue Km: about half, on 175 motors (2026-12-28)."""
+    best = 0
+    for x in (m.get("prop_test") or {}).get("rows") or []:
+        if len(x) >= 5 and all(isinstance(v, (int, float)) for v in x[1:5]) and x[3] > 0:
+            lost = x[1] * x[2] - x[3] * x[4] / RPM
+            if lost > 0.05 * x[1] * x[2]:   # under 5 % lost with a speed controller in the loop: a misprint, not a motor
+                best = max(best, x[3] / math.sqrt(lost))
+    return _sig(best) if best else None
+
+
 def attach_motor(m):
     """Km for a motor without one, then its figures of merit (the motor base has its own; the rest had none until 2026-12-25)."""
     if not m.get("Km"):
@@ -276,6 +288,14 @@ def attach_motor(m):
                 m["derived"]["Km_per_kg"] = round(km / (m["mass_g"] / 1000), 3)
             if m.get("T_rated_Nm"):
                 m["derived"]["W_at_rated"] = round((m["T_rated_Nm"] / km) ** 2, 2)
+    t = km_test(m)
+    if t and m.get("Km") and t > m["Km"]:   # a motor cannot lose less in a test than its copper alone: the resistance or the test is wrong
+        m.setdefault("flags", []).append("doubt:R_ohm the maker's own propeller test loses less heat than this resistance allows, so one of the two is wrong; any motor constant shown is an estimate from size")
+        m["Km"] = t = None
+        for k in ("Km_how", "Km_per_kg", "W_at_rated"):
+            m["derived"].pop(k, None)
+    if t:
+        m["derived"]["Km_test"] = t
     f = {}
     figures(f, m.get("Km"), m.get("mass_g"), m.get("OD_mm"), j_motor(m)[0])
     for k in ("FoM1", "FoM2", "FoM3"):

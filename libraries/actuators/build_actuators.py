@@ -57,7 +57,7 @@ NUM_FIELDS = ["ratio", "voltage_V", "voltage_min_V", "voltage_max_V", "OD_mm", "
               "I_rated_A", "I_peak_A", "Kt_out_NmA", "Kt_motor_NmA", "Kv_rpm_per_V", "R_ohm", "L_mH", "pole_pairs",
               "power_rated_W", "power_peak_W", "encoder_motor_bits", "encoder_out_bits", "control_rate_kHz",
               "temp_max_C", "temp_ambient_max_C", "noise_dB", "price_usd", "moq", "lead_time_wk", "warranty_months"]
-TEXT_FIELDS = ["integration", "ts_curve", "I_basis", "comm", "ip_rating", "brake", "hollow", "Kt_basis", "R_basis", "vendor_local", "country",
+TEXT_FIELDS = ["integration", "ts_curve", "prop_test", "I_basis", "comm", "ip_rating", "brake", "hollow", "Kt_basis", "R_basis", "vendor_local", "country",
                "price_route", "price_date", "price_orig", "price_currency_orig", "buy", "qty", "notes"]
 # plausible ranges: a value outside is flagged "implausible:<field>" for review, never changed (unit slips)
 PLAUSIBLE = {"R_ohm": (0.005, 60), "L_mH": (0.001, 100), "Kv_rpm_per_V": (0.05, 2000), "J_out_kgm2": (1e-7, 5),

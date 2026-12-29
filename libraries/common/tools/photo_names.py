@@ -60,7 +60,7 @@ def main():
     d = os.path.join(LIBS, a.lib)
     recs = {r["id"]: r for r in rows(os.path.join(d, "data", a.lib + ".json"))}
     if a.lib == "actuators":        # the 1:1 records it moves to the motor page share its photos
-        recs.update({r["id"]: r for r in rows(os.path.join(LIBS, "explorer", "motors.json"))})
+        recs.update({r["id"]: r for r in rows(os.path.join(LIBS, "actuators", "data", "motors_compact.json"))})
     text = read_text(os.path.join(d, "photos"))
     by = collections.defaultdict(lambda: collections.defaultdict(set))
     for i, r in recs.items():

@@ -26,6 +26,7 @@ OUTRUNNER = re.compile(r"outrunner|outer[\s-]*rotor|gimbal|hub", re.I)
 # whole file before first paint, under the site's JSON budget
 SKIP = {"derived", "gear", "ratio", "backlash_arcmin", "motor_ref", "lineage", "lineage_group", "est", "progress",
         "field_src", "filled_by", "drops", "agree", "images", "comm", "buy", "vendor_local"}
+DRONE = {"T-Motor", "Hobbywing", "Scorpion", "KDE Direct", "SunnySky", "MAD Components"}   # makers of propeller motors only
 DRIVER_TXT = {True: "with driver", False: "no driver", None: "driver not stated"}
 
 
@@ -70,7 +71,8 @@ def as_motor(r):
     m["topology"] = _topology(r)
     frameless = motorlib.FRAMELESS.search(" ".join(str(r.get(k) or "") for k in ("name", "notes")))
     m["form_factor"] = "Frameless kit (stator + rotor)" if frameless else f"Housed direct-drive motor, {DRIVER_TXT[d.get('driver')]}"
-    m["category"] = "Direct-drive (found by the actuator sweeps)"
+    air = any(str(x).startswith(("claude_n_mad-", "claude_n_drone-")) for x in r.get("drops") or []) or r.get("vendor") in DRONE
+    m["category"] = "Drone, VTOL and light aircraft" if air else "Direct-drive (found by the actuator sweeps)"
     m["class_basis"] = f"motor: gear ratio 1:1 ({r.get('class_basis') or 'direct drive'})"
     if m.get("Kt_motor_NmA") is None and r.get("Kt_out_NmA") is not None:
         m["Kt_motor_NmA"] = r["Kt_out_NmA"]
@@ -82,6 +84,9 @@ def as_motor(r):
     for k in ("driver", "hollow", "bore_any_mm", "enc2"):  # the actuator build read these from the record's own text
         if d.get(k) is not None:
             nd[k] = d[k]
+    if air and r.get("vendor") != "Vertiq":   # a bare propeller motor; its notes name the speed controller it was tested with
+        nd["driver"] = False
+        m["form_factor"] = "Housed propeller motor, no driver"
     m["derived"] = nd
     return m
 
@@ -93,8 +98,17 @@ def _codes(r):
     return v, {w for w in re.findall(r"[a-z]*\d+[a-z0-9]*", n) if len(w) >= 4}
 
 
+KV = re.compile(r"kv\d+|\d+kv")
+
+
 def same_product(a, b):
     (va, ca), (vb, cb) = _codes(a), _codes(b)
+    ka, kb = a.get("Kv_rpm_per_V"), b.get("Kv_rpm_per_V")
+    if ka and kb and abs(ka - kb) > 0.03 * max(ka, kb):   # two windings of one motor are two products
+        return False
+    if {"ipe", "eee"} <= set(re.findall(r"\b(ipe|eee)\b", f"{a.get('name')} {b.get('name')}".lower())):   # MAD sells the closed and the open build of one motor
+        return False
+    ca, cb = ({w for w in c if not KV.fullmatch(w)} for c in (ca, cb))   # "100kv" names a winding, never a model
     return va == vb and bool(ca & cb)
 
 

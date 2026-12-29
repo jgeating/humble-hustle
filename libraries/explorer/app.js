@@ -24,6 +24,8 @@ function loadingHTML(pct, txt) {
 }
 // company fields come once per maker (actuators/explorer_data.py share_makers); every record gets its own back
 function withMakers(j) { const by = j.makers || {}; j.actuators.forEach((r) => { const m = by[r.vendor]; if (m) Object.assign(r, m); }); return j.actuators; }
+// motors.json says each repeated wording once (actuators/explorer_data.py by_number); every motor gets its own words back
+function withWords(j) { if (Array.isArray(j)) return j; const w = Object.entries(j.words); j.rows.forEach((r) => { r.kind = "motor"; for (const [k, L] of w) if (typeof r[k] === "number") r[k] = L[r[k]]; }); return j.rows; }
 function indexActs() {
   S.A.forEach((r, i) => { if (!S.byId.has(r.id)) S.byId.set(r.id, r); S.idx.set(r, i); }); // first wins, as S.A.find did (a few ids repeat)
   if (!S.meta.detail) { S.A.forEach((r) => S.full.add(r)); S.more = { drops: S.meta.drops || [] }; } // an old single-file build: everything is here
@@ -44,11 +46,11 @@ async function load() {
   let a;
   if (SHOWN[0] === "motors") { // the motor page: a small meta and the slim motor list; the 4.6 MB actuator file waits until something needs an actuator (ensureActs)
     const [meta, m] = await Promise.all([fetchJSON("meta.json", () => {}), fetchJSON("motors.json", prog("m"))]);
-    S.A = []; S.meta = meta; S.M = m; S.mlazy = true; a = { meta };
+    S.A = []; S.meta = meta; S.M = withWords(m); S.mlazy = true; a = { meta };
   } else {
     // the slim motor list here too (motors.json, 0.9 MB; was motors_compact.json, 2.9 MB): a motor's detail comes from its shard
     const [aa, m, meta] = await Promise.all([fetchJSON("actuators.json", prog("a")), fetchJSON("motors.json", prog("m")), fetchJSON("meta.json", () => {})]);
-    a = aa; S.A = withMakers(a); S.meta = { ...a.meta, detail_motors: meta.detail_motors }; S.M = m; indexActs();
+    a = aa; S.A = withMakers(a); S.meta = { ...a.meta, detail_motors: meta.detail_motors }; S.M = withWords(m); indexActs();
   }
   S.M.forEach((r, i) => S.midx.set(r, i)); S.mshard = true; // motors come slim on both pages; loadMotorDetail fills one in
   performance.mark("x:data"); ROLE.menu && ROLE.menu(SHOWN[0] === "motors" ? S.M : S.A);
