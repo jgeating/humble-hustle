@@ -2,7 +2,7 @@
 
     cd tools/viewer && uv run --with numpy python ../../projects/penny/tool/make.py
 
-Reads site/public/projects/cad/penny-v4.cvz, writes site/public/projects/penny3d/. Words are in this file and in the .json beside it;
+Reads penny-v4.cvz beside this file (not published twice), writes site/public/projects/penny3d/. Words are in this file and in the .json beside it;
 numbers are the ones on /projects/penny/hardware/. How modes and areas work: tools/viewer/MODULES.md, "The hub"."""
 import gzip
 import json
@@ -24,7 +24,7 @@ R = 78.0                                                       # wheel radius, m
 
 def model():
     """The same shapes; each wheel can steer about its upright axis and roll about its axle."""
-    raw = gzip.decompress((CAD / "penny-v4.cvz").read_bytes())
+    raw = gzip.decompress((HERE / "penny-v4.cvz").read_bytes())
     n = struct.unpack("<I", raw[4:8])[0]
     h, blob = json.loads(raw[8:8 + n]), raw[8 + n + (-n % 4):]
     if raw[8 + n:8 + n + (-n % 4)].strip(b" \0"):

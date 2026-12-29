@@ -190,7 +190,7 @@ These come from the CAD model, which is a step ahead of the robot. It shows the 
 
 Open the parts list to hide pieces, or slice through the model.
 
-<div class="pn-box pn-3d pn-wide" data-src="/projects/cad/penny-v4.cvz"><div class="pn-row"><p>The full CAD model, a 5.7 MB download.</p><button type="button" class="pn-btn">Load the 3D model</button></div></div>
+<div class="pn-box pn-3d pn-wide" data-src="/projects/penny3d/penny-v4.cvz"><div class="pn-row"><p>The full CAD model, a 5.7 MB download.</p><button type="button" class="pn-btn">Load the 3D model</button></div></div>
 
 <div class="pn-split">
 <div>
