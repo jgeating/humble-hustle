@@ -21,6 +21,7 @@ const nav: Nav = {
   about: { href: url('about/'), on: section === 'about', support: { title: 'Donations: coming soon' } },
   sections: SECTIONS.map((s) => ({
     slug: s.slug, title: s.title, icon: s.icon, href: url(s.slug + '/'), on: s.slug === section,
+    ...(s.help ? { help: { href: url(s.help.path), title: s.help.title, on: section === s.slug && page === s.help.path.split('/')[1] } } : {}),
     kids: s.slug === 'blog'
       ? [{ href: url('blog/'), title: 'All posts', on: section === 'blog' && page === '' },
          ...recent.map((p) => ({ href: url(`blog/${p.id}/`), title: p.data.title, on: page === p.id }))]

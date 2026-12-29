@@ -50,7 +50,7 @@ CALC = {
     "J_motor": ("Inertia at the motor", "kg·m²"), "J_at_out": ("Inertia at the output", "kg·m²"), "Km_motor_side": ("Motor constant of the motor", KM), "Km_out": ("Motor constant at the output", KM), "W_at_rated": ("Copper loss at rated torque", "W"),
     "Km_per_kg": ("Motor constant per kg", KM + "/kg"), "risk": ("Supply chain risk for a US buyer, 0 to 100, our judgement", ""),
     "KmJ": ("Motor constant squared over inertia: how fast it can accelerate for its heat", "1/s"),
-    "FoM1": ("Thermal score: motor constant / (radius × √mass)", ""), "FoM2": ("Dynamic score: motor constant / inertia, at the output", ""), "FoM3": ("Both scores multiplied", ""),
+    "FoM1": ("Thermal FOM: motor constant / (radius × √mass)", ""), "FoM2": ("Dynamics FOM: motor constant / inertia, at the output", ""), "FoM3": ("Combined FOM: thermal times dynamics", ""),
     "volume_L": ("Build volume", "L"), "longest_mm": ("Longest part side", "mm"), "volume_to_machine": ("Build volume over machine volume", ""), "usd_per_L": ("Price per litre of build volume", "USD/L"), "volume_per_kg": ("Build volume per kg of machine", "L/kg"),
     "Nm_per_kg": ("Peak torque per kg", TD), "Km": ("Motor constant at the wheel", KM), "heat_10Nm_W": ("Heat to hold 10 N·m", "W"), "push_N": ("Peak push at the ground", "N"), "Km_test": ("Torque per √watt lost, from a test", KM),
     "J": ("Rotor inertia at the wheel", "kg·m²"), "J_drive": ("Inertia at the wheel, whole drive with wheel and tire", "kg·m²"),

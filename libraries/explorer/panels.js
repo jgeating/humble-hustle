@@ -1,7 +1,14 @@
 // Detail panel, "Build one" and "Sources" tabs, page render. Loaded after app.js.
 "use strict";
 const tile = (l, v, u, big, e) => v == null ? "" : `<div class="tile${big ? " big" : ""}${e ? " est" : ""}"${e ? ` title="estimated ±${e.err_pct}%: ${esc(e.how)}"` : ""}><div class="l">${l}${e ? " ≈" : ""}</div><div class="x">${fmt(v)}<small>${u}</small></div></div>`;
-const etile = (r, k, big) => { const F = TAB[tabOf(r)].F; return tile(F[k][3], F[k][2](r), F[k][1], big, isEst(r, k) ? r.est[k] : null); };
+const FSORT = {}; // tab|key -> every value, low to high: where one product stands among all of them
+function fomHTML(r) { // the three figures of merit, always in this order, each with where it stands
+  const tab = tabOf(r), F = TAB[tab].F, need = { FoM1: ["Km", "mass", "diameter"], FoM2: ["Km", "inertia"], FoM3: ["Km", "mass", "diameter", "inertia"] }, have = { Km: tab === "motors" ? r.Km : r.derived.Km_out, mass: r.mass_g, diameter: r.OD_mm, inertia: tab === "motors" ? r.J_rotor_kgm2 : r.derived.J_at_out };
+  return `<div class="foms"><div class="fomh">Figures of merit</div>${FOMS.map((k) => { const v = F[k][2](r), id = tab + k, all = FSORT[id] || (FSORT[id] = TAB[tab].data().map((x) => F[k][2](x)).filter((x) => x != null).sort((a, b) => a - b)); let lo = 0; while (v != null && lo < all.length && all[lo] < v) lo++;
+    const p = v == null ? null : Math.round((100 * lo) / Math.max(1, all.length - 1)), miss = need[k].filter((x) => have[x] == null);
+    return `<div class="fom" data-var="${k}" tabindex="0"><span class="l">${F[k][0]}</span>${v == null ? `<span class="fx">–</span><small>${miss.length ? "needs " + (miss.length > 1 ? miss.slice(0, -1).join(", ") + " and " : "") + miss.at(-1) : "its numbers do not fit together"}</small>` : `<b class="fx">${fmt(v)}</b><i><i style="width:${Math.min(100, p)}%"></i></i><small>better than ${Math.min(99, p)} % of ${all.length.toLocaleString("en-US")}</small>`}</div>`; }).join("")}</div>`;
+}
+const etile = (r, k, big) => { const F = TAB[tabOf(r)].F; return tile(F[k][3], F[k][2](r), F[k][1], big, isEst(r, k) ? r.est[k] : null).replace('class="l"', `class="l" data-var="${k}"`); };
 const CONF_CLS = { confirmed: "good", likely: "good", suspected: "warn", ruled_out: "", unknown: "" };
 const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const PK = { maker: "Maker page", maker_doc: "Maker datasheet", distributor: "Distributor page", doc: "Document" };
@@ -60,7 +67,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      <span class="pill ${r.tier === "T4" ? "good" : "warn"}" title="${r.tier === "T4" ? "Two independent sources agree on its main numbers" : "Its numbers have not been matched against a second, independent source"}">${r.tier === "T4" ? "Two sources agree" : "Single source"}</span>
      ${isMotor(r) ? `<span class="pill ${evc.slice(2)}" title="How many separate ways to Km agree within 10 %; see Ways to Km under All specs">Km: ${esc(evl)}</span>` : ""}
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
-   <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>${estHTML(r, F)}
+   ${fomHTML(r)}<div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>${estHTML(r, F)}
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
    ${curveHTML(r)}${propHTML(r)}${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${riskHTML(r)}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${fwRow(r)}${kmRow(r)}${textSpecs(r, F)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
@@ -75,7 +82,7 @@ function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
   const q = r.tq_ref || {}; if (!q.name || /TQ/.test(r.vendor)) return "";
   const o = S.M.find((m) => m.name === q.name);
   return `<details open><summary>Next to TQ <span class="pill ${q.beats ? "good" : ""}">${q.beats ? "beats best" : "nearest OD"}</span></summary><div>
-    <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc((q.note || "").replace(/FoM1/g, "thermal FOM"))}</span></div></div></div></details>`;
+    <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc((q.note || "").replace(/FoM1/g, "Thermal FOM"))}</span></div></div></div></details>`;
 }
 const curveHTML = (r) => ((r.ts_curve || []).length && window.tsCurveHTML ? `<details open><summary>Torque against speed</summary><div>${tsCurveHTML(r, isMotor(r) ? "shaft" : "output")}</div></details>` : "");
 function propHTML(r) { // the maker's own propeller test, with the heat worked out from it (merit.km_test)
@@ -187,5 +194,6 @@ function render(keep) {
   }
   c.innerHTML = `<div class="card" style="height:100%">${S.tab === "link" ? linkHTML() : sourcesHTML()}</div>`;
   if (S.tab === "link") bindLink();
+  FIND && FIND.paint();
 }
 load().catch((e) => { $("stamp").textContent = "data failed to load: " + e.message; });

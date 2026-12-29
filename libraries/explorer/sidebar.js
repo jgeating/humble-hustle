@@ -5,6 +5,7 @@
 "use strict";
 const SB = { actuators: "vendor", motors: "vendor" };
 
+const toFilter = () => { if (FIND && FIND.free) { FIND.quiet(); S.railKey = null; } }; // search mode hides nothing: hiding something goes back to Filter mode, where it applies
 function groupPanel() {
   const G = GROUPS[S.tab], mode = SB[S.tab], g = G.find((x) => x[0] === mode), h = HIDE[S.tab], hs = h[mode] || new Set();
   const cnt = new Map(), fm = new Map(); // makers: the best known first (owner 2026-12-22), then by count
@@ -23,7 +24,7 @@ function groupPanel() {
 }
 function bindGroupPanel() {
   const h = HIDE[S.tab], mode = SB[S.tab], set = () => (h[mode] = h[mode] || new Set());
-  const again = () => render(true);
+  const again = () => { toFilter(); render(true); };
   document.querySelectorAll("[data-sb]").forEach((b) => b.onclick = () => { SB[S.tab] = b.dataset.sb; detail(null); });
   document.querySelectorAll(".sbi[data-i]").forEach((b) => b.onclick = () => { const k = S.sbItems[+b.dataset.i][0], s = set(); s.has(k) ? s.delete(k) : s.add(k); again(); });
   document.querySelectorAll(".sbi[data-id]").forEach((b) => b.onclick = () => { h.ids.delete(b.dataset.id); again(); });
@@ -37,8 +38,8 @@ function detailBar(r) {
   return `<div class="dbar"><button class="tg" id="dBack">← Filters</button><span style="flex:1"></span><button class="tg" id="dHide" title="hide this one from the plot">Hide</button><button class="tg" id="dHideV" title="hide every ${esc(r.vendor)} row">Hide ${esc(r.vendor)}</button></div>`;
 }
 function bindDetailBar(r) {
-  const h = HIDE[S.tab], close = () => { S.sel = null; render(true); };
+  const h = HIDE[S.tab], close = () => { S.sel = null; render(true); }, hide = () => { toFilter(); close(); };
   $("dBack").onclick = close;
-  $("dHide").onclick = () => { h.ids.add(r.id); close(); };
-  $("dHideV").onclick = () => { (h.vendor = h.vendor || new Set()).add(r.vendor); close(); };
+  $("dHide").onclick = () => { h.ids.add(r.id); hide(); };
+  $("dHideV").onclick = () => { (h.vendor = h.vendor || new Set()).add(r.vendor); hide(); };
 }

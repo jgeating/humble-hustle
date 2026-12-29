@@ -11,6 +11,7 @@ const groups = [...new Set(s.pages.map((p) => p.group))], mine = privateGroups(s
 ---
 <Shell title={s.title} section={s.slug} heading={s.title}>
   <p class="lede">{s.blurb}</p>
+  {s.help && <><h2 class="h-label">How to use</h2><ul class="cards"><li><a class="card" href={url(s.help.path)}><span class="t">{s.help.card}</span><span class="d">{s.help.blurb}</span></a></li></ul></>}
   {groups.map((g) => <>
     {g && <h2 class="h-label">{groupHref(g) ? <a href={url(groupHref(g))}>{g} <span aria-hidden="true">›</span></a> : g}</h2>}
     <ul class="cards" data-into={s.slug} data-group={g ?? ''}>

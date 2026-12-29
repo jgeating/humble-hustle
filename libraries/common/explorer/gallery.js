@@ -44,13 +44,15 @@
     const rk = new Map(rs.map((r) => [r, rank(r) * 100 + fi(r)]));
     const nf = (r) => (r.derived || {}).n_fields || 0, then = (a, b) => rk.get(a) - rk.get(b) || nf(b) - nf(a) || (C.sort ? C.sort(a, b) : fam(a).localeCompare(fam(b)));
     window.ROLE && !G.fam ? rs.splice(0, rs.length, ...ROLE.mix(rs, then)) : rs.sort(then); // best known first, or the order of the reader's role (role.js)
+    if (FD() && FD().asked) rs.sort((a, b) => FD().rank(a) - FD().rank(b)); // search mode: what matches first
     G.fams = G.mode === "fam" && !G.fam;
     if (G.fams) { const by = new Map(); rs.forEach((r) => { const k = fam(r); by.has(k) ? by.get(k).push(r) : by.set(k, [r]); }); G.items = [...by.values()]; }
     else G.items = rs.map((r) => [r]);
   }
+  const FD = () => window.SEL || null;
   function card(g, i) {
     const r = g[0], p = C.pic(r), one = !G.fams || g.length === 1, un = one && r.checked === false;
-    return `<button class="gc${un ? " unck" : ""}" data-i="${i}" data-r="${r._i}"><div class="pic${p ? "" : " none"}">${p ? p.html : h(C.none || "No picture yet")}</div>`
+    return `<button class="gc${FD() ? FD().cls(one || G.fams && g.some((x) => FD().has(x)) ? g.find((x) => FD().has(x)) || r : g.find((x) => FD().hit(x)) || r) : ""}${un ? " unck" : ""}" data-i="${i}" data-r="${r._i}"><div class="pic${p ? "" : " none"}">${p ? p.html : h(C.none || "No picture yet")}</div>`
       + `<b>${one ? C.title(r) : h(fam(r))}</b>${(one ? C.lines(r) : C.famLines(g)).map((s) => `<span>${s}</span>`).join("")}`
       + `${one ? "" : `<span class="n">See all ${g.length} ›</span>`}${p && p.k ? `<span class="k">${h(p.k)}</span>` : ""}`
       + `${un ? '<span class="ckl"><i></i>Not checked yet</span>' : ""}</button>`;
@@ -65,7 +67,7 @@
   function drawGrid() {
     compute(); grid.innerHTML = ""; G.shown = 0; el.scrollTop = 0; fill();
     const n = G.items.length, withPic = G.items.filter((g) => C.pic(g[0])).length;
-    id("gcount").innerHTML = `<b>${n.toLocaleString("en-US")} ${h(G.fams ? C.famNoun : C.noun)}</b> <span>${withPic.toLocaleString("en-US")} with a picture</span>`;
+    id("gcount").innerHTML = `<b>${n.toLocaleString("en-US")} ${h(G.fams ? C.famNoun : C.noun)}</b> <span>${withPic.toLocaleString("en-US")} with a picture${FD() && FD().asked ? `. ${G.rows.filter((r) => FD().hit(r)).length.toLocaleString("en-US")} ${h(C.noun)} match, shown first` : ""}</span>`;
     if (!n) grid.innerHTML = '<p class="gnone">Nothing matches.</p>';
   }
   function drawBar() {
@@ -79,8 +81,8 @@
   let sig = "";
   function draw(force) { // filters, resizes and theme changes all call this; the grid is rebuilt only when what it shows changes
     if (!G.rows.length) { bar.innerHTML = `<p>Loading ${h(C.noun)}…</p>`; return; }
-    const rs = typeof visible === "function" ? visible() : G.rows, s = [rs.length, rs[0] && rs[0]._i, rs.at(-1) && rs.at(-1)._i, G.mode, G.fam, window.ROLE && ROLE.key].join("|");
-    if (!force && s === sig && G.shown) return; sig = s; drawBar(); drawGrid(); }
+    const rs = typeof visible === "function" ? visible() : G.rows, s = [rs.length, rs[0] && rs[0]._i, rs.at(-1) && rs.at(-1)._i, G.mode, G.fam, window.ROLE && ROLE.key, FD() && FD().qsig].join("|");
+    if (!force && s === sig && G.shown) { if (FD()) grid.querySelectorAll(".gc").forEach((b) => { const g = G.items[+b.dataset.i], c = FD().cls(g.find((x) => FD().has(x)) || g[0]); for (const k of ["sl-pick", "sl-hit", "sl-dim"]) b.classList.toggle(k, c === " " + k); }); return; } sig = s; drawBar(); drawGrid(); }
   window.gallery = { draw, state: () => ({ m: G.mode, f: G.fam }), set: (m, f) => { G.mode = m === "all" ? "all" : "fam"; G.fam = f || null; } };
 
   function open(r) { // the detail card; heavy fields come from the record's shard, the same cache the chart uses
@@ -96,7 +98,7 @@
   dlg.onclick = (e) => e.target === dlg && dlg.close();
   grid.onclick = (e) => {
     const b = e.target.closest(".gc"); if (!b) return;
-    const g = G.items[+b.dataset.i];
+    const g = G.items[+b.dataset.i]; if (FD() && FD().shift(g[0], e, G.fams && g.length > 1 ? "f" : "i")) return;
     if (G.fams && g.length > 1) { G.fam = fam(g[0]); draw(); return; }
     // the record opens in the detail pane beside the grid, as on the chart; a phone has no room for it, so a dialog
     if (typeof _open === "function" && !matchMedia("(max-width: 760px)").matches) { S.sel = g[0]; _open(g[0]); grid.querySelectorAll(".gc.gsel").forEach((x) => x.classList.remove("gsel")); b.classList.add("gsel"); } else open(g[0]);

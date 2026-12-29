@@ -16,8 +16,9 @@ const skip = new Set(['__pycache__', '.DS_Store', '.gitignore', 'drops', 'prompt
   'registry.json', 'ids.json', 'clone_candidates.json']);
 const inputs = (p) => /^(?!explorer\/)[^/]+\/[^/]+\.json$/.test(relative(src, p).split(sep).join('/')); // <library>/<name>.json: build inputs; what pages load sits in data/ or explorer/
 const wholeData = (p) => /^(?!shops\/|vendors\/)[^/]+\/data\/[^/]+\.json$/.test(relative(src, p).split(sep).join('/')); // the full record files: pages load the split copy in explorer/ (shops and vendors do load data/)
+const unread = new Set(['shops/data/shops.json', 'shops/data/image_check.json']); // 14 MB the shop page never loads: it reads shops_list.json and shops_detail/
 const ownIndex = resolve(src, 'index.html'); // the site's own /libraries/ page replaces it
-cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !inputs(p) && !wholeData(p) && !/\.(py|pyc|sh|md|txt|jsonl)$/.test(p) /* working notes stay in the repository */ });
+cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !inputs(p) && !wholeData(p) && !unread.has(relative(src, p).split(sep).join('/')) && !/\.(py|pyc|sh|md|txt|jsonl|mjs)$/.test(p) /* working notes stay in the repository */ });
 
 // single-file pages shown in a tab (nav.ts `embed: 'embed/...'`)
 const EMBEDS = {}; // 'cad/workflows.html': 'cad-workflows.html' returns when Workflows → Agentic MCAD is released (nav.ts RELEASED)

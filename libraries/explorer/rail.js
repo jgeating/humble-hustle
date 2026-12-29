@@ -11,7 +11,7 @@
 const UIK = "explorer2-ui-" + SHOWN[0], UI = (() => { try { return JSON.parse(localStorage.getItem(UIK)) || {}; } catch (e) { return {}; } })();
 if (UI.noside == null) UI.noside = false; // owner 2026-12-16: the detail pane is useful, so it starts open
 const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (e) { /* private mode */ } };
-const OPEN = UI.open || (UI.open = { view: 1, type: 1, buy: 1 }); OPEN.lim ??= 1; OPEN.risk ??= 1;
+const OPEN = UI.open || (UI.open = { view: 1, type: 1, buy: 1 }); OPEN.lim ??= 1; OPEN.risk ??= 1; OPEN.axes ??= 1;
 const ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
 
 // ---------- static counts per tab (whole data set, like the scatter pages) ----------
@@ -36,11 +36,15 @@ const logBtn = (id) => `<button id="${id}" title="log scale">log</button>`;
 
 function filtersHTML() {
   const v = V[S.tab], t = T(), F = t.F, { xk, yk } = axes(), ty = t.type, c = counts();
-  const opt = (sel) => fieldOptions(F, (k) => k, sel);
-  return `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${ICON}</button><input type="search" id="q" placeholder="Search brand or model" value="${esc(v.q)}"></div>
-  ${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0])])))}
-  ${sec("axes", "Axes", `<div class="ax">Y<select id="yk">${opt(yk)}</select>${logBtn("ly")}</div>${rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${logBtn("lx")}</div>${rngHTML(xk, F)}`)}
-  ${LIM ? sec("lim", "Filters", LIM.html(v.lim, { ...limOpt(), opts: opt(null) })) : ""}
+  const opt = (sel) => fieldOptions(F, (k) => k, sel), find = !!(FIND && FIND.on);
+  return `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${ICON}</button>${FIND ? FIND.tabs() : ""}</div>
+  ${find ? FIND.pane() : `<input type="search" id="q" placeholder="Filter by name" aria-label="Show only makers and models with this in the name" value="${esc(v.q)}">`}
+  ${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0]), null, `${F[p[2]][0]} up, ${F[p[1]][0]} across`])))}
+  ${sec("axes", "Axes", `<div class="ax">Y<select id="yk">${opt(yk)}</select>${logBtn("ly")}</div>${find ? "" : rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${logBtn("lx")}</div>${find ? "" : rngHTML(xk, F)}`)}
+  ${find ? sec("colour", "Colour", colorSel(t.cats, F, v)) + `<label class="ck"><input type="checkbox" id="useEst"><span>◌ Estimates</span><span></span></label>` : filterSecs(v, t, F, ty, c, opt)}`;
+}
+function filterSecs(v, t, F, ty, c, opt) {
+  return `${LIM ? sec("lim", "Filters", LIM.html(v.lim, { ...limOpt(), opts: opt(null) })) : ""}
   ${S.tab === "actuators" && c.risk.any ? sec("risk", "Supply chain risk", pre("risk", [["any", "Any", D0().length], ["low", "Low", c.risk.low, S.meta.risk && S.meta.risk.what], ["lowmed", "Low or medium", c.risk.low + c.risk.med], ["high", "High", c.risk.high]])) : ""}
   ${sec("colour", "Colour", colorSel(t.cats, F, v))}
   ${sec("type", ty.label, `<div class="sbbar"><span class="muted"></span><button class="tg" data-tyall="1">Show all</button><button class="tg" data-tyall="0">Hide all</button></div><div class="cks">${TYPES[S.tab].map(([k, n]) => `<label class="ck"><input type="checkbox" data-ty="${esc(k)}"><span><i class="dot" style="background:var(${ty.col(k)})"></i>${esc(ty.txt(k))}</span><span>${n.toLocaleString("en-US")}</span></label>`).join("")}</div>`)}
@@ -71,7 +75,7 @@ function fieldOptions(F, val, sel) {
   if (!c) FCOUNT.set(rs, (c = Object.entries(F).map(([k, f]) => [k, f, rs.reduce((a, r) => a + (f[2](r) != null), 0)]).sort((a, b) => b[2] - a[2])));
   const o = ([k, f, m]) => `<option value="${val(k)}"${val(k) === sel ? " selected" : ""}>${f[0]} (${m})</option>`;
   const grp = (label, xs) => xs.length ? `<optgroup label="${label}">${xs.map(o).join("")}</optgroup>` : "";
-  return grp("Total", c.filter(([k]) => !SPECIFIC.has(k))) + grp("Specific · per kg, per $, figures of merit", c.filter(([k]) => SPECIFIC.has(k)));
+  return grp("Figures of merit", FOMS.map((k) => c.find((x) => x[0] === k)).filter(Boolean)) + grp("Total", c.filter(([k]) => !SPECIFIC.has(k))) + grp("Per kg, per dollar and other ratios", c.filter(([k]) => SPECIFIC.has(k) && !FOMS.includes(k)));
 }
 // owner 2026-11-26: every axis can be limited to a range (e.g. diameter < 50 mm, or 20-75 mm); kept per field
 function rngHTML(k, F) {
@@ -93,11 +97,12 @@ function activeFilters() { // per section: how many filters are on (badges, "Cle
 }
 function syncRail() { // patch the rail to the state without rebuilding it
   const R = $("filters"), v = V[S.tab], a = axes(), on = (el, x) => { el.classList.toggle("on", !!x); el.setAttribute("aria-pressed", String(!!x)); };
+  if (!R.querySelector("#xk")) return;
   R.querySelectorAll("[data-p]").forEach((b) => on(b, +b.dataset.p === v.p));
   R.querySelectorAll("[data-s]").forEach((b) => on(b, +b.dataset.s === v.minSrc));
   ["drv", "fw", "risk", "hol", "enc", "cad"].forEach((k) => R.querySelectorAll(`[data-${k}]`).forEach((b) => on(b, b.dataset[k] === v[k])));
   R.querySelectorAll("[data-ty]").forEach((b) => (b.checked = v.types.has(b.dataset.ty)));
-  ["focus", "hasKm", "refd", "reflect"].forEach((k) => $(k) && ($(k).checked = !!v[k])); $("useEst").checked = S.useEst;
+  ["focus", "hasKm", "refd", "reflect"].forEach((k) => $(k) && ($(k).checked = !!v[k])); if ($("useEst")) $("useEst").checked = S.useEst;
   on($("lx"), a.lx); on($("ly"), a.ly);
   if (S.railRows !== rows()) { // field counts in the axis / colour lists follow the other filters
     const t = T(), F = t.F; S.railRows = rows();
@@ -105,12 +110,12 @@ function syncRail() { // patch the rail to the state without rebuilding it
     const la = $("filters").querySelector("[data-ladd]"); if (la) la.innerHTML = LIM.menu(fieldOptions(F, (k) => k, null), limOpt());
   }
   const f = activeFilters(); R.querySelectorAll("[data-b]").forEach((em) => (em.textContent = f[em.dataset.b] || ""));
-  $("reset").hidden = !Object.values(f).some(Boolean); syncPicks();
+  if ($("reset")) $("reset").hidden = !Object.values(f).some(Boolean); syncPicks();
 }
-const railKey = () => { const v = V[S.tab], a = axes(); return [S.tab, a.xk, a.yk, v.color, JSON.stringify(v.rng), LIM && LIM.shape(v.lim)].join("¦"); };
+const railKey = () => { const v = V[S.tab], a = axes(); return [S.tab, a.xk, a.yk, v.color, JSON.stringify(v.rng), LIM && LIM.shape(v.lim)].concat(FIND && FIND.on ? "find" : "").join("¦"); };
 function rail() { // rebuild when the structure changed, else patch
   const k = railKey();
-  if (S.railKey !== k || !$("q")) { S.railKey = k; S.railRows = rows(); $("filters").innerHTML = filtersHTML(); bindFilters(); }
+  if (S.railKey !== k || !$("xk")) { S.railKey = k; S.railRows = rows(); $("filters").innerHTML = filtersHTML(); bindFilters(); }
   syncRail();
 }
 function bindFilters() {
@@ -119,12 +124,13 @@ function bindFilters() {
   const each = (sel, fn) => R.querySelectorAll(sel).forEach((b) => (b.onclick = () => { fn(b); again(); }));
   R.querySelectorAll("details").forEach((d) => (d.ontoggle = () => { OPEN[d.dataset.k] = d.open ? 1 : 0; saveUI(); }));
   each("[data-p]", (b) => { v.p = +b.dataset.p; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); });
-  ["xk", "yk"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.value; v.p = -1; again(); }));
+  ["xk", "yk"].forEach((k) => on(k, "change", (e) => { const a = axes(); Object.assign(v, { xk: a.xk, yk: a.yk, lx: a.lx, ly: a.ly }); /* the other axis stays as it was */ v[k] = e.target.value; v.p = -1; again(); }));
   ["lx", "ly"].forEach((k) => on(k, "click", () => { v[k] = !axes()[k]; again(); }));
   on("q", "input", (e) => { v.q = e.target.value; typed(); });
   R.querySelectorAll("[data-rk]").forEach((el) => el.onchange = () => { const k = el.dataset.rk, cur = v.rng[k] || [null, null];
     cur[+el.dataset.ri] = el.value === "" ? null : +el.value; v.rng[k] = cur; if (cur[0] == null && cur[1] == null) delete v.rng[k]; LIM ? LIM.later(again) : again(); });
   each("[data-rclear]", (b) => delete v.rng[b.dataset.rclear]);
+  FIND && FIND.bind(R); window.VARPICK && VARPICK.enhance(R);
   LIM && LIM.bind(R, v.lim, { ...limOpt(), live: typed, redo: again });
   on("color", "change", (e) => { v.color = e.target.value; v.lc = null; S.thr = { thr: null, held: false }; again(); });
   on("lc", "click", () => { v.lc = !(S.cs && S.cs.log); S.thr = { thr: null, held: false }; draw(); });
@@ -140,7 +146,7 @@ function bindFilters() {
   on("useEst", "change", (e) => { S.useEst = e.target.checked; again(); });
   ["focus", "refd", "hasKm", "reflect"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.checked; again(); }));
   on("reset", "click", () => { S.zoom = null; const d = DEF(S.tab); ["q", "minSrc", "drv", "fw", "risk", "hol", "enc", "cad", "focus", "hasKm", "types", "rng", "lim"].forEach((k) => (v[k] = d[k]));
-    const h = HIDE[S.tab]; Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); $("q").value = ""; S.railKey = null; again(); }); // the pane is rebuilt: its handlers hold the lists just replaced
+    const h = HIDE[S.tab]; Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); if ($("q")) $("q").value = ""; S.railKey = null; again(); }); // the pane is rebuilt: its handlers hold the lists just replaced
 }
 
 // ---------- panes: collapse to a strip, resize by dragging the handles ----------

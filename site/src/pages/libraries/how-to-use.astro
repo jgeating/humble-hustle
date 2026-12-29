@@ -1,0 +1,62 @@
+---
+// How to use the libraries (owner, 2026-12-28): one lesson per feature, each a real picture and a link that opens that very view.
+// Words: site/howto/lessons.json. Pictures and links: site/howto/make.mjs writes them (its head comment says how); do not edit made.json by hand.
+import Shell from '../../layouts/Page.astro';
+import { pageUrl, url } from '../../nav';
+import L from '../../../howto/lessons.json';
+import M from '../../../howto/made.json';
+const PAGE: Record<string, string> = { actuators: 'actuators', motors: 'motors', arms: 'arms', fans: 'fans', vendors: 'components', shops: 'manufacturing' }; // library folder → page, as in share.js
+const made = M as Record<string, any>;
+const tryUrl = (l: any) => { if (l.path) return url(l.path); if (!PAGE[l.page] || !made[l.id]?.code) throw new Error(`how-to-use: no link for "${l.id}". Run node howto/make.mjs ${l.id}`); return `${pageUrl('libraries', PAGE[l.page])}#v=${made[l.id].code}`; };
+const groups: any[] = L.groups, start: any = L.start;
+const Pic = (l: any, first = false) => { const m = made[l.id], a = url(`howto/${m.img.file}`), im = `<img src="${a}" width="${m.img.w}" height="${m.img.h}" alt="${l.alt.replace(/"/g, '&quot;')}"${first ? '' : ' loading="lazy" decoding="async"'}>`;
+  return `<picture>${m.phone ? `<source media="(max-width: 700px)" srcset="${url(`howto/${m.phone.file}`)}" width="${m.phone.w}" height="${m.phone.h}">` : ''}${im}</picture>`; };
+---
+<Shell title="How to use the libraries" section="libraries" page="how-to-use" heading="How to use the libraries" description="Find, filter, compare and share robot parts: every feature of the part libraries, with a picture and a link to try it.">
+  <p class="lead">The libraries list robot parts from many makers, with their numbers, prices and sources. This page shows what you can do with them. Every <b>Try it</b> link opens the live page at the thing in the picture. <a href="#contents">All lessons</a></p>
+
+  <section class="start" id={start.id}>
+    <h2>{start.title}</h2>
+    <ol>{start.steps.map((t: string) => <li set:html={t} />)}</ol>
+    <a class="try" data-try={start.id} href={tryUrl(start)}>Try it <span aria-hidden="true">›</span></a>
+    <figure set:html={Pic(start, true)} />
+    <p class="phone">On a phone, the filters sit above the chart and a product opens below it.</p>
+  </section>
+
+  <nav class="toc" id="contents" aria-label="On this page">
+    {groups.map((g) => <div><a class="g" href={`#${g.id}`}>{g.title}</a><ul>{g.lessons.map((l: any) => <li><a href={`#${l.id}`}>{l.title}</a></li>)}</ul></div>)}
+  </nav>
+
+  {groups.map((g) => <section class="group">
+    <h2 id={g.id}>{g.title}<a class="up" href="#contents">All lessons</a></h2>
+    {g.lead && <p class="glead">{g.lead}</p>}
+    {g.lessons.map((l: any) => <article class="lesson" id={l.id}>
+      <div class="say">
+        <h3><a href={`#${l.id}`}>{l.title}</a></h3>
+        {l.text.map((t: string) => <p set:html={t} />)}
+        {l.table && <div class="tw"><table><thead><tr>{l.table.head.map((h: string) => <th>{h}</th>)}</tr></thead><tbody>{l.table.rows.map((r: string[]) => <tr>{r.map((c, i) => (i ? <td>{c}</td> : <th scope="row">{c}</th>))}</tr>)}</tbody></table></div>}
+        {l.after && <p>{l.after}</p>}
+        <a class="try" data-try={l.id} href={tryUrl(l)} aria-label={`${l.tryText || 'Try it'}: ${l.title}`}>{l.tryText || 'Try it'} <span aria-hidden="true">›</span></a>
+      </div>
+      <figure set:html={made[l.id] ? Pic(l) : ''} />
+    </article>)}
+  </section>)}
+</Shell>
+<style>
+  .lead { font-size: 17px; max-width: 66ch; margin-top: 0; }
+  h2 { font-size: 22px; letter-spacing: -.01em; margin: 0 0 12px; }
+  .start { max-width: 1148px; margin: 22px 0 34px; }
+  .start ol { margin: 0 0 14px; padding-left: 22px; max-width: 70ch; line-height: 1.6; }
+  .start figure { margin: 16px 0 0; }
+  figure { margin: 0; min-width: 0; } figure :global(img) { display: block; max-width: 100%; height: auto; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; }
+  .try { display: inline-block; padding: 7px 15px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 600; } .try:hover { text-decoration: none; filter: brightness(1.08); }
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px 28px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+  .toc .g { font-weight: 650; color: var(--ink); } .toc ul { list-style: none; margin: 4px 0 0; padding: 0; } .toc li a { display: block; padding: 2px 0; }
+  .group { margin-top: 46px; } .group > h2 { display: flex; align-items: baseline; gap: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 0; }
+  .up { margin-left: auto; font-size: 13px; font-weight: 500; letter-spacing: 0; } .glead { margin: 10px 0 0; color: var(--muted); }
+  .lesson { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 12px 36px; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--top-h) + 4px); }
+  .lesson:last-child { border-bottom: 0; } .lesson h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.3; } .lesson h3 a { color: inherit; } .lesson p { margin: 0 0 10px; line-height: 1.55; } .lesson .try { margin-top: 4px; }
+  .tw { overflow-x: auto; margin: 0 0 10px; } table { border-collapse: collapse; font-size: 13.5px; width: 100%; display: table; } th, td { text-align: left; padding: 6px 10px 6px 0; border: 0; border-bottom: 1px solid var(--line); background: none; vertical-align: top; } thead th { color: var(--muted); font-size: 12.5px; }
+  .phone { display: none; color: var(--muted); font-size: 14px; }
+  @media (max-width: 900px) { .lesson { grid-template-columns: minmax(0, 1fr); } .phone { display: block; } .toc { grid-template-columns: 1fr; } .toc li a { padding: 6px 0; } .try { padding: 10px 18px; } }
+</style>

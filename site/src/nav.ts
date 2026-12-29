@@ -19,12 +19,13 @@ export type Tab = { slug: string; title: string; doc?: string; embed?: string; t
 export type Page = { slug: string; title: string; blurb: string; tabs: Tab[]; group?: string; bare?: boolean; heading?: string };
 // heading: the name an embedded page shows in its own bar (default: title). The gate checks the page says exactly this.
 // group: sidebar subheading (Libraries). bare: set by the build for an embed page (see RULE above).
-export type Section = { slug: string; title: string; icon: string; blurb: string; pages: Page[] };
+export type Section = { slug: string; title: string; icon: string; blurb: string; pages: Page[]; help?: { path: string; title: string; card: string; blurb: string } }; // help: a page that explains the section, linked by the ? after its name and from its overview
 
 const ALL: Section[] = [
   { slug: 'blog', title: 'Blog', icon: 'blog', blurb: 'Engineering notes, builds and whatever I am chewing on.', pages: [] }, // pages filled from posts
   {
     slug: 'libraries', title: 'Libraries', icon: 'libraries', blurb: 'Vendor lists for making and buying parts, and open libraries of bought robot parts.',
+    help: { path: 'libraries/how-to-use/', title: 'How to use the libraries', card: 'Every feature, step by step', blurb: 'With pictures and a link to try each one: find, filter, compare, read the numbers, share.' },
     pages: [
       { slug: 'manufacturing', heading: 'Manufacturing', title: 'Manufacturing', group: 'Vendor lists', blurb: 'Machine shops, online networks and fabricators, best known first.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/shops/' } ] },
       { slug: 'components', heading: 'Components, Systems', title: 'Components, Systems', group: 'Vendor lists', blurb: 'Makers and sellers of robot parts and systems, by category.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/vendors/' } ] },

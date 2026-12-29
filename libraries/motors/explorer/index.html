@@ -225,6 +225,9 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 .agc .agp, .agc .noim { width: 100%; height: 120px; object-fit: contain; background: #fff; border-radius: 6px; margin-bottom: 4px; display: block; cursor: zoom-in; }
 #agal .agc .noim { display: flex; align-items: center; justify-content: center; background: none; border: 1px dashed var(--line); box-sizing: border-box; font-weight: 400; font-size: 12px; color: var(--muted); cursor: pointer; }
 .agc b, .agc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .agc .muted { color: var(--muted); }
+.chart .pt.dim { fill: var(--line); fill-opacity: 1; stroke: none; } .chart .pt.lit { stroke: var(--ink); stroke-width: 1.6; r: 6; } .chart .axl[data-ax] { cursor: pointer; } .chart .axl[data-ax]:hover { fill: var(--accent); }
+#filters .sl-m { flex: 1; } #filters .vp-b { display: flex; padding: 5px 8px; }
+.foms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .fomh { grid-column: 1 / -1; font-size: 12px; font-weight: 650; } .fom { background: var(--soft); border-radius: 10px; padding: 7px 9px; min-width: 0; } .fom .l { display: block; font-size: 11.5px; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 2px; } .fom .fx { display: block; font-size: 16px; font-weight: 700; } .fom small { display: block; font-size: 10.5px; line-height: 1.3; color: var(--muted); } .fom > i { display: block; height: 4px; border-radius: 3px; background: var(--line); margin: 3px 0; } .fom > i > i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
 /* zoom and pan: a chip to go back to every point */
 #chart { position:relative } .zr { position:absolute; bottom:52px; left:64px; z-index:2; font:600 12px system-ui; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer } .zr[hidden] { display:none }
 </style>
@@ -257,6 +260,10 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 <script src="fields.js"></script>
 <script src="role.js"></script>
 <script src="share.js"></script>
+<script src="glossary.js"></script>
+<script src="varpick.js"></script>
+<script src="select.js"></script>
+<script src="families.js"></script>
 <script src="limits.js"></script>
 <script src="kmways.js"></script>
 <script src="tscurve.js"></script>

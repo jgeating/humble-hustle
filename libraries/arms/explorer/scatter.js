@@ -52,7 +52,8 @@ const PICKS = 36, NUDGE = 9, _IM = new Map();
 const LIM = window.LIMITS || null; // the "Add filter" rows (limits.js); a cached older page may not load it yet
 const filtered = () => { const o = OFF0(); return !!(S.q || S.cat.size !== o.size || [...S.cat].some((g) => !o.has(g)) || (S.g !== 0 && S.off.size) || S.foff.size || S.aoff.some((s) => s.size) || S.rt || S.ck || S.fam || (LIM && LIM.on(S.lim))); };
 const thumbOf = (r) => (typeof TH !== "undefined" && TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] || null : null); // TH: the page's thumbs.json
-const picking = () => !!CFG.picks && !S.all && !filtered() && S.rows.some(thumbOf);
+const FIND = window.SEL || null; // search mode, several products picked, compare (select.js); a cached older page may not load it yet
+const picking = () => !!CFG.picks && !S.all && !(FIND && FIND.busy) && !filtered() && S.rows.some(thumbOf);
 const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26);
 const brand = (r) => { const v = String(r.co || r.vendor || r.supplier || "").replace(/ \(.*/, ""); return v.split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), ""); };
 function pickPts(pts, L, T, X1, Y1, W, keep) {
@@ -83,7 +84,7 @@ function _img(src) { let im = _IM.get(src); if (!im) { im = new Image(); im.onlo
 function picksBtn() {
   if (!CFG.picks) return; let b = $("picks"); const on = picking();
   if (!b) { b = document.createElement("div"); b.id = "picks"; b.className = "picks"; document.querySelector(".plot").append(b);
-    b.onclick = (e) => { const x = e.target.closest("button"); if (!x) return; S.all = x.dataset.a === "1"; S.zoom = null;
+    b.onclick = (e) => { const x = e.target.closest("button"); if (!x) return; S.all = x.dataset.a === "1"; S.zoom = null; if (!S.all && FIND && FIND.busy) { FIND.quiet(); rail(); }
       if (!S.all && filtered()) { $("reset") ? $("reset").click() : draw(); } else draw(); }; }
   b.innerHTML = `<button type="button" data-a="0" class="${on ? "on" : ""}" aria-pressed="${on}" title="A few dozen, by picture: the ${ROLE.what} first">Picks</button><button type="button" data-a="1" class="${on ? "" : "on"}" aria-pressed="${!on}" title="Every record as a point">All</button>`;
 }
@@ -191,18 +192,32 @@ window.picsFor = (img) => {
   return r ? _full(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: "../" + p.src })) : null)) : null;
 };
 
+// what select.js needs to know about this page
+function useFind() {
+  if (!FIND) return; const nn = CFG.noun || "records", one = nn.replace(/(ch|sh|x|ss)es$|s$/, "$1"), G0 = CFG.group, pic = CFG.gallery && CFG.gallery.pic;
+  FIND.use({ rows: () => S.rows, id: (r) => r.id ?? r._i, name: (r) => r.name || r.part_number || r.id, co: (r) => r.vendor || r.supplier, fam: CFG.family || null, fame,
+    text: (r) => `${r.vendor || r.supplier || ""} ${r.name || ""} ${r.part_number || ""} ${r.co || ""} ${CFG.gallery && CFG.gallery.search ? CFG.gallery.search(r) : ""}`, order: (a, b) => ROLE.order(a, b), noun: [one, nn],
+    img: (r) => { const p = pic && pic(r), t = !p && thumbOf(r); return p ? p.html : t ? `<img src="${esc(t)}" alt="">` : ""; }, fields: CFG.fields, first: [...new Set([...CFG.table, ...CFG.presets.slice(0, 3).flatMap((p) => [p[1], p[2]])])].slice(0, 10), fmt,
+    facts: [[G0.label, (r) => G0.get(r)], ...(CFG.also || []).concat(CFG.facet || []).filter((f) => f.label !== G0.label).map((f) => [f.label, (r) => f.get(r)]), ...(CFG.buy ? [["How to buy", (r) => RT(r)[0]]] : [])],
+    filters: () => { const o = OFF0(), n = (s) => (s.size ? 1 : 0); return n({ size: +(S.cat.size !== o.size || [...S.cat].some((g) => !o.has(g))) }) + (S.g ? n(S.off) : 0) + n(S.foff) + S.aoff.reduce((a, s) => a + n(s), 0) + (S.rt ? 1 : 0) + (S.ck ? 1 : 0) + (S.q ? 1 : 0) + (S.fam ? 1 : 0) + (LIM ? LIM.on(S.lim) : 0); },
+    cur: () => S.sel, side: () => $("side"), before: () => $("sidec"), open: (r) => { S.sel = r; S.stsel = null; if (location.hash === "#table") { location.hash = "chart"; route(); } _open(r); draw(); },
+    changed: (what) => { if (what === "mode") { rail(); draw(); } else { what === "pick" && FIND.refill(); draw(); } } });
+  axisTips();
+}
+// the names on the axes: point at one to read what it is, click it to choose another
+function axisTips() { const pl = $("cv").parentElement; for (const [id, k] of [["axx", "x"], ["axy", "y"]]) { const b = document.createElement("button"); b.type = "button"; b.id = id; b.className = "axb"; pl.append(b); b.onclick = () => window.VARPICK && VARPICK.open(k + "s", b); } }
 async function boot() {
   _panes();
   const d = await _load(CFG.data);
   S.rows = d[CFG.rows]; S.meta = d.meta; const _D = Object.entries(S.meta.defaults || {}); S.rows.forEach((r, i) => { r._i = i; for (const [k, v] of _D) if (r[k] == null) r[k] = v; if (!r.co && S.meta.companies && S.meta.companies[r.vendor]) r.co = r.vendor; });
   window.setStamp ? setStamp(CFG.stamp(d.meta)) : ($("stamp").textContent = CFG.stamp(d.meta)); ROLE.menu && ROLE.menu(S.rows);
-  setPreset(0);
+  setPreset(0); window.VARPICK && VARPICK.use(CFG.fields); useFind();
   window.addEventListener("resize", draw);
   // a picture that loads late makes the strip taller and the chart shorter: draw again at the new size
   new ResizeObserver(() => { const c = $("cv"), h = c.parentElement.getBoundingClientRect(); if (h.height > 0 && Math.abs(h.height - parseFloat(c.style.height || 0)) > 1) requestAnimationFrame(draw); }).observe($("cv").parentElement); window.addEventListener("hashchange", route);
   route(); keyBtn(); if (window.SHARE) { SHARE.use(shared); SHARE.go(); }
   // the dot/diamond choice needs the pictures index: draw again once it has loaded
-  if (CFG.gallery && CFG.gallery.wait && !CFG.gallery.wait()) { let n = 0; const t = setInterval(() => { if (CFG.gallery.wait() || ++n > 40) { clearInterval(t); draw(); } }, 150); }
+  if (CFG.gallery && CFG.gallery.wait && !CFG.gallery.wait()) { let n = 0; const t = setInterval(() => { if (CFG.gallery.wait() || ++n > 40) { clearInterval(t); draw(); FIND && FIND.refresh(); } }, 150); }
   // #id=<id> (a link from another library) opens that record; links load after the records, so redraw with their rings
   const go = () => { const id = window.linkedTarget && linkedTarget(), r = id && S.rows.find((x) => x.id === id); if (!id) return;
     if (!r) { history.replaceState(null, "", "#chart"); route(); return; } // gone from this library: open the chart as usual
@@ -237,7 +252,7 @@ const fieldName = (k) => { const own = CFG.fields[k]; if (own) return own[0] + (
 const shared = {
   get built() { return S.meta.built || ""; },
   get() {
-    const t = (location.hash || "#chart").slice(1), z = S.zoom && S.zoom.k === `${S.x}|${S.y}|${+S.lx}|${+S.ly}` ? S.zoom : null, off0 = [...OFF0()].sort().join("\n"), o = { ...SHARE.role.put(), p: S.p, x: S.x, y: S.y, l: +S.lx + 2 * +S.ly }, set = (s) => [...s].map(String).sort();
+    const t = (location.hash || "#chart").slice(1), z = S.zoom && S.zoom.k === `${S.x}|${S.y}|${+S.lx}|${+S.ly}` ? S.zoom : null, off0 = [...OFF0()].sort().join("\n"), o = { ...SHARE.role.put(), ...(FIND ? FIND.put() : {}), p: S.p, x: S.x, y: S.y, l: +S.lx + 2 * +S.ly }, set = (s) => [...s].map(String).sort();
     if (t !== "chart") o.t = t; if (S.g) o.g = G().label; if (S.cat.size || off0) o.c = set(S.cat); if (S.g && S.off.size) o.h = set(S.off); if (S.foff.size) o.f = set(S.foff);
     const al = {}; S.aoff.forEach((s, i) => { if (s.size) al[CFG.also[i].label] = set(s); }); if (Object.keys(al).length) o.a = al;
     if (S.q) o.q = S.q; if (S.rt) o.b = S.rt; if (S.ck) o.k = S.ck; if (S.fam) o.m = S.fam; if (S.sm !== "each") o.s = S.sm; if (S.sx) o.w = 1; if (S.all) o.e = 1; if (LIM && LIM.on(S.lim)) o.n = S.lim;
@@ -246,7 +261,7 @@ const shared = {
   },
   set(o) {
     const { str, num, list, pair, lims, picks, role, has, pick } = SHARE, fk = (k) => typeof k === "string" && Object.hasOwn(CFG.fields, k), of = (x) => new Set(list(x)), fams = CFG.family ? new Set(S.rows.map((r) => CFG.family(r))) : new Set();
-    role.get(o); setPreset(pick(CFG.presets, o.p)); if (fk(o.x)) S.x = o.x; if (fk(o.y)) S.y = o.y; const l = num(o.l); if (l != null) { S.lx = !!(l & 1); S.ly = !!(l & 2); }
+    role.get(o); FIND && FIND.take(o); setPreset(pick(CFG.presets, o.p)); if (fk(o.x)) S.x = o.x; if (fk(o.y)) S.y = o.y; const l = num(o.l); if (l != null) { S.lx = !!(l & 1); S.ly = !!(l & 2); }
     S.g = Math.max(0, GS().findIndex((g) => g.label === o.g)); S.cat = "c" in o ? of(o.c) : OFF0(); S.off = S.g ? of(o.h) : S.cat; S.foff = of(o.f);
     S.aoff = (CFG.also || []).map((f) => of(has(o.a || {}, f.label) ? o.a[f.label] : null)); S.q = str(o.q); S.rt = has(ROUTES, o.b) ? o.b : null; S.ck = ["yes", "no"].includes(o.k) ? o.k : ""; S.fam = fams.has(o.m) ? o.m : null; S.sm = o.s === "fam" ? "fam" : "each";
     S.sx = o.w ? "1" : ""; S.all = !!o.e; S.lim = lims(o.n, fk); S.st0 = 0; S.tsig = null; S.pk = S.want = null; const zk = `${S.x}|${S.y}|${+S.lx}|${+S.ly}`, zx = o.z && pair(o.z[0], false, S.lx ? 15 : 1e12), zy = o.z && pair(o.z[1], false, S.ly ? 15 : 1e12); S.zoom = zx && zy ? { k: zk, x: zx, y: zy } : null;
@@ -264,17 +279,18 @@ function route() {
   ["chart", "table", "sources"].forEach((k) => ($("v-" + k).hidden = k !== t && !(k === "chart" && (t === "gallery" || t === "table")))); // the gallery and the table sit in the chart's place, beside the filter pane
   const pl = document.querySelector("#v-chart .plot"); if (pl) pl.hidden = t === "gallery" || t === "table"; $("v-chart").classList.toggle("tab", t === "table");
   if (t === "gallery") { rail(); window.gallery && window.gallery.draw(true); } else if (t === "table") { rail(); table(); } else if (t === "sources") $("v-sources").innerHTML = (CFG.sources || makers)(S.meta); else rail(), draw();
+  FIND && FIND.paint(); // the selection box moves to where this view has room for it
 }
 function visible() {
-  const q = S.q.toLowerCase();
-  return S.rows.filter((r) => !S.off.has(gv(r)) && (S.g === 0 || !S.cat.has(String(CFG.group.get(r) ?? "unknown"))) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && S.aoff.every((s, i) => !s.size || !s.has(String(CFG.also[i].get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!LIM || LIM.pass(S.lim, r, val)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
+  const q = S.q.toLowerCase(), free = FIND && FIND.free; // search mode hides nothing: it lights up what matches
+  return S.rows.filter((r) => (!FIND || FIND.pass(r)) && (free || !S.off.has(gv(r)) && (S.g === 0 || !S.cat.has(String(CFG.group.get(r) ?? "unknown"))) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && S.aoff.every((s, i) => !s.size || !s.has(String(CFG.also[i].get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!LIM || LIM.pass(S.lim, r, val)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q))));
 }
 const _OPEN = _UI.open || (_UI.open = { facet: 1, view: 1, buy: 1, group: 1 });
 const _bar = (w) => `<div class="sbbar"><span class="muted"></span><button type="button" class="tg" data-all="${w}">Show all</button><button type="button" class="tg" data-all="${w}" data-none="1">Hide all</button></div>`; // every checkbox group: all on, or all off, in one click
 const _sec = (k, title, body, badge = "") => `<details data-k="${k}"${_OPEN[k] ? " open" : ""}><summary>${esc(title)}${badge ? ` <em>${badge}</em>` : ""}</summary>${body}</details>`;
 const _n = (v) => (typeof v === "number" ? v.toLocaleString("en-US") : v ?? "");
-const _pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, on]) => `<button data-${attr}="${esc(v)}" class="${on ? "on" : ""}" aria-pressed="${!!on}"><span>${label}</span><span>${_n(n)}</span></button>`).join("")}</div>`;
-(CFG.also || []).forEach((f, i) => (_OPEN["also" + i] ??= 1)); _OPEN.lim ??= 1;
+const _pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, on, tip]) => `<button data-${attr}="${esc(v)}"${tip ? ` title="${esc(tip)}"` : ""} class="${on ? "on" : ""}" aria-pressed="${!!on}"><span>${label}</span><span>${_n(n)}</span></button>`).join("")}</div>`;
+(CFG.also || []).forEach((f, i) => (_OPEN["also" + i] ??= 1)); _OPEN.lim ??= 1; _OPEN.axes ??= 1;
 const _fset = (w) => (w === "f" ? S.foff : S.aoff[+w.slice(1)]);
 function rail() {
   const opts = (sel) => Object.entries(CFG.fields).map(([k, f]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(f[0])}${f[1] ? " [" + esc(f[1]) + "]" : ""} (${S.cnt[k]})</option>`).join("");
@@ -290,23 +306,25 @@ function rail() {
   let buy = ""; const byBuy = G() === BUYG; // coloured by it, this one list carries the colours: its choice outlives the colour
   if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
     buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, (byBuy ? `<i class="dot" style="background:${ROUTES[k][1]}"></i>` : "") + ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
-  $("rail").innerHTML = `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${_ICON}</button><input id="q" type="search" placeholder="Search" aria-label="Search maker or model" value="${esc(S.q)}"></div>
+  const find = !!(FIND && FIND.on);
+  $("rail").innerHTML = `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${_ICON}</button>${FIND ? FIND.tabs() : ""}</div>
+    ${find ? FIND.pane() : `<input id="q" type="search" placeholder="Filter by name" aria-label="Show only makers and models with this in the name" value="${esc(S.q)}">`}
     ${CFG.sister ? `<a class="sis" href="${esc(CFG.sister.href)}" target="_top">${esc(CFG.sister.label)} ›</a>` : ""}
-    ${facet}${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p])))}
+    ${find ? "" : facet}${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p, `${F(p[2])[0]} up, ${F(p[1])[0]} across`])))}
     ${_sec("axes", "Axes", `<label>Y <select id="ys">${opts(S.y)}</select><button id="lyb" class="${S.ly ? "on" : ""}" aria-pressed="${S.ly}">log</button></label>
       <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}" aria-pressed="${S.lx}">log</button></label>`)}
-    ${LIM ? _sec("lim", "Filters", LIM.html(S.lim, lo), LIM.on(S.lim) || " ") : ""}
-    ${buy}
+    ${LIM && !find ? _sec("lim", "Filters", LIM.html(S.lim, lo), LIM.on(S.lim) || " ") : ""}
+    ${find ? "" : buy}
     ${GS().length > 1 ? _sec("colour", "Colour by", `<div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}" aria-pressed="${i === S.g}">${esc(g.label)}</button>`).join("")}</div>`) : ""}
-    ${byBuy ? "" : _sec("group", G().label, `${_bar("g")}<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
-    ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]), S.ck ? "1" : "") : ""}
-    ${active ? `<button id="reset">Clear filters</button>` : ""}
+    ${byBuy || find ? "" : _sec("group", G().label, `${_bar("g")}<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
+    ${nNo && !find ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]), S.ck ? "1" : "") : ""}
+    ${active && !find ? `<button id="reset">Clear filters</button>` : ""}
     <p class="legend"><button type="button" class="keylink" data-key>What do the markers mean?</button>${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
   const R = $("rail"), redo = () => { rail(); draw(); };
   const kl = R.querySelector("[data-key]"); if (kl) kl.onclick = (e) => { e.stopPropagation(); const b = document.querySelector(".keyb"); b && b.click(); };
   R.querySelectorAll("details").forEach((d) => (d.ontoggle = () => { _OPEN[d.dataset.k] = d.open ? 1 : 0; _saveUI(); }));
-  $("q").oninput = (e) => { S.q = e.target.value; draw(); };
-  LIM && LIM.bind(R, S.lim, { ...lo, redo, live: () => { const e = R.querySelector('[data-k="lim"] summary em'); if (e) e.textContent = LIM.on(S.lim) || ""; draw(); } });
+  if (!find) $("q").oninput = (e) => { S.q = e.target.value; draw(); };
+  FIND && FIND.bind(R); LIM && !find && LIM.bind(R, S.lim, { ...lo, redo, live: () => { const e = R.querySelector('[data-k="lim"] summary em'); if (e) e.textContent = LIM.on(S.lim) || ""; draw(); } });
   $("ys").onchange = (e) => { S.y = e.target.value; draw(); }; $("xs").onchange = (e) => { S.x = e.target.value; draw(); };
   $("lyb").onclick = () => { S.ly = !S.ly; redo(); }; $("lxb").onclick = () => { S.lx = !S.lx; redo(); };
   R.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { setPreset(+b.dataset.p); redo(); }));
@@ -318,6 +336,7 @@ function rail() {
   R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
   R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f, set = _fset(b.dataset.w); b.checked ? set.delete(g) : set.add(g); redo(); }));
   $("reset") && ($("reset").onclick = () => { S.zoom = null; S.q = ""; S.cat = OFF0(); S.off = _offFor(); S.foff.clear(); S.aoff.forEach((s) => s.clear()); S.rt = null; S.ck = ""; S.fam = null; S.lim = []; redo(); });
+  window.VARPICK && VARPICK.enhance(R);
 }
 const axn = (k) => { const t = F(k)[0].split(",")[0]; return /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; }; // a field name inside a sentence
 function scale(vals, log, a, b) {
@@ -332,16 +351,19 @@ function scaleAt(lo, hi, log, a, b) { // lo, hi in plotted units (log10 on a log
 }
 function ticks(s) {
   if (!Number.isFinite(s.lo) || !Number.isFinite(s.hi) || !(s.hi > s.lo) || (s.log && s.hi - s.lo > 60)) return []; // nothing sensible to mark, and a loop that would never end
-  if (s.log) { const out = []; for (let e = Math.floor(s.lo); e <= Math.ceil(s.hi); e++) for (const m of [1, 2, 5]) { const v = m * 10 ** e; if (Math.log10(v) >= s.lo && Math.log10(v) <= s.hi) out.push(v); } return out; }
+  if (s.log) { const out = []; for (let e = Math.floor(s.lo); e <= Math.ceil(s.hi); e++) for (const m of [1, 2, 5]) { const v = m * 10 ** e; if (Math.log10(v) >= s.lo && Math.log10(v) <= s.hi) out.push(v); } if (out.length > 2) return out; const l = ticks({ lo: 10 ** s.lo, hi: 10 ** s.hi, log: false }); return l.filter((v) => v > 0); } // a short log axis: plain steps say more
   const st = 10 ** Math.floor(Math.log10((s.hi - s.lo) / 5)), k = [1, 2, 5].find((m) => (s.hi - s.lo) / (m * st) <= 7) || 10, step = k * st, out = [];
   for (let v = Math.ceil(s.lo / step) * step; v <= s.hi && out.length < 60; v += step) out.push(+v.toPrecision(6)); return out;
 }
 function draw() {
+  FIND && FIND.paint();
+  if (FIND && /^#(gallery|table)$/.test(location.hash)) FIND.lit(null);
   if (location.hash === "#gallery") { window.gallery && window.gallery.draw(); return; } // the filters drive the gallery when it is on screen
   if (location.hash === "#table") { table(); return; } // and the table
   const rs = visible().filter((r) => val(r, S.x) != null && val(r, S.y) != null && (!S.lx || val(r, S.x) > 0) && (!S.ly || val(r, S.y) > 0));
   const pk = picking(); picksBtn();
-  $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (the rest lack ${axn(S.y)} or ${axn(S.x)}, or are filtered)`; // before sizing: the count line's height sets the canvas box
+  for (const [i, k, n] of [["axx", S.x, "X axis"], ["axy", S.y, "Y axis"]]) if ($(i) && $(i).dataset.var !== k) { $(i).dataset.var = k; $(i).setAttribute("aria-label", `${n}: ${F(k)[0]}. Choose another`); }
+  $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (the rest lack ${axn(S.y)} or ${axn(S.x)}${FIND && FIND.free ? "" : ", or are filtered"})${FIND && FIND.asked ? `. ${rs.filter((r) => FIND.hit(r)).length.toLocaleString("en-US")} match the search` : ""}`; // before sizing: the count line's height sets the canvas box
   S.stn = 120; strip(); // the strip first: it takes its height before the canvas measures what is left
   const cv = $("cv"); cv.style.height = cv.style.width = "0px"; const box = cv.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = box.width * dpr; cv.height = box.height * dpr; cv.style.width = box.width + "px"; cv.style.height = box.height + "px";
@@ -367,6 +389,8 @@ function draw() {
   g.fillText(`${F(S.x)[0]}${F(S.x)[1] ? " [" + F(S.x)[1] + "]" : ""}`, (L + W - R) / 2, H - 8);
   g.save(); g.translate(14, (T + H - B) / 2); g.rotate(-Math.PI / 2); g.fillText(`${F(S.y)[0]}${F(S.y)[1] ? " [" + F(S.y)[1] + "]" : ""}`, 0, 0); g.restore();
   S.pts = rs.map((r) => ({ r, x: sx.f(val(r, S.x)), y: sy.f(val(r, S.y)) }));
+  if (FIND) FIND.lit(FIND.asked ? S.pts.filter((p) => FIND.hit(p.r)).length : null, `${axn(S.y)} or ${axn(S.x)}`);
+  if (FIND && (FIND.size || FIND.asked)) S.pts = [...S.pts.filter((p) => FIND.dim(p.r)), ...S.pts.filter((p) => !FIND.dim(p.r) && !FIND.has(p.r)), ...S.pts.filter((p) => FIND.has(p.r))]; // what matches, then what is selected, on top
   if (Z || pk) S.pts = S.pts.filter((p) => p.x >= L - 2 && p.x <= W - R + 2 && p.y >= T - 2 && p.y <= H - B + 2);
   if (pk) { // chosen once per axis pair and chart size, so opening a record may drop a few but never swaps them; zooming chooses again,
     // and so does a chart that had no size yet when it was first drawn (a page opened by a link to a record)
@@ -375,25 +399,31 @@ function draw() {
     if (!Z && !had) S.pk = { k: zk, W, H, ids: new Set(S.pts.map((p) => p.r)) };
     $("count").textContent = `The ${S.pts.length} ${ROLE.what} that fit, of ${S.rows.length.toLocaleString("en-US")} ${CFG.noun || "records"}. “All” shows every one.`; }
   g.save(); g.beginPath(); g.rect(L, T, W - R - L, H - B - T); g.clip(); // markers stop at the plot's edge
+  const lit = FIND && FIND.asked;
   if (pk) for (const p of S.pts) if (p.ax != null) { g.beginPath(); g.moveTo(p.ax, p.ay); g.lineTo(p.x, p.y); g.lineWidth = 1.2; g.strokeStyle = col(gv(p.r)); g.stroke(); }
   if (pk) for (const p of S.pts) {
     const q = pickR(W), z = q * 0.77, im = _img(thumbOf(p.r)), sel = p.r === S.sel || p.r === S.hov;
     g.beginPath(); g.arc(p.x, p.y, q, 0, 7); g.fillStyle = "#fff"; g.fill();
     if (im) { /* a wide or tall photo fills more of the circle, its ends cut */ const f = Math.min(2 * z / im.naturalWidth, 2 * z / im.naturalHeight), k = Math.min(f * 1.6, Math.max(f, 2 * q / Math.max(1, Math.min(im.naturalWidth, im.naturalHeight)))), w = im.naturalWidth * k, h = im.naturalHeight * k;
       g.save(); g.beginPath(); g.arc(p.x, p.y, q - 1, 0, 7); g.clip(); g.imageSmoothingQuality = "high"; g.drawImage(im, p.x - w / 2, p.y - h / 2, w, h); g.restore(); }
+    if (FIND && FIND.has(p.r)) { g.beginPath(); g.arc(p.x, p.y, q + 4, 0, 7); g.lineWidth = 3; g.strokeStyle = css.getPropertyValue("--accent"); g.stroke(); }
     g.beginPath(); g.arc(p.x, p.y, q, 0, 7); g.lineWidth = sel ? 3.5 : 2.5; g.strokeStyle = sel ? ink : col(gv(p.r)); g.stroke();
     g.font = "600 10.5px system-ui"; g.textAlign = "center"; g.lineWidth = 3; g.strokeStyle = css.getPropertyValue("--panel"); g.strokeText(brand(p.r), p.x, p.y + q + 11); g.fillStyle = ink; g.fillText(brand(p.r), p.x, p.y + q + 11);
   } else for (const p of S.pts) {
-    const c = col(gv(p.r)), hol = CFG.hollow && CFG.hollow(p.r), sel = p.r === S.sel || p.r === S.hov;
+    const c = col(gv(p.r)), hol = CFG.hollow && CFG.hollow(p.r), had = FIND && FIND.has(p.r), dim = FIND && FIND.dim(p.r), sel = p.r === S.sel || p.r === S.hov || had;
     const z = sel ? 6.5 : 4.5; g.beginPath(); // the one marker grammar (owner 2026-12-18): a dot; a diamond when the record has no picture yet
     if (!hasPic(p.r)) { g.moveTo(p.x, p.y - z - 1); g.lineTo(p.x + z + 1, p.y); g.lineTo(p.x, p.y + z + 1); g.lineTo(p.x - z - 1, p.y); g.closePath(); }
     else g.arc(p.x, p.y, z, 0, 7);
+    if (dim) { g.fillStyle = line; g.fill(); continue; } // flat grey, so a crowd of them never adds up to a colour
+    if (lit && !sel) { g.lineWidth = 3; g.strokeStyle = ink; g.stroke(); }
     g.globalAlpha = hol ? 1 : 0.85; g.lineWidth = sel ? 2.5 : 1.5; g.strokeStyle = c; g.fillStyle = c;
     hol ? g.stroke() : (g.fill(), sel && (g.strokeStyle = ink, g.stroke())); g.globalAlpha = 1;
-    if (window.linkedOf && linkedOf(p.r.id).length) { g.beginPath(); g.arc(p.x, p.y, z + 3.5, 0, 7); g.lineWidth = 1.2; g.strokeStyle = ink; g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1; } // a ring: this record links to others
+    if (had) { g.beginPath(); g.arc(p.x, p.y, z + 4, 0, 7); g.lineWidth = 2.5; g.strokeStyle = css.getPropertyValue("--accent"); g.stroke(); } // selected: the accent ring
+    else if (window.linkedOf && linkedOf(p.r.id).length) { g.beginPath(); g.arc(p.x, p.y, z + 3.5, 0, 7); g.lineWidth = 1.2; g.strokeStyle = ink; g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1; } // a ring: this record links to others
   }
   if (pk) for (const p of S.pts) if (p.ax != null) { g.beginPath(); g.arc(p.ax, p.ay, 3, 0, 7); g.fillStyle = col(gv(p.r)); g.fill(); g.lineWidth = 1; g.strokeStyle = ink; g.stroke(); }
   g.restore();
+  if (!pk && FIND && FIND.size && FIND.size <= 14) names(g, S.pts.filter((p) => FIND.has(p.r)), L, W - R, T, H - B, ink, css.getPropertyValue("--panel"));
   let raf = 0; const zoomTo = (x, y) => { S.zoom = { k: zk, x, y }; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
   cv.onwheel = (e) => { e.preventDefault(); const b = cv.getBoundingClientRect(), k = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * 0.004);
     const about = (s, m) => { const c = s.inv(m); return [c + (s.lo - c) * k, c + (s.hi - c) * k]; };
@@ -417,7 +447,14 @@ function draw() {
   cv.onclick = (e) => {
     if (S.td) { const t = S.td; S.td = null; if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return;
       const best = near(e.clientX, e.clientY, pk ? pickR(W) + 6 : 28); show(best, e); if (best) { S.sel = best.r; _open(S.sel); } draw(); return; }
-    const at = near(e.clientX, e.clientY, pk ? pickR(W) : 10); if (at) { S.sel = S.hov = at.r; _open(S.sel); draw(); } };
+    const at = near(e.clientX, e.clientY, pk ? pickR(W) : 10); if (at && FIND && FIND.shift(at.r, e)) return; if (at) { S.sel = S.hov = at.r; _open(S.sel); draw(); } };
+}
+function names(g, P, x0, x1, y0, y1, ink, halo) { // the selected products by name beside their points, each where it covers no other name
+  const put = []; g.font = "600 11px system-ui"; g.lineJoin = "round";
+  for (const p of P) { const t = String(p.r.name || p.r.part_number || "").slice(0, 34), w = g.measureText(t).width;
+    for (const [dx, dy] of [[12, 4], [-12 - w, 4], [-w / 2, -14], [-w / 2, 22], [12, -12], [12, 20], [-12 - w, -12], [-12 - w, 20]]) { const b = [p.x + dx, p.y + dy - 10, p.x + dx + w, p.y + dy + 3];
+      if (b[0] < x0 || b[2] > x1 || b[1] < y0 || b[3] > y1 || put.some((o) => b[0] < o[2] + 3 && b[2] > o[0] - 3 && b[1] < o[3] && b[3] > o[1])) continue;
+      put.push(b); g.textAlign = "left"; g.lineWidth = 3.5; g.strokeStyle = halo; g.strokeText(t, p.x + dx, p.y + dy); g.fillStyle = ink; g.fillText(t, p.x + dx, p.y + dy); break; } }
 }
 function strip() { // cards of the filtered records in x-axis order: scroll through what the filters left
   if (!CFG.card) return;
@@ -425,13 +462,14 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   const inX = (a, b) => (val(a, S.x) ?? Infinity) - (val(b, S.x) ?? Infinity), known = S.rows.some(fame) || (ROLE.key || "explore") !== "explore", kn = known && !S.sx;
   const rs = kn ? ROLE.mix(visible(), inX) : visible().sort(inX), fams = CFG.family && S.sm === "fam" && !S.fam;
   const by = new Map(); if (fams) rs.forEach((r) => { const k = CFG.family(r); by.has(k) ? by.get(k).push(r) : by.set(k, [r]); });
+  if (FIND && FIND.asked && !fams) rs.sort((a, b) => FIND.rank(a) - FIND.rank(b));
   S.strow = fams ? [...by.values()] : rs; const old = el.querySelector(".sl"), keep = old ? old.scrollLeft : 0;
   const at = S.strow.indexOf(S.sel); if (S.st0 >= S.strow.length) S.st0 = 0; // only a window of cards is built: the picked one and its neighbours, never thousands
   if (at >= 0 && S.sel !== S.stsel && (at < S.st0 || at >= S.st0 + S.stn)) { S.st0 = Math.max(0, at - 40); S.stn = 120; }
-  el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + (by.size === 1 ? " family" : " families") : _n(rs.length) + " " + esc(rs.length === 1 ? (CFG.noun || "records").replace(/(x)es$|s$/, "$1") : CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
-    ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}${known ? `<span class="seg" title="Order of the cards"><button data-sx="" class="${kn ? "on" : ""}">${ROLE.label}</button><button data-sx="1" class="${kn ? "" : "on"}">By ${esc(F(S.x)[0].toLowerCase())}</button></span>` : `<span title="in order of ${esc(F(S.x)[0])}">by ${esc(F(S.x)[0])}<i class="sw"> · swipe</i></span>`}</div>
+  el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + (by.size === 1 ? " family" : " families") : _n(rs.length) + " " + esc(rs.length === 1 ? (CFG.noun || "records").replace(/(x)es$|s$/, "$1") : CFG.noun || "records")}${S.rt && !(FIND && FIND.free) ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
+    ${S.fam && !(FIND && FIND.free) ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}${known ? `<span class="seg" title="Order of the cards"><button data-sx="" class="${kn ? "on" : ""}">${ROLE.label}</button><button data-sx="1" class="${kn ? "" : "on"}">By ${esc(F(S.x)[0].toLowerCase())}</button></span>` : `<span title="in order of ${esc(F(S.x)[0])}">by ${esc(F(S.x)[0])}<i class="sw"> · swipe</i></span>`}</div>
     <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}" data-r="${x[0]._i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
-      : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}" data-r="${x._i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
+      : `<button class="sc${x === S.sel ? " on" : ""}${FIND ? FIND.cls(x) : ""}${x.checked === false ? " unck" : ""}" data-k="${i}" data-r="${x._i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
   el.querySelectorAll(".sc").forEach((c) => { c.title = [...c.querySelectorAll(":scope > b, :scope > .n")].map((x) => x.textContent.trim()).join(" · "); }); // the full name, if the card cuts it
   const sl = el.querySelector(".sl"); sl.scrollLeft = S.stw ? keep + sl.scrollWidth - S.stw : keep; S.stw = 0; // cards render in pages: more as the strip scrolls to either end
   sl.onscroll = () => { if (sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 400 && S.st0 + sl.children.length < S.strow.length) { S.stn = sl.children.length + 120; strip(); }
@@ -439,7 +477,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   el.querySelectorAll("[data-sm]").forEach((b) => (b.onclick = () => { S.sm = b.dataset.sm; S.fam = null; S.st0 = 0; strip(); }));
   el.querySelectorAll("[data-sx]").forEach((b) => (b.onclick = () => { S.sx = b.dataset.sx; S.st0 = 0; strip(); el.querySelector(".sl").scrollLeft = 0; }));
   el.querySelectorAll("[data-fx]").forEach((b) => (b.onclick = () => { S.fam = null; S.sm = "fam"; S.st0 = 0; draw(); }));
-  el.querySelectorAll(".sc").forEach((b) => (b.onclick = () => { const x = S.strow[+b.dataset.k];
+  el.querySelectorAll(".sc").forEach((b) => (b.onclick = (e) => { const x = S.strow[+b.dataset.k]; if (FIND && FIND.shift(fams ? x[0] : x, e, fams ? "f" : "i")) return;
     if (fams) { S.fam = CFG.family(x[0]); S.sm = "each"; S.st0 = 0; draw(); el.querySelector(".sl").scrollLeft = 0; return; }
     S.sel = x; _open(x); S.stsel = x; draw();
     if (matchMedia("(max-width: 760px)").matches) { const tip = $("tip"); tip.innerHTML = tipOf(x); tip.hidden = false; } }));
@@ -449,11 +487,12 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
 function table() {
   const ks = CFG.table.filter((k) => !(CFG.buy && F(k)[0] === "Price")); // the Price column already says it
   const priced = (r) => CFG.buy && (CFG.buy(r) || {}).price != null, has = (r) => (val(r, ks[0]) == null ? 2 : 0) + (priced(r) ? 0 : 1), rs = visible().sort((a, b) => byFame(a, b) || has(a) - has(b)); // best known makers first, then rows with a size and a price
+  if (FIND && FIND.asked) rs.sort((a, b) => FIND.rank(a) - FIND.rank(b)); // search mode: what matches first
   const g1 = G() === BUYG ? CFG.group : G(), g1v = (r) => String(g1.get(r) ?? "unknown"), g1c = (r) => (g1 === G() ? col(gv(r)) : (g1.colors || {})[g1v(r)] || "#9aa4a0"); // How to buy has its own column
   const more = (CFG.also || []).filter((f) => f.label !== g1.label); // each extra filter is a column too
-  const sig = S.g + "|" + rs.map((r) => r._i).join(); if ($("vt") && S.tsig === sig) return; S.tsig = sig; $("v-table").scrollTop = 0; // same rows: keep the reader's place
-  const ROWS = 250, rowOf = (r) => `<tr data-i="${r._i}"><td><i class="dot" style="background:${g1c(r)}"></i>${esc(g1v(r))}</td><td class="mk">${esc(r.vendor || r.supplier)}</td><td class="nm">${esc(r.name || r.part_number)}</td>${more.map((f) => `<td>${esc(f.get(r) ?? "–")}</td>`).join("")}${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k), k)}</td>`).join("")}<td class="fl" title="${esc(doubtsOf(r).join("\n"))}">${doubtsOf(r).length || ""}</td></tr>`;
-  $("v-table").innerHTML = `<table id="vt"><thead><tr><th>${esc(g1.label)}</th><th>Maker</th><th>Model</th>${more.map((f) => `<th>${esc(f.label)}</th>`).join("")}${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th>${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Doubts</th></tr></thead><tbody>
+  const sig = S.g + "|" + rs.map((r) => r._i).join(); if ($("vt") && S.tsig === sig) { FIND && $("vt").querySelectorAll("tbody tr").forEach((t) => (t.className = FIND.cls(S.rows[+t.dataset.i]).trim())); return; } S.tsig = sig; $("v-table").scrollTop = 0; // same rows: keep the reader's place
+  const ROWS = 250, rowOf = (r) => `<tr data-i="${r._i}"${FIND && FIND.cls(r) ? ` class="${FIND.cls(r).trim()}"` : ""}><td><i class="dot" style="background:${g1c(r)}"></i>${esc(g1v(r))}</td><td class="mk">${esc(r.vendor || r.supplier)}</td><td class="nm">${esc(r.name || r.part_number)}</td>${more.map((f) => `<td>${esc(f.get(r) ?? "–")}</td>`).join("")}${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k), k)}</td>`).join("")}<td class="fl" title="${esc(doubtsOf(r).join("\n"))}">${doubtsOf(r).length || ""}</td></tr>`;
+  $("v-table").innerHTML = `<table id="vt"><thead><tr><th>${esc(g1.label)}</th><th>Maker</th><th>Model</th>${more.map((f) => `<th>${esc(f.label)}</th>`).join("")}${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th data-var="${k}">${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Doubts</th></tr></thead><tbody>
     ${rs.slice(0, ROWS).map(rowOf).join("")}</tbody></table><p class="legend" id="vtn"></p>`;
   const t = $("vt"), p = 3 + more.length, o = p + (CFG.buy ? 2 : 0);
   const few = CFG.buy && rs.filter(priced).length < rs.length * 0.3; // hardly any prices: a size tells more
@@ -461,7 +500,7 @@ function table() {
   // 15,000 rows at once is 200,000 elements and slows every later click: the first 250, then more as the reader scrolls
   const box = $("v-table"), note = () => { $("vtn").textContent = rs.length > shown ? `Showing the first ${shown.toLocaleString("en-US")} of ${rs.length.toLocaleString("en-US")} rows. Scroll for more, or filter.` : ""; }; let shown = Math.min(ROWS, rs.length); note();
   box.onscroll = () => { if (shown < rs.length && box.scrollTop + box.clientHeight > box.scrollHeight - 700) { t.tBodies[0].insertAdjacentHTML("beforeend", rs.slice(shown, shown + ROWS).map(rowOf).join("")); shown = Math.min(shown + ROWS, rs.length); note(); } };
-  t.tBodies[0].onclick = (e) => { const tr = e.target.closest("tr"), r = tr && S.rows[+tr.dataset.i]; if (!r) return; // the record opens beside the chart
+  t.tBodies[0].onclick = (e) => { const tr = e.target.closest("tr"), r = tr && S.rows[+tr.dataset.i]; if (!r || (FIND && FIND.shift(r, e))) return; // the record opens beside the chart
     S.sel = r; location.hash = "chart"; route(); _open(r); draw(); if (matchMedia("(max-width: 760px)").matches) { const tip = $("tip"); tip.innerHTML = tipOf(r); tip.hidden = false; } };
 }
 boot();

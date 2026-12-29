@@ -147,6 +147,7 @@ window.photosHTML = (r, base) => {
   // any other picture on the page: the page's window.picsFor(img) gives its record's photos (a promise of a list) or
   // null; else the picture itself, large. Pictures in links, buttons marked data-nopic and the viewer itself are left alone.
   document.addEventListener("click", (ev) => {
+    if (ev.shiftKey) return; // Shift-click picks the product (select.js)
     const img = ev.target.closest && ev.target.closest("img"); if (!img || img.closest("[data-ph], #phbox, a[href], [data-nopic]")) return;
     if (img.naturalWidth && img.naturalWidth < 24) return; // icons
     ev.preventDefault(); ev.stopPropagation();

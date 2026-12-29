@@ -51,8 +51,20 @@ window.SHARE = (() => {
     if (c.lib !== LIB) { visit(c.lib, c.code); return ""; }
     if (!A) return "The library is still loading. Try again in a moment.";
     try { A.set(c.st); } catch (e) { console.error(e); try { A.set({}); } catch (e2) { /* the message says it */ } return "This view could not be opened. The library may have changed since it was made."; }
+    if (typeof c.st.j === "string") jump(c.st.j.slice(0, 80));
     say(c.st.d && A.built && c.st.d !== A.built ? `Shared view opened. It was made with the library of ${c.st.d}; today's is from ${A.built}, so some records may be new or changed.` : "Shared view opened.", true);
     return "";
+  }
+  // {j: "..."} in a code points the reader at one thing after the view has opened (the how-to-use page): "key", "share", "list:x", "list:y", or the
+  // first words of a section or an opened product's part, which is unfolded, scrolled to and outlined for a moment
+  function jump(j, n = 0) {
+    const again = () => n < 25 && setTimeout(() => jump(j, n + 1), 200), q = (s) => [...document.querySelectorAll(s)].find((e) => e.offsetParent !== null);
+    if (j === "share") return setTimeout(() => { if (p.hidden) b.click(); }, 300);
+    if (j === "key") { const k = q(".keyb"); return k ? k.getAttribute("aria-expanded") === "true" || setTimeout(() => k.click(), 150) : again(); }
+    if (/^list:[xy]$/.test(j)) { const y = j.endsWith("y"), k = q(y ? "#yk-b, #ys-b" : "#xk-b, #xs-b"); return k ? setTimeout(() => k.click(), 150) : again(); }
+    const w = j.toLowerCase(), e = ["#side summary, #detail .fomh, #side .prog h3, #dBuild", "#rail summary, #filters summary, #filt summary"].flatMap((g) => [...document.querySelectorAll(g)]).find((x) => x.textContent.trim().toLowerCase().startsWith(w)); if (!e || document.getElementById("dLoad")) return again();
+    const box = e.closest("details") || e.closest(".foms, .prog") || e; if (box.tagName === "DETAILS") box.open = true;
+    setTimeout(() => { box.scrollIntoView({ block: "start" }); box.classList.add("sh-at"); setTimeout(() => box.classList.remove("sh-at"), 3500); }, 80);
   }
   const asked = () => { const m = location.hash.match(/^#v=(.+)$/); try { return m && decodeURIComponent(m[1]); } catch (e) { return null; } };
   async function go() { const t = asked(); if (!t) return; history.replaceState(null, "", location.pathname + location.search); const e = await open(t); if (e) say(e); }
@@ -65,7 +77,8 @@ window.SHARE = (() => {
     .sh-p input { flex:1 1 0; min-width:0; width:0; box-sizing:border-box; font:12.5px ui-monospace, Menlo, monospace; padding:7px 8px; border:1px solid var(--line, var(--rule)); border-radius:7px; background:var(--soft, var(--bg)); color:var(--ink); min-height:34px }
     .sh-p .sh-r button { flex:none; min-width:84px; min-height:34px; font:600 12.5px system-ui; padding:6px 10px; border:1px solid var(--line, var(--rule)); border-radius:7px; background:var(--panel); color:var(--ink); cursor:pointer } .sh-p .sh-r button:hover { border-color:var(--muted, var(--mute)) } .sh-p .sh-go { background:var(--accent) !important; color:light-dark(#fff,#0f1a18) !important; border-color:var(--accent) !important }
     .sh-p hr { border:0; border-top:1px solid var(--line, var(--rule)); margin:14px 0 6px } .sh-p .sh-e { color:var(--bad, #d0453a); margin:6px 0 0 } .sh-p .sh-e:empty { display:none }
-    .sh-say { position:fixed; z-index:89; left:50%; bottom:18px; transform:translateX(-50%); display:flex; align-items:center; gap:10px; max-width:calc(100vw - 32px); box-sizing:border-box; padding:9px 10px 9px 14px; border:1px solid var(--line, var(--rule)); border-radius:10px; background:var(--panel); color:var(--ink); box-shadow:0 8px 30px rgb(0 0 0/.25); font:13px/1.4 system-ui } .sh-say button { flex:none; min-height:28px; font:600 12.5px system-ui; border:1px solid var(--line, var(--rule)); border-radius:7px; background:none; color:inherit; padding:3px 9px; cursor:pointer }
+    .sh-say { position:fixed; z-index:89; left:18px; bottom:18px; display:flex; align-items:center; gap:10px; max-width:calc(100vw - 32px); box-sizing:border-box; padding:9px 10px 9px 14px; border:1px solid var(--line, var(--rule)); border-radius:10px; background:var(--panel); color:var(--ink); box-shadow:0 8px 30px rgb(0 0 0/.25); font:13px/1.4 system-ui } .sh-say button { flex:none; min-height:28px; font:600 12.5px system-ui; border:1px solid var(--line, var(--rule)); border-radius:7px; background:none; color:inherit; padding:3px 9px; cursor:pointer }
+    .sh-at { outline:3px solid var(--accent) !important; outline-offset:4px; border-radius:6px; scroll-margin:10px }
     @media (max-width:1360px) { .sh-b span, .role > span { display:none } } /* the bar is full beside the site menu: the arrow alone, with its name on hover */
     @media (max-width:760px) { .sh-b { padding:8px 10px } .sh-b span { display:none } .sh-p input { font-size:16px } .sh-p .sh-r button, .sh-p input { min-height:42px } }`;
   document.head.append(css);
@@ -94,7 +107,7 @@ window.SHARE = (() => {
   // a zoom: two rising numbers of a size a chart can draw. pos: on a log axis kept in plain units, both above 0; big: the largest allowed
   const pair = (x, pos = false, big = 1e12) => (Array.isArray(x) && x.length === 2 && x.every((v) => num(v) != null && Math.abs(v) <= big && (!pos || v >= 1e-12)) && x[1] - x[0] > 1e-9 * Math.max(Math.abs(x[0]), Math.abs(x[1]), 1e-9) ? [x[0], x[1]] : null), has = (o, k) => typeof k === "string" && Object.hasOwn(o, k), pick = (a, i) => (Number.isInteger(i) && i >= 0 && i < a.length ? i : 0), r5 = (x) => +x.toPrecision(5);
   const lims = (x, isNum, isCat) => (Array.isArray(x) ? x.slice(0, 40) : []).map((l) => (l && typeof l === "object" ? (l.op === "any" ? (isCat && isCat(l.k) ? { k: l.k, op: "any", set: list(l.set) } : null) : ["le", "ge", "in"].includes(l.op) && isNum(l.k) ? { k: l.k, op: l.op, a: num(l.a), b: num(l.b) } : null) : null)).filter(Boolean);
-  const picks = { put: (rows) => [...rows].map((r) => short(r.id, 5)).join(""), get: (s, rows) => { const w = new Set(str(s, 400).match(/.{5}/g) || []); return new Set(rows.filter((r) => r.id && w.has(short(r.id, 5)))); } };
+  const picks = { put: (rows) => [...rows].map((r) => short(r.id, 5)).join(""), get: (s, rows, max = 400) => { const w = new Set(str(s, max).match(/.{5}/g) || []); return new Set(rows.filter((r) => r.id && w.has(short(r.id, 5)))); } };
   const role = { put: () => (window.ROLE && ROLE.state ? { r: ROLE.now, ...(ROLE.state() ? { o: ROLE.state() } : {}) } : {}), get: (st) => { if (window.ROLE && ROLE.set) ROLE.set(str(st.r), str(st.o)); } };
   return { lib: LIB, has, pick, use(a) { A = a; b.disabled = false; }, go, open, encode, decode, str, num, list, pair, r5, lims, picks, role };
 })();
