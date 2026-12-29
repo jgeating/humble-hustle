@@ -31,6 +31,7 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-23 **Visitors can suggest things** (owner, in chat): the form at `/suggest/` emails the owner; ticking "Feed directly to an AI agent, pending approval" skips the email, and an agent asks the owner first. Nothing sent is shown on the site.
 - 2026-12-23 **The Table view keeps the filter pane** (owner, in chat): beside the table on every library that uses the shared viewer; hub motors also get a Gearing column.
 - 2026-12-23 **Hub motors filter by gearing** (owner, in chat): geared, direct drive or not stated, near the top of the filter pane.
+- 2026-12-29 **Bearing loads say which rating they are.** The radial load views stay on the static rating and name it C0; the dynamic rating is named C and has its own two views, against weight and diameter.
 - 2026-12-23 **Hub motors and Motor controllers join Component libraries** (owner, in chat): hub motors with air tires up to 10 inch first, high torque and good heat paths; controllers only when marketed for or suited to robotics. Solid tires join Scooter tires, listed last.
 - 2026-12-23 **3D printers join Product libraries** (owner, in chat): filament, resin, powder and metal machines, best known makers first.
 - 2026-12-23 **Scooter tires join Component libraries** (owner, in chat): 10 inch at most, tubeless and tubed, high-performance tubeless first.
