@@ -35,7 +35,7 @@ function bindGroupPanel() {
 }
 // top bar of the detail view: back to the filter panel, hide this one, hide its whole vendor
 function detailBar(r) {
-  return `<div class="dbar"><button class="tg" id="dBack">← Filters</button><span style="flex:1"></span><button class="tg" id="dHide" title="hide this one from the plot">Hide</button><button class="tg" id="dHideV" title="hide every ${esc(r.vendor)} row">Hide ${esc(r.vendor)}</button></div>`;
+  return `<div class="dbar"><button class="tg" id="dBack">← ${GRP.on && S.grp ? "Back" : "Filters"}</button><span style="flex:1"></span><button class="tg" id="dHide" title="hide this one from the plot">Hide</button><button class="tg" id="dHideV" title="hide every ${esc(r.vendor)} row">Hide ${esc(r.vendor)}</button></div>`;
 }
 function bindDetailBar(r) {
   const h = HIDE[S.tab], close = () => { S.sel = null; render(true); }, hide = () => { toFilter(); close(); };

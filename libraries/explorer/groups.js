@@ -37,7 +37,8 @@ const GRP = (() => {
   // ---------- words ----------
   const BASIS = { reported: "", press: "press figure", estimate: "outside estimate", band: "a range, not an exact figure" };
   const between = (a, b) => { const x = a.split(" "), y = b.split(" "); return x[1] === y[1] ? `${x[0]} to ${y[0].slice(1)} ${x[1]}` : `${a} to ${b}`; };
-  const money = (r) => (r[3] && r[4] && r[4] / r[3] > 1.1 ? between(_big(r[3]), _big(r[4])) : r[3] && !r[4] ? `At least ${_big(r[3])}` : _big(r[0]));
+  const money = (r) => (r[3] && r[4] && r[4] / r[3] > 1.1 ? between(_big(r[3]), _big(r[4])) : r[3] && !r[4] ? `At least ${_big(r[3])}` : r[4] && !r[3] ? `Under ${_big(r[4])}` : _big(r[0]));
+  const sold = (f) => esc(f.units_say || (f.units_cum ? "sold in all" : "sold a year"));
   const revShort = (f) => (f.rev ? `${money(f.rev)} a year` : f.grev ? `Parent: ${money(f.grev)} a year` : "Revenue not published");
   const revLong = (f) => { const r = f.rev || f.grev; if (!r) return ""; return `${money(r)}${r[1] ? ` in ${r[1]}` : ""}${f.rev ? (r[6] ? `, ${esc(r[6])}` : "") : `, all of ${esc(r[6] || f.parent || "its parent")}`}${BASIS[r[2]] ? `, ${BASIS[r[2]]}` : ""}`; };
   const unitsLong = (f) => (f.units ? `${N(f.units)} ${esc(f.units_what || "units")}` : "");
@@ -76,7 +77,7 @@ const GRP = (() => {
   const click = (g, e) => { if (!g) return; if (FIND && e.shiftKey) { const seen = new Set(); let done = false; for (const r of g.rs) { const v = S.lv === "co" ? r.vendor : g.k; if (!seen.has(v)) { seen.add(v); done = FIND.shift(r, e, S.lv === "co" ? "c" : "f") || done; } } if (done) return; } open(g.k); };
   function gallery(rs) {
     const el = $("agal"), { xk, yk } = axes(), L = order(groups(rs)), y = el.dataset.lv === S.lv + GS[S.lv] ? el.scrollTop : 0, F = FT(), byRev = S.lv === "co" && GS.co === "rev"; S.gal = null; el.onscroll = null; el.dataset.lv = S.lv + GS[S.lv];
-    const card = (g, i) => `<button type="button" class="agc grp${cls(g)}" data-gg="${i}" data-nopic>${thumb(g.lead, "agp")}<b>${esc(g.k)}</b>${S.lv === "co" ? `<span class="rv${g.f.rev ? "" : " muted"}">${revShort(g.f)}</span>${g.f.units ? `<span title="${esc(unitsLong(g.f))}">${N(g.f.units)} sold${g.f.units_cum ? " in all" : " a year"}</span>` : ""}` : `<span>${esc(g.co)}</span>`}`
+    const card = (g, i) => `<button type="button" class="agc grp${cls(g)}" data-gg="${i}" data-nopic>${thumb(g.lead, "agp")}<b>${esc(g.k)}</b>${S.lv === "co" ? `<span class="rv${g.f.rev ? "" : " muted"}">${revShort(g.f)}</span>${g.f.units ? `<span title="${esc(unitsLong(g.f))}">${N(g.f.units)} ${sold(g.f)}</span>` : ""}` : `<span>${esc(g.co)}</span>`}`
       + `<span class="muted">${N(g.rs.length)} ${S.tab === "motors" ? "motor" : "actuator"}${g.rs.length === 1 ? "" : "s"}${g.nf > 1 ? `, ${N(g.nf)} families` : ""}</span>${[yk, xk].map((k) => { const t = rng(g, k); return t ? `<span class="muted" title="${esc(F[k][0])}">${F[k][3]} ${t}</span>` : ""; }).join("")}</button>`;
     let h = "", last = -1; L.forEach((g, i) => { const t = byRev && !(FIND && FIND.asked) ? tier(g) : 0; if (byRev && t !== last) { h += `${last >= 0 ? "</div>" : ""}<div class="agn">${HEAD[t]}</div><div class="agg">`; last = t; } else if (!i) h += `<div class="agg">`; h += card(g, i); });
     el.innerHTML = h ? h + "</div>" : `<div class="agn">Nothing left: the filters hide every product.</div>`; el.scrollTop = y;
@@ -89,7 +90,7 @@ const GRP = (() => {
     const kk = (c) => (CLAB[c] ? c : "f:" + c), arrow = (k) => { if (k !== k0) return ""; const d = (k.startsWith("f:") ? -1 : SORTS[k][2]) * (up ? -1 : 1); return d < 0 ? " ↓" : " ↑"; };
     const cell = (g, c) => { if (c === "co") return `<td class="nm">${esc(g.co)}</td>`; if (c === "n") return `<td class="n">${N(g.rs.length)}</td>`; if (c === "people") return `<td class="n">${g.f.employees ? N(g.f.employees) : "—"}</td>`;
       if (c === "rev") return `<td class="n${g.f.rev ? "" : " est"}" title="${revLong(g.f)}">${g.f.rev ? money(g.f.rev) : g.f.grev ? `parent ${money(g.f.grev)}` : "—"}</td>`;
-      if (c === "units") return `<td class="n" title="${unitsLong(g.f)}">${g.f.units ? N(g.f.units) + (g.f.units_cum ? " in all" : "") : "—"}</td>`;
+      if (c === "units") return `<td class="n" title="${unitsLong(g.f)}">${g.f.units ? N(g.f.units) + (g.f.units_say || g.f.units_cum ? " " + (g.f.units_say || "in all").replace(" a year", "") : "") : "—"}</td>`;
       const s = span(g, c); return `<td class="n" title="${s ? `middle of ${N(s.n)}, from ${rng(g, c)}` : "not stated"}">${s ? fmt(s.m) : "—"}</td>`; };
     tb.innerHTML = `<thead><tr><th data-g=""></th><th data-g="name">${S.lv === "co" ? "Company" : "Family"}${arrow("name")}</th>${cols.map((c) => `<th${c === "co" ? "" : ` class="n" data-g="${kk(c)}"`}${CLAB[c] ? "" : ' title="The middle value of its products"'}>${CLAB[c] || FT()[c][3]}${arrow(kk(c))}</th>`).join("")}</tr></thead><tbody>${L.map((g, i) => `<tr data-gg="${i}" data-nopic class="${cls(g).replace(" on", " sel").trim()}"><td class="th">${thumb(g.lead)}</td><td class="nm">${esc(g.k)}</td>${cols.map((c) => cell(g, c)).join("")}</tr>`).join("")}</tbody>`;
     pane.scrollTop = y;

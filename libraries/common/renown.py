@@ -75,6 +75,8 @@ def facts(c, lib):
             d["units_url"] = u["url"]
         if u.get("period") == "cumulative" or "cumulative" in (u.get("what") or ""):
             d["units_cum"] = 1                    # sold in all, not in one year
+        if u.get("say"):                          # when it is not a plain sale: "made a year", "forecast for 2026"
+            d["units_say"] = u["say"]
         if u.get("also"):                         # a second count: [number, words, url]
             d["units2"] = u["also"]
     v = c.get("revenue") or ({"usd": c["revenue_usd"]} if c.get("revenue_usd") else None)

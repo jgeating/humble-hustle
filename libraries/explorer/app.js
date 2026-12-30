@@ -229,7 +229,7 @@ const clash = (a, b, R) => { const A = nameW(a), B = nameW(b), hit = (x, y, w, h
   return hit(a.X - b.X, a.Y - b.Y, 2 * R + 4, 2 * R + 4) || hit(a.X - b.X, a.Y - b.Y, A + B, 13) || hit(a.X - b.X, a.Y + R + 8 - b.Y, A + R, R + 7) || hit(a.X - b.X, b.Y + R + 8 - a.Y, B + R, R + 7); };
 function pickPts(pts, sx, sy, W, H, Tp, B, keep) { // keep: only re-space picks already chosen, the open record first
   if (keep) pts = pts.filter((p) => keep.has(p.r) || (p.g ? p.g.k === S.grp : p.r === S.sel)); // pts not estimated, hollow or reference; kept apart on screen so no two overlap
-  const photos = keep ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS, R = pickR(W), dx = photos ? 2 * R + 8 : 118, dy = photos ? 2 * R + 16 : 30, by = {}, out = [];
+  const photos = keep ? S.picks.photos : GRP.on || pts.filter((p) => imgOf(p.r)).length >= PICKS, R = pickR(W), dx = photos ? 2 * R + 8 : 118, dy = photos ? 2 * R + 16 : 30, by = {}, out = [];
   const score = (p) => p.g ? -p.at : ROLE.score(p.r) / 2 + (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
   const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + ((p.g ? S.grp === p.g.k : S.sel && S.sel.id === p.r.id) ? 1e6 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
   for (const lim of [1, 2]) for (const [p, , X, Y] of c) { // one per maker first, then a second
@@ -265,7 +265,7 @@ function draw() {
   const many = (p, f) => (p.g ? p.g.rs.some(f) : f(p.r)); // a group counts when one of its products does
   let pts = (gr ? GRP.pts(rs, xk, yk, ck) : rs.map((r) => ({ r, x: fx(r), y: fy(r), c: colorOf(r), cv: fc ? fc(r) ?? null : undefined, est: [xk, yk, ck].filter((k) => k && isEst(r, k)) }))).filter((p) => p.x > 0 && p.y > 0);
   if (ck) pts.sort((a, b) => (b.cv == null) - (a.cv == null));
-  if (FIND) FIND.lit(FIND.asked && (S.view || "plot") === "plot" ? pts.filter((p) => !p.ref && !p.hollow && many(p, FIND.hit)).length : null, [yk, xk].map((k) => F[k][0].replace(/^[A-Z](?=[a-z])(?!m\b|t\b|v\b)/, (c) => c.toLowerCase())).join(" or "));
+  if (FIND) FIND.lit(FIND.asked && (S.view || "plot") === "plot" ? (gr ? rs.filter((r) => fx(r) > 0 && fy(r) > 0 && FIND.hit(r)).length : pts.filter((p) => !p.ref && !p.hollow && FIND.hit(p.r)).length) : null, [yk, xk].map((k) => F[k][0].replace(/^[A-Z](?=[a-z])(?!m\b|t\b|v\b)/, (c) => c.toLowerCase())).join(" or "));
   if (FIND && (FIND.size || FIND.asked)) { const L = (p) => (many(p, FIND.has) ? 2 : many(p, (r) => !FIND.dim(r)) ? 1 : 0); pts.sort((a, b) => L(a) - L(b)); } // what matches, then what is selected, on top
   else if (v.color === "tq") pts.sort((a, b) => /TQ/.test(a.r.vendor) - /TQ/.test(b.r.vendor));
   if (!pk && !gr && S.tab === "motors" && v.reflect && S.mlazy && !S.actsDone) ensureActs().then(() => draw()).catch(() => {}); // the rings need the actuator list
@@ -287,9 +287,9 @@ function draw() {
   const sy = (a) => Tp + ph * (1 - (ly ? Math.log(a / y0) / Math.log(y1 / y0) : (a - y0) / (y1 - y0)));
   if (pk) { // chosen once per chart, so opening a record narrows the chart and may drop a few, never swaps them
     const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length, GRP.key].join();
-    if (S.want && S.want.k === [S.tab, xk, yk, lx, ly].join() && !(S.picks && S.picks.k === k)) S.picks = { k, photos: pts.filter((p) => imgOf(p.r)).length >= PICKS, ids: S.want.ids }; // a shared view brings its own picks (share.js)
+    if (S.want && S.want.k === [S.tab, xk, yk, lx, ly].join() && !(S.picks && S.picks.k === k)) S.picks = { k, photos: gr || pts.filter((p) => imgOf(p.r)).length >= PICKS, ids: S.want.ids }; // a shared view brings its own picks (share.js)
     const had = S.picks && S.picks.k === k && S.picks.ids;
-    const photos = had ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS;
+    const photos = had ? S.picks.photos : gr || pts.filter((p) => imgOf(p.r)).length >= PICKS; // families and companies: only those with a picture get a big mark, so none overlap
     const every = pts; pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r);
     if (gr) { const shown = new Set(pts); pts = [...every.filter((p) => !shown.has(p)).map((p) => ({ ...p, dot: 1 })), ...pts]; } } // the families and companies without room for a photo stay as dots
   const had = (p) => FIND && !p.ref && !p.hollow && many(p, FIND.has), tag = [];
