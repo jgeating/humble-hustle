@@ -170,6 +170,59 @@
      }
     },
     {
+     "id": "by-company",
+     "title": "See companies or families instead of products",
+     "text": [
+      "The buttons over the chart switch between products, <b>Families</b> (one series of one maker) and <b>Companies</b>. It works in Plot, Gallery and Table, and your filters stay on.",
+      "Companies start with the largest yearly revenue. <b>Sort by</b> has units sold, people, best known and more. Click a company for its figures, where they come from, its families and its products.",
+      "On the chart a company sits at its middle product. Click it to see all of its products."
+     ],
+     "page": "actuators",
+     "state": {
+      "w": "gallery",
+      "lv": "co"
+     },
+     "expect": [
+      "Largest yearly revenue first"
+     ],
+     "alt": "The actuator library showing one card per company, the largest yearly revenue first",
+     "shot": {
+      "of": [
+       "#center"
+      ],
+      "max": [
+       900,
+       560
+      ],
+      "mark": [
+       [
+        "#lvl [data-lv=co]",
+        "",
+        3
+       ],
+       [
+        "#gsort",
+        "",
+        3
+       ]
+      ]
+     },
+     "phone": {
+      "size": [
+       390,
+       844
+      ],
+      "of": [
+       "#center"
+      ],
+      "max": [
+       390,
+       560
+      ],
+      "mark": []
+     }
+    },
+    {
      "id": "families",
      "title": "See one card per family",
      "text": [

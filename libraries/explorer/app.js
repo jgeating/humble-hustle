@@ -190,7 +190,7 @@ const PICKS = 36;
 const shared = {
   get built() { return S.meta.built || ""; },
   get() {
-    const o = { ...SHARE.role.put(), ...(FIND ? FIND.put() : {}) }, sorted = (s) => [...s].map(String).sort(); if (S.tab !== SHOWN[0]) o.t = S.tab; if (S.view && S.view !== "plot") o.w = S.view;
+    const o = { ...SHARE.role.put(), ...(FIND ? FIND.put() : {}) }, sorted = (s) => [...s].map(String).sort(); if (S.tab !== SHOWN[0]) o.t = S.tab; if (S.view && S.view !== "plot") o.w = S.view; Object.assign(o, GRP.put());
     if (S.sel && S.sel.id) o.i = S.sel.id; if (!TAB[S.tab]) return o;
     const v = V[S.tab], d = vDefault(S.tab), a = axes(), h = HIDE[S.tab], hid = Object.fromEntries(Object.entries(h).filter(([, s]) => s.size).map(([k, s]) => [k, sorted(s)]));
     Object.assign(o, { p: v.p, x: a.xk, y: a.yk, l: +a.lx + 2 * +a.ly }); if (v.color !== d.color) o.c = v.color; if (v.lc != null) o.cl = +v.lc; if (v.q) o.q = v.q;
@@ -203,7 +203,7 @@ const shared = {
   set(o) {
     const { str, num, list, pair, lims, picks, role, has, pick } = SHARE; role.get(o);
     const tab = ALL_TABS.includes(o.t) ? o.t : SHOWN[0], w = VIEWS.includes(o.w) && tab === SHOWN[0] ? o.w : "plot"; S.picks = S.want = S.zoom = null; S.thr = { thr: null, held: false }; S.railKey = null;
-    S.tab = tab; useFind(); FIND && FIND.take(o); history.replaceState(null, "", location.pathname + location.search + (w !== "plot" ? "#" + w : tab !== SHOWN[0] ? "#" + tab : "")); S.tab = tab;
+    S.tab = tab; if (TAB[tab]) GRP.take(o); useFind(); FIND && FIND.take(o); history.replaceState(null, "", location.pathname + location.search + (w !== "plot" ? "#" + w : tab !== SHOWN[0] ? "#" + tab : "")); S.tab = tab;
     if (TAB[tab]) {
       const F = FT(), v = V[tab] = vDefault(tab), h = HIDE[tab], fk = (k) => typeof k === "string" && Object.hasOwn(F, k), ob = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {}), f = ob(o.f), sw = ob(o.s);
       Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); if (fk(o.x)) v.xk = o.x; if (fk(o.y)) v.yk = o.y; const l = num(o.l); if (l != null) { v.lx = !!(l & 1); v.ly = !!(l & 2); }
@@ -224,14 +224,14 @@ const picking = () => !(FIND && FIND.busy) && !V[S.tab].all && !Object.values(ac
 const shortName = (v) => v.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), "");
 const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26); // photo size follows the chart's width
 // a name is drawn under its photo: half its width, and the box photo + name takes
-const nameW = (p) => shortName(p.r.vendor).length * 2.9 + 3;
+const nameW = (p) => GRP.label(p).length * 2.9 + 3;
 const clash = (a, b, R) => { const A = nameW(a), B = nameW(b), hit = (x, y, w, h) => Math.abs(x) < w && Math.abs(y) < h;
   return hit(a.X - b.X, a.Y - b.Y, 2 * R + 4, 2 * R + 4) || hit(a.X - b.X, a.Y - b.Y, A + B, 13) || hit(a.X - b.X, a.Y + R + 8 - b.Y, A + R, R + 7) || hit(a.X - b.X, b.Y + R + 8 - a.Y, B + R, R + 7); };
 function pickPts(pts, sx, sy, W, H, Tp, B, keep) { // keep: only re-space picks already chosen, the open record first
-  if (keep) pts = pts.filter((p) => keep.has(p.r) || p.r === S.sel); // pts not estimated, hollow or reference; kept apart on screen so no two overlap
+  if (keep) pts = pts.filter((p) => keep.has(p.r) || (p.g ? p.g.k === S.grp : p.r === S.sel)); // pts not estimated, hollow or reference; kept apart on screen so no two overlap
   const photos = keep ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS, R = pickR(W), dx = photos ? 2 * R + 8 : 118, dy = photos ? 2 * R + 16 : 30, by = {}, out = [];
-  const score = (p) => ROLE.score(p.r) / 2 + (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
-  const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + (S.sel && S.sel.id === p.r.id ? 1e6 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
+  const score = (p) => p.g ? -p.at : ROLE.score(p.r) / 2 + (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
+  const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + ((p.g ? S.grp === p.g.k : S.sel && S.sel.id === p.r.id) ? 1e6 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
   for (const lim of [1, 2]) for (const [p, , X, Y] of c) { // one per maker first, then a second
     if (out.length >= PICKS || Y < Tp + R || X < 52 + R || X > W - 48 || Y > H - B - R - 12 || (by[p.r.vendor] || 0) >= lim || X - nameW(p) < 54 || X + nameW(p) > W - 6 || out.some((o) => (photos ? clash(o, { ...p, X, Y }, R) : Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy))) continue;
     by[p.r.vendor] = (by[p.r.vendor] || 0) + 1; p.X = X; p.Y = Y; out.push(p);
@@ -257,27 +257,28 @@ const REFLECT = { T_peak_Nm: (r) => r.derived.T_motor_side_Nm, Km: (r) => AF.Km_
 function draw() {
   if (!TAB[S.tab]) return;
   const svg = $("svg"), box = $("chart").getBoundingClientRect(), W = Math.max(box.width - 16, 200), H = Math.max(box.height - 16, 160);
-  const pk = picking() && (S.view || "plot") === "plot"; let rs = rows(); // picks are chosen on the plot only
+  const pk = picking() && (S.view || "plot") === "plot"; let rs = rows(); const gr = GRP.on; GRP.bar(); // picks are chosen on the plot only; gr: families or companies (groups.js)
   const v = V[S.tab], F = FT(), { xk, yk, lx, ly } = axes(), fx = F[xk][2], fy = F[yk][2];
   const ck = v.color.startsWith("n:") ? v.color.slice(2) : null, fc = ck && F[ck][2];
   S.cs = ck ? csMake(ck, F[ck][0], F[ck][1], rs.map(fc), v.lc) : null;
   if (ck && $("lc")) { $("lc").classList.toggle("on", !!S.cs.log); $("lc").disabled = !S.cs.canLog; }
-  let pts = rs.map((r) => ({ r, x: fx(r), y: fy(r), c: colorOf(r), cv: fc ? fc(r) ?? null : undefined, est: [xk, yk, ck].filter((k) => k && isEst(r, k)) })).filter((p) => p.x > 0 && p.y > 0);
+  const many = (p, f) => (p.g ? p.g.rs.some(f) : f(p.r)); // a group counts when one of its products does
+  let pts = (gr ? GRP.pts(rs, xk, yk, ck) : rs.map((r) => ({ r, x: fx(r), y: fy(r), c: colorOf(r), cv: fc ? fc(r) ?? null : undefined, est: [xk, yk, ck].filter((k) => k && isEst(r, k)) }))).filter((p) => p.x > 0 && p.y > 0);
   if (ck) pts.sort((a, b) => (b.cv == null) - (a.cv == null));
-  if (FIND) FIND.lit(FIND.asked && (S.view || "plot") === "plot" ? pts.filter((p) => !p.ref && !p.hollow && FIND.hit(p.r)).length : null, [yk, xk].map((k) => F[k][0].replace(/^[A-Z](?=[a-z])(?!m\b|t\b|v\b)/, (c) => c.toLowerCase())).join(" or "));
-  if (FIND && (FIND.size || FIND.asked)) { const L = (p) => (FIND.has(p.r) ? 2 : FIND.dim(p.r) ? 0 : 1); pts.sort((a, b) => L(a) - L(b)); } // what matches, then what is selected, on top
+  if (FIND) FIND.lit(FIND.asked && (S.view || "plot") === "plot" ? pts.filter((p) => !p.ref && !p.hollow && many(p, FIND.hit)).length : null, [yk, xk].map((k) => F[k][0].replace(/^[A-Z](?=[a-z])(?!m\b|t\b|v\b)/, (c) => c.toLowerCase())).join(" or "));
+  if (FIND && (FIND.size || FIND.asked)) { const L = (p) => (many(p, FIND.has) ? 2 : many(p, (r) => !FIND.dim(r)) ? 1 : 0); pts.sort((a, b) => L(a) - L(b)); } // what matches, then what is selected, on top
   else if (v.color === "tq") pts.sort((a, b) => /TQ/.test(a.r.vendor) - /TQ/.test(b.r.vendor));
-  if (!pk && S.tab === "motors" && v.reflect && S.mlazy && !S.actsDone) ensureActs().then(() => draw()).catch(() => {}); // the rings need the actuator list
-  if (!pk && S.tab === "motors" && v.reflect && REFLECT[xk] && REFLECT[yk])
+  if (!pk && !gr && S.tab === "motors" && v.reflect && S.mlazy && !S.actsDone) ensureActs().then(() => draw()).catch(() => {}); // the rings need the actuator list
+  if (!pk && !gr && S.tab === "motors" && v.reflect && REFLECT[xk] && REFLECT[yk])
     S.A.forEach((r) => { const x = REFLECT[xk](r), y = REFLECT[yk](r); if (x > 0 && y > 0) pts.unshift({ r, x, y, c: cssv("--muted"), hollow: 1 }); });
   const ref = S.tab === "motors" ? S.meta.reference_motor : S.meta.reference;
-  if (!pk && v.refd && ref) { const z = { ...ref, derived: {} }, x = F[xk][2](z), y = F[yk][2](z); if (x > 0 && y > 0) pts.push({ r: ref, x, y, ref: 1 }); }
-  if (S.ghost && S.tab === "actuators") { const g = S.ghost, x = AF[xk][2](g), y = AF[yk][2](g); if (x > 0 && y > 0) pts.push({ r: g, x, y, ref: 2 }); }
+  if (!pk && !gr && v.refd && ref) { const z = { ...ref, derived: {} }, x = F[xk][2](z), y = F[yk][2](z); if (x > 0 && y > 0) pts.push({ r: ref, x, y, ref: 1 }); }
+  if (S.ghost && !gr && S.tab === "actuators") { const g = S.ghost, x = AF[xk][2](g), y = AF[yk][2](g); if (x > 0 && y > 0) pts.push({ r: g, x, y, ref: 2 }); }
   // the legend gets its own room: above the plot, or below it on a phone
   S.pts = pts; $("legend").innerHTML = legendHTML(rs);
   const lg = $("legend").getBoundingClientRect(), top = lg.top < box.top + box.height / 2, over = getComputedStyle($("legend")).position === "absolute" && lg.height > 0;
   const L = 52, R = 12, Tp = over && top ? Math.max(40, lg.bottom - box.top) : 40, B = 36 + (over && !top ? lg.height + 6 : 0), pw = W - L - R, ph = H - Tp - B;
-  const ext = (k, log) => { const a = pts.map((p) => p[k]); if (!a.length) return [1, 10]; let lo = Math.min(...a), hi = Math.max(...a); if (log) { lo /= 1.25; hi *= 1.25; } else { const pad = (hi - lo) * 0.06 || 1; lo = Math.max(0, lo - pad); hi += pad; } return [lo, hi]; };
+  const ext = (k, log) => { const a = pts.map((p) => p[k]); if (gr) GRP.members().forEach((r) => { const u = (k === "x" ? fx : fy)(r); if (u > 0) a.push(u); }); if (!a.length) return [1, 10]; let lo = Math.min(...a), hi = Math.max(...a); if (log) { lo /= 1.25; hi *= 1.25; } else { const pad = (hi - lo) * 0.06 || 1; lo = Math.max(0, lo - pad); hi += pad; } return [lo, hi]; };
   // zoom and pan (owner 2026-12-20): the wheel zooms about the pointer, the middle button drags; kept per tab and axis pair
   const zk = `${S.tab}|${xk}|${yk}|${+lx}|${+ly}`, Z = S.zoom && S.zoom.k === zk ? S.zoom : null;
   const [x0, x1] = Z ? Z.x : ext("x", lx), [y0, y1] = Z ? Z.y : ext("y", ly);
@@ -285,24 +286,26 @@ function draw() {
   const sx = (a) => L + pw * (lx ? Math.log(a / x0) / Math.log(x1 / x0) : (a - x0) / (x1 - x0));
   const sy = (a) => Tp + ph * (1 - (ly ? Math.log(a / y0) / Math.log(y1 / y0) : (a - y0) / (y1 - y0)));
   if (pk) { // chosen once per chart, so opening a record narrows the chart and may drop a few, never swaps them
-    const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length].join();
+    const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length, GRP.key].join();
     if (S.want && S.want.k === [S.tab, xk, yk, lx, ly].join() && !(S.picks && S.picks.k === k)) S.picks = { k, photos: pts.filter((p) => imgOf(p.r)).length >= PICKS, ids: S.want.ids }; // a shared view brings its own picks (share.js)
     const had = S.picks && S.picks.k === k && S.picks.ids;
     const photos = had ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS;
-    pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
-  const had = (p) => FIND && !p.ref && !p.hollow && FIND.has(p.r), tag = [];
+    const every = pts; pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r);
+    if (gr) { const shown = new Set(pts); pts = [...every.filter((p) => !shown.has(p)).map((p) => ({ ...p, dot: 1 })), ...pts]; } } // the families and companies without room for a photo stay as dots
+  const had = (p) => FIND && !p.ref && !p.hollow && many(p, FIND.has), tag = [];
   let g = "", last = -1e9; // skip labels that would collide; grid lines stay
   ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8 && X + lab.length * 3.3 < L + pw + 14; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
   last = 1e9;
   ticks(y0, y1, ly).forEach((t) => { const Y = sy(t), ok = last - Y > 14; if (ok) last = Y; g += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${Y}" y2="${Y}"/>${ok ? `<text x="${L - 7}" y="${Y + 3.5}" text-anchor="end">${fmt(t)}</text>` : ""}`; });
   g += `<text class="axl" data-var="${xk}" data-ax="xk" x="${L + pw / 2}" y="${Tp + ph + 32}" text-anchor="middle">${F[xk][0]}${F[xk][1] ? " · " + F[xk][1] : ""}</text>`;
   g += `<text class="axl" data-var="${yk}" data-ax="yk" transform="translate(12 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle">${F[yk][0]}${F[yk][1] ? " · " + F[yk][1] : ""}</text>`;
+  if (gr) GRP.members().forEach((r) => { const x = fx(r), y = fy(r); if (x > 0 && y > 0 && x >= x0 && x <= x1 && y >= y0 && y <= y1) g += `<circle class="mem" cx="${sx(x)}" cy="${sy(y)}" r="${r === S.sel ? 6 : 3.5}" fill="${colorOf(r)}" fill-opacity=".55"${r === S.sel ? ` stroke="${cssv("--ink")}" stroke-width="2"` : ""}/>`; }); // the open group's products
   pts.forEach((p, i) => {
-    const X = sx(p.x), Y = sy(p.y), mine = had(p), sel = mine || (S.sel && p.r.id === S.sel.id), dim = !FIND || p.ref || p.hollow ? "" : FIND.dim(p.r) ? " dim" : FIND.asked && !sel ? " lit" : "";
-    if (mine) { tag.push([X, Y, p.r.name]); g += `<circle cx="${X}" cy="${Y}" r="${pk ? pickR(W) + 4 : 11}" fill="none" stroke="${cssv("--accent")}" stroke-width="2.5"/>`; }
-    if (pk) { const im = imgOf(p.r), w = pickR(W), z = w * 0.77, mk = esc(shortName(p.r.vendor));
+    const X = sx(p.x), Y = sy(p.y), mine = had(p), sel = mine || (p.g ? p.g.k === S.grp : S.sel && p.r.id === S.sel.id), dim = !FIND || p.ref || p.hollow ? "" : !many(p, (r) => !FIND.dim(r)) ? " dim" : FIND.asked && !sel ? " lit" : "";
+    if (mine) { tag.push([X, Y, p.g ? p.g.k : p.r.name]); g += `<circle cx="${X}" cy="${Y}" r="${pk && !p.dot ? pickR(W) + 4 : 11}" fill="none" stroke="${cssv("--accent")}" stroke-width="2.5"/>`; }
+    if (pk && !p.dot) { const im = imgOf(p.r), w = pickR(W), z = w * 0.77, mk = esc(GRP.label(p));
       g += im ? `<g class="pk${sel ? " sel" : ""}"><circle cx="${X}" cy="${Y}" r="${w}" fill="#fff"/><image href="${esc(im)}" x="${X - z}" y="${Y - z}" width="${2 * z}" height="${2 * z}" clip-path="circle(${z}px at ${z}px ${z}px)" preserveAspectRatio="xMidYMid meet"/><circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${w}" fill="transparent" stroke="${sel ? cssv("--ink") : p.c}" stroke-width="${sel ? 3.5 : 2.5}"/><text class="pkl" x="${X}" y="${Y + w + 11}" text-anchor="middle">${mk}</text></g>`
-        : `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 10 : 7}" fill="${p.c}" stroke="${cssv("--panel")}" stroke-width="1.5"/><text class="pkl" x="${X + (X > W - 150 ? -11 : 11)}" y="${Y + 4}"${X > W - 150 ? ' text-anchor="end"' : ""}>${esc(shortName(p.r.vendor))}</text>`; return; }
+        : `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 10 : 7}" fill="${p.c}" stroke="${cssv("--panel")}" stroke-width="1.5"/><text class="pkl" x="${X + (X > W - 150 ? -11 : 11)}" y="${Y + 4}"${X > W - 150 ? ' text-anchor="end"' : ""}>${esc(GRP.label(p))}</text>`; return; }
     if (p.ref) g += `<rect class="pt" data-i="${i}" x="${X - 7}" y="${Y - 7}" width="14" height="14" rx="2" transform="rotate(45 ${X} ${Y})" fill="${cssv("--panel")}" stroke="${p.ref === 1 ? cssv("--c-ref") : cssv("--accent")}" stroke-width="2.2"${p.ref === 2 ? ' stroke-dasharray="3 2"' : ""}/>`;
     else if (p.hollow) g += `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="4" fill="none" stroke="${p.c}" stroke-width="1.2" opacity=".55"/>`;
     else if (p.cv === null) g += `<circle class="pt${dim}" data-i="${i}" cx="${X}" cy="${Y}" r="3" fill="none" stroke="${cssv("--none")}" stroke-width="1.1" opacity=".6"/>`;
@@ -315,7 +318,7 @@ function draw() {
   if (S.cs && S.cs.n) bindColorBar(S.cs, S.thr, applyThr, fmt); else S.thr = { thr: null, held: false };
   const tip = $("tip"); let shown = null; // rebuild the card only when the point under the cursor changes
   svg.onmousemove = (e) => { const i = e.target.dataset && e.target.dataset.i; if (i == null) { tip.hidden = true; shown = null; return; } const p = pts[+i];
-    if (shown !== p) { tip.innerHTML = tipHTML(p, xk, yk, ck); shown = p; } tip.hidden = false;
+    if (shown !== p) { tip.innerHTML = p.g ? GRP.tip(p, xk, yk, ck) : tipHTML(p, xk, yk, ck); shown = p; } tip.hidden = false;
     const cb = $("chart").getBoundingClientRect(), tw = 220, th = tip.offsetHeight; let x = e.clientX - cb.left + 14, y = e.clientY - cb.top + 14;
     if (x + tw > cb.width - 6) x = e.clientX - cb.left - tw - 14; if (y + th > cb.height - 6) y = Math.max(6, cb.height - th - 6);
     tip.style.left = x + "px"; tip.style.top = y + "px"; };
@@ -337,9 +340,9 @@ function draw() {
   svg.onauxclick = (e) => e.button === 1 && e.preventDefault();
   let zr = $("zr"); if (!zr) { zr = document.createElement("button"); zr.id = "zr"; zr.className = "zr"; zr.textContent = "Reset zoom"; zr.title = "Back to every point (wheel zooms, middle button pans)"; $("chart").appendChild(zr); zr.onclick = () => { S.zoom = null; draw(); }; }
   zr.hidden = !Z;
-  svg.onclick = (e) => { const ax = e.target.dataset && e.target.dataset.ax; if (ax && window.VARPICK) return VARPICK.open(ax, e.target); const i = e.target.dataset && e.target.dataset.i; if (i == null) return; const p = pts[+i]; if (p.ref || (!p.hollow && FIND && FIND.shift(p.r, e))) return; p.hollow ? openOther(p.r) : select(p.r); };
-  if (FIND && FIND.absent && (S.view || "plot") === "plot") FIND.absent({ positive: true, box: $("chart"), x: xk, y: yk, val: (r, k) => F[k][2](r), views: T().presets, go: (i) => { const v = V[S.tab]; v.p = i; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); render(true); } });
-  applyThr(); if (S.view === "table") table(pk ? rows() : rs); else if (S.view === "gallery") gallery(pk ? rows() : rs); // the plot's picks are a plot thing: table and gallery list every record the filters let through
+  if (!gr && FIND && FIND.absent && (S.view || "plot") === "plot") FIND.absent({ positive: true, box: $("chart"), x: xk, y: yk, val: (r, k) => F[k][2](r), views: T().presets, go: (i) => { const v = V[S.tab]; v.p = i; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); render(true); } });
+  svg.onclick = (e) => { const ax = e.target.dataset && e.target.dataset.ax; if (ax && window.VARPICK) return VARPICK.open(ax, e.target); const i = e.target.dataset && e.target.dataset.i; if (i == null) return; const p = pts[+i]; if (p.g) return GRP.click(p.g, e); if (p.ref || (!p.hollow && FIND && FIND.shift(p.r, e))) return; p.hollow ? openOther(p.r) : select(p.r); };
+  applyThr(); if (gr) { GRP.placed(); if (S.view === "table") GRP.table(rows()); else if (S.view === "gallery") GRP.gallery(rows()); } else if (S.view === "table") table(pk ? rows() : rs); else if (S.view === "gallery") gallery(pk ? rows() : rs); // the plot's picks are a plot thing: table and gallery list every record the filters let through
   if (!S.drawn) { S.drawn = 1; void document.body.offsetHeight; performance.mark("x:chart"); } // first chart on screen (measured in the perf notes)
 }
 function tagNames(T, x0, x1, y0, y1) { // the selected products by name beside their points, each where it covers no other name

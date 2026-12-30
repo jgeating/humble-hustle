@@ -52,7 +52,7 @@ function buyHTML(r) { // maker shop and distributors listed apart (owner 2026-11
 
 function detail(r) { // one detail view for actuators and motors; per-tab parts come from TAB (fields.js)
   const el = $("detail");
-  if (!r) { el.innerHTML = groupPanel(); bindGroupPanel(); return; }
+  if (!r) { if (GRP.on && S.grp && GRP.panel()) return; el.innerHTML = groupPanel(); bindGroupPanel(); return; }
   const part = (isAct(r) || (S.mshard && isMotor(r))) && !S.full.has(r); // detail shard not here yet: draw what we have, redraw when it lands
   if (part) loadDetail(r).then(() => S.sel === r && TAB[S.tab] && detail(r)).catch(() => { const n = $("dLoad"); if (n) n.textContent = "details failed to load"; });
   const t = TAB[tabOf(r)], F = t.F, d = r.derived, doubts = r.doubts || [], ty = t.type.key(r), L = r.links || {};
@@ -181,7 +181,7 @@ function render(keep) {
   const c = $("center");
   if (chartTab) {
     c.style.display = "";
-    if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div><div class="card" id="agal"></div>`;
+    if (!$("svg")) c.innerHTML = `<div class="lvl" id="lvl"></div><div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div><div class="card" id="agal"></div>`;
     c.dataset.view = S.view || "plot"; // which of the three views fills the centre (route() sets S.view)
     rail(); detail(keep ? S.sel : null); draw();
     return;

@@ -7,7 +7,10 @@ valuation, funding, each with its source. stamp() puts two keys on every record 
     r["fame"]  0..100 (108 for a flagship product)  = 14 x renown (0-5) + up to 30 for the largest known money figure (log scale, $1M -> 0, $100B -> 30)
     r["co"]    the company's name in companies.json (absent when the maker is not listed there)
 
-and returns {name: facts} for the page (meta["companies"]). The viewer orders its plot picks, strip, gallery and table by
+A company's "revenue" entry (2026-12-30) is dated and sourced: {"usd", "year", "scope": company | group, "of", "basis":
+reported | press | estimate | band, "low", "high", "local", "url"}. "revenue_usd", which counts towards fame, is copied
+from it only when the figure is the company's own: a parent's billions never make a small maker look big.
+stamp() also returns {name: facts} for the page (meta["companies"]). The viewer orders its plot picks, strip, gallery and table by
 fame; it hides nothing. Money alone never lifts a company nobody knows for that product: with renown 0 or 1 it adds at most 6.
 """
 import json
@@ -67,7 +70,16 @@ def facts(c, lib):
     d = {"s": score(c, lib)}
     u = (c.get("units_shipped") or {}).get(lib)   # {"n": 5500, "year": 2025, "what": "humanoids", "url": ...}
     if u and u.get("n"):
-        d["units"], d["units_what"] = u["n"], " ".join(str(x) for x in (u.get("what"), "in" if u.get("year") else None, u.get("year")) if x)
+        d["units"], d["units_what"] = u["n"], " ".join(str(x) for x in (u.get("what"), *(("in", u["year"]) if u.get("year") and str(u["year"]) not in (u.get("what") or "") else ())) if x)
+        if u.get("url"):
+            d["units_url"] = u["url"]
+        if u.get("period") == "cumulative" or "cumulative" in (u.get("what") or ""):
+            d["units_cum"] = 1                    # sold in all, not in one year
+        if u.get("also"):                         # a second count: [number, words, url]
+            d["units2"] = u["also"]
+    v = c.get("revenue") or ({"usd": c["revenue_usd"]} if c.get("revenue_usd") else None)
+    if v and v.get("usd"):                        # [dollars, year, basis, low, high, url, whose]; grev = only the parent's is published
+        d["grev" if v.get("scope") == "group" else "rev"] = [v["usd"], v.get("year"), v.get("basis") or "reported", v.get("low"), v.get("high"), v.get("url"), v.get("of")]
     for f in ("country", "founded", "employees", "parent", "why", "as_of"):
         if c.get(f):
             d[f] = c[f]

@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-30 **Motors and actuators can be seen by company and by family** (owner, in chat): a switch over the chart, gallery and table. The company view starts with the largest yearly revenue; units sold is a sort of its own. Each figure shows its year and source; a parent company's revenue is named as the parent's and comes after companies with their own.
 - 2026-12-30 **A product you search for never just goes missing from the chart** (owner, in chat, about maxon's HEJ joints): ticking it opens it, and when the chart has no place for it a note says which number is missing and offers the charts it is on. Joints whose maker prints heat at standstill instead of a resistance get their Km from that.
 - 2026-12-29 **Bearing loads say which rating they are.** The radial load views stay on the static rating and name it C0; the dynamic rating is named C and has its own two views, against weight and diameter.
 - 2026-12-29 **Bearings join the component libraries** (owner, in chat): for robot joints, so crossed roller, thin section and four-point first, matched sets included, heavy industrial ones left out. Opens on width against outer diameter, coloured by type; further views show radial load and moment against weight and diameter. Bearings of one outside size from several makers are grouped, not merged.
