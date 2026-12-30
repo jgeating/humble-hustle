@@ -39,7 +39,7 @@ const GRP = (() => {
   const between = (a, b) => { const x = a.split(" "), y = b.split(" "); return x[1] === y[1] ? `${x[0]} to ${y[0].slice(1)} ${x[1]}` : `${a} to ${b}`; };
   const money = (r) => (r[3] && r[4] && r[4] / r[3] > 1.1 ? between(_big(r[3]), _big(r[4])) : r[3] && !r[4] ? `At least ${_big(r[3])}` : r[4] && !r[3] ? `Under ${_big(r[4])}` : _big(r[0]));
   const sold = (f) => esc(f.units_say || (f.units_cum ? "sold in all" : "sold a year"));
-  const revShort = (f) => (f.rev ? `${money(f.rev)} a year` : f.grev ? `Parent: ${money(f.grev)} a year` : "Revenue not published");
+  const revShort = (f) => (f.rev ? `${money(f.rev)} a year${/forecast|expected/.test(f.rev[6] || "") ? ", forecast" : ""}` : f.grev ? `Parent: ${money(f.grev)} a year` : "Revenue not published");
   const revLong = (f) => { const r = f.rev || f.grev; if (!r) return ""; return `${money(r)}${r[1] ? ` in ${r[1]}` : ""}${f.rev ? (r[6] ? `, ${esc(r[6])}` : "") : `, all of ${esc(r[6] || f.parent || "its parent")}`}${BASIS[r[2]] ? `, ${BASIS[r[2]]}` : ""}`; };
   const unitsLong = (f) => (f.units ? `${N(f.units)} ${esc(f.units_what || "units")}` : "");
   const rng = (g, k, u = 1) => { const s = span(g, k); if (!s) return ""; const t = u && FT()[k][1] ? " " + FT()[k][1] : ""; return s.lo === s.hi ? fmt(s.m) + t : `${fmt(s.lo)} to ${fmt(s.hi)}${t}`; };
@@ -66,7 +66,7 @@ const GRP = (() => {
   }
   let drawn = 0;
   const members = () => { if (!on() || !S.grp) return []; const g = groups(rows()).find((x) => x.k === S.grp); return g ? g.rs : []; };
-  const label = (p) => shortName(p.g ? (S.lv === "co" ? p.g.k : p.g.k) : p.r.vendor);
+  const label = (p) => (p.g ? p.g.k.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 22 ? a : a ? a + " " + w : w), "") : shortName(p.r.vendor));
   function tip(p, xk, yk, ck) {
     const g = p.g, ks = [...new Set([yk, xk, ck, "price_usd"].filter(Boolean))], row = (k) => { const t = rng(g, k); return t ? `<dt>${FT()[k][3]}</dt><dd>${t}</dd>` : ""; }, im = imgOf(g.lead);
     return `${im ? `<img src="${esc(im)}" alt="">` : ""}<div class="tt"><b>${esc(g.k)}</b><span class="v">${N(g.rs.length)} ${S.tab === "motors" ? "motor" : "actuator"}${g.rs.length === 1 ? "" : "s"}${S.lv === "co" ? ` · ${revShort(g.f)}` : ` · ${esc(g.co)}`}</span><dl class="kv">${ks.map(row).join("")}</dl></div>`;
@@ -115,9 +115,9 @@ const GRP = (() => {
     $("gCmp").onclick = () => FIND && FIND.add(g.rs); if (!FIND) $("gCmp").hidden = true;
     const c = el.querySelector("[data-goco]"); if (c) c.onclick = () => { S.lv = "co"; S.picks = null; S.grp = g.co; render(true); };
     el.querySelectorAll("[data-gofam]").forEach((b) => (b.onclick = () => { S.lv = "fam"; S.picks = null; S.grp = b.dataset.gofam; render(true); }));
-    el.querySelectorAll("[data-gi2]").forEach((b) => { b.onclick = (e) => { const x = g.rs[+b.dataset.gi2]; if (!(FIND && FIND.shift(x, e))) select(x); }; b.onkeydown = (e) => { if (e.key === "Enter") b.onclick(e); }; });
+    el.querySelectorAll("[data-gi2]").forEach((b) => { b.onclick = (e) => { const x = g.rs[+b.dataset.gi2]; if (!(FIND && FIND.shift(x, e))) { select(x); $("side").scrollTop = 0; } }; b.onkeydown = (e) => { if (e.key === "Enter") b.onclick(e); }; });
     const m = $("gMore"); if (m) m.onclick = () => { panel.cap = 1e4; panel(); panel.cap = 0; };
-    el.scrollTop = 0; return true;
+    $("side").scrollTop = 0; return true;
   }
   // ---------- a shared view ----------
   const put = () => (on() ? { lv: S.lv, ...(GS[S.lv] !== (S.lv === "co" ? "rev" : "fame") ? { gs: GS[S.lv] } : {}), ...(S.grp ? { gk: S.grp } : {}) } : {});
