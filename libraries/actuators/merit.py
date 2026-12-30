@@ -246,7 +246,7 @@ def km_hold(r):
     return (near[(len(near) - 1) // 2] + near[len(near) // 2]) / 2
 
 
-HOLD = "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)"
+HOLD = "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included; test points that contradict their own input power are left out)"
 
 
 def attach_actuator(r, d):
@@ -256,9 +256,7 @@ def attach_actuator(r, d):
         km = km_hold(r)
         d["Km_out"], d["Km_how"] = _sig(km), HOLD
         if n:
-            d["Km_motor_side"] = _sig(km / n)
-        if r.get("T_rated_Nm"):
-            d["W_at_rated"] = round((r["T_rated_Nm"] / km) ** 2, 1)
+            d["Km_motor_side"] = _sig(km / n)   # no copper loss from it: this heat is the whole drive's
     if not n:   # the ratio is not published, but the maker's inertia at the joint needs none
         if r.get("J_out_kgm2") and not d.get("J_at_out") and not any(J_DOUBT.match(str(f)) for f in r.get("flags") or []):
             d["J_at_out"], d["J_how"] = _sig(r["J_out_kgm2"]), "the maker's own figure at the joint"

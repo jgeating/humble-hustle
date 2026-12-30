@@ -369,9 +369,9 @@ function draw() {
   if (location.hash === "#table") { table(); return; } // and the table
   const rs = visible().filter((r) => val(r, S.x) != null && val(r, S.y) != null && (!S.lx || val(r, S.x) > 0) && (!S.ly || val(r, S.y) > 0));
   const pk = picking(); picksBtn();
-  FIND && FIND.absent && FIND.absent({ box: $("cv").parentElement, x: S.x, y: S.y, val, views: CFG.presets, go: (i) => { setPreset(i); rail(); draw(); } });
+  FIND && FIND.absent && FIND.absent({ box: $("cv").parentElement, x: S.x, y: S.y, lx: S.lx, ly: S.ly, val, views: CFG.presets, go: (i) => { setPreset(i); rail(); draw(); } });
   for (const [i, k, n] of [["axx", S.x, "X axis"], ["axy", S.y, "Y axis"]]) if ($(i) && $(i).dataset.var !== k) { $(i).dataset.var = k; $(i).setAttribute("aria-label", `${n}: ${F(k)[0]}. Choose another`); }
-  $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (the rest lack ${axn(S.y)} or ${axn(S.x)}${FIND && FIND.free ? "" : ", or are filtered"})${FIND && FIND.asked ? `. ${rs.filter((r) => FIND.hit(r)).length.toLocaleString("en-US")} match the search` : ""}`; // before sizing: the count line's height sets the canvas box
+  $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (the rest lack ${axn(S.y)} or ${axn(S.x)}${(S.lx && S.rows.some((r) => val(r, S.x) === 0)) || (S.ly && S.rows.some((r) => val(r, S.y) === 0)) ? ", are 0 on a log scale" : ""}${FIND && FIND.free ? "" : ", or are filtered"})${FIND && FIND.asked ? `. ${rs.filter((r) => FIND.hit(r)).length.toLocaleString("en-US")} match the search` : ""}`; // before sizing: the count line's height sets the canvas box
   S.stn = 120; strip(); // the strip first: it takes its height before the canvas measures what is left
   const cv = $("cv"); cv.style.height = cv.style.width = "0px"; const box = cv.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = box.width * dpr; cv.height = box.height * dpr; cv.style.width = box.width + "px"; cv.style.height = box.height + "px";
