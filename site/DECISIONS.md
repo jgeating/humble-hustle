@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-30 **A product you search for never just goes missing from the chart** (owner, in chat, about maxon's HEJ joints): ticking it opens it, and when the chart has no place for it a note says which number is missing and offers the charts it is on. Joints whose maker prints heat at standstill instead of a resistance get their Km from that.
 - 2026-12-29 **Bearing loads say which rating they are.** The radial load views stay on the static rating and name it C0; the dynamic rating is named C and has its own two views, against weight and diameter.
 - 2026-12-29 **Bearings join the component libraries** (owner, in chat): for robot joints, so crossed roller, thin section and four-point first, matched sets included, heavy industrial ones left out. Opens on width against outer diameter, coloured by type; further views show radial load and moment against weight and diameter. Bearings of one outside size from several makers are grouped, not merged.
 - 2026-12-28 **A how-to-use page for the libraries** (owner, in chat): /libraries/how-to-use/ shows every feature, old and new, with a real picture and a link that opens that view. The question mark right after "Libraries" in the menu leads there, and so does the overview page. Its lessons are in `site/howto/`; a new feature comes with its lesson.

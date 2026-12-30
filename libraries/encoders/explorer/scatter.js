@@ -205,7 +205,7 @@ function useFind() {
     img: (r) => { const p = pic && pic(r), t = !p && thumbOf(r); return p ? p.html : t ? `<img src="${esc(t)}" alt="">` : ""; }, fields: CFG.fields, est: CFG.est, estTip: CFG.estTip, first: [...new Set([...CFG.table, ...CFG.presets.slice(0, 3).flatMap((p) => [p[1], p[2]])])].slice(0, 10), fmt,
     facts: [[G0.label, (r) => G0.get(r)], ...(CFG.also || []).concat(CFG.facet || []).filter((f) => f.label !== G0.label).map((f) => [f.label, (r) => f.get(r)]), ...(CFG.buy ? [["How to buy", (r) => RT(r)[0]]] : [])],
     filters: () => { const o = OFF0(), n = (s) => (s.size ? 1 : 0); return n({ size: +(S.cat.size !== o.size || [...S.cat].some((g) => !o.has(g))) }) + (S.g ? n(S.off) : 0) + n(S.foff) + S.aoff.reduce((a, s) => a + n(s), 0) + (S.rt ? 1 : 0) + (S.ck ? 1 : 0) + (S.q ? 1 : 0) + (S.fam ? 1 : 0) + (LIM ? LIM.on(S.lim) : 0); },
-    cur: () => S.sel, side: () => $("side"), before: () => $("sidec"), open: (r) => { S.sel = r; S.stsel = null; if (location.hash === "#table") { location.hash = "chart"; route(); } _open(r); draw(); },
+    show: (r) => { S.sel = r; S.stsel = null; _open(r); draw(); }, cur: () => S.sel, side: () => $("side"), before: () => $("sidec"), open: (r) => { S.sel = r; S.stsel = null; if (location.hash === "#table") { location.hash = "chart"; route(); } _open(r); draw(); },
     changed: (what) => { if (what === "query") { S.st0 = 0; S.stsel = S.sel; const l = document.querySelector("#strip .sl"); if (l) l.scrollLeft = 0; } /* the matches come first */ if (what === "mode") { rail(); draw(); } else { what === "pick" && FIND.refill(); draw(); } } });
   axisTips();
 }
@@ -369,6 +369,7 @@ function draw() {
   if (location.hash === "#table") { table(); return; } // and the table
   const rs = visible().filter((r) => val(r, S.x) != null && val(r, S.y) != null && (!S.lx || val(r, S.x) > 0) && (!S.ly || val(r, S.y) > 0));
   const pk = picking(); picksBtn();
+  FIND && FIND.absent && FIND.absent({ box: $("cv").parentElement, x: S.x, y: S.y, val, views: CFG.presets, go: (i) => { setPreset(i); rail(); draw(); } });
   for (const [i, k, n] of [["axx", S.x, "X axis"], ["axy", S.y, "Y axis"]]) if ($(i) && $(i).dataset.var !== k) { $(i).dataset.var = k; $(i).setAttribute("aria-label", `${n}: ${F(k)[0]}. Choose another`); }
   $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (the rest lack ${axn(S.y)} or ${axn(S.x)}${FIND && FIND.free ? "" : ", or are filtered"})${FIND && FIND.asked ? `. ${rs.filter((r) => FIND.hit(r)).length.toLocaleString("en-US")} match the search` : ""}`; // before sizing: the count line's height sets the canvas box
   S.stn = 120; strip(); // the strip first: it takes its height before the canvas measures what is left

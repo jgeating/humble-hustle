@@ -185,6 +185,7 @@ def derive(r):
         merit.attach_actuator(r, d)   # Km, inertia at the output, figures of merit (2026-12-25)
     elif not n:
         merit.at_unknown_ratio(r, d)
+        merit.attach_actuator(r, d)   # the maker's inertia at the joint and its standstill tests need no ratio (2026-12-30)
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS) + len(r.get("specs_extra") or [])
     d["n_curves"] = curves.count(r) or None
     d["sourceability"] = sourceability(r)

@@ -39,6 +39,7 @@ Km (from published Kt and R) and inertia now plot for the family; the spot-check
 - speed constant and that resistance; on a geared joint also voltage and no-load speed, which prove the side it was measured on;
 - the Km the maker prints.
 - the speed/torque gradient (`speed_torque_gradient`, rpm/mN·m), or the mechanical time constant (`mechanical_time_constant`, ms) with the rotor inertia; CubeMars' and DJI's time constants scatter and are not used;
+- a table of torque held at standstill with the heat it makes (maxon HEJ, ENCOS): filed point by point as `point_N_system_loss` with volts, speed and torque in the basis. Not for strain-wave gears, whose friction holds part of the load.
 - a chart of winding loss with the torque constant and rated current: filed as `motor_constant_Km` with a basis that starts "worked out", so the page never calls it the maker's own figure.
 
 **No winding data at all?** File stall torque and supply current at one voltage (`stall_torque_7_4V`, `stall_current_7_4V`) or efficiency

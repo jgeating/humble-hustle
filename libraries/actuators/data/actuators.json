@@ -1,6 +1,6 @@
 {
 "meta": {
-"built": "2026-12-28",
+"built": "2026-12-30",
 "n_actuators": 6557,
 "n_vendors": 291,
 "n_motors": 2698,
@@ -214262,13 +214262,13 @@
 "drawing": 298
 },
 "km_methods": {
-"with_km": 2311,
+"with_km": 2325,
 "r_assumed_LL": 67,
 "km_on_assumed_LL": 11,
 "agree_2_or_more": 175,
 "agree_3_or_more": 19,
 "independent_2_or_more": 113,
-"one_way_only": 1997,
+"one_way_only": 2011,
 "not_counted": 0,
 "disagree": 139,
 "disagree_and_none_agree": 139,
@@ -233731,6 +233731,16 @@
 "reason": "The manual's motor table (page 136) lists 21.44 A for the earlier structural versions and has no column for V6, the 75.9 mm long version shown."
 }
 ]
+},
+{
+"drop": "claude_n_zzzzzzzzzz-maxon-hej_20261230",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_zzzzzzzzzz-maxon-hej_20261230.json",
+"n": 4,
+"author": "claude (claude-opus-5-6)",
+"date": "2026-12-30",
+"blocked": [],
+"leads": []
 }
 ],
 "progress": {
@@ -233748,9 +233758,9 @@
 "part": 1420
 },
 "deep": {
-"human": 1850,
-"none": 2396,
-"done": 2311
+"human": 1845,
+"none": 2387,
+"done": 2325
 },
 "cad": {
 "todo": 4855,
@@ -256420,6 +256430,8 @@ null
 },
 "class_basis": "gear type and ratio not stated",
 "derived": {
+"J_at_out": 0.0368,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 2,
 "n_curves": null,
 "sourceability": 0,
@@ -256585,6 +256597,8 @@ null
 },
 "class_basis": "gear type and ratio not stated",
 "derived": {
+"J_at_out": 0.2314,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 2,
 "n_curves": null,
 "sourceability": 0,
@@ -460780,6 +460794,8 @@ null
 "class_basis": "gear type and ratio not stated",
 "derived": {
 "usd_per_Nm": 61.88,
+"J_at_out": 0.0018,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 8,
 "n_curves": null,
 "sourceability": 1,
@@ -460971,6 +460987,8 @@ null
 },
 "class_basis": "gear type and ratio not stated",
 "derived": {
+"J_at_out": 0.007209,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 4,
 "n_curves": null,
 "sourceability": 0,
@@ -461224,6 +461242,8 @@ null
 "class_basis": "gear type and ratio not stated",
 "derived": {
 "usd_per_Nm": 23.5,
+"J_at_out": 0.02825,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 8,
 "n_curves": null,
 "sourceability": 1,
@@ -461496,6 +461516,8 @@ null
 "class_basis": "gear type and ratio not stated",
 "derived": {
 "usd_per_Nm": 32.29,
+"J_at_out": 0.03396,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 8,
 "n_curves": null,
 "sourceability": 1,
@@ -461687,6 +461709,8 @@ null
 },
 "class_basis": "gear type and ratio not stated",
 "derived": {
+"J_at_out": 0.0137,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 4,
 "n_curves": null,
 "sourceability": 0,
@@ -461965,6 +461989,8 @@ null
 "class_basis": "gear type and ratio not stated",
 "derived": {
 "usd_per_Nm": 16.75,
+"J_at_out": 0.04781,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 10,
 "n_curves": null,
 "sourceability": 1,
@@ -462176,6 +462202,8 @@ null
 },
 "class_basis": "gear type and ratio not stated",
 "derived": {
+"J_at_out": 0.017,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 4,
 "n_curves": null,
 "sourceability": 0,
@@ -462434,6 +462462,8 @@ null
 "class_basis": "gear type and ratio not stated",
 "derived": {
 "usd_per_Nm": 15.92,
+"J_at_out": 0.05239,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 8,
 "n_curves": null,
 "sourceability": 1,
@@ -462646,6 +462676,8 @@ null
 },
 "class_basis": "gear type and ratio not stated",
 "derived": {
+"J_at_out": 0.09563,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 4,
 "n_curves": null,
 "sourceability": 0,
@@ -462924,6 +462956,8 @@ null
 "class_basis": "gear type and ratio not stated",
 "derived": {
 "usd_per_Nm": 13.55,
+"J_at_out": 0.0636,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 10,
 "n_curves": null,
 "sourceability": 1,
@@ -463135,6 +463169,8 @@ null
 },
 "class_basis": "gear type and ratio not stated",
 "derived": {
+"J_at_out": 0.0281,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 4,
 "n_curves": null,
 "sourceability": 0,
@@ -546180,6 +546216,8 @@ null
 "usd_per_Nm": 20.42,
 "Km_out": 3.0806,
 "W_at_rated": 445.2,
+"Km_per_kg": 1.133,
+"FoM1": 29.65,
 "n_fields": 42,
 "n_curves": null,
 "sourceability": 3,
@@ -546710,6 +546748,8 @@ null
 "usd_per_Nm": 15.64,
 "Km_out": 11.4018,
 "W_at_rated": 102.6,
+"Km_per_kg": 3.891,
+"FoM1": 105.7,
 "n_fields": 39,
 "n_curves": null,
 "sourceability": 3,
@@ -573357,9 +573397,18 @@ null
 "Trated_per_kg": 23.56,
 "usd_per_Nm": 19.44,
 "T_motor_side_Nm": 1.0,
+"Km_out": 2.55,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.07082,
+"W_at_rated": 12.5,
 "J_motor": 1.9e-05,
 "J_at_out": 0.02462,
 "J_how": "rotor inertia",
+"Km_per_kg": 6.675,
+"FoM1": 147.4,
+"FoM2": 103.6,
+"KmJ": 264.1,
+"FoM3": 15270.0,
 "n_fields": 497,
 "n_curves": 1,
 "sourceability": 3,
@@ -573371,6 +573420,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 47
 },
 "tier": "T4",
@@ -573427,6 +573478,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 2.55
+}
 },
 "est": {
 "Km_motor": {
@@ -573486,8 +573542,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "No winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -585024,9 +585080,18 @@ null
 "Trated_per_kg": 16.0,
 "usd_per_Nm": 14.58,
 "T_motor_side_Nm": 2.4,
+"Km_out": 2.522,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.1009,
+"W_at_rated": 15.7,
 "J_motor": 6.2e-05,
 "J_at_out": 0.03875,
 "J_how": "rotor inertia",
+"Km_per_kg": 4.035,
+"FoM1": 72.5,
+"FoM2": 65.08,
+"KmJ": 164.1,
+"FoM3": 4718.0,
 "n_fields": 481,
 "n_curves": 1,
 "sourceability": 3,
@@ -585038,6 +585103,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 55
 },
 "tier": "T4",
@@ -585094,6 +585161,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 2.522
+}
 },
 "est": {
 "Km_motor": {
@@ -585154,8 +585226,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "No winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -589015,9 +589087,18 @@ null
 "Trated_per_kg": 24.33,
 "usd_per_Nm": 10.71,
 "T_motor_side_Nm": 1.944,
+"Km_out": 3.053,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.08481,
+"W_at_rated": 14.9,
 "J_motor": 2.5e-05,
 "J_at_out": 0.0324,
 "J_how": "rotor inertia",
+"Km_per_kg": 6.295,
+"FoM1": 156.6,
+"FoM2": 94.23,
+"KmJ": 287.7,
+"FoM3": 14760.0,
 "n_fields": 493,
 "n_curves": 1,
 "sourceability": 3,
@@ -589029,6 +589110,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 55
 },
 "tier": "T5",
@@ -589081,6 +589164,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 3.053
+}
 },
 "est": {
 "Km_motor": {
@@ -589140,8 +589228,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "No winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -597550,9 +597638,18 @@ null
 "Trated_per_kg": 20.16,
 "usd_per_Nm": 11.11,
 "T_motor_side_Nm": 5.0,
+"Km_out": 3.612,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.2006,
+"W_at_rated": 23.5,
 "J_motor": 0.00015,
 "J_at_out": 0.0486,
 "J_how": "rotor inertia",
+"Km_per_kg": 4.161,
+"FoM1": 73.85,
+"FoM2": 74.32,
+"KmJ": 268.4,
+"FoM3": 5489.0,
 "n_fields": 495,
 "n_curves": 1,
 "sourceability": 3,
@@ -597564,6 +597661,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 47
 },
 "tier": "T4",
@@ -597612,6 +597711,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 3.612
+}
 },
 "est": {
 "Km_motor": {
@@ -597672,8 +597776,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "No winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -601953,9 +602057,18 @@ null
 "Trated_per_kg": 22.36,
 "usd_per_Nm": 7.71,
 "T_motor_side_Nm": 4.8,
+"Km_out": 4.109,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.1644,
+"W_at_rated": 19.2,
 "J_motor": 0.000104,
 "J_at_out": 0.065,
 "J_how": "rotor inertia",
+"Km_per_kg": 5.104,
+"FoM1": 104.1,
+"FoM2": 63.22,
+"KmJ": 259.8,
+"FoM3": 6581.0,
 "n_fields": 479,
 "n_curves": 1,
 "sourceability": 3,
@@ -601967,6 +602080,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 55
 },
 "tier": "T4",
@@ -602011,6 +602126,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 4.109
+}
 },
 "est": {
 "Km_motor": {
@@ -602071,8 +602191,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "No winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -609930,9 +610050,18 @@ null
 "Trated_per_kg": 20.81,
 "usd_per_Nm": 8.65,
 "T_motor_side_Nm": 7.222,
+"Km_out": 4.973,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.2763,
+"W_at_rated": 16.2,
 "J_motor": 0.000189,
 "J_at_out": 0.06124,
 "J_how": "rotor inertia",
+"Km_per_kg": 5.175,
+"FoM1": 96.63,
+"FoM2": 81.21,
+"KmJ": 403.8,
+"FoM3": 7847.0,
 "n_fields": 490,
 "n_curves": 1,
 "sourceability": 3,
@@ -609944,6 +610073,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 55
 },
 "tier": "T4",
@@ -609988,6 +610119,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 4.973
+}
 },
 "est": {
 "Km_motor": {
@@ -610048,8 +610184,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "No winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -615680,9 +615816,18 @@ null
 "Trated_per_kg": 23.67,
 "usd_per_Nm": 8.33,
 "T_motor_side_Nm": 12.5,
+"Km_out": 4.709,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.3924,
+"W_at_rated": 47.6,
 "J_motor": 0.000485,
 "J_at_out": 0.06984,
 "J_how": "rotor inertia",
+"Km_per_kg": 3.43,
+"FoM1": 64.82,
+"FoM2": 67.43,
+"KmJ": 317.5,
+"FoM3": 4371.0,
 "n_fields": 481,
 "n_curves": 1,
 "sourceability": 3,
@@ -615694,6 +615839,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 55
 },
 "tier": "T4",
@@ -615750,6 +615897,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 4.709
+}
 },
 "est": {
 "Km_motor": {
@@ -615809,8 +615961,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "No winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -624498,9 +624650,18 @@ null
 "Trated_per_kg": 18.55,
 "usd_per_Nm": 7.03,
 "T_motor_side_Nm": 25.257,
+"Km_out": 7.13,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.5627,
+"W_at_rated": 49.2,
 "J_motor": 0.001231,
 "J_at_out": 0.1977,
 "J_how": "rotor inertia",
+"Km_per_kg": 2.646,
+"FoM1": 51.1,
+"FoM2": 36.06,
+"KmJ": 257.1,
+"FoM3": 1843.0,
 "n_fields": 487,
 "n_curves": 1,
 "sourceability": 1,
@@ -624512,6 +624673,8 @@ null
 "hollow": null,
 "bore_any_mm": null,
 "enc2": false,
+"km_agree": 0,
+"km_off": 0,
 "risk": 70
 },
 "tier": "T4",
@@ -624568,6 +624731,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 7.13
+}
 },
 "est": {
 "Km_motor": {
@@ -624628,8 +624796,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "No winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -628960,9 +629128,18 @@ null
 "Trated_per_kg": 17.43,
 "usd_per_Nm": 6.31,
 "T_motor_side_Nm": 13.75,
+"Km_out": 7.279,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.3033,
+"W_at_rated": 27.3,
 "J_motor": 0.0004762,
 "J_at_out": 0.2743,
 "J_how": "rotor inertia",
+"Km_per_kg": 3.339,
+"FoM1": 79.52,
+"FoM2": 26.54,
+"KmJ": 193.2,
+"FoM3": 2110.0,
 "n_fields": 469,
 "n_curves": 1,
 "sourceability": 1,
@@ -628974,6 +629151,8 @@ null
 "hollow": true,
 "bore_any_mm": 8.0,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 65
 },
 "tier": "T4",
@@ -629026,6 +629205,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 7.279
+}
 },
 "est": {
 "Km_motor": {
@@ -629086,9 +629270,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "human",
-"note": "No winding resistance is published; it is sold by quote only, so asking the maker is the likely way to get it.",
-"who": "owner"
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -632980,9 +633163,18 @@ null
 "Trated_per_kg": 21.39,
 "usd_per_Nm": 5.92,
 "T_motor_side_Nm": 35.088,
+"Km_out": 8.871,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"Km_motor_side": 0.7782,
+"W_at_rated": 58.1,
 "J_motor": 0.001507,
 "J_at_out": 0.1958,
 "J_how": "rotor inertia",
+"Km_per_kg": 2.807,
+"FoM1": 58.71,
+"FoM2": 45.31,
+"KmJ": 401.9,
+"FoM3": 2660.0,
 "n_fields": 469,
 "n_curves": 1,
 "sourceability": 1,
@@ -632994,6 +633186,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 70
 },
 "tier": "T4",
@@ -633042,6 +633236,11 @@ null
 "host": "raw.githubusercontent.com"
 }
 ]
+},
+"km_ways": {
+"v": {
+"hold": 8.871
+}
 },
 "est": {
 "Km_motor": {
@@ -633102,9 +633301,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "human",
-"note": "No winding resistance is published; it is sold by quote only, so asking the maker is the likely way to get it.",
-"who": "owner"
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -854526,6 +854724,8 @@ null
 },
 "class_basis": "planetary, ratio and stage count not stated",
 "derived": {
+"J_at_out": 0.03128,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 3,
 "n_curves": null,
 "sourceability": 1,
@@ -854708,6 +854908,8 @@ null
 },
 "class_basis": "planetary, ratio and stage count not stated",
 "derived": {
+"J_at_out": 0.1676,
+"J_how": "the maker's own figure at the joint",
 "n_fields": 3,
 "n_curves": null,
 "sourceability": 1,
@@ -1726243,6 +1726445,18 @@ null
 "accessed": "2026-12-16",
 "note": "maxon HEJ 50-48-30 data sheet rev. 1.1, June 2026, page 3",
 "drop": "claude_n_zzzzzzzzz-sd-c_20261227"
+},
+{
+"url": "https://global.maxongroup.com/hubfs/Datasheet_HEJ_50_48_30_rev1.1.pdf#page=1",
+"kind": "datasheet",
+"accessed": "2026-12-30",
+"drop": "claude_n_zzzzzzzzzz-maxon-hej_20261230"
+},
+{
+"url": "https://global.maxongroup.com/high-efficiency-joints",
+"kind": "product",
+"accessed": "2026-12-30",
+"drop": "claude_n_zzzzzzzzzz-maxon-hej_20261230"
 }
 ],
 "field_src": {
@@ -1726298,7 +1726512,8 @@ null
 "claude_n_zz-actuators-checked_20261224",
 "claude_n_zzzzzz-ts-frameless-west_20261226",
 "claude_n_zzzzzzzz-ra-industrial_20261226",
-"claude_n_zzzzzzzzz-sd-c_20261227"
+"claude_n_zzzzzzzzz-sd-c_20261227",
+"claude_n_zzzzzzzzzz-maxon-hej_20261230"
 ],
 "voltage_V": 48.0,
 "filled_by": {
@@ -1726383,6 +1726598,230 @@ null
 "unit": "K/W",
 "basis": "Datasheet rev 1.1 p.3",
 "src": 7
+},
+{
+"key": "point_1_system_loss",
+"value": 2.0,
+"unit": "W",
+"basis": "48 V DC, 0 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_1_input_current",
+"value": 0.04,
+"unit": "A DC",
+"basis": "48 V DC, 0 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_2_system_loss",
+"value": 184.0,
+"unit": "W",
+"basis": "48 V DC, 0 rad/s, 29 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_2_input_current",
+"value": 3.1,
+"unit": "A DC",
+"basis": "48 V DC, 0 rad/s, 29 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_3_system_loss",
+"value": 65.0,
+"unit": "W",
+"basis": "48 V DC, 0 rad/s, 20 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_3_input_current",
+"value": 1.1,
+"unit": "A DC",
+"basis": "48 V DC, 0 rad/s, 20 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_4_system_loss",
+"value": 36.0,
+"unit": "W",
+"basis": "48 V DC, 0 rad/s, 15 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_4_input_current",
+"value": 0.6,
+"unit": "A DC",
+"basis": "48 V DC, 0 rad/s, 15 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_5_system_loss",
+"value": 17.0,
+"unit": "W",
+"basis": "48 V DC, 0 rad/s, 10 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_5_input_current",
+"value": 0.3,
+"unit": "A DC",
+"basis": "48 V DC, 0 rad/s, 10 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_6_system_loss",
+"value": 6.0,
+"unit": "W",
+"basis": "48 V DC, 0 rad/s, 5 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_6_input_current",
+"value": 0.1,
+"unit": "A DC",
+"basis": "48 V DC, 0 rad/s, 5 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_7_system_loss",
+"value": 19.0,
+"unit": "W",
+"basis": "48 V DC, 10 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_7_input_current",
+"value": 0.3,
+"unit": "A DC",
+"basis": "48 V DC, 10 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_8_system_loss",
+"value": 190.0,
+"unit": "W",
+"basis": "48 V DC, 10 rad/s, 25 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_8_input_current",
+"value": 7.3,
+"unit": "A DC",
+"basis": "48 V DC, 10 rad/s, 25 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_9_system_loss",
+"value": 114.0,
+"unit": "W",
+"basis": "48 V DC, 10 rad/s, 20 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_9_input_current",
+"value": 5.2,
+"unit": "A DC",
+"basis": "48 V DC, 10 rad/s, 20 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_10_system_loss",
+"value": 30.0,
+"unit": "W",
+"basis": "48 V DC, 15 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_10_input_current",
+"value": 0.5,
+"unit": "A DC",
+"basis": "48 V DC, 15 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_11_system_loss",
+"value": 133.0,
+"unit": "W",
+"basis": "48 V DC, 15 rad/s, 20 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_11_input_current",
+"value": 7.2,
+"unit": "A DC",
+"basis": "48 V DC, 15 rad/s, 20 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_12_system_loss",
+"value": 61.0,
+"unit": "W",
+"basis": "48 V DC, 15 rad/s, 10 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_12_input_current",
+"value": 3.5,
+"unit": "A DC",
+"basis": "48 V DC, 15 rad/s, 10 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_13_system_loss",
+"value": 43.0,
+"unit": "W",
+"basis": "48 V DC, 20 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_13_input_current",
+"value": 0.7,
+"unit": "A DC",
+"basis": "48 V DC, 20 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_14_system_loss",
+"value": 56.0,
+"unit": "W",
+"basis": "48 V DC, 20 rad/s, 5 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_14_input_current",
+"value": 2.6,
+"unit": "A DC",
+"basis": "48 V DC, 20 rad/s, 5 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_15_system_loss",
+"value": 58.0,
+"unit": "W",
+"basis": "60 V DC, 25 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_15_input_current",
+"value": 0.96,
+"unit": "A DC",
+"basis": "60 V DC, 25 rad/s, 0 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_16_system_loss",
+"value": 77.0,
+"unit": "W",
+"basis": "60 V DC, 25 rad/s, 10 N·m, total system loss as printed",
+"src": 13
+},
+{
+"key": "point_16_input_current",
+"value": 3.8,
+"unit": "A DC",
+"basis": "60 V DC, 25 rad/s, 10 N·m, total system loss as printed",
+"src": 13
 }
 ],
 "superseded": [
@@ -1726567,7 +1727006,17 @@ null
 "derived": {
 "Tpk_per_kg": 52.83,
 "Trated_per_kg": 20.75,
-"n_fields": 30,
+"Km_out": 2.577,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"W_at_rated": 18.2,
+"J_at_out": 0.0056,
+"J_how": "the maker's own figure at the joint",
+"Km_per_kg": 4.862,
+"FoM1": 99.01,
+"FoM2": 460.2,
+"KmJ": 1186.0,
+"FoM3": 45560.0,
+"n_fields": 62,
 "n_curves": 2,
 "sourceability": 1,
 "class": "planetary, stages unknown",
@@ -1726576,6 +1727025,8 @@ null
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 33
 },
 "tier": "T5",
@@ -1726623,6 +1727074,11 @@ null
 }
 ]
 },
+"km_ways": {
+"v": {
+"hold": 2.577
+}
+},
 "est": {},
 "photos": [
 {
@@ -1726639,7 +1727095,7 @@ null
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 13 sources."
+"note": "Found on 15 sources."
 },
 {
 "k": "datasheet",
@@ -1726656,9 +1727112,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "human",
-"note": "Neither a torque constant nor a winding resistance is published; it is sold by quote only, so asking the maker is the likely way to get it.",
-"who": "owner"
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -1726988,7 +1727443,7 @@ null
 {
 "vendor": "maxon",
 "name": "HEJ 70-48-50",
-"gear": "other",
+"gear": "planetary",
 "sources": [
 {
 "url": "https://www.maxongroup.com/assets/public/caas/v1/media/271230/data/918cdb4e2af1177d5e7cd608fa170828/robotics-robotic-joints-hej-70-data-sheet.pdf",
@@ -1727040,6 +1727495,12 @@ null
 "accessed": "2026-12-16",
 "note": "maxon HEJ 70-48-50 data sheet rev. 0.92, July 2025, page 1",
 "drop": "claude_n_zzzzzzzzz-sd-c_20261227"
+},
+{
+"url": "https://global.maxongroup.com/high-efficiency-joints",
+"kind": "product",
+"accessed": "2026-12-30",
+"drop": "claude_n_zzzzzzzzzz-maxon-hej_20261230"
 }
 ],
 "flags": [
@@ -1727585,7 +1728046,8 @@ null
 "L_mm": 6,
 "speed_noload_rpm": 4,
 "I_rated_A": 5,
-"I_peak_A": 5
+"I_peak_A": 5,
+"gear": 8
 },
 "drops": [
 "claude_n_famous-actuators_20261222",
@@ -1727593,6 +1728055,7 @@ null
 "claude_n_zzzzzz-ts-frameless-west_20261226",
 "claude_n_zzzzzzzz-ra-industrial_20261226",
 "claude_n_zzzzzzzzz-sd-c_20261227",
+"claude_n_zzzzzzzzzz-maxon-hej_20261230",
 "codex_joint_catalogs_20261127"
 ],
 "images": [
@@ -1727674,10 +1728137,17 @@ null
 "was": 1.0,
 "by": "claude_n_zzzzzzzz-ra-industrial_20261226",
 "ref": "reviews/20261226_ra-industrial_spotcheck_flags.json"
+},
+{
+"field": "gear",
+"was": "planetary",
+"by": "claude_n_zzzzzzzzzz-maxon-hej_20261230",
+"ref": "reviews/20261230_maxon-hej_spotcheck_flags.json"
 }
 ],
 "supersedes": {
-"control_rate_kHz": "reviews/20261226_ra-industrial_spotcheck_flags.json"
+"control_rate_kHz": "reviews/20261226_ra-industrial_spotcheck_flags.json",
+"gear": "reviews/20261230_maxon-hej_spotcheck_flags.json"
 },
 "OD_mm": 86.5,
 "L_mm": 73.0,
@@ -1727693,19 +1728163,31 @@ null
 "motor_id": null,
 "how": "none"
 },
-"class_basis": "gear type and ratio not stated",
+"class_basis": "planetary, ratio and stage count not stated",
 "derived": {
 "Tpk_per_kg": 47.62,
 "Trated_per_kg": 18.1,
+"Km_out": 1.913,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"W_at_rated": 98.7,
+"J_at_out": 0.0055,
+"J_how": "the maker's own figure at the joint",
+"Km_per_kg": 1.822,
+"FoM1": 43.17,
+"FoM2": 347.8,
+"KmJ": 665.4,
+"FoM3": 15010.0,
 "n_fields": 92,
 "n_curves": 1,
 "sourceability": 1,
-"class": "ratio unknown",
+"class": "planetary, stages unknown",
 "in_focus": true,
 "driver": null,
 "hollow": null,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 33
 },
 "efficiency_cond": "efficiency is peak at 12Nm 26rad s",
@@ -1727743,6 +1728225,11 @@ null
 }
 ]
 },
+"km_ways": {
+"v": {
+"hold": 1.913
+}
+},
 "est": {},
 "photos": [
 {
@@ -1727759,7 +1728246,7 @@ null
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 8 sources."
+"note": "Found on 9 sources."
 },
 {
 "k": "datasheet",
@@ -1727776,8 +1728263,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "Neither a torque constant nor a winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -1727850,7 +1728337,7 @@ null
 {
 "vendor": "maxon",
 "name": "HEJ 70-48-60",
-"gear": "strain_wave",
+"gear": "planetary",
 "sources": [
 {
 "url": "https://global.maxongroup.com/hubfs/Team_HQ_Global/10_Robotics/Datasheet_HEJ_70_48_60_rev1.0.pdf?hsLang=en",
@@ -1727909,6 +1728396,12 @@ null
 "accessed": "2026-12-16",
 "note": "maxon HEJ 70-48-60 data sheet rev. 1.2, June 2026, page 1",
 "drop": "claude_n_zzzzzzzzz-sd-c_20261227"
+},
+{
+"url": "https://global.maxongroup.com/high-efficiency-joints",
+"kind": "product",
+"accessed": "2026-12-30",
+"drop": "claude_n_zzzzzzzzzz-maxon-hej_20261230"
 }
 ],
 "flags": [
@@ -1728700,7 +1729193,8 @@ null
 "encoder_out_bits": 2,
 "control_rate_kHz": 2,
 "temp_ambient_max_C": 2,
-"T_peak_duration_s": 5
+"T_peak_duration_s": 5,
+"gear": 9
 },
 "drops": [
 "20261128_gemini_multi_space_expansion",
@@ -1728712,6 +1729206,7 @@ null
 "claude_n_zzzzzz-ts-frameless-west_20261226",
 "claude_n_zzzzzzzz-ra-industrial_20261226",
 "claude_n_zzzzzzzzz-sd-c_20261227",
+"claude_n_zzzzzzzzzz-maxon-hej_20261230",
 "codex_joint_catalogs_20261127"
 ],
 "voltage_V": 48.0,
@@ -1728915,19 +1729410,42 @@ null
 "conflict:source_power_balance"
 ],
 "settled": "reviews/20261227_sd-c_spotcheck_flags.json",
-"class_basis": "gear: strain_wave",
+"superseded": [
+{
+"field": "gear",
+"was": "strain_wave",
+"by": "claude_n_zzzzzzzzzz-maxon-hej_20261230",
+"ref": "reviews/20261230_maxon-hej_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"gear": "reviews/20261230_maxon-hej_spotcheck_flags.json"
+},
+"class_basis": "planetary, ratio and stage count not stated",
 "derived": {
 "Tpk_per_kg": 60.58,
 "Trated_per_kg": 25.96,
+"Km_out": 4.423,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"W_at_rated": 37.3,
+"J_at_out": 0.0112,
+"J_how": "the maker's own figure at the joint",
+"Km_per_kg": 4.253,
+"FoM1": 98.57,
+"FoM2": 394.9,
+"KmJ": 1747.0,
+"FoM3": 38930.0,
 "n_fields": 131,
 "n_curves": 2,
 "sourceability": 1,
-"class": "strain-wave",
+"class": "planetary, stages unknown",
 "in_focus": true,
 "driver": true,
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 33
 },
 "T_backdrive_cond": "T backdrive is upper bound",
@@ -1728968,6 +1729486,11 @@ null
 }
 ]
 },
+"km_ways": {
+"v": {
+"hold": 4.423
+}
+},
 "est": {},
 "photos": [
 {
@@ -1728984,7 +1729507,7 @@ null
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 9 sources."
+"note": "Found on 10 sources."
 },
 {
 "k": "datasheet",
@@ -1729001,9 +1729524,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "human",
-"note": "Neither a torque constant nor a winding resistance is published; it is sold by quote only, so asking the maker is the likely way to get it.",
-"who": "owner"
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",
@@ -1730048,7 +1730570,7 @@ null
 {
 "vendor": "maxon",
 "name": "HEJ 90-48-140",
-"gear": "strain_wave",
+"gear": "planetary",
 "sources": [
 {
 "url": "https://www.maxongroup.com/assets/public/caas/v1/media/271434/data/06db006f9836017938d82064e2c6fdaa/robotics-robotic-joints-hej-90-data-sheet.pdf",
@@ -1730120,6 +1730642,12 @@ null
 "accessed": "2026-12-16",
 "note": "maxon HEJ 90-48-140 data sheet rev. 2.3, June 2026, page 3",
 "drop": "claude_n_zzzzzzzzz-sd-c_20261227"
+},
+{
+"url": "https://global.maxongroup.com/high-efficiency-joints",
+"kind": "product",
+"accessed": "2026-12-30",
+"drop": "claude_n_zzzzzzzzzz-maxon-hej_20261230"
 }
 ],
 "flags": [
@@ -1730906,7 +1731434,8 @@ null
 "control_rate_kHz": 2,
 "temp_ambient_max_C": 2,
 "T_peak_duration_s": 5,
-"speed_rated_rpm": 7
+"speed_rated_rpm": 7,
+"gear": 11
 },
 "drops": [
 "20261128_gemini_multi_space_expansion",
@@ -1730919,6 +1731448,7 @@ null
 "claude_n_zzzzzz-ts-frameless-west_20261226",
 "claude_n_zzzzzzzz-ra-industrial_20261226",
 "claude_n_zzzzzzzzz-sd-c_20261227",
+"claude_n_zzzzzzzzzz-maxon-hej_20261230",
 "codex_joint_catalogs_20261127"
 ],
 "voltage_V": 48.0,
@@ -1731000,11 +1731530,18 @@ null
 "was": 2.0,
 "by": "claude_c_industrial_servo",
 "ref": "reviews/20261224_actuators_spotcheck_flags.json"
+},
+{
+"field": "gear",
+"was": "strain_wave",
+"by": "claude_n_zzzzzzzzzz-maxon-hej_20261230",
+"ref": "reviews/20261230_maxon-hej_spotcheck_flags.json"
 }
 ],
 "T_peak_duration_s": 5.0,
 "supersedes": {
-"T_peak_duration_s": "reviews/20261224_actuators_spotcheck_flags.json"
+"T_peak_duration_s": "reviews/20261224_actuators_spotcheck_flags.json",
+"gear": "reviews/20261230_maxon-hej_spotcheck_flags.json"
 },
 "agree": [
 "I_peak_A",
@@ -1731140,19 +1731677,31 @@ null
 "conflict:existing_mass_g"
 ],
 "settled": "reviews/20261227_sd-c_spotcheck_flags.json",
-"class_basis": "gear: strain_wave",
+"class_basis": "planetary, ratio and stage count not stated",
 "derived": {
 "Tpk_per_kg": 69.79,
 "Trated_per_kg": 37.39,
+"Km_out": 6.227,
+"Km_how": "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)",
+"W_at_rated": 145.0,
+"J_at_out": 0.045,
+"J_how": "the maker's own figure at the joint",
+"Km_per_kg": 3.104,
+"FoM1": 81.42,
+"FoM2": 138.4,
+"KmJ": 861.7,
+"FoM3": 11270.0,
 "n_fields": 131,
 "n_curves": 2,
 "sourceability": 1,
-"class": "strain-wave",
+"class": "planetary, stages unknown",
 "in_focus": true,
 "driver": true,
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 33
 },
 "T_backdrive_cond": "T backdrive is upper bound",
@@ -1731201,6 +1731750,11 @@ null
 }
 ]
 },
+"km_ways": {
+"v": {
+"hold": 6.227
+}
+},
 "est": {},
 "photos": [
 {
@@ -1731217,7 +1731771,7 @@ null
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 11 sources."
+"note": "Found on 12 sources."
 },
 {
 "k": "datasheet",
@@ -1731234,9 +1731788,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "human",
-"note": "Neither a torque constant nor a winding resistance is published; it is sold by quote only, so asking the maker is the likely way to get it.",
-"who": "owner"
+"state": "done",
+"note": "Km from the torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)."
 },
 {
 "k": "cad",

@@ -217,20 +217,63 @@ def _sig(x, n=4):
     return float(f"{x:.{n}g}")
 
 
+def km_hold(r):
+    """Km at the output from the maker's own standstill tests: torque held over the root of the heat it makes, less the heat at zero torque.
+    The middle of the points between half and one and a half times the rated torque: below that the electronics' own use dominates, above
+    it the iron saturates and the winding is hot. maxon HEJ and ENCOS print such tables (2026-12-30). Electronics and gear friction are in
+    it, so the motor alone may do a little better or worse. A point whose heat disagrees with its own printed input power is left out."""
+    if r.get("gear") in ("strain_wave", "harmonic"):   # its friction holds part of the load: ENCOS's A6013 would come out three times as good as its sisters
+        return None
+    pts, idle, extra = [], 0.0, {str(e.get("key")): e for e in r.get("specs_extra") or []}
+    for k, e in extra.items():
+        m = re.match(r"^((?:stall|point)_\d+)_system_loss$", k)
+        b = str(e.get("basis"))
+        t, w, v = (re.search(p, b) for p in (r"([\d.]+) ?N·m", r"([\d.]+) ?(?:rpm|rad/s)", r"([\d.]+) ?V"))
+        if not (m and t and w and float(w[1]) == 0 and isinstance(e.get("value"), (int, float))):
+            continue
+        amps = extra.get(m[1] + "_input_current") or {}
+        if v and amps.get("value") and abs(amps["value"] * float(v[1]) - e["value"]) > max(5, 0.3 * e["value"]):
+            continue
+        if float(t[1]) == 0:
+            idle = e["value"]
+        else:
+            pts.append((float(t[1]), e["value"]))
+    pts = sorted((t, t / math.sqrt(p - idle)) for t, p in pts if p > idle)
+    rated = r.get("T_rated_Nm")
+    if not pts or not rated:
+        return None
+    near = sorted(k for t, k in pts if 0.5 * rated <= t <= 1.5 * rated) or [next((k for t, k in pts if t > rated), pts[-1][1])]
+    return (near[(len(near) - 1) // 2] + near[len(near) // 2]) / 2
+
+
+HOLD = "torque held at standstill and the heat it makes, from the maker's test table (electronics and gear friction included)"
+
+
 def attach_actuator(r, d):
     """Fill derived Km (both sides), inertia at the output and the figures of merit of a geared joint."""
     n = r.get("ratio")
-    if not n:
+    if not d.get("Km_out") and not (n and km_motor(r)[0]) and km_hold(r):
+        km = km_hold(r)
+        d["Km_out"], d["Km_how"] = _sig(km), HOLD
+        if n:
+            d["Km_motor_side"] = _sig(km / n)
+        if r.get("T_rated_Nm"):
+            d["W_at_rated"] = round((r["T_rated_Nm"] / km) ** 2, 1)
+    if not n:   # the ratio is not published, but the maker's inertia at the joint needs none
+        if r.get("J_out_kgm2") and not d.get("J_at_out") and not any(J_DOUBT.match(str(f)) for f in r.get("flags") or []):
+            d["J_at_out"], d["J_how"] = _sig(r["J_out_kgm2"]), "the maker's own figure at the joint"
+        if d.get("Km_out") or d.get("J_at_out"):
+            figures(d, d.get("Km_out"), r.get("mass_g"), r.get("OD_mm"), d.get("J_at_out"))
         return
     if d.get("Km_out"):
-        d["Km_how"] = "torque constant and resistance"
+        d.setdefault("Km_how", "torque constant and resistance")
     else:
         km, how = km_motor(r)
         if km:
             d["Km_motor_side"], d["Km_out"], d["Km_how"] = _sig(km), _sig(km * n), how
             if r.get("T_rated_Nm"):
                 d["W_at_rated"] = round((r["T_rated_Nm"] / (km * n)) ** 2, 1)
-    if d.get("Km_out") and r.get("R_basis_how") == "assumed" and "maker's own" not in d["Km_how"]:
+    if d.get("Km_out") and r.get("R_basis_how") == "assumed" and "maker's own" not in d["Km_how"] and d["Km_how"] != HOLD:
         d["Km_how"] += ASSUMED
     j, jhow = j_motor(r)
     if j:

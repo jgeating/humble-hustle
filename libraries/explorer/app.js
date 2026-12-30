@@ -338,6 +338,7 @@ function draw() {
   let zr = $("zr"); if (!zr) { zr = document.createElement("button"); zr.id = "zr"; zr.className = "zr"; zr.textContent = "Reset zoom"; zr.title = "Back to every point (wheel zooms, middle button pans)"; $("chart").appendChild(zr); zr.onclick = () => { S.zoom = null; draw(); }; }
   zr.hidden = !Z;
   svg.onclick = (e) => { const ax = e.target.dataset && e.target.dataset.ax; if (ax && window.VARPICK) return VARPICK.open(ax, e.target); const i = e.target.dataset && e.target.dataset.i; if (i == null) return; const p = pts[+i]; if (p.ref || (!p.hollow && FIND && FIND.shift(p.r, e))) return; p.hollow ? openOther(p.r) : select(p.r); };
+  if (FIND && FIND.absent && (S.view || "plot") === "plot") FIND.absent({ positive: true, box: $("chart"), x: xk, y: yk, val: (r, k) => F[k][2](r), views: T().presets, go: (i) => { const v = V[S.tab]; v.p = i; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); render(true); } });
   applyThr(); if (S.view === "table") table(pk ? rows() : rs); else if (S.view === "gallery") gallery(pk ? rows() : rs); // the plot's picks are a plot thing: table and gallery list every record the filters let through
   if (!S.drawn) { S.drawn = 1; void document.body.offsetHeight; performance.mark("x:chart"); } // first chart on screen (measured in the perf notes)
 }
@@ -356,7 +357,7 @@ function useFind() {
     text: (r) => `${r.vendor} ${r.name} ${r.vendor_local || ""} ${r.series || ""} ${r.co || ""}`, img: (r) => (imgOf(r) ? `<img src="${esc(imgOf(r))}" alt="">` : ""), fields: t.F, fmt: (v) => fmt(v), est: isEst, estTip: (rs, k) => { const h = [...new Set(rs.map((r) => r.est[k].how))]; return `Our estimate, not published by the maker: ${h.length === 1 ? h[0] : "worked out product by product, open one to read how"}`; },
     first: [...new Set([...t.tiles.map((x) => x[0]), "FoM1", "FoM2", "FoM3"])], facts: [[t.type.label, (r) => t.type.txt(t.type.key(r))], ["How to buy", (r) => BUY[r.derived.sourceability]], ["Motor driver", (r) => ({ true: "Built in", false: "None" })[String(r.derived.driver)] || null], ["Hollow bore", (r) => ({ true: "Yes", false: "No" })[String(r.derived.hollow)] || null], ["Made in", (r) => (r.made_in ? madeKey(r) : null)]],
     filters: () => (TYPES[S.tab] ? Object.entries(activeFilters()).reduce((a, [k, x]) => a + (x ? (k === "lim" || k === "axes" || k === "show" ? +x || 1 : 1) : 0), 0) : 0),
-    cur: () => S.sel, side: () => $("side"), before: () => $("detail"), open: (r) => { if ((S.view || "plot") !== "plot") { history.replaceState(null, "", location.pathname + location.search); route(); } select(r); },
+    show: (r) => select(r), cur: () => S.sel, side: () => $("side"), before: () => $("detail"), open: (r) => { if ((S.view || "plot") !== "plot") { history.replaceState(null, "", location.pathname + location.search); route(); } select(r); },
     changed: (what) => { if (what === "mode") { S.railKey = null; render(true); } else { what === "pick" && FIND.refill(); draw(); syncRail(); } } });
 }
 function tipHTML(p, xk, yk, ck) {
