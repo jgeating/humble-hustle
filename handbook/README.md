@@ -22,6 +22,7 @@ Everything we've learned about building robot hardware with AI agents, written s
 | [`topopt/`](topopt/) | Topology optimisation: loads, set-up, the box rival, redrawing |
 | [`electrical/`](electrical/) | Drives, sensors and encoders, harness, safety circuits |
 | [`firmware/`](firmware/) | Flashing, bring-up, stop logic, timing and telemetry, bench motion safety |
+| [`testing/`](testing/) | Test stands, motion tests with limits, load cells, measuring actuators |
 | [`gears/`](gears/) | Tooth contact, planet sharing, carrier stiffness, rating |
 | [`thermal/`](thermal/) | Heat and airflow: lumped models, quiet cooling, fans, ducts, CFD |
 | [`em/`](em/) | Magnetic FEA, motors, PCB stators |
