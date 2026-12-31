@@ -8,9 +8,9 @@ Small tools for [Onshape](https://www.onshape.com), the CAD program that runs in
 
 *Chrome add-on. December 2026.*
 
-![One gearbox model, two saved views: with its sketches and planes, and with only the parts.](img/view-sets.jpg)
+![One gearbox model, with a set of sketches and a plane on, and with only the solids.](img/view-sets.jpg)
 
-Save what is shown in a tab, then bring it back with one key. (Model pictured: [Double Differential v2](https://cad.onshape.com/documents/f6a2d073d76eb77e8afd2ede/w/aebe6308cb1d28aff017fe73/e/be367e4ae1222687d2f5cc6f) by Avenues Robotics, public on Onshape.)
+One key hides everything but the solids. Others turn your own sets of sketches, planes and surfaces on and off. (Model pictured: [Double Differential v2](https://cad.onshape.com/documents/f6a2d073d76eb77e8afd2ede/w/aebe6308cb1d28aff017fe73/e/be367e4ae1222687d2f5cc6f) by Avenues Robotics, public on Onshape.)
 
 It is an add-on because an Onshape custom feature cannot show or hide anything. It presses the eye icons in Onshape's own list, so it never edits the model.
 

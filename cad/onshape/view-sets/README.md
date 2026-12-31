@@ -1,6 +1,6 @@
 # View sets: how to use it
 
-Save what is shown in an Onshape tab, then bring it back with one key. On Windows, use Alt where this says Option.
+Turn sets of sketches, planes and surfaces on and off in Onshape with one key. On Windows, use Alt where this says Option.
 
 ## 1. Install it
 
@@ -11,45 +11,48 @@ Save what is shown in an Onshape tab, then bring it back with one key. On Window
 
 ![Chrome's Extensions page with Developer mode on, the Load unpacked button, and Onshape View Sets in the list.](../img/view-sets-1-install.jpg)
 
-## 2. Save a view
+## 2. Hide everything but the solids
 
-Show and hide things as you like, then press **Option + Shift + 1**. A message says what was saved.
+Press **Option + 1**. Sketches, planes, mate connectors, mates, curves, points, surfaces and the origin all go.
 
-![A gearbox model with sketches and a plane showing. The message reads: Saved view 1, sketches shown 4, planes 1, parts 26.](../img/view-sets-2-save.jpg)
-
-The count includes composite parts. Each tab has its own nine views, 1 to 9.
+![A gearbox model with only its parts showing.](../img/view-sets-3-hidden.jpg)
 
 *Model pictured on this page: [Double Differential v2](https://cad.onshape.com/documents/f6a2d073d76eb77e8afd2ede/w/aebe6308cb1d28aff017fe73/e/be367e4ae1222687d2f5cc6f) by Avenues Robotics.*
 
-## 3. Switch
+## 3. Save a set
 
-Press **Option + 2**. It comes set up to hide every sketch, plane, mate connector, mate, curve and the origin.
+Show the sketches, planes or surfaces you want in the set, then press **Option + Shift + 2**. A message says what was saved. Solids are never part of a saved set.
 
-![The same gearbox with only its parts showing.](../img/view-sets-3-hidden.jpg)
+![The same model with sketches and a plane showing. The message reads: Saved 2, 4 sketches, 1 plane.](../img/view-sets-2-save.jpg)
 
-Press **Option + 1** and your saved view is back. A switch takes about a second, or up to three in a big assembly.
+Each tab has its own sets, on numbers 2 to 9. In an assembly, first open the sub-assembly that holds a sketch or mate you want in the set.
 
-## 4. Make a rule for every tab
+## 4. Turn it on and off
 
-Press **Option + 0** for the settings. Under any number, open **Set by type** and choose Show, Hide or Leave for each type. Here, number 3 shows all sketches and hides all parts.
+Press **Option + 2** to hide the set you just saved. Press it again to show it. If only some of it is showing, the next press shows the rest.
 
-![The settings panel with number 3 opened: Sketches set to Show, Parts set to Hide, the rest set to Leave.](../img/view-sets-4-settings.jpg)
+You can have 2 and 3 on together. Something that is in both goes off with either one. For one set alone, press **Option + 1** first. A set usually takes about half a second, longer with dozens of items in it.
 
-If a tab also has its own saved view under that number, the saved view wins. **Clear** removes it.
+## 5. Make a set by type, for every tab
 
-## 5. When a name changes
+Press **Option + 0** for the settings. Under any number, open **Set by type** and tick the types it should turn on and off. Here, number 3 is all sketches and planes.
 
-Views go by name. If you rename or delete something, the rest still works and the message names what is missing. Press **Option + Shift + 1** to save the view again.
+![The settings panel with number 3 opened: Sketches and Planes are ticked.](../img/view-sets-4-settings.jpg)
 
-![The message reads: View 1. Not found (renamed or deleted): Sketch 7.](../img/view-sets-5-renamed.jpg)
+If a tab also has its own saved set under that number, the saved set wins. **Clear** removes it.
 
-Sketches you add later are hidden by an older saved view. New parts are left alone.
+## 6. When a name changes
+
+Sets go by name. If you rename or delete something, the rest still works, that item stays as it is, and the message names it. Save the set again to fix it.
+
+![The message reads: Not found (renamed or deleted): Sketch 7.](../img/view-sets-5-renamed.jpg)
 
 ## If something does not work
 
 - **Nothing happens:** click an empty spot in the 3D view and try again. The keys are ignored while you type in a box.
+- **"View Sets was updated":** reload the Onshape tab. Chrome cuts the add-on off from tabs that were open when it changed.
 - **"No feature list found":** open the list on the left side of Onshape.
-- **Control + number** works too, but a Mac may use Control + 1 to switch desktops.
+- **One number never responds:** another program on your computer may be using that shortcut. Try **Control + number** instead, though a Mac may use Control + 1 to switch desktops.
 - **It stops working one day:** Onshape probably changed its page. Download the add-on again, or leave a comment on this site.
 
-It never edits your model, and your saved views stay in your own Chrome.
+It never edits your model, and your saved sets stay in your own Chrome.

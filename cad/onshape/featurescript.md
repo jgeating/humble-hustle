@@ -62,4 +62,5 @@
 
 - **A custom feature cannot show or hide anything, nor react to a key.** Visibility belongs to the viewer, not the model. Use a browser add-on: [`view-sets/`](view-sets/README.md) does this.
 - **The feature list draws only the rows near its scroll position,** and swaps row elements shortly after a scroll or an opened folder. Scroll through it, and wait until the rows stop changing before clicking.
+- **Onshape's own Shift+P ("hide all construction") hides sketches, planes, mates and curves at once,** without opening anything, and works from a script. It hides a Derived feature as a whole: show the feature before showing one of its sketches. Surfaces are not included; the eye on the "Surfaces" section header hides them all.
 - **A row's eye icon exists only while the pointer is on the row:** send `mouseenter` to `.os-list-item-inner`, then click `.ns-visibility-icon`. Hidden rows carry the class `ns-list-item-hidden`.

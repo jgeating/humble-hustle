@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Onshape View Sets",
-  "version": "1.0.1",
-  "description": "Save what is shown in an Onshape tab and bring it back with one key.",
+  "version": "1.2.0",
+  "description": "Show and hide sets of sketches, planes and more in Onshape with one key.",
   "permissions": ["storage"],
   "content_scripts": [
     { "matches": ["https://cad.onshape.com/*"], "js": ["rows.js", "sets.js", "panel.js"], "run_at": "document_idle" }
