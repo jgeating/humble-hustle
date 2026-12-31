@@ -436,11 +436,11 @@ Over three days it became one complete arm: four quiet fans blowing under the co
 
 *2026-12-28*
 
-![The wires each motor comes with, to scale: power in and out, and data in and out. Drawn from the maker's sheet; wire thickness is a guess.](./img/29-motor-leads.jpg)
+![The wires each motor comes with, to scale: power in and out, and data (CAN) in and out. XT60 and XT30 are the bigger and smaller power plugs. Drawn from the maker's sheet; wire thickness is a guess.](./img/29-motor-leads.jpg)
 
-*The wires each motor comes with, to scale: power in and out, and data in and out. Drawn from the maker's sheet; wire thickness is a guess.*
+*The wires each motor comes with, to scale: power in and out, and data (CAN) in and out. XT60 and XT30 are the bigger and smaller power plugs. Drawn from the maker's sheet; wire thickness is a guess.*
 
-Every motor arrives with four long wires already attached, up to 1.4 m in all, and there is little room to tuck them behind it.
+Every motor arrives with four long wires already attached, at least 1.4 m in all, and there is little room to tuck them behind it.
 
 Josh chose to cut them short, the same way on every motor of a size, so any one can be swapped for another. Each joint then gets one cable, plug to plug, with no splits and no soldering inside the arm. The three joints nearest the base use a bigger plug; the other four use a smaller one.
 
@@ -454,7 +454,7 @@ Josh chose to cut them short, the same way on every motor of a size, so any one 
 
 The clamp needed one more fix: a small slanted lip to stop the motor tilting. In simulation it helped, but each lip would have to be shaved by hand to fit its own motor. No clamp was ever cut.
 
-Two days later Josh dropped the clamp. Each joint becomes one solid piece of aluminum, cut from a block about 4 inches on a side. The first version worked on paper, but it was boxy. Its strength and cooling still have to be checked.
+On 30 December Josh dropped the clamp. Each joint becomes one solid piece of aluminum, cut from a block about 4 inches on a side. The first version fitted together in the computer model, but it was boxy. Its strength and cooling still have to be checked.
 
 ## 32. Josh draws the shoulder himself
 
