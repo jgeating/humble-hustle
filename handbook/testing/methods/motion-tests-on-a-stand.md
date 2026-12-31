@@ -40,7 +40,7 @@ sources:
 
 ## Why
 
-- 2026-12-31: a script with a 9 rad/s limit and a lower stop 5° below the load cell hit the cell 11 times at 6 rad/s before the person cut the power. About 700 N on a 490 N cell, estimated, because the cell was not in that recording. The soft stop answered each arrival with the motor's full 60 N·m. In simulation the sudden-stop limit alone prevents it; the torque cap alone does not.
+- 2026-12-31: a script with a 9 rad/s limit and a lower stop 5° below the load cell hit the cell 11 times at 6 rad/s before the person cut the power. About 700 N on a 490 N cell, estimated, because the cell was not in that recording. The soft stop answered each arrival with the motor's full 60 N·m. In simulation, one limit at a time, the speed limit alone prevents it and so does the sudden-stop limit alone; the torque cap alone does not.
 - 2026-12-31, earlier: a press test did not notice its contact slip at 88 N·m and pressed 13 more times.
 
 ## Known limits
