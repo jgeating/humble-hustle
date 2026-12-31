@@ -1,5 +1,5 @@
 ---
-owner: domains
+owner: electrical
 status: draft
 last_reviewed: 2026-12-31
 sources:
@@ -14,7 +14,7 @@ sources:
 
 ## Steps
 
-1. **Put the limits in the controller, on by default,** and let scripts tighten them, never remove them:
+1. **Put the limits in the controller, on by default,** and let scripts tighten them, never remove them. The host's own speed guard ([bench motion safety](../../firmware/methods/bench-motion-safety.md), step 4) stays as the second one:
    - speed, set just above what the test needs (0.8 rad/s for slow sweeps, 3 rad/s for hand feel), not at what the motor can do;
    - total torque, *including the soft stops*. A stiff soft stop met at speed asks for everything the motor has;
    - a sudden stop: deceleration of the output far above anything normal, and only when it opposes the motion, or a hand tap trips it;
@@ -22,7 +22,7 @@ sources:
 2. **Write down where the obstacles are, in the actuator's own angle,** and have the controller or its server refuse a free-motion range that reaches them. Keep a margin of a few degrees. A range set as "where it is now, minus some" is how a lower stop ends up below the load cell.
 3. **Simulate the exact script,** same gains, same steps, obstacles in place, measured lag in the loop. Print the largest swing, the top speed and the largest contact force. Run it once with the new limits removed: that shows which limit does the work.
 4. **Announce those three numbers.** Then start at a fraction of them and look at the recording before the next step.
-5. **Never pulse a soft spring with no damper.** A torque reversed every 0.4 s on a 10 N·m/rad spring swung a lever 39°, not the 15° expected from the static sum.
+5. **Never pulse a soft spring with no damper.** ±3 N·m reversed on a 10 N·m/rad spring swung a lever 39°; torque divided by stiffness gives 17°.
 6. **Record every channel at full rate,** including the sensor that is not part of this test. Its reading during an accident is the first thing asked for.
 7. **While pressing, watch two readings against each other.** Stop if the position jumps (0.2° in 0.1 s) or the cell sees less than about 70 % of the expected force.
 8. **Expect the first signs in the machine, not the log.** The person hears hammering before anyone reads a file. The power button belongs in their hand, and cutting power is always the right call.
@@ -40,7 +40,7 @@ sources:
 
 ## Why
 
-- 2026-12-31: a script with a 9 rad/s limit and a lower stop 5° below the load cell hit the cell 11 times at 6 rad/s before the person cut the power. About 700 N on a 490 N cell, estimated, because the cell was not in that recording. The soft stop answered each arrival with the motor's full 60 N·m. In simulation the torque cap alone does not prevent it; the speed limit or the sudden-stop limit does.
+- 2026-12-31: a script with a 9 rad/s limit and a lower stop 5° below the load cell hit the cell 11 times at 6 rad/s before the person cut the power. About 700 N on a 490 N cell, estimated, because the cell was not in that recording. The soft stop answered each arrival with the motor's full 60 N·m. In simulation the sudden-stop limit alone prevents it; the torque cap alone does not.
 - 2026-12-31, earlier: a press test did not notice its contact slip at 88 N·m and pressed 13 more times.
 
 ## Known limits
