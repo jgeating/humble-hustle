@@ -19,5 +19,5 @@ Moving real hardware to measure it: the stand, the limits, the instruments, and 
 5. **Record every sensor in every test,** above all the one that can be damaged, and show the result so it is obvious ([visual report](../reporting/methods/visual-report.md)).
 6. **A test stops itself when its readings stop agreeing.** Two instruments that part company mean something moved.
 7. **A guard nobody has tripped is a hope.** Before the first motion of a stand, break each recovery on purpose with the motor unpowered: hang the board, crash it, drop its link.
-8. **When the link to the controller dies, say the motor's state is unknown,** and ask for the power button first. Do not reason it into "off".
+8. **When the link to the controller dies, say the motor's state is unknown,** and ask for the power button first (a load that could drop is supported before that). Do not reason it into "off".
 9. **Compare like with like before calling a part damaged or a motor saturated:** same range, same direction, same instrument, and more than one run. Open [measuring an actuator](methods/measuring-an-actuator.md).

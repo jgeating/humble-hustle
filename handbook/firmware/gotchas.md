@@ -99,5 +99,5 @@ Traps and their workaround. Delete an entry once the trap is gone.
 
 **Symptom:** the board's serial port disappears from the computer and stays away; the cable is in and the board still runs.
 **Cause:** on the STM32 Arduino core nothing re-attaches the USB device once the link has dropped. The watchdog does not help, because the loop is healthy.
-**Workaround:** if the cable's 5 V is present and the device has not been configured for 1.5 s, end and restart the USB port, with the motors off. Set the 5 V sense pin as an input first; left unset it read "no cable" and the recovery never ran. Working on the board since: back in 2 s, three times (2026-12-31).
+**Workaround:** if the cable's 5 V is present and the device has not been configured for 1.5 s, end and restart the USB port, with the motors off. Set the 5 V sense pin as an input first; left unset it read "no cable" and the recovery never ran. Proven on one board: back in 2 to 3 s, three times (2026-12-31).
 

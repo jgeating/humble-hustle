@@ -50,7 +50,7 @@ sources:
 ## Why
 
 - 2026-12-31: a script with a 9 rad/s limit and a lower stop 5° below the load cell hit the cell 11 times at 6 rad/s before the person cut the power. About 700 N on a 490 N cell, estimated, because the cell was not in that recording. The soft stop answered each arrival with the motor's full 60 N·m. In simulation, one limit at a time, the speed limit alone prevents it and so does the sudden-stop limit alone; the torque cap alone does not.
-- 2026-12-31, later: the controller board vanished from USB in the middle of a gentle test. Broken on purpose afterwards, it came back in 1.7 s from a hang and from a crash, but never from a lost USB link: the board most likely kept running, unreachable, for eight minutes. What cut the link is not known. After the fix it returned in 2 s, and with the motor holding still a cut link switched the motor off with the lever unmoved.
+- 2026-12-31, later: the controller board vanished from USB in the middle of a gentle test. Broken on purpose afterwards, it came back in 1.7 s from a hang and from a crash, but never from a lost USB link: the board most likely kept running, unreachable, for eight minutes. What cut the link is not known. After the fix it returned in 2 to 3 s, and with the motor holding still a cut link switched the motor off with the lever unmoved.
 - 2026-12-31, earlier: a press test did not notice its contact slip at 88 N·m and pressed 13 more times.
 
 ## Known limits
