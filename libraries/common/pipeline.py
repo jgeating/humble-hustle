@@ -226,7 +226,8 @@ def attach_photos(lib_dir, *row_lists):
     for rs in row_lists:
         for r in rs or []:
             if by.get(r.get("id")):   # the maker's own URL stays in data/photos.json ("orig")
-                r["photos"] = [{k: v for k, v in ph.items() if k in ("src", "w", "h", "credit", "page")} for ph in by[r["id"]] if ph.get("src")]
+                once = {ph["src"]: ph for ph in reversed(by[r["id"]]) if ph.get("src")}   # the same file twice shows once
+                r["photos"] = [{k: v for k, v in ph.items() if k in ("src", "w", "h", "credit", "page")} for ph in by[r["id"]] if ph.get("src") and once[ph["src"]] is ph]
                 for ph in r["photos"]:
                     if (m := notes.get(f"{r['id']} {os.path.basename(ph['src'])}")):
                         ph["credit"] = f"Shows the {m}, a sibling · {ph.get('credit') or ''}".rstrip(" ·")

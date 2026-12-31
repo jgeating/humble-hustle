@@ -47,7 +47,9 @@ SAY = [(re.compile(p), t) for p, t in (   # each sentence may say only what the 
     (r"^winding_requires_confirmation", "Which winding this version has should be confirmed with the maker"),
     (r"^Kv_basis_unstated", "The maker doesn't say whether the speed constant is at the motor or at the output, or per which volts"),
     (r"^Kt_side_output", "The torque constant is at the output, as the maker's manual defines it"),
-    (r"^[Kk]t_side_(un|not_)|^torque_constant_shaft_uns|^J_side_un|^J_(shaft|basis)_(un|not_)|^J_rotor_basis_un|^inertia_basis_unclear", "The maker doesn't say whether this figure is at the motor or at the output"),
+    (r"^[Kk]t_side_(un|not_)|^torque_constant_shaft_uns", "The maker doesn't say whether the torque constant is at the motor or at the output"),
+    (r"^J_side_un|^J_(shaft|basis)_(un|not_)|^J_rotor_basis_un|^inertia_basis_unclear", "The maker doesn't say whether the inertia is at the motor or at the output"),
+    (r"^power_rated_is_joint_rated_power", "The rated power is the whole joint's, not the motor's alone"),
     (r"^R_basis_(unstated|unknown)", "The maker doesn't say how the resistance is measured"),
     
     (r"^R_L_pole_pairs_not_published", "The maker publishes no resistance, inductance or pole count"),
@@ -160,7 +162,9 @@ def _strip(f):
 
 
 def _tidy(s):
-    s = re.sub(r"(?:(?<=[.;])|^)\s*(?:Retain|Keep|Revision and measurement conditions)\b[^.;]*[.;]?", "", s).strip()   # instructions to ourselves
+    s = re.sub(r"(?:(?<=[.;])|^)\s*(?:Retain|Keep|[Pp]reserve both|Revision and measurement conditions)\b[^.;]*[.;]?", "", s).strip()   # instructions to ourselves
+    s = re.sub(r"\s*[;,]+\s*\.?$", ".", s)   # what is left of "...; preserve both until ..." ends as a sentence
+    s = re.sub(r"; an earlier entry had the unit as kg·m²", "", s)   # about our own records, not the part
     s = re.sub(r"(?<=[a-z]):(?=[A-Za-z])", ": ", words(_num(s)))
     return re.sub(r"\bgear gear ratio\b", "gear ratio", s)
 
@@ -260,7 +264,14 @@ _SAME = {"storage_temp_min": "storage_min", "storage_temp_max": "storage_max", "
          "maximum_baud_rate": "bitrate_max", "bus_bitrate_max": "bitrate_max", "highest_node_ID": "bus_id_max", "cable_length": "lead_length", "output_spline_teeth": "spline_teeth", "output_spline_od": "spline_diameter",
          "inertia_unspecified_shaft": "inertia_shaft_unspecified", "length_tolerance_symmetric": "length_tolerance", "torque_constant_catalog": "published_torque_constant",
          "max_continuous_current": "continuous_current_max", "published_continuous_current_limit": "continuous_current_max", "I_max_continuous_A": "continuous_current_max", "maximum_average_load": "max_average_load",
-         "max_allowable_average_load_torque": "max_average_load", "repeat_position_accuracy": "repeat_positioning_accuracy"}
+         "max_allowable_average_load_torque": "max_average_load", "repeat_position_accuracy": "repeat_positioning_accuracy",
+         **dict.fromkeys(("minimum_ambient", "ambient_temp_min", "minimum_operating_ambient", "temp_ambient_min_C", "temp_ambient_min", "ambient_temperature_min", "operating_temperature_minimum", "ambient_minimum",
+                          "lower_ambient_limit", "minimum_operating_temperature", "minimum_ambient_temperature", "ambient_temperature_minimum"), "operating_min"),
+         **dict.fromkeys(("service_life_lower_bound", "life", "rated_lifetime_h", "listed_service_life_lower_bound"), "service_life"),
+         **dict.fromkeys(("operating_noise", "noise_upper_bound", "noise_upper_limit", "noise_ceiling"), "noise"),
+         **dict.fromkeys(("backlash_upper_bound", "backlash_limit", "backlash_upper_limit", "backlash_bound", "backlash_max"), "backlash")}
+# an extra that only repeats a main figure: what it is -> (field, its unit after _key, factor)
+_MAIN = {"noise": ("noise_dB", ("dB", "dB(A)"), 1), "operating_max": ("temp_ambient_max_C", ("°C",), 1), "backlash": ("backlash_arcmin", ("arcmin",), 1), "current_catalogue_mass": ("mass_g", ("kg",), 1e-3)}
 
 
 def unit(u):
@@ -302,7 +313,16 @@ def _conditions(a, b):
     return any(p and q and sorted(set(p)) != sorted(set(q)) for p, q in zip(x, y)) or ("brake" in x[0]) != ("brake" in y[0])
 
 
-def specs(entries):
+def _repeats(e, r):
+    """The entry says again what a main field already shows, under no condition of its own."""
+    if e.get("key") == "moment_of_inertia_as_printed":   # EYOU's kg·mm², first copied as kg·m²; the main field has it right
+        return bool(r.get("J_rotor_kgm2")) and isinstance(e.get("value"), (int, float)) and abs(e["value"] * 1e-6 / r["J_rotor_kgm2"] - 1) < .01
+    k, _, v, u = _key(e)
+    f, us, x = _MAIN.get(k, (None, (), 1))
+    return f is not None and u in us and isinstance(v, (int, float)) and r.get(f) is not None and abs(v - r[f] * x) < 1e-6 and not re.search(r"brake|without|option|typical|standard|speed|\bat \d|(?<![\d.])1 ?m\b", str(e.get("basis")).lower())
+
+
+def specs(entries, r=None):
     out = []
     for e in entries or []:
         if not isinstance(e, dict) or e.get("key") is None:
@@ -311,6 +331,8 @@ def specs(entries):
         e = {**e, "unit": unit(e.get("unit"))}
         if isinstance(e.get("value"), str):
             e["value"] = CODE.get(e["value"], e["value"])
+        if r and _repeats(e, r):
+            continue
         k = _key(e)
         twin = next((i for i, o in enumerate(out) if isinstance(o, dict) and (lambda q: q[0] == k[0] and q[2:] == k[2:] and (q[1] == k[1] or None in (q[1], k[1])))(_key(o)) and not _conditions(o, e)), None)
         if twin is None:
@@ -339,7 +361,12 @@ def for_page(r, motor=False):
         o["doubts"] = doubts(r["flags"], r)
     o.pop("flags", None)
     if r.get("specs_extra"):
-        o["specs_extra"] = specs(r["specs_extra"])
+        o["specs_extra"] = specs(r["specs_extra"], r)
+    if r.get("notes"):   # working notes of ours in a reader's text
+        o["notes"] = re.sub(r"\bSnippet only(?:; land page not fetchable)?\.", "Read in a search result; the page itself could not be opened.", str(r["notes"])).replace("KAS series not in registry. ", "")
+        o["notes"] = re.sub(r"\s*Limits and test bases are retained in supplemental fields\.", "", o["notes"]).strip()
+    if any("remediation" in str(s.get("note")) for s in r.get("sources") or []):
+        o["sources"] = [{**s, "note": re.sub(r"^REV-\d+ remediation(?: \([^)]*\))?:\s*", "", s["note"])} if s.get("note") else s for s in r["sources"]]
     for f in ("Kt_basis", "I_basis"):
         if r.get(f):
             o[f] = basis(f, r[f], motor)

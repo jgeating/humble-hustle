@@ -464,6 +464,6 @@ function showTested(r) {
   if (!window.TESTED || !TESTED.of(r.id) || !isAct(r) || S.tab !== "actuators") return; const { xk, yk } = axes(), F = FT(), can = (x, y) => F[x][2](r) > 0 && F[y][2](r) > 0; if (can(xk, yk)) return;
   const i = T().presets.findIndex((p) => can(p[1], p[2])); if (i < 0) return; const v = V[S.tab]; v.p = i; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); render(true);
 }
-function select(r) { S.sel = r; panes(); detail(r); draw(); }
+function select(r) { if (r && r !== S.sel) $("side").scrollTop = 0; S.sel = r; panes(); detail(r); draw(); }
 // open a record that lives on the other tab (a reflected actuator, a related motor)
 function openOther(r) { if (!r) return; const t = tabOf(r); if (t !== S.tab) { history.replaceState(null, "", location.pathname + location.search + "#" + t); route(); } select(r); }
