@@ -2,7 +2,7 @@
 title: How the arm came together
 ---
 
-*A short picture story of the design so far, oldest first. Every number here is calculated; nothing has been built or measured yet. Last step added 2026-12-22.*
+*A short picture story of the design so far, oldest first. Every number here is calculated; nothing has been built or measured yet. Last step added 2026-12-31.*
 
 ## 1. Pick the motors first
 
@@ -48,11 +48,11 @@ Josh sketches and decides. A team of AI agents builds the computer models, check
 
 *Left: Josh's pen lines over the motors, drawn to exact size. Right: the first model laid over the same sketch.*
 
-An agent draws the motors to exact size. Josh draws the parts around them with a pen on a drawing tablet. An agent then reads his lines back and builds a 3-D model.
+An agent draws the motors to exact size. Josh draws the parts around them with a pen on a drawing tablet. An agent then reads his lines back and builds a 3D model.
 
-![The first 3-D model of the two shoulder parts (red and blue). Blocky, gappy, with bits sticking out at odd angles.](./img/02-s1-3d.jpg)
+![The first 3D model of the two shoulder parts (red and blue). Blocky, gappy, with bits sticking out at odd angles.](./img/02-s1-3d.jpg)
 
-*The first 3-D model of the two shoulder parts (red and blue). Blocky, gappy, with bits sticking out at odd angles.*
+*The first 3D model of the two shoulder parts (red and blue). Blocky, gappy, with bits sticking out at odd angles.*
 
 The first model was very bad. Josh's verdict was unprintable; he threw it out and asked for a fresh try.
 
@@ -96,7 +96,7 @@ Josh wants the wires to run through the hollow middle of each motor and simply t
 
 The electrical agent checked every hole: power, two data lines and a network cable fit through all of them. The tight spot is the wrist, where the wires have little room to twist.
 
-Josh asked which power plug each motor uses. The maker publishes almost nothing on wiring, so the agent read it off their 3-D models: the big shoulder motors use one size of plug and the smaller ones a smaller size. Josh kept those same plugs all the way up the arm.
+Josh asked which power plug each motor uses. The maker publishes almost nothing on wiring, so the agent read it off their 3D models: the big shoulder motors use one size of plug and the smaller ones a smaller size. Josh kept those same plugs all the way up the arm.
 
 Josh asked for wires that simply twist inside a thin sleeve, clamped at each motor. The electrical agent found that thick power wire needs more straight length to twist than the arm has. Several thin wires carry the same power and twist in about half the length, so the thick wire first picked was dropped.
 
@@ -418,4 +418,52 @@ The five AIs got to see each other's arms, borrowed the best ideas and tried aga
 
 A separate check still caught mistakes the designers had missed. On Gemini's arm, two covers jam the joints they sit on. On Fable's, no socket can reach the nuts that tighten the tubes. Both look like small fixes.
 
-Every part is side by side on the round 2 page, under Bake-offs. Next, Josh picks one arm, and that AI carries on alone.
+Every part is side by side on the round 2 page, under Bake-offs.
+
+## 29. One arm from all ten
+
+*2026-12-25*
+
+![The arm on 25 December, with its covers on and off.](./img/28-whole-arm-covers.jpg)
+
+*The arm on 25 December, with its covers on and off.*
+
+Josh picked none of the round 2 arms. Instead, 3D Builds, one of the five, got both rounds to learn from and drew a third, in the style of Claude Opus's round 1 arm.
+
+Over three days it became one complete arm: four quiet fans blowing under the covers, steel stops on all seven joints, and every wire and plug drawn in. By calculation it weighs 13.7 kg and holds 2 kg at full reach, gripper included, for about 11 minutes.
+
+## 30. One cable per joint, plug to plug
+
+*2026-12-28*
+
+![The wires each motor comes with, to scale: power in and out, and data in and out. Drawn from the maker's sheet; wire thickness is a guess.](./img/29-motor-leads.jpg)
+
+*The wires each motor comes with, to scale: power in and out, and data in and out. Drawn from the maker's sheet; wire thickness is a guess.*
+
+Every motor arrives with four long wires already attached, up to 1.4 m in all, and there is little room to tuck them behind it.
+
+Josh chose to cut them short, the same way on every motor of a size, so any one can be swapped for another. Each joint then gets one cable, plug to plug, with no splits and no soldering inside the arm. The three joints nearest the base use a bigger plug; the other four use a smaller one.
+
+## 31. From two halves to one piece
+
+*2026-12-30*
+
+![The upper shoulder joint. Before: a cap (blue) and a cradle (gray) squeeze the motor. After: the motor's front is screwed to one gray part, and a finned sleeve cools it.](./img/30-clamp-to-one-piece.jpg)
+
+*The upper shoulder joint. Before: a cap (blue) and a cradle (gray) squeeze the motor. After: the motor's front is screwed to one gray part, and a finned sleeve cools it.*
+
+The clamp needed one more fix: a small slanted lip to stop the motor tilting. In simulation it helped, but only if each lip was shaved by hand to fit its own motor.
+
+Two days later Josh dropped the clamp. Each joint becomes one solid piece of aluminum, cut from a block about 4 inches on a side. The first version worked on paper, but it was boxy. Its strength and cooling still have to be checked.
+
+## 32. Josh draws the shoulder himself
+
+*2026-12-31*
+
+![Josh's own CAD of the shoulder part, 31 December.](./img/27-josh-bracket.jpg)
+
+*Josh's own CAD of the shoulder part, 31 December.*
+
+Josh took the boxy shoulder part into the CAD program and redrew it by hand. The motor now slides into one round drum, open at the back and cut away at a slant. A large, smooth radius carries it down to a round foot.
+
+As drawn it weighs about 272 g, against 327 g for the boxy one. This is the direction for every joint.
