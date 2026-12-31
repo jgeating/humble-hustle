@@ -27,3 +27,20 @@
 - **Sketch circular pattern leaves its centre point free.** The pattern guesses the sketch origin as its centre but adds no constraint, so the copies stay blue and the sketch reads "not fully defined". Click the point at the origin (that picks the pattern centre), shift-click Origin in the feature list, press `i` (coincident); everything turns black. Small entities are hard to pick: make the seed big for the pattern, then dimension it back (2026-12-15).
 - **Accepting a sketch pattern:** set the count by double-clicking the `3x` label, typing, Return, then click empty canvas to accept. Escape drops the whole pattern (2026-12-15).
 - **Check "fully defined" from the feature list:** hover the sketch; its tooltip says "is not fully defined" when it is not, and the icon carries a small badge (2026-12-15).
+
+## Native sketches and features, start to finish (2026-12-31, one bracket, 38 features)
+
+- **Hover before every sketch click:** a few pixels off, then on the point, wait 1 s, then click. Without it a centre clicked on the origin gets no coincident, and a quick second pick with the dimension tool gives a distance instead of an angle.
+- **Typing a dimension straight after drawing drops the second character.** Send the first digit as a key press, wait 1 s, type the rest. Dimensions placed with `d` take cmd+a and the whole value, `#names` included.
+- **Hide the planes (`p`) before sketching.** Otherwise a line on an axis picks the plane, and the typed value fires shortcuts that flip the view.
+- **`n` flips between the two sides of the sketch plane;** shift+1, 3, 4 and 5 are front, left, right and top.
+- **To dimension to a plane, click its edge in the view.** Picking it in the feature list does nothing.
+- **Circular sketch pattern away from the origin** centres on the origin. Accept it, click the pattern's centre point, click the real centre, press `i`.
+- **Slot tool:** it copies its line's construction style, so make the line construction afterwards. Accept with a click on empty canvas.
+- **Feature mirror of a cut can fail** until "Reapply features" is ticked.
+- **Extrude Remove from Top goes down by default:** flip it. With the part visible, the merge scope fills itself in.
+- **Hole "Start from part" can drill from the wrong side.** "Start from selected plane" with the face works. Flipping the direction clears the merge scope.
+- **Fillet "Control: Distance" is the plain round;** an account may open on Width or Curvature.
+- **`y` hides a part and may not bring it back:** use the eye icon in the parts list.
+- **Search tools:** type the name and press Return. Clicking the highlighted menu entry can close the menu without starting the tool.
+- **Dialog fields move as picks are added:** take a new screenshot before typing.
