@@ -20,7 +20,7 @@ Heat in machines and how to move it: lumped models, quiet forced-air cooling, fa
 5. **Duct:** list every loss and leak path, pressure against flow as a curve, name the largest loss.
 6. **Fan last:** pick from the fan library at the duty, by noise ([`libraries/fans/`](../../libraries/fans/README.md)); soft mount below half the slowest fan speed; seal round the fan.
 7. **Check, then CFD, then ears:** critic recomputes; CFD on the workstation starts with the largest loss and a case with a known answer ([one passage](methods/cfd-first-case.md), [OpenFOAM ladder](methods/cfd-openfoam-ladder.md)), and climbs only when that passes; noise is settled by buying the fan and listening.
-8. **Show the simulation, not only its numbers:** the mesh cut open, the air speed, the temperature, and a short video of the air moving, with every result (owner, 2026-12-22).
+8. **Show the simulation, not only its numbers:** the mesh cut open, the air speed, the temperature, and a short video of the air moving, with every result (owner, 2026-12-22). Plan them before the run ([showing a test](../reporting/methods/visual-report.md#showing-a-test)).
 9. **Transient conduction** has an exact benchmark ([B-003](../../benchmarks/briefs/B-003_transient_conduction_slab.md)); run it when a new solver is set up.
 
 The full step-by-step is the [`quiet-cooling` skill](../../skills/quiet-cooling/SKILL.md). Fan, duct and soft-mount models with tests: [`knowledge/thermal/`](../../knowledge/thermal/).

@@ -15,7 +15,7 @@ Owner-facing output: visuals first, plots, hub cards, room posts, owner review.
 
 1. **Answer first, then stop.** Two or three lines, then the one picture and the two or three numbers that decide something. Leave the rest out, not collapsed. Budgets: page face ≤ 120 words, status line ≤ 15, tooltip ≤ 25. Derivations, if kept, go in a collapsed `<details>`.
 2. **Picture of the real thing first,** to scale, from the real CAD or solver output; then the one chart that answers the question. Spatial claims get numbered labels on the picture. Viewers only post-process solver output: no synthetic field math, unlit per-pixel colormaps.
-3. **Draw the finding onto the plot:** pins on peaks with values, limit lines labelled, over-limit regions marked. No "why / takeaway" paragraphs; a one-sentence tooltip at most.
+3. **Draw the finding onto the plot:** pins on peaks with values, limit lines labelled, over-limit regions marked. No "why / takeaway" paragraphs; a one-sentence tooltip at most. **Every test must be obvious from its picture** ([showing a test](methods/visual-report.md#showing-a-test)).
 4. **Interactive plots read their values at the cursor.** Ship the data, not a screenshot; retina 1:1 canvases; HTML entities, not LaTeX.
 5. **One screen per page:** tabs, tooltips and collapsible carets instead of length; the main widget in the centre, detail beside or below; every page leads back to the overview.
 6. **Honest colour:** green, yellow, red only for what a result says against its target; draft or unreviewed is grey; estimates marked; every number carries its evidence tier when it matters ([`TIERS.md`](../../protocol/TIERS.md)).
@@ -27,7 +27,7 @@ Owner-facing output: visuals first, plots, hub cards, room posts, owner review.
 ## Methods
 
 - [`methods/owner-review.md`](methods/owner-review.md): six tests every owner-facing page passes; decision-brief format; rules that evolve from feedback.
-- [`methods/visual-report.md`](methods/visual-report.md): building a report or page: picture-led, annotated plots, hover values, one screen, self-check.
+- [`methods/visual-report.md`](methods/visual-report.md): building a report or page: picture-led, annotated plots, hover values, one screen, self-check. Includes how to show a test.
 - [`methods/hub-and-room.md`](methods/hub-and-room.md): keeping a project hub fresh (snapshot, version stamps, freshness check) and posting to a shared room.
 - [`methods/room-posting.md`](methods/room-posting.md): posting etiquette for the shared room: hard rules, headline, picture or animation, report link, talking to agents.
 - [`methods/teaching-story.md`](methods/teaching-story.md): teaching a new subject as one serial, picture-led story.
