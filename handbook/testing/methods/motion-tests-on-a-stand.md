@@ -33,7 +33,7 @@ sources:
 8. **Expect the first signs in the machine, not the log.** The person hears hammering before anyone reads a file. The power button belongs in their hand. Where nothing can fall, cutting power is always right. A loaded joint without a brake is supported first: cutting its power drops it.
 9. **After the fact, estimate the load two ways** (travel into a known contact stiffness; the same script in simulation) and say plainly which numbers are estimates.
 
-10. **Keep a second way to stop the motor that does not live on the controller board.** Every guard on that board dies with it, and a drive without its own timeout keeps the last command. A second adapter on the same bus, or a power switch in the person's hand. Two controllers never talk to one drive at once: the second takes the bus only when the first is silent.
+10. **Keep a second way to stop the motor that does not live on the controller board.** Every guard on that board dies with it, and a drive without its own timeout keeps the last command. A second adapter on the same bus, or a power switch in the person's hand. Two controllers never talk to one drive at once: the second takes the bus only when the first is silent and cannot start talking again: a hung board that resets comes back on the bus.
 11. **Log the error counts of the link in every run and compare them across runs.** Unanswered messages went from 2 to 6 a second to 24 to 33 after an impact: check plugs and splices before the next test. (Here the count was back to 1 a second later that day; nothing loose was found.)
 
 ## Load cell seats
