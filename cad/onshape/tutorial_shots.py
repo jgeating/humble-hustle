@@ -17,7 +17,7 @@ MODEL = ('https://cad.onshape.com/documents/f6a2d073d76eb77e8afd2ede/w/aebe6308c
          'e/be367e4ae1222687d2f5cc6f')
 # tool: its tutorial, and the files a reader's experience depends on. A new tool on the page gets a line here.
 TOOLS = {
-    'view-sets': ('view-sets/README.md', ['view-sets/manifest.json', 'view-sets/rows.js', 'view-sets/sets.js', 'view-sets/panel.js']),
+    'view-sets': ('view-sets/README.md', ['view-sets/manifest.json', 'view-sets/engine.js', 'view-sets/sets.js', 'view-sets/panel.js']),
     'crossed-roller-bearing': ('crossed-roller-bearing.md', ['../featurescript/FS_CROSSED_ROLLER_BEARING.fs']),
 }
 
@@ -112,11 +112,6 @@ def take():
         pg.locator('input[data-n="3"][data-kind="plane"]').check()
         time.sleep(2.5)
         shot('view-sets-4-settings', view)
-        pg.locator('button[data-do="close"]').click()
-        # a renamed sketch, faked on the page only: the model is view-only and never touched
-        pg.evaluate("window.t = setInterval(() => document.querySelectorAll('.os-list-item-name').forEach(e => { if (e.textContent === 'Sketch 7') e.textContent = 'Belt path' }), 5)")
-        press('Alt+Digit2', 'Not found')
-        shot('view-sets-5-renamed', view)
         ctx.close()
     write_stamp('view-sets')
 

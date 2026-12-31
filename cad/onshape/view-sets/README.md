@@ -23,15 +23,15 @@ Press **Option + 1**. Sketches, planes, mate connectors, mates, curves, points, 
 
 Show the sketches, planes or surfaces you want in the set, then press **Option + Shift + 2**. A message says what was saved. Solids are never part of a saved set.
 
-![The same model with sketches and a plane showing. The message reads: Saved 2, 4 sketches, 1 plane.](../img/view-sets-2-save.jpg)
+![The same model with sketches and a plane showing. The message reads: Saved 2, 2 sketches, 1 plane, 1 derived feature.](../img/view-sets-2-save.jpg)
 
-Each tab has its own sets, on numbers 2 to 9. In an assembly, first open the sub-assembly that holds a sketch or mate you want in the set.
+Each tab has its own sets, on numbers 2 to 9. The feature tree can stay closed: sketches and mates inside closed folders and sub-assemblies are saved too. Renaming things later is fine. A Derived feature counts as one item.
 
 ## 4. Turn it on and off
 
 Press **Option + 2** to hide the set you just saved. Press it again to show it. If only some of it is showing, the next press shows the rest.
 
-You can have 2 and 3 on together. Something that is in both goes off with either one. For one set alone, press **Option + 1** first. A set usually takes about half a second, longer with dozens of items in it.
+You can have 2 and 3 on together. Something that is in both goes off with either one. For one set alone, press **Option + 1** first. If you delete something that was in a set, the message names it and the rest still works.
 
 ## 5. Make a set by type, for every tab
 
@@ -41,18 +41,11 @@ Press **Option + 0** for the settings. Under any number, open **Set by type** an
 
 If a tab also has its own saved set under that number, the saved set wins. **Clear** removes it.
 
-## 6. When a name changes
-
-Sets go by name. If you rename or delete something, the rest still works, that item stays as it is, and the message names it. Save the set again to fix it.
-
-![The message reads: Not found (renamed or deleted): Sketch 7.](../img/view-sets-5-renamed.jpg)
-
 ## If something does not work
 
 - **Nothing happens:** click an empty spot in the 3D view and try again. The keys are ignored while you type in a box.
 - **"View Sets was updated":** reload the Onshape tab. Chrome cuts the add-on off from tabs that were open when it changed.
-- **"No feature list found":** open the list on the left side of Onshape.
 - **One number never responds:** another program on your computer may be using that shortcut. Try **Control + number** instead, though a Mac may use Control + 1 to switch desktops.
-- **It stops working one day:** Onshape probably changed its page. Download the add-on again, or leave a comment on this site.
+- **It reports an error:** Onshape probably changed. Download the add-on again, or leave a comment on this site.
 
 It never edits your model, and your saved sets stay in your own Chrome.

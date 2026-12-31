@@ -29,8 +29,9 @@
     try { say(await work()); }
     catch (e) {
       const old = e.message === 'RELOAD' || /context invalidated/i.test(e.message);
+      if (e.message === 'NOTAB') { say('Open a Part Studio or an assembly, and give it a moment to load.'); return; }
       if (!old) console.error('[View Sets]', e);
-      say(old ? 'View Sets was updated. Reload this Onshape tab to use it.' : 'View Sets hit an error. Your model is not affected.');
+      say(old ? 'View Sets was updated. Reload this Onshape tab to use it.' : 'View Sets hit an error, probably because Onshape changed. Your model is not affected.');
     }
     if (!panel.hidden) draw();
   }

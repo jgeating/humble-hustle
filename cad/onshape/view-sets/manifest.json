@@ -1,10 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Onshape View Sets",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Show and hide sets of sketches, planes and more in Onshape with one key.",
+  "minimum_chrome_version": "111",
   "permissions": ["storage"],
   "content_scripts": [
-    { "matches": ["https://cad.onshape.com/*"], "js": ["rows.js", "sets.js", "panel.js"], "run_at": "document_idle" }
+    { "matches": ["https://cad.onshape.com/*"], "js": ["engine.js"], "run_at": "document_idle", "world": "MAIN" },
+    { "matches": ["https://cad.onshape.com/*"], "js": ["sets.js", "panel.js"], "run_at": "document_idle" }
   ]
 }

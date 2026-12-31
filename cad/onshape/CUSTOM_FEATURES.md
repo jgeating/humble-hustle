@@ -12,7 +12,7 @@ Small tools for [Onshape](https://www.onshape.com), the CAD program that runs in
 
 One key hides everything but the solids. Others turn your own sets of sketches, planes and surfaces on and off. (Model pictured: [Double Differential v2](https://cad.onshape.com/documents/f6a2d073d76eb77e8afd2ede/w/aebe6308cb1d28aff017fe73/e/be367e4ae1222687d2f5cc6f) by Avenues Robotics, public on Onshape.)
 
-It is an add-on because an Onshape custom feature cannot show or hide anything. It presses the eye icons in Onshape's own list, so it never edits the model.
+It is an add-on because an Onshape custom feature cannot show or hide anything. It sends the same show and hide commands as Onshape's own eye icons, so it never edits the model.
 
 **[How to install and use it](view-sets/README.md)**, step by step with pictures.
 

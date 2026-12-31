@@ -61,6 +61,5 @@
 ## Show, hide and keyboard shortcuts are out of FeatureScript's reach (2026-12-31)
 
 - **A custom feature cannot show or hide anything, nor react to a key.** Visibility belongs to the viewer, not the model. Use a browser add-on: [`view-sets/`](view-sets/README.md) does this.
-- **The feature list draws only the rows near its scroll position,** and swaps row elements shortly after a scroll or an opened folder. Scroll through it, and wait until the rows stop changing before clicking.
-- **Onshape's own Shift+P ("hide all construction") hides sketches, planes, mates and curves at once,** without opening anything, and works from a script. It hides a Derived feature as a whole: show the feature before showing one of its sketches. Surfaces are not included; the eye on the "Surfaces" section header hides them all.
-- **A row's eye icon exists only while the pointer is on the row:** send `mouseenter` to `.os-list-item-inner`, then click `.ns-visibility-icon`. Hidden rows carry the class `ns-list-item-hidden`.
+- **Do not drive the feature tree.** It draws only the rows near its scroll position, so opening groups and clicking eyes takes seconds. Onshape's page holds the whole model: every feature, body, sketch and mate with a permanent id and its visibility, nested ones included, and it sends one message to show or hide a list (about 0.2 s for 182 mates). [`view-sets/engine.js`](view-sets/engine.js) shows how: read `partStudioElementModel.nodes` or `definition.assemblyTree`, then `togglePartStudioNodeVisibility`, `sendHideShowMsg` or a batch message. These are Onshape's internals and can change: `tutorial_shots.py` doubles as the test.
+- **Shift+P is Onshape's own "hide all construction".** It hides a Derived feature as a whole and leaves surfaces alone.
