@@ -42,7 +42,7 @@ Forward, back and sideways work like a gas pedal: the lean sets how hard to spee
 
 ## How lively it feels
 
-The rider picks one of three settings before setting off. A stick and two knobs then set how strongly each direction responds to a lean. They don’t lower the speed limit.
+The rider picks one of three settings before setting off. A stick and two knobs on the radio then set how strongly each direction responds to a lean. They don’t lower the speed limit.
 
 | Setting | Response to the same lean | Hardest push | Speed limit |
 |---|---|---|---|

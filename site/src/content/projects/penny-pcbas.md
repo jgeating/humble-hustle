@@ -151,8 +151,8 @@ Today the battery reaches the motors through a hand-wired switch box. This board
     <p>The board, 175 × 124 mm. Left: battery plug and fuse. Top: eight motor outputs. Middle: the resistor that takes braking energy.</p>
   </div>
   <div class="hh-card">
-    <img src="/projects/img/pcba-gen4-pmb1-housing.jpg" alt="CAD render of the power board in its housing, on a finned heatsink, with a mount above that holds the power button" loading="lazy" />
-    <p>In its housing, on a heatsink. The round part holds the power button in the middle of the deck.</p>
+    <img src="/projects/img/pcba-gen4-pmb1-housing.jpg" alt="CAD render of the power board in its housing, on a finned heatsink, with a mount above that holds the emergency stop button" loading="lazy" />
+    <p>In its housing, on a heatsink. The round part holds the emergency stop button, between the foot pads.</p>
   </div>
 </div>
 
