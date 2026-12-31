@@ -1,7 +1,7 @@
 ---
 owner: firmware
 status: working
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-31
 sources:
   - control-board firmware log on a ride-on robot, 2026-12-09 to 2026-12-29
   - ST community thread "STM32G474RB - can't debug program over 64 kB" and RM0440, read 2026-12-22 (not yet seen on our own hardware)
@@ -94,3 +94,10 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** on an STM32G474 or G473 with less than the largest flash, a program over half the flash builds, then will not load or debug.
 **Cause:** as delivered the flash is in dual-bank mode, and bank 2 starts at 0x08040000 whatever the flash size. On a 128 kB part bank 1 ends at 0x0800FFFF, so a program linked as one block runs into the gap.
 **Workaround:** clear the DBANK option bit for one bank, or give the linker a region per bank. Not yet seen on our own hardware: from ST's reply in [its community thread](https://community.st.com/t5/stm32cubeide-for-visual-studio/stm32g474rb-can-t-debug-program-over-64-kb/td-p/857653) and the dual-bank memory map in RM0440.
+
+## Native USB does not come back by itself after a lost link
+
+**Symptom:** the board's serial port disappears from the computer and stays away; the cable is in and the board still runs.
+**Cause:** the STM32 Arduino core only answers the computer. If the port gets stuck, the core has no timeout or retry of its own (read in its code). Why the port stuck was not found. The watchdog does not help, because the loop is healthy.
+**Workaround:** if the cable's 5 V is present and the device has not been configured for 1.5 s, end and restart the USB port, with the motors off and never while a machine is driven or ridden: how long the restart blocks the loop is not measured. The core leaves 5 V sensing off, so read the sense pin yourself and set it as an input first; left unset it read "no cable" and the recovery never ran. Proven on one board: back in 2 to 3 s, three times (2026-12-31).
+

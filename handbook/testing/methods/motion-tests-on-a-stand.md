@@ -12,7 +12,10 @@ sources:
 **Use it when:** a script is about to move an actuator that has something within reach: a load cell, a clamp, a hard stop, a hand.
 **Result you get:** the worst script error ends in a stopped motor, not a damaged sensor or a dropped load.
 
-**First, can anything fall?** These steps assume a stand where the output can hang free, so a tripped limit switches the motor off. A joint that holds a load and has no brake must brake and hold instead, or it drops ([stop logic](../../firmware/methods/stop-logic.md), step 13).
+**First, can anything fall?** These steps assume a stand where the output can hang free, so a tripped limit switches the motor off. A joint that holds a load and has no brake must brake and hold instead, or it drops ([stop logic](../../firmware/methods/stop-logic.md), step 13). For such a joint (reasoned, not yet tested on one):
+- wherever a check below passes on "off", the pass is "brakes and holds, or is lowered"; support the load before every one of them;
+- the second way to stop must hold or lower it too, not cut its power;
+- decide what the board does when it comes back from a reset: until then the drive may keep its last command, and switching off at restart drops the load.
 
 ## Steps
 
@@ -30,6 +33,9 @@ sources:
 8. **Expect the first signs in the machine, not the log.** The person hears hammering before anyone reads a file. The power button belongs in their hand. Where nothing can fall, cutting power is always right. A loaded joint without a brake is supported first: cutting its power drops it.
 9. **After the fact, estimate the load two ways** (travel into a known contact stiffness; the same script in simulation) and say plainly which numbers are estimates.
 
+10. **Keep a second way to stop the motor that does not live on the controller board.** Every guard on that board dies with it, and a drive without its own timeout keeps the last command. A second adapter on the same bus, or a power switch in the person's hand. Two controllers never talk to one drive at once: the second takes the bus only when the first is silent and cannot start talking again: a hung board that resets comes back on the bus.
+11. **Log the error counts of the link in every run and compare them across runs.** Unanswered messages went from 2 to 6 a second to 24 to 33 after an impact: check plugs and splices before the next test. (Here the count was back to 1 a second later that day; nothing loose was found.)
+
 ## Load cell seats
 
 - A button cell must meet a flat, square face, well clear of slots and chamfers. Extrusion for rollers has 45° edges beside the slot; a plain-slot drawing hides them. A button near one held to 88 N·m, then slid in and took a side load.
@@ -37,13 +43,17 @@ sources:
 
 ## Check it worked
 
+- **Motor on, holding still, then cut the computer's link:** read back afterwards that the board says why it stopped and the drive says it is off. Do this before the first test that moves.
 - Break the link to the drive on purpose, in the control mode the test uses, with the joint unloaded or supported: the drive may let go. Freeze the controller board as well. A drive can keep its last command: here a motor stayed enabled for about a minute after its adapter dropped out. Some drives' own timeout covers only some modes.
+- Break the board on purpose, motor unpowered, and time its return: endless loop, endless loop with interrupts off, bad memory write, lost USB. Keep a few words of memory that survive a reset (reset cause, last step reached), so it can say afterwards what happened.
+- Check the checker: one script reported "did not come back" for a board that had, because it held a stale port handle.
 - Trip each limit once on purpose, gently, on the real motor.
 - Replaying the worst script so far in simulation ends stopped, with no force on the obstacle.
 
 ## Why
 
 - 2026-12-31: a script with a 9 rad/s limit and a lower stop 5° below the load cell hit the cell 11 times at 6 rad/s before the person cut the power. About 700 N on a 490 N cell, estimated, because the cell was not in that recording. The soft stop answered each arrival with the motor's full 60 N·m. In simulation, one limit at a time, the speed limit alone prevents it and so does the sudden-stop limit alone; the torque cap alone does not.
+- 2026-12-31, later: the controller board vanished from USB in the middle of a gentle test. Broken on purpose afterwards, it came back in 1.7 s from a hang and from a crash (one hang took 13.6 s to show on the computer), but never from a lost USB link: the board most likely kept running, unreachable, for eight minutes. What cut the link is not known. After the fix it returned in 2 to 3 s, and with the motor holding still a cut link switched the motor off with the lever unmoved.
 - 2026-12-31, earlier: a press test did not notice its contact slip at 88 N·m and pressed 13 more times.
 
 ## Known limits

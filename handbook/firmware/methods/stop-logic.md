@@ -16,12 +16,13 @@ sources:
 
 1. **Latch every stop.** Clearing it takes a deliberate re-arm (for example a switch held back for a set time with the radio linked), never the cause going away by itself.
 2. **One stopped state.** Every cause lands in it; leaving it starts the motion planner from rest.
-3. **One drive latched in a fault, or silent past a short timeout while commanded, stops all drives.**
+3. **One drive latched in a fault, or silent past a short timeout while commanded, stops all drives.** For a loaded joint without a brake, stop means brake and hold (step 13): the healthy joints hold, they are not switched off.
 4. **A hung controller needs two answers, because it can no longer read any switch.**
    - Give each drive its own command timeout. Read the setting back from every drive, and again after calibration: a calibration tool can switch it off while it runs.
    - Know what the timeout covers. On moteus it works only in position mode. In current mode the motor goes on doing the last command (measured 2026-12-27: 444 W for about 0.4 s after the board went silent, until another guard tripped).
    - Know what it does. It may hold the wheel at zero speed instead of letting go; with someone riding, that is a hard brake.
-   - Any test that commands current runs under the MCU's independent watchdog, and the board's first act after a reset is to stop every drive. Proven on purpose: frozen at 198 ms, restarted by itself, all motors stopped (2026-12-27, one run).
+   - Any test that commands current runs under the MCU's independent watchdog, and the board's first act after a reset is to stop every drive, where nothing can fall. Proven on purpose: frozen at 198 ms, restarted by itself, all motors stopped (2026-12-27, one run).
+   - A loaded joint without a brake is not switched off at restart: that drops it. The board first reads each drive's state, position and speed. A drive still on: brake if it is moving, hold from the measured position with gravity compensated, then lower. A drive already off stays off until a deliberate re-arm. Until this is built and tested, support the load before any test that could reset the board (reasoned, not tested).
    - A watchdog on a machine a person is riding is not decided: a false reset would throw the rider. Bench-test it first.
 5. **Discard radio frames flagged failsafe, whole,** channel values included.
 6. **Block NaN and infinity** before the planner and before any motor command.
