@@ -37,9 +37,9 @@ sources:
 
 ## Check it worked
 
-- Break the link to the drive on purpose, in the control mode the test uses. A drive can keep its last command: here a motor stayed enabled for about a minute after its adapter dropped out. Some drives' own timeout covers only some modes.
+- Break the link to the drive on purpose, in the control mode the test uses, with the joint unloaded or supported: the drive may let go. Freeze the controller board as well. A drive can keep its last command: here a motor stayed enabled for about a minute after its adapter dropped out. Some drives' own timeout covers only some modes.
 - Trip each limit once on purpose, gently, on the real motor.
-- Replaying the worst script so far in simulation ends in "off", with no force on the obstacle.
+- Replaying the worst script so far in simulation ends stopped, with no force on the obstacle.
 
 ## Why
 
