@@ -452,7 +452,7 @@ Josh chose to cut them short, the same way on every motor of a size, so any one 
 
 *The upper shoulder joint. Before: a cap (blue) and a cradle (gray) squeeze the motor. After: the motor's front is screwed to one gray part, and a finned sleeve cools it.*
 
-The clamp needed one more fix: a small slanted lip to stop the motor tilting. In simulation it helped, but only if each lip was shaved by hand to fit its own motor.
+The clamp needed one more fix: a small slanted lip to stop the motor tilting. In simulation it helped, but each lip would have to be shaved by hand to fit its own motor. No clamp was ever cut.
 
 Two days later Josh dropped the clamp. Each joint becomes one solid piece of aluminum, cut from a block about 4 inches on a side. The first version worked on paper, but it was boxy. Its strength and cooling still have to be checked.
 
