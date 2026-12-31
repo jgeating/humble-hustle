@@ -42,7 +42,7 @@
       div.innerHTML = `<div class="line"><b>${n}</b><span class="what">${has ? 'Saved in this tab' : byType ? 'By type, every tab' : 'Empty'}</span>
         <button data-do="recall" data-n="${n}">Show</button><button data-do="save" data-n="${n}">Save</button>
         ${has ? `<button data-do="clear" data-n="${n}">Clear</button>` : ''}</div>
-        <details data-n="${n}" ${open.has(String(n)) ? 'open' : ''}><summary>By type, every tab</summary><div class="rules">
+        <details data-n="${n}" ${open.has(String(n)) ? 'open' : ''}><summary>Set by type</summary><div class="rules">
         ${Object.entries(Sets.KINDS).map(([k, label]) => `<span>${label}</span><select data-n="${n}" data-kind="${k}">
           ${[['', 'Leave'], ['show', 'Show'], ['hide', 'Hide']].map(([v, t]) => `<option value="${v}" ${(rule[k] || '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`).join('')}
         </div></details>`;

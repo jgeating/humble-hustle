@@ -59,7 +59,10 @@ const ALL: Section[] = [
       { slug: 'mcad', title: 'Agentic MCAD', blurb: 'Skeleton-first mechanical CAD, drawn by an agent and finished by hand.', tabs: [ { slug: '', title: 'Interactive', embed: 'embed/cad-workflows.html', from: 'cad/workflows.html' } ] },
       { slug: 'ecad', title: 'Agentic ECAD', blurb: 'Circuit boards from brief to order: a hub for the owner, and review that gets more rigorous each phase.', tabs: [ { slug: '', title: 'Interactive', embed: 'embed/pcba/index.html', from: 'pcba/index.html' } ] },
       // owner, 2026-12-31: "begin a new list of onshape custom features etc. and put it under workflows on humblehustle"
-      { slug: 'onshape', title: 'Onshape tools', blurb: 'Custom features and add-ons for Onshape, free to use.', tabs: [ { slug: '', title: 'Overview', doc: 'cad/onshape/CUSTOM_FEATURES.md' } ] },
+      { slug: 'onshape', title: 'Onshape tools', blurb: 'Custom features and add-ons for Onshape, free to use.', tabs: [ { slug: '', title: 'Overview', doc: 'cad/onshape/CUSTOM_FEATURES.md' },
+        // one tutorial per tool (owner, 2026-12-31: "a tutorial for things on the web page, kept up to date"); cad/onshape/tutorial_shots.py --check holds the build when one falls behind
+        { slug: 'view-sets', title: 'View sets', doc: 'cad/onshape/view-sets/README.md' },
+        { slug: 'crossed-roller-bearing', title: 'Crossed roller bearing', doc: 'cad/onshape/crossed-roller-bearing.md' } ] },
     ],
   },
   {

@@ -13,5 +13,5 @@ The traps are sorted by task, so you read about 1 to 6k tokens instead of all 17
 | Drawing a sketch, adding holes, patterns or small features, or modelling a part natively in a Part Studio | [`onshape/sketches-and-parts.md`](onshape/sketches-and-parts.md) | 6.3k, 10 sections |
 | Placing parts, bearings and fasteners in an assembly, or setting materials and appearances | [`onshape/assemblies.md`](onshape/assemblies.md) | 1.4k, 3 sections |
 | Writing a custom feature, or building a part from one pasted FeatureScript that reads the skeleton | [`onshape/featurescript.md`](onshape/featurescript.md) | 2.0k, 4 sections |
-| Looking for a custom feature or add-on we already made, or adding one to the public list | [`onshape/CUSTOM_FEATURES.md`](onshape/CUSTOM_FEATURES.md) | 0.4k |
+| Looking for a custom feature or add-on we already made, or adding or changing one on the public list (each needs a current tutorial: `tutorial_shots.py`) | [`onshape/CUSTOM_FEATURES.md`](onshape/CUSTOM_FEATURES.md) | 0.4k |
 | Bringing a build123d or other script model into Onshape as STEP, or updating one already there | [`onshape/step-and-python-loop.md`](onshape/step-and-python-loop.md) | 2.6k, 5 sections |

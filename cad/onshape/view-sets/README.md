@@ -1,19 +1,55 @@
-# Onshape View Sets
+# View sets: how to use it
 
-A Chrome add-on: save what is shown in an Onshape tab, bring it back with one key. It clicks the eye icons in Onshape's own list, so it uses 0 API calls and never edits the model. (FeatureScript cannot do this: it has no access to show/hide or to keys.)
+Save what is shown in an Onshape tab, then bring it back with one key. On Windows, use Alt where this says Option.
 
-| Keys (Option or Control) | What it does |
-|---|---|
-| Option+Shift+1 … 9 | Save what is shown now, for this tab |
-| Option+1 … 9 | Bring it back |
-| Option+0 | Settings: per number, Show / Hide / Leave by type, for every tab |
+## 1. Install it
 
-- View 2 starts as "hide all sketches, planes, mate connectors, mates, origin and curves". A view saved in a tab wins over the by-type rule.
-- Matching is by name. A renamed item is skipped and named in the message; save again to fix it. Lines made after a save are hidden, new parts are left alone.
-- macOS uses Control+1 to switch desktops unless that is turned off, so Option is the safe key.
-- Saved views live in this Chrome only.
+1. [Download the add-on](https://humblehustle.dev/downloads/onshape-view-sets.zip) and unzip it somewhere it can stay.
+2. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Press **Load unpacked** and pick the unzipped `view-sets` folder.
+4. Reload any Onshape tab you had open.
 
-Install: [download this repository](https://github.com/jgeating/humble-hustle/archive/refs/heads/main.zip) and unzip it. In Chrome open `chrome://extensions`, turn on Developer mode, press Load unpacked and pick `cad/onshape/view-sets`. Reload open Onshape tabs. Leave the folder in place.
+![Chrome's Extensions page with Developer mode on, the Load unpacked button, and Onshape View Sets in the list.](../img/view-sets-1-install.jpg)
 
-If Onshape changes its page: every class name is in `rows.js`. `sets.js` holds the views, `panel.js` the keys and panel.
-Tested 2026-12-31 in a clean Chrome 159 on a public part studio (55 features, 24 parts) and assembly (82 instances, 88 mates): save, hide, restore, rename, fast presses, reload. About 1.2 s and 0.7 to 3 s per switch.
+## 2. Save a view
+
+Show and hide things as you like, then press **Option + Shift + 1**. A message says what was saved.
+
+![A gearbox model with sketches and a plane showing. The message reads: Saved view 1, sketches shown 4, planes 1, parts 26.](../img/view-sets-2-save.jpg)
+
+The count includes composite parts. Each tab has its own nine views, 1 to 9.
+
+*Model pictured on this page: [Double Differential v2](https://cad.onshape.com/documents/f6a2d073d76eb77e8afd2ede/w/aebe6308cb1d28aff017fe73/e/be367e4ae1222687d2f5cc6f) by Avenues Robotics.*
+
+## 3. Switch
+
+Press **Option + 2**. It comes set up to hide every sketch, plane, mate connector, mate, curve and the origin.
+
+![The same gearbox with only its parts showing.](../img/view-sets-3-hidden.jpg)
+
+Press **Option + 1** and your saved view is back. A switch takes about a second, or up to three in a big assembly.
+
+## 4. Make a rule for every tab
+
+Press **Option + 0** for the settings. Under any number, open **Set by type** and choose Show, Hide or Leave for each type. Here, number 3 shows all sketches and hides all parts.
+
+![The settings panel with number 3 opened: Sketches set to Show, Parts set to Hide, the rest set to Leave.](../img/view-sets-4-settings.jpg)
+
+If a tab also has its own saved view under that number, the saved view wins. **Clear** removes it.
+
+## 5. When a name changes
+
+Views go by name. If you rename or delete something, the rest still works and the message names what is missing. Press **Option + Shift + 1** to save the view again.
+
+![The message reads: View 1. Not found (renamed or deleted): Sketch 7.](../img/view-sets-5-renamed.jpg)
+
+Sketches you add later are hidden by an older saved view. New parts are left alone.
+
+## If something does not work
+
+- **Nothing happens:** click an empty spot in the 3D view and try again. The keys are ignored while you type in a box.
+- **"No feature list found":** open the list on the left side of Onshape.
+- **Control + number** works too, but a Mac may use Control + 1 to switch desktops.
+- **It stops working one day:** Onshape probably changed its page. Download the add-on again, or leave a comment on this site.
+
+It never edits your model, and your saved views stay in your own Chrome.

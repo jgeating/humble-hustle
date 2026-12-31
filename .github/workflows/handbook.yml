@@ -19,3 +19,5 @@ jobs:
           else
             python3 tools/handbook/handbook_check.py
           fi
+      - name: Onshape tutorials match their tools
+        run: python3 cad/onshape/tutorial_shots.py --check

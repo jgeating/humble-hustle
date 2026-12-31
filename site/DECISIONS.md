@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-31 **Every tool on the Onshape page has its own tutorial, and it is kept up to date** (owner). The build stops when a tool changed after its tutorial (`cad/onshape/tutorial_shots.py --check`).
 - 2026-12-31 **Workflows also holds "Onshape tools",** a list of custom features and add-ons that grows (owner: "begin a new list of onshape custom features etc. and put it under workflows on humblehustle").
 - 2026-12-30 **Test Data is a library type of its own** (owner, in chat: "publish this as a new library type on humblehustle. Call it 'Test Data'"): parts we bought and measured, one report per unit under its own serial number, measured values beside the data sheet's wherever there are both. The actuator page marks a tested product and leads to its report; the report leads back to the product, opened and ringed.
 - 2026-12-30 **Motors and actuators can be seen by company and by family** (owner, in chat): a switch over the chart, gallery and table. The company view starts with the largest yearly revenue; units sold is a sort of its own. Each figure shows its year and source; a parent company's revenue is named as the parent's and comes after companies with their own.
