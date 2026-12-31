@@ -157,7 +157,7 @@ Today the battery reaches the motors through a hand-wired switch box. This board
 </div>
 
 - **Soaks up braking energy.** When you slow down, the motors push power back toward the battery. If a full battery can't take it, the voltage climbs, and above 54 V it can kill a motor controller. The board turns the extra into heat first, starting at 51.5 V.
-- **Cuts the motors on its own.** The kill lever on the radio will reach this board directly. A simple circuit opens the main switch, with no software involved, while the control board stays on.
+- **Stops without software.** Pressing the emergency stop button between the foot pads will open the main switch with a simple circuit, no software involved. It also turns off the control board.
 - **Starts gently.** It fills the motor controllers' capacitors slowly before switching fully on, to prevent a spark at power-up. Plugging a motor into a live board could still spark.
 - **Keeps a record.** Its own processor measures current, counts battery charge and saves what happened around a fault.
 

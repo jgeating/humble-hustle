@@ -111,7 +111,7 @@ Between v3 and v4 there was also a [twisted-belt design](/projects/penny/v4-twis
 |---|---|
 | **Riding** | Working. Standing rides outdoors, in every direction, since December 18. |
 | **Control board** | A total success. Built for Penny, it runs the whole robot, and everything on it has worked flawlessly. |
-| **Power board** | Designed, not ordered yet. It will replace a hand-wired switch box, soak up braking energy and give the kill lever on the radio a second way to cut the motors. |
+| **Power board** | Designed, not ordered yet. It will replace a hand-wired switch box, soak up braking energy and carry an emergency stop button that cuts the power without software. |
 | **Heat** | Being worked on. On long, hard rides the motor controllers reach 65 °C and hold back power to protect themselves. |
 | **Wobble** | Being worked on. On the two livelier settings, rider and board can rock together about twice a second. |
 

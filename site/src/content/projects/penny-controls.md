@@ -42,7 +42,7 @@ Forward, back and sideways work like a gas pedal: the lean sets how hard to spee
 
 ## How lively it feels
 
-A switch on the radio picks one of three settings. A stick and two knobs then set how strongly each direction responds to a lean. They don’t lower the speed limit.
+The rider picks one of three settings before setting off. A stick and two knobs then set how strongly each direction responds to a lean. They don’t lower the speed limit.
 
 | Setting | Response to the same lean | Hardest push | Speed limit |
 |---|---|---|---|
@@ -66,7 +66,6 @@ The rider carries a small radio transmitter. When you steer with your feet, Penn
 | You let go of the switch | Motors off |
 | Most of your weight comes off the pads | Motors off until you let go of the switch and press it again. This is a backup; the rider stops Penny before stepping off. |
 | You flip the red stop switch | Motors off for as long as it is in the stop position |
-| You flip the kill lever | Motors off, and they stay off |
 | The radio drops out for a tenth of a second | Motors off, and they stay off |
 | Any one motor fails or goes quiet | All eight off, and they stay off |
 
