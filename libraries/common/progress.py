@@ -162,7 +162,7 @@ def deep_actuator(r):
     held = next((w for w, k in (("resistance", "R_"), ("torque constant", "Kt"), ("speed constant", "Kv"), ("motor constant", "Km"))
                  if any(re.match(rf"^(doubt|conflict):\s*{k}", str(f)) for f in fl)), None)
     if held and R and (kt or r.get("Kt_motor_NmA") or r.get("Kv_rpm_per_V")):
-        return _step("deep", "Km", "none", f"The published {held} is in doubt (see Doubts), so Km is held back." + tail, "agent")
+        return _step("deep", "Km", "part", f"The published {held} is in doubt (see Doubts), so Km is held back." + tail)
     if R and r.get("Kt_motor_NmA") and not r.get("ratio"):
         return _step("deep", "Km", "none", "Torque constant and resistance of the motor are known, but not the gear ratio, so Km at the output can't be worked out." + tail, "agent")
     if R and r.get("Kt_motor_NmA"):

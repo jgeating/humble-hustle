@@ -319,7 +319,21 @@ def _repeats(e, r):
         return bool(r.get("J_rotor_kgm2")) and isinstance(e.get("value"), (int, float)) and abs(e["value"] * 1e-6 / r["J_rotor_kgm2"] - 1) < .01
     k, _, v, u = _key(e)
     f, us, x = _MAIN.get(k, (None, (), 1))
-    return f is not None and u in us and isinstance(v, (int, float)) and r.get(f) is not None and abs(v - r[f] * x) < 1e-6 and not re.search(r"brake|without|option|typical|standard|speed|\bat \d|(?<![\d.])1 ?m\b", str(e.get("basis")).lower())
+    return f is not None and u in us and isinstance(v, (int, float)) and r.get(f) is not None and abs(v - r[f] * x) < 1e-6 and not re.search(r"brake|sensor|location|without|option|typical|standard|speed|\bat \d|(?<![\d.])1 ?m\b", str(e.get("basis")).lower())
+
+
+_BOUND = {"noise": "The noise is an upper limit", "backlash": "The backlash is an upper limit"}
+
+
+def limits(r):
+    """What a dropped repeat still says about the main figure: that it is a "less than" or "at most"."""
+    out = []
+    for e in r.get("specs_extra") or []:
+        if isinstance(e, dict) and e.get("key") is not None and _repeats({**e, "unit": unit(e.get("unit"))}, r):
+            t = _BOUND.get(_key(e)[0])
+            if t and t + "." not in out and re.search(r"[<≤]|at most|or less|upper|limit|bound|maximum|ceiling|\bmax\b", f"{str(e['key']).replace('_', ' ')} {e.get('basis')}".replace("manufacturer limit or specification", ""), re.I):
+                out.append(t + ".")
+    return out
 
 
 def specs(entries, r=None):
@@ -361,6 +375,8 @@ def for_page(r, motor=False):
         o["doubts"] = doubts(r["flags"], r)
     o.pop("flags", None)
     if r.get("specs_extra"):
+        if more := [t for t in limits(r) if t not in (o.get("doubts") or [])]:
+            o["doubts"] = (o.get("doubts") or []) + more
         o["specs_extra"] = specs(r["specs_extra"], r)
     if r.get("notes"):   # working notes of ours in a reader's text
         o["notes"] = re.sub(r"\bSnippet only(?:; land page not fetchable)?\.", "Read in a search result; the page itself could not be opened.", str(r["notes"])).replace("KAS series not in registry. ", "")
