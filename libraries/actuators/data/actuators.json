@@ -214262,13 +214262,13 @@
 "drawing": 298
 },
 "km_methods": {
-"with_km": 2325,
+"with_km": 2326,
 "r_assumed_LL": 67,
 "km_on_assumed_LL": 11,
 "agree_2_or_more": 175,
 "agree_3_or_more": 19,
 "independent_2_or_more": 113,
-"one_way_only": 2011,
+"one_way_only": 2012,
 "not_counted": 0,
 "disagree": 139,
 "disagree_and_none_agree": 139,
@@ -233741,6 +233741,18 @@
 "date": "2026-12-30",
 "blocked": [],
 "leads": []
+},
+{
+"drop": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230",
+"kind": "completeness",
+"path": "libraries/actuators/drops/claude/claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230.json",
+"n": 1,
+"author": "claude (claude-opus-5-6)",
+"date": "2026-12-30",
+"blocked": [],
+"leads": [
+"the same table lists RP40C, RP50H, RP50L, RP70H and RP70L"
+]
 }
 ],
 "progress": {
@@ -233759,8 +233771,8 @@
 },
 "deep": {
 "human": 1845,
-"none": 2387,
-"done": 2325
+"none": 2386,
+"done": 2326
 },
 "cad": {
 "todo": 4855,
@@ -237298,7 +237310,7 @@ null
 null,
 null,
 "https://news.timken.com/2022-04-29-Timken-to-Acquire-Spinea,-Expanding-Its-Robotics-and-Automation-Offering-in-Attractive-and-Growing-End-Market-Sectors",
-"a figure the company expected for 2022"
+"a figure the company expected"
 ],
 "country": "SK",
 "parent": "Timken",
@@ -238171,6 +238183,7 @@ null
 "units_what": "joint modules made since the company began, to 30 September 2026 (the text says produced; its subheading says sold), in all",
 "units_url": "https://cj.sina.com.cn/articles/view/2587691232/9a3d08e002001zh94",
 "units_cum": 1,
+"units_say": "made in all",
 "country": "CN",
 "founded": 2016,
 "why": "Maker of the eRob harmonic joint modules, sold widely outside China",
@@ -238271,9 +238284,10 @@ null
 },
 "maxon": {
 "s": 87,
-"units": 5000000,
-"units_what": "drive units of all types, per year (brochure undated)",
-"units_url": "https://online.flippingbook.com/view/778139647/55/",
+"units": 4600000,
+"units_what": "products of all kinds shipped (motors, geared drives, encoders, controllers not split) in 2025",
+"units_url": "https://www.maxongroup.com/en/news-and-events/news/new-chair-of-the-board-of-directors-and-stable-fiscal-year-at-maxon-301688",
+"units_say": "products a year",
 "rev": [
 716250000,
 2025,
@@ -238905,6 +238919,7 @@ null
 "units_what": "electric aircraft drive systems installed since the start (more than this many), in all in 2025",
 "units_url": "https://www.ingenieur.de/elektroantriebe-fuer-ultraleichtflugzeuge-2e65400c-2616-416d-976f-5064950caa65/",
 "units_cum": 1,
+"units_say": "installed in all",
 "rev": [
 866000,
 2024,
@@ -239241,6 +239256,7 @@ null
 "units": 627500,
 "units_what": "servo systems sold (motors with drives; the source does not say if frameless motors are inside) in 2025",
 "units_url": "https://pdf.dfcfw.com/pdf/H3_AP202604031821018351_1.pdf",
+"units_say": "sold a year, with drives",
 "units2": [
 82600,
 "frameless torque motors sold in 2025",
@@ -239314,6 +239330,7 @@ null,
 "units_what": "aircraft fitted with its electric nose drive (more than this many; counts aircraft, not motors; undated), in all",
 "units_url": "http://www.lzdesign.si/inovacije.php",
 "units_cum": 1,
+"units_say": "aircraft fitted in all",
 "rev": [
 1054000,
 2025,
@@ -239509,6 +239526,7 @@ null
 "units": 26439699,
 "units_what": "control motors and their drives sold (one combined count) in 2025",
 "units_url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225188634.PDF",
+"units_say": "sold a year, drives counted too",
 "rev": [
 384280000,
 2025,
@@ -240055,9 +240073,9 @@ null
 "Siemens": {
 "s": 100,
 "units": 600000,
-"units_what": "more than 600,000 servo, main, linear and torque motors made a year at one plant (Bad Neustadt), largely to order; not the whole company in 2025",
+"units_what": "servo, main, linear and torque motors made a year at one plant (Bad Neustadt), at least in 2025",
 "units_url": "https://www.siemens.com/fi-fi/company/insights/siemens-electric-motor-factory-it-ot-convergence/",
-"units_say": "made a year",
+"units_say": "made a year at one plant",
 "rev": [
 96910800000,
 2026,
@@ -240305,6 +240323,7 @@ null
 "units": 750634,
 "units_what": "servo and control systems sold (motors, drives and controllers in one count) in 2025",
 "units_url": "https://pdf.dfcfw.com/pdf/H2_AN202604151821242344_1.pdf",
+"units_say": "sold a year, drives counted too",
 "rev": [
 270780000,
 2025,
@@ -240548,6 +240567,7 @@ null
 "units": 4600000,
 "units_what": "products of all kinds shipped (motors, geared drives, encoders, controllers not split) in 2025",
 "units_url": "https://www.maxongroup.com/en/news-and-events/news/new-chair-of-the-board-of-directors-and-stable-fiscal-year-at-maxon-301688",
+"units_say": "products a year",
 "rev": [
 716250000,
 2025,
@@ -700755,12 +700775,19 @@ null
 "kind": "datasheet",
 "accessed": "2026-12-27",
 "drop": "claude_n_zzzzzzzzz-sd-a_20261227"
+},
+{
+"url": "https://rcdrone.top/cdn/shop/files/eyou-rp-40-c-motor-series-product-user-manual-en-v-1-0-20260608_64871513-644e-4323-b2d3-2666d519a2d7.pdf#page=14",
+"kind": "manual",
+"accessed": "2026-12-30",
+"note": "EYOU RP series user manual V1.0, table 1.3 'RP Series Motor Parameters', column RP90L",
+"drop": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230"
 }
 ],
 "flags": [
-"I_not_published_only_bus_current",
 "J_basis_unstated",
 "J_rotor: the maker's series sheet prints 'Moment of inertia (kg*mm2)' 269.4; an earlier entry had the unit as kg·m². The shaft is not named; it is the rotor's, because EYOU prints 27 kg·mm² at the gear input of its harmonic joint of the same size and hundreds of thousands at the output",
+"Kt_is_per_ampere_rms: the manual's rated torque over rated current in A rms gives the same 0.16",
 "backlash_is_upper_bound",
 "doubt:backlash_arcmin The maker's RP specification sheet of July 2026 prints at most 12 arcmin, its product page and its brochure of October 2026 print 15 arcmin.",
 "peak_duration_unknown",
@@ -700939,6 +700966,27 @@ null
 "unit": "h",
 "basis": ">3000 h",
 "src": 7
+},
+{
+"key": "motor_rated_torque",
+"value": 2.4,
+"unit": "N·m",
+"basis": "motor side; 2.4 N·m at 15 A rms = 0.16, so the torque constant is per A rms",
+"src": 13
+},
+{
+"key": "motor_peak_torque",
+"value": 7.3,
+"unit": "N·m",
+"basis": "motor side, at 49 A rms",
+"src": 13
+},
+{
+"key": "back_emf_constant",
+"value": 15.2,
+"unit": "V/krpm",
+"basis": "as printed, basis not stated",
+"src": 13
 }
 ],
 "field_src": {
@@ -700968,7 +701016,13 @@ null
 "load_moment_Nm": 5,
 "noise_dB": 6,
 "J_rotor_kgm2": 8,
-"backlash_arcmin": 9
+"backlash_arcmin": 9,
+"I_rated_A": 13,
+"I_peak_A": 13,
+"Kt_motor_NmA": 13,
+"R_ohm": 13,
+"L_mH": 13,
+"pole_pairs": 13
 },
 "drops": [
 "20261202_codex_registry_and_catalogs",
@@ -700978,6 +701032,7 @@ null
 "claude_n_zzzzzzz-ki-joints-robot_20261226",
 "claude_n_zzzzzzzz-ra-robot_20261226",
 "claude_n_zzzzzzzzz-sd-a_20261227",
+"claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230",
 "codex_joint_catalogs_20261127",
 "gemini_completeness_20261126"
 ],
@@ -701004,7 +701059,13 @@ null
 "load_radial_N": "claude_e_specs_encos_eyou_motorevo",
 "load_moment_Nm": "claude_e_specs_encos_eyou_motorevo",
 "noise_dB": "claude_e_specs_encos_eyou_motorevo",
-"J_rotor_kgm2": "claude_n_zzzzzzz-ki-joints-robot_20261226"
+"J_rotor_kgm2": "claude_n_zzzzzzz-ki-joints-robot_20261226",
+"I_rated_A": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230",
+"I_peak_A": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230",
+"Kt_motor_NmA": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230",
+"R_ohm": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230",
+"L_mH": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230",
+"pole_pairs": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230"
 },
 "voltage_V": 48.0,
 "OD_mm": 96.5,
@@ -701070,20 +701131,39 @@ null
 "backlash_arcmin": "reviews/20261226_ra-robot_spotcheck_flags.json"
 },
 "clears": [
+"I_not_published_only_bus_current",
 "conflict:backlash_11_store_vs_12_PDF_series_header",
 "conflict:backlash_arcmin:11.0 vs 12.0 (gemini_completeness_20261126)"
 ],
 "settled": true,
+"I_rated_A": 15.0,
+"I_peak_A": 49.0,
+"Kt_motor_NmA": 0.16,
+"R_ohm": 0.2053,
+"L_mH": 0.177,
+"pole_pairs": 14.0,
+"I_basis": "rms",
+"Kt_basis": "motor",
+"R_basis": "phase",
 "class_basis": "2 stages from the ratio 21.91:1 (not stated)",
 "derived": {
 "Tpk_per_kg": 111.63,
 "Trated_per_kg": 32.56,
 "usd_per_Nm": 3.51,
 "T_motor_side_Nm": 5.477,
+"Km_motor_side": 0.2039,
+"Km_out": 4.467,
+"Km_how": "torque constant per A rms and resistance",
+"W_at_rated": 61.4,
 "J_motor": 0.0002694,
 "J_at_out": 0.1293,
 "J_how": "rotor inertia",
-"n_fields": 45,
+"Km_per_kg": 4.155,
+"FoM1": 89.29,
+"FoM2": 34.55,
+"KmJ": 154.3,
+"FoM3": 3085.0,
+"n_fields": 54,
 "n_curves": null,
 "sourceability": 3,
 "class": "planetary, 2+ stage",
@@ -701094,6 +701174,8 @@ null
 "hollow": true,
 "bore_any_mm": 8.0,
 "enc2": true,
+"km_agree": 0,
+"km_off": 0,
 "risk": 48
 },
 "tier": "T4",
@@ -701132,8 +701214,21 @@ null
 {
 "url": "https://file.eyoubot.com/document/%E6%84%8F%E4%BC%98%E7%A7%91%E6%8A%80%E7%94%BB%E5%86%8C-2026.10.27%EF%BC%88%E8%8B%B1%E6%96%87%EF%BC%89.pdf#page=10",
 "host": "file.eyoubot.com"
+},
+{
+"url": "https://rcdrone.top/cdn/shop/files/eyou-rp-40-c-motor-series-product-user-manual-en-v-1-0-20260608_64871513-644e-4323-b2d3-2666d519a2d7.pdf#page=14",
+"host": "rcdrone.top"
 }
 ]
+},
+"km_ways": {
+"v": {
+"kt": 4.467
+},
+"load": {
+"peak": 3.121,
+"rated": 2.973
+}
 },
 "est": {},
 "photos": [
@@ -701158,7 +701253,7 @@ null
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 13 sources."
+"note": "Found on 14 sources."
 },
 {
 "k": "datasheet",
@@ -701175,8 +701270,8 @@ null
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "Neither a torque constant nor a winding resistance is published, so Km can't be worked out."
+"state": "done",
+"note": "Km from the torque constant per A rms and resistance."
 },
 {
 "k": "cad",

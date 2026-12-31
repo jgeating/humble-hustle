@@ -14,7 +14,7 @@
  "serial": "CA020000772609300004",
  "short": "0004",
  "serial_how": "The serial number is stored in the motor's own firmware. Read it over CAN FD (parameter 1, item 2), or with EYOU's EYouPlanet program, to tell this unit from any other.",
- "headline": "It delivers its peak torque and roughly the promised backlash. Its inertia measures about 2.6 times lower than the data sheet says.",
+ "headline": "By its own reading it reaches its peak torque, with about the promised backlash. Its inertia measures about 2.6 times lower than the data sheet says.",
  "key": [
   {
    "k": "Peak torque",
@@ -28,14 +28,14 @@
    "m": "11 to 13 arcmin",
    "d": "12 or less",
    "v": "edge",
-   "n": "bare output, then clamped"
+   "n": "bare output, then clamped and read at 3 N·m"
   },
   {
    "k": "Stiffness",
    "m": "21 to 25 N·m/arcmin",
    "d": null,
    "v": "new",
-   "n": "at full torque, about 80,000 N·m/rad"
+   "n": "from 20 to 120 N·m, about 80,000 N·m/rad"
   },
   {
    "k": "Friction at the output",
@@ -61,7 +61,7 @@
      "120 N·m",
      "119.7 N·m reported, held 0.4 s",
      "match",
-     "Output clamped, stepped from 20 up to 120. One push at the top."
+     "By the motor's own reading, output clamped, stepped up from 20. The stiffness test then reached 120 N·m both ways too."
     ],
     [
      "Rated torque",
@@ -101,14 +101,14 @@
      "12 arcmin or less",
      "11 arcmin",
      "match",
-     "10.8 and 11.4 in two slow sweeps, by comparing the motor's two encoders."
+     "10.8 and 11.4 in two slow sweeps, by comparing the motor's two encoders. The fairest comparison: almost no load."
     ],
     [
      "Backlash, output clamped",
      "12 arcmin or less",
-     "13 arcmin",
-     "over",
-     "12.6 to 13.5, depending on where on the curve it is read."
+     "12 to 15 arcmin",
+     "edge",
+     "It depends on the torque it is read at: 12 at 2.5 N·m, 13 at 3, 15 at 6. The higher readings include the first bit of twist."
     ],
     [
      "Stiffness, 20 to 120 N·m",
@@ -148,14 +148,7 @@
      "0.129 kg·m²",
      "0.050 kg·m²",
      "differs",
-     "Data sheet: 269.4 kg·mm², read here as the motor side times the ratio squared. Measured two ways: shaking (0.049) and push-then-brake (0.052)."
-    ],
-    [
-     "Inertia on the motor side",
-     "269 kg·mm²",
-     "104 kg·mm²",
-     "differs",
-     "The same measurement, divided by the ratio squared."
+     "Data sheet: 269.4 kg·mm², read here as the motor side times the ratio squared; measured that way it is 104. Two methods agree: shaking (0.049) and push-then-brake (0.052)."
     ],
     [
      "Torque constant",
@@ -332,7 +325,7 @@
  "charts": {
   "stiffness": [
    "Gearbox stiffness, both ways",
-   "The flat middle is backlash. Past it, the steeper the line, the stiffer the gearbox."
+   "The flat middle is backlash; the lines bend as the teeth take up load. Past that, the steeper the line, the stiffer the gearbox."
   ],
   "backlash_bare": [
    "Backlash with a bare output",
@@ -365,9 +358,9 @@
   "sheet": 0.129
  },
  "backlash_band": [
-  -6.7,
-  6.7,
-  "backlash 13 arcmin"
+  -6.45,
+  6.45,
+  "backlash, 13 arcmin at 3 N·m"
  ],
  "stiffness_note": "N·m per arcmin. The 60 N·m row is the least certain: the output encoder's own error is about as big as the twist."
 }

@@ -1,0 +1,77 @@
+{
+ "drop": "claude_n_zzzzzzzzzzz-eyou-rp90l-manual_20261230",
+ "author": "claude (claude-opus-5-6)",
+ "date": "2026-12-30",
+ "kind": "completeness",
+ "fills": true,
+ "searched": [
+  "EYOU RP series user manual V1.0 (2026-06-08), page 14: the table 'RP Series Motor Parameters', column RP90L, read from the page image"
+ ],
+ "blocked": [],
+ "leads": [
+  "the same table lists RP40C, RP50H, RP50L, RP70H and RP70L"
+ ],
+ "records": [
+  {
+   "id": "eyou_rp90l",
+   "vendor": "EYOU",
+   "name": "RP90L",
+   "Kt_motor_NmA": 0.16,
+   "Kt_basis": "motor",
+   "R_ohm": 0.2053,
+   "R_basis": "phase",
+   "L_mH": 0.177,
+   "pole_pairs": 14,
+   "I_rated_A": 15,
+   "I_peak_A": 49,
+   "I_basis": "rms",
+   "sources": [
+    {
+     "url": "https://rcdrone.top/cdn/shop/files/eyou-rp-40-c-motor-series-product-user-manual-en-v-1-0-20260608_64871513-644e-4323-b2d3-2666d519a2d7.pdf#page=14",
+     "kind": "manual",
+     "accessed": "2026-12-30",
+     "note": "EYOU RP series user manual V1.0, table 1.3 'RP Series Motor Parameters', column RP90L"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "specs_extra": [
+    {
+     "key": "motor_rated_torque",
+     "value": 2.4,
+     "unit": "N·m",
+     "basis": "motor side; 2.4 N·m at 15 A rms = 0.16, so the torque constant is per A rms",
+     "src": 0
+    },
+    {
+     "key": "motor_peak_torque",
+     "value": 7.3,
+     "unit": "N·m",
+     "basis": "motor side, at 49 A rms",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 15.2,
+     "unit": "V/krpm",
+     "basis": "as printed, basis not stated",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Kt_is_per_ampere_rms: the manual's rated torque over rated current in A rms gives the same 0.16"
+   ],
+   "images": [],
+   "settled": true,
+   "clears": [
+    "I_not_published_only_bus_current"
+   ]
+  }
+ ]
+}

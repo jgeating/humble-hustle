@@ -30,7 +30,7 @@
 
   function list() {
     $("stamp").textContent = `${T.length} test report${T.length === 1 ? "" : "s"}`; $("all").className = "on"; document.title = "Humble Hustle Test Data";
-    $("m").innerHTML = `<h2>Parts we bought and measured</h2><p class="lead mut">Each report puts what we measured beside what the maker promises, and says how sure each number is.</p>
+    $("m").innerHTML = `<p class="lead">Parts we bought and measured, beside what the maker promises.</p>
       <div class="list">${T.map((t) => `<a class="card tc" href="#id=${E(t.id)}"><img src="${E(t.photo)}" alt="${E(t.maker + " " + t.model)}"><div><b>${E(t.maker)} ${E(t.model)}</b><br><span class="mut">${E(t.kind)}, ${E(t.ratio)} · unit …${E(t.short)} · ${day(t.tested)}</span>
         <table>${t.key.map((k) => `<tr><td class="mut">${E(k.k)}</td><td style="text-align:right;font-weight:600">${E(k.m)}</td></tr>`).join("")}</table></div></a>`).join("")}</div>`;
   }
@@ -42,7 +42,6 @@
     $("m").innerHTML = `<div class="top"><img src="${E(r.photo)}" alt="${E(r.maker + " " + r.model)}"><div><h2>${E(r.maker)} ${E(r.model)} test report</h2><p class="lead">${E(r.headline)}</p>
         <div class="id"><span><b>Serial number</b> ${E(r.serial)}</span><span>${E(r.version)}</span><span>Bought ${E(r.bought)}</span><span>Tested ${day(r.tested)}</span></div><p class="mut" style="font-size:13px;max-width:75ch">${E(r.serial_how)}</p><a class="btn" href="${E(back)}" target="_top">See it in the ${ln}</a></div></div>
       <div class="key">${r.key.map((k) => `<div class="card"><div class="k">${E(k.k)}</div><div class="m">${E(k.m)}</div><div class="d">${k.d ? "Data sheet: " + E(k.d) : "Data sheet: not given"}</div>${verdict(k.v)}<div class="n">${E(k.n)}</div></div>`).join("")}</div>
-      <h3>Everything measured, beside the data sheet</h3><div class="card wrap"><table class="t"><thead><tr><th>What</th><th>Data sheet</th><th>Measured</th><th>Result</th></tr></thead><tbody>${r.table.map((g) => `<tr class="g"><td colspan="4">${E(g.g)}</td></tr>${g.rows.map((w) => `<tr><td>${E(w[0])}${w[4] ? `<small>${E(w[4])}</small>` : ""}</td><td>${w[1] ? E(w[1]) : '<span class="dash">not given</span>'}</td><td>${w[2] === "not measured" ? '<span class="dash" style="font-weight:400">not measured</span>' : E(w[2])}</td><td>${verdict(w[3])}</td></tr>`).join("")}`).join("")}</tbody></table></div>
       <h3>The curves</h3><p class="mut">Point at a line to read it.</p><div class="plots">
       ${box(r, "c1", [["pushed to 30 N·m", "t1"], ["60", "t2"], ["90", "t3"], ["120", "t4"]], "stiffness", 1, `<table><tr><th>Stiffness, 20 N·m up to</th><th>One way</th><th>Other way</th></tr>${st.map((w) => `<tr><td>${E(w[0])}</td><td>${w[1]}</td><td>${w[2]}</td></tr>`).join("")}<tr><td colspan="3" style="text-align:left;border:0" class="mut">${E(r.stiffness_note)}</td></tr></table>`)}
       ${box(r, "c2", [["one way", "s1"], ["back", "s2"]], "backlash_bare")}
@@ -51,6 +50,7 @@
       ${box(r, "c4", [["sensor 1, probably the drive", "s2"], ["sensor 2, probably the winding", "s1"]], "thermal")}
       ${box(r, "c5", [["one way", "s1"], ["back", "s2"]], "ripple")}
       ${box(r, "c6", [["asked", "muted"], ["20 N·m/rad", "s2"], ["100 N·m/rad", "s1"]], "impedance")}</div>
+      <h3>Everything measured, beside the data sheet</h3><div class="card wrap"><table class="t"><thead><tr><th>What</th><th>Data sheet</th><th>Measured</th><th>Result</th></tr></thead><tbody>${r.table.map((g) => `<tr class="g"><td colspan="4">${E(g.g)}</td></tr>${g.rows.map((w) => `<tr><td>${E(w[0])}${w[4] ? `<small>${E(w[4])}</small>` : ""}</td><td>${w[1] ? E(w[1]) : '<span class="dash">not given</span>'}</td><td>${w[2] === "not measured" ? '<span class="dash" style="font-weight:400">not measured</span>' : E(w[2])}</td><td>${verdict(w[3])}</td></tr>`).join("")}`).join("")}</tbody></table></div>
       <h3>How it was measured</h3><dl>${r.method.map((x) => `<dt>${E(x[0])}</dt><dd>${E(x[1])}</dd>`).join("")}</dl>
       <div class="two"><div><h3>What to be careful with</h3><ul>${r.limits.map((x) => `<li>${E(x)}</li>`).join("")}</ul></div><div><h3>Not tested</h3><p>${E(r.not_tested.join(", "))}.</p><h3>Data sheet values from</h3><ul>${r.sources.map((s) => `<li><a href="${E(s[1])}" target="_blank" rel="noopener">${E(s[0])}</a><br><span class="mut">${E(s[2])}</span></li>`).join("")}</ul></div></div>`;
     const by = (d, ...c) => d.rows.map((w) => c.map((k) => w[d.cols.indexOf(k)])), S = [], on = (k, go) => D[k] && go();

@@ -68,7 +68,7 @@ async function load() {
     history.replaceState(null, "", location.pathname + location.search); route(); if (r) { showTested(r); select(r); } };
   go(); window.addEventListener("hashchange", go); if (window.SHARE) { SHARE.use(shared); SHARE.go(); }
   if (window.linkedReady) linkedReady.then(() => { if (S.sel) detail(S.sel); });
-  if (window.TESTED) TESTED.ready.then(() => { if (TESTED.all().length) { S.railKey = null; S.gal = null; render(true); if (S.sel) { showTested(S.sel); select(S.sel); } } });
+  if (window.TESTED) TESTED.ready.then(() => { if (TESTED.all().length) { S.railKey = null; S.gal = S.tbl = null; render(true); if (S.sel) { showTested(S.sel); select(S.sel); } } });
   fetch(SHOWN[0] === "motors" ? "thumbs_motors.json" : "thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => { S.img = t; render(true); FIND && FIND.refresh(); }).catch(() => {});
 }
 // the heavy per-record detail (sources, links, specs_extra, lineage, ...) lives in shards fetched when a detail opens
@@ -394,7 +394,7 @@ const isNumCol = (k) => !!FT()[k];
 function cellHTML(r, k) {
   const ty = T().type;
   if (k === "img") return `<td class="th">${thumb(r)}</td>`;
-  if (k === "name") { const w = r.vendor.split(" ")[0] + " "; return `<td class="nm"><small>${esc(r.vendor)}</small>${esc(r.name.startsWith(w) ? r.name.slice(w.length) : r.name)}</td>`; }
+  if (k === "name") { const w = r.vendor.split(" ")[0] + " "; return `<td class="nm"><small>${esc(r.vendor)}</small>${esc(r.name.startsWith(w) ? r.name.slice(w.length) : r.name)}${window.TESTED ? TESTED.badge(r.id) : ""}</td>`; }
   if (k === "type") { const c = ty.key(r); return `<td><span class="dot" style="background:var(${ty.col(c)})"></span> ${esc(ty.txt(c))}</td>`; }
   if (k === "hol") { const x = holOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${r.derived.hollow ? (r.derived.bore_any_mm ? "Ø" + fmt(r.derived.bore_any_mm) : "✓") : r.derived.hollow === false ? "—" : "?"}</span></td>`; }
   if (k === "enc") { const x = encOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${r.derived.enc2 ? "✓" : r.derived.enc2 === false ? "—" : "?"}</span></td>`; }
