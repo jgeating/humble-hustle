@@ -1,9 +1,9 @@
 ---
 owner: communications
 status: working
-last_reviewed: 2026-12-29
+last_reviewed: 2026-12-31
 sources:
-  - owner feedback 2026-11-08 to 2026-12-28 (field viewer, node-graph pilot, benchmark explorer, dashboards)
+  - owner feedback 2026-11-08 to 2026-12-31 (field viewer, node-graph pilot, benchmark explorer, dashboards)
 ---
 
 # Visual report or page
@@ -23,6 +23,18 @@ sources:
 8. **One house style:** a single sans-serif face, medium weight for emphasis, shared tokens and controls across every page and figure.
 9. **Stamp it:** every block shows the version and date it was last updated (hover = what changed) and names the truth it was drawn from.
 10. **Deliver it where the reader can comment,** and open or reload it for them. In chat, show the picture or clip itself with ≤ 5 lines; a path or link alone does not count.
+
+## Showing a test
+
+A core rule for every test, simulated or on the bench (owner, 2026-12-31): "Everything should be visually obvious and intuitive, for all tests." How we apply it:
+
+1. **Plan the picture before the run,** so the frames and fields it needs are saved. A test without its picture is not finished.
+2. **What happened and what it is compared with go in one view:** the part moving, bending or heating, beside the measurement, the exact answer or the old design.
+3. **Draw the range that counts as good** and put the result on it, so pass or miss is seen before a number is read. With no limit set, show what the result is made of instead ([what drives it](../../process/methods/what-drives-it.md)); do not invent one.
+4. **Write what is still unknown on the picture,** including "stopped, no result".
+5. **Label what kind of picture it is:** teaching drawing, simulated, or measured. Never let one pass for another.
+
+Then cover the text: can someone new to it still say what was tested and how it went?
 
 ## Check it worked
 
