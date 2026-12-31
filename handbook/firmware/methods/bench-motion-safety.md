@@ -11,6 +11,7 @@ sources:
 
 **Use it when:** an agent commands motion on real hardware: first move after assembly, reassembly, a firmware change or a new script.
 **Result you get:** no runaway, nothing moving that shouldn't, and the machine put down safely whatever ends the session.
+**On a stand, with something in reach** (load cell, clamp, hard stop): also open [motion tests on a stand](../../testing/methods/motion-tests-on-a-stand.md).
 
 ## Steps
 
