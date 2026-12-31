@@ -74,3 +74,13 @@
 - **Mass properties value without a screenshot:** open the panel, then a page search for "Volume textbox" returns the value as text (e.g. "53131.767 mm3").
 - **A new Part Studio from "Combine to a single Part Studio" appears in the tab bar without a reload** in this run, next to a CAD Imports folder tab; the import took under 10 s for a 208 KB STEP.
 - **If the browser window changes height mid-run, every fixed position from an earlier screenshot is off** (the tab bar moved about 30 px). Read `innerWidth x innerHeight` before a run of fixed clicks.
+
+## Whole-robot STEP import with joints (2026-12-24, Penny V4, 1,200 instances)
+
+- **"Import to a single document" fixes every loose part** in the assembly that holds it, so a rigid body only needs one Group to hold its nested sub-assemblies. A part made of several solids comes in as its own small assembly tab.
+- **A script cannot read imported part names** (`getProperty` NAME came back undefined for 596 of 596). Match solids by volume plus centre point in the part's own coordinates; 589 of 596 matched within 0.5, the rest had been changed by Onshape's healing.
+- **One pasted feature can set material and colour on every part** (`setProperty` MATERIAL and APPEARANCE). Read the total back with Mass properties.
+- **Joint frames on imported parts:** a FeatureScript that makes a speck-size part per rigid body with `opMateConnector`, reading the skeleton sketches. Append new connectors at the end so mates keep theirs. Their names do not take; keep the order written down.
+- **Section views accept a mate connector as the plane.** Named views store the section. Editing a section keeps the old plane: remove it, or the two cuts combine.
+- **Files over 10 MB:** zip, split, set the pieces on an input you add to the page, join and unzip them in the page, then hand the file to Onshape's own `#upload-file` input. An 89 MB STEP took about 10 minutes to translate.
+- **Lock (padlock on hover) grounds a sub-assembly**, which has no Fix.
