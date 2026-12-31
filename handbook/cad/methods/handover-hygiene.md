@@ -24,7 +24,7 @@ sources: [owner feedback 2026-12-15, owner feedback 2026-12-31]
 
 1. **Ordinary features only:** dimensioned sketches, extrudes, holes, fillets, in build order, each named. Pasted FeatureScript or an imported STEP is for agent-owned parts: a custom step shows a list of numbers, not a sketch to drag.
 2. **By clicking in the browser,** zero API calls.
-3. **On the skeleton:** its own Part Studio, interfaces first, neighboring parts derived in and hidden.
+3. **Driven by the skeletons,** which are their own Part Studios: joints from the top-level one, interfaces from the actuator one, no copied numbers in the part ([skeletons](skeletons.md#the-skeleton-drives-everything)). Neighboring parts are derived in and hidden.
 4. **Check it against the agent's version:** same volume, center of mass and inertia (equal volume alone does not prove the same shape), and one skeleton change carries through every feature (then undo it).
 5. **From then on it is theirs.** Never overwrite it. After their pass, compare the two, carry the changes back, and write down what they changed and why.
 

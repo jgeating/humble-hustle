@@ -14,7 +14,7 @@ Agentic CAD: Fusion, Onshape and FeatureScript, build123d; skeleton method, fast
 | You are about to | Open first |
 |---|---|
 | Start or resume a CAD or CAM session | [`cad-start`](../../cad/skills/cad-start/SKILL.md), then [`cad/AGENT.md`](../../cad/AGENT.md) |
-| Build or change a skeleton, or a part made from one | [`cad/METHOD.md`](../../cad/METHOD.md); for a jointed mechanism, [joint vs actuator frames](methods/joint-vs-actuator-frames.md) |
+| Build or change a skeleton, or a part made from one | [what goes in a skeleton](methods/skeletons.md), then [`cad/METHOD.md`](../../cad/METHOD.md); for a jointed mechanism, [joint vs actuator frames](methods/joint-vs-actuator-frames.md) |
 | Choose how to build a part in Onshape | [`cad/METHOD_TRADE.md`](../../cad/METHOD_TRADE.md) |
 | Drive Onshape in the browser | the index in [`cad/ONSHAPE_GOTCHAS.md`](../../cad/ONSHAPE_GOTCHAS.md), then the one page for your task |
 | Bring a script model into Onshape as STEP, or update one | [`cad/onshape/step-and-python-loop.md`](../../cad/onshape/step-and-python-loop.md) |

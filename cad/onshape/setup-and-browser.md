@@ -44,3 +44,9 @@
 - **`y` hides a part and may not bring it back:** use the eye icon in the parts list.
 - **Search tools:** type the name and press Return. Clicking the highlighted menu entry can close the menu without starting the tool.
 - **Dialog fields move as picks are added:** take a new screenshot before typing.
+
+## Many repeated clicks, tabs and recording (2026-12-26 and 27)
+
+- **A page script can do the repetitive part:** click rows by name, open the context menu, pick an item by its text. 46 groups and 60 renames ran that way with no calls. Long lists only hold the rows in view, so scroll `.ns-tree-root` while collecting names.
+- **Tabs:** select several, right-click › Add selection to folder makes "New folder" beside them. On a folder the same menu wraps that folder in a new one. Dragging a tab onto a folder in the tab manager works; to change the order, drag in the bottom bar.
+- **Recording one browser window needs a window the owner is not using.** Ours paused when he switched tabs in it, and the video was lost. Check the file is still growing after the first minute.
