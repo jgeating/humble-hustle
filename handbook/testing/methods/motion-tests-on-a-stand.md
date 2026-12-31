@@ -10,11 +10,13 @@ sources:
 # Motion tests on a stand
 
 **Use it when:** a script is about to move an actuator that has something within reach: a load cell, a clamp, a hard stop, a hand.
-**Result you get:** the worst script error ends in a switched-off motor, not a damaged sensor.
+**Result you get:** the worst script error ends in a stopped motor, not a damaged sensor or a dropped load.
+
+**First, can anything fall?** These steps assume a stand where the output can hang free, so a tripped limit switches the motor off. A joint that holds a load and has no brake must brake and hold instead, or it drops ([stop logic](../../firmware/methods/stop-logic.md), step 13).
 
 ## Steps
 
-1. **Put the limits in the controller, on by default,** and let scripts tighten them, never remove them. The host's own speed guard ([bench motion safety](../../firmware/methods/bench-motion-safety.md), step 4) stays as the second one:
+1. **Put the limits in the controller, on by default,** and let scripts tighten them, never remove them. The host's own speed guard ([bench motion safety](../../firmware/methods/bench-motion-safety.md), step 4) stays as the second one; on a machine with its own board, the second guard belongs in that board, because a script behind a radio link can be cut off:
    - speed, set just above what the test needs (0.8 rad/s for slow sweeps, 3 rad/s for hand feel), not at what the motor can do;
    - total torque, *including the soft stops*. A stiff soft stop met at speed asks for everything the motor has;
    - a sudden stop: deceleration of the output far above anything normal, and only when it opposes the motion, or a hand tap trips it;
@@ -25,7 +27,7 @@ sources:
 5. **Never pulse a soft spring with no damper.** ±3 N·m reversed on a 10 N·m/rad spring swung a lever 39°; torque divided by stiffness gives 17°.
 6. **Record every channel at full rate,** including the sensor that is not part of this test. Its reading during an accident is the first thing asked for.
 7. **While pressing, watch two readings against each other.** Stop if the position jumps (0.2° in 0.1 s) or the cell sees less than about 70 % of the expected force.
-8. **Expect the first signs in the machine, not the log.** The person hears hammering before anyone reads a file. The power button belongs in their hand, and cutting power is always the right call.
+8. **Expect the first signs in the machine, not the log.** The person hears hammering before anyone reads a file. The power button belongs in their hand. Where nothing can fall, cutting power is always right. A loaded joint without a brake is supported first: cutting its power drops it.
 9. **After the fact, estimate the load two ways** (travel into a known contact stiffness; the same script in simulation) and say plainly which numbers are estimates.
 
 ## Load cell seats
@@ -35,6 +37,7 @@ sources:
 
 ## Check it worked
 
+- Break the link to the drive on purpose, in the control mode the test uses. A drive can keep its last command: here a motor stayed enabled for about a minute after its adapter dropped out. Some drives' own timeout covers only some modes.
 - Trip each limit once on purpose, gently, on the real motor.
 - Replaying the worst script so far in simulation ends in "off", with no force on the obstacle.
 

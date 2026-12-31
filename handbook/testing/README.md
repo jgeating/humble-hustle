@@ -12,7 +12,7 @@ Moving real hardware to measure it: the stand, the limits, the instruments, and 
 
 ## Rules, and the page to open
 
-1. **Limits live in the controller, not in the test script.** A script written in a hurry is the thing they must survive. Open [motion tests on a stand](methods/motion-tests-on-a-stand.md) before any test that moves.
+1. **Limits live in the controller, not in the test script.** A script written in a hurry is the thing they must survive. Decide first what a tripped limit does: switch off where nothing can fall, brake and hold where a load would drop. Open [motion tests on a stand](methods/motion-tests-on-a-stand.md) before any test that moves.
 2. **Run the exact test in simulation first, with the stand's obstacles in it:** the load cell, the hard stops, the bench. A model without the obstacle passes the test that breaks it.
 3. **Tell the person the real angle, speed and force,** taken from that simulation, before it moves. If the test turns out bigger than announced, stop it.
 4. **After an incident, the next motion needs a yes.** State what broke, what it saw, what is not known.
