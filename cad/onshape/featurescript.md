@@ -57,3 +57,9 @@
 - **Picking an edge inside a preview:** hide the other part with the eye in the parts list; the dialog stays open.
 - **Before and after from one camera:** right-click the import, Roll to here, take the picture, then right-click the last feature, Roll to end.
 - **Zebra stripes, curvature and draft** are under the analysis icon at the bottom right of the view.
+
+## Show, hide and keyboard shortcuts are out of FeatureScript's reach (2026-12-31)
+
+- **A custom feature cannot show or hide anything, nor react to a key.** Visibility belongs to the viewer, not the model. Use a browser add-on: [`view-sets/`](view-sets/README.md) does this.
+- **The feature list draws only the rows near its scroll position,** and swaps row elements shortly after a scroll or an opened folder. Scroll through it, and wait until the rows stop changing before clicking.
+- **A row's eye icon exists only while the pointer is on the row:** send `mouseenter` to `.os-list-item-inner`, then click `.ns-visibility-icon`. Hidden rows carry the class `ns-list-item-hidden`.

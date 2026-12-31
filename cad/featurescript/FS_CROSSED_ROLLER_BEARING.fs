@@ -11,9 +11,6 @@ import(path : "onshape/std/common.fs", version : "3083.0");
 // any positive inputs build. The roller diameter can be given instead of the
 // automatic value. The result is one composite part, centred on the origin
 // with its axis along Z; move it with Transform or a mate connector.
-//
-// Companion of FS_BALL_BEARING.fs (geats/projects/knob/cad/featurescript),
-// which this follows line for line where it can.
 // ============================================================================
 
 const BORE_BOUNDS = { (millimeter) : [0.5, 70, 5000] } as LengthBoundSpec;     // [min, default, max]

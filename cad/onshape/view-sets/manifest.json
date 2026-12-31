@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Onshape View Sets",
+  "version": "1.0.0",
+  "description": "Save what is shown in an Onshape tab and bring it back with one key.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    { "matches": ["https://cad.onshape.com/*"], "js": ["rows.js", "sets.js", "panel.js"], "run_at": "document_idle" }
+  ]
+}

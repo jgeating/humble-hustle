@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-31 **Workflows also holds "Onshape tools",** a list of custom features and add-ons that grows (owner: "begin a new list of onshape custom features etc. and put it under workflows on humblehustle").
 - 2026-12-30 **Test Data is a library type of its own** (owner, in chat: "publish this as a new library type on humblehustle. Call it 'Test Data'"): parts we bought and measured, one report per unit under its own serial number, measured values beside the data sheet's wherever there are both. The actuator page marks a tested product and leads to its report; the report leads back to the product, opened and ringed.
 - 2026-12-30 **Motors and actuators can be seen by company and by family** (owner, in chat): a switch over the chart, gallery and table. The company view starts with the largest yearly revenue; units sold is a sort of its own. Each figure shows its year and source; a parent company's revenue is named as the parent's and comes after companies with their own.
 - 2026-12-30 **A product you search for never just goes missing from the chart** (owner, in chat, about maxon's HEJ joints): ticking it opens it, and when the chart has no place for it a note says which number is missing and offers the charts it is on. Joints whose maker prints heat at standstill instead of a resistance get their Km from that.
@@ -76,7 +77,7 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-15 **Sidebar group headings must not look clickable** (small caps, rule, pages indented under them). Replaced 2026-12-21: the library group headings now open their dashboards (see that line); they keep the same look and only change colour on hover.
 - 2026-12-16 **Components became "Components, Systems"** in the sidebar and on the page, at the owner's word; the address stays /libraries/components/.
 - 2026-12-15 **Library pages are named "<Thing> Library"** (owner chose "Actuator Library"; the rest follow). Not "Benchmark".
-- 2026-12-15 **Workflows holds Agentic MCAD and Agentic ECAD only.** No Tools section. Projects: Penny, Knob, Robot arm. Private projects are not shown anywhere.
+- 2026-12-15 **Workflows holds Agentic MCAD and Agentic ECAD only** (Onshape tools added 2026-12-31). No Tools section. Projects: Penny, Knob, Robot arm. Private projects are not shown anywhere.
 - 2026-12-15 **Only what the owner releases is public** (`nav.ts` `RELEASED`); the rest shows "Coming soon".
 - 2026-12-15 **Every page that takes more than a moment shows a loading indicator.**
 - 2026-12-15 **Extrusions lead with pictures:** a gallery, Family (one card per cross-section type) or All.

@@ -58,6 +58,8 @@ const ALL: Section[] = [
     pages: [
       { slug: 'mcad', title: 'Agentic MCAD', blurb: 'Skeleton-first mechanical CAD, drawn by an agent and finished by hand.', tabs: [ { slug: '', title: 'Interactive', embed: 'embed/cad-workflows.html', from: 'cad/workflows.html' } ] },
       { slug: 'ecad', title: 'Agentic ECAD', blurb: 'Circuit boards from brief to order: a hub for the owner, and review that gets more rigorous each phase.', tabs: [ { slug: '', title: 'Interactive', embed: 'embed/pcba/index.html', from: 'pcba/index.html' } ] },
+      // owner, 2026-12-31: "begin a new list of onshape custom features etc. and put it under workflows on humblehustle"
+      { slug: 'onshape', title: 'Onshape tools', blurb: 'Custom features and add-ons for Onshape, free to use.', tabs: [ { slug: '', title: 'Overview', doc: 'cad/onshape/CUSTOM_FEATURES.md' } ] },
     ],
   },
   {
@@ -102,8 +104,9 @@ const ALL: Section[] = [
 // are rendered or copied. Release a page by adding "section/page" here, only on the owner's word.
 // 2026-12-17: the owner released the robot arm's picture story under Projects.
 // 2026-12-22: the owner released the mocap suit as a project of its own.
+// 2026-12-31: the owner asked for a list of Onshape custom features and add-ons under Workflows.
 // 2026-12-28: the owner released the MR-1 mill upgrade ("Make it public").
-export const RELEASED = new Set(['libraries/*', 'workflows/ecad', 'projects/penny', 'projects/mocap', 'projects/knob', 'projects/robot-arm', 'projects/mr1']);
+export const RELEASED = new Set(['libraries/*', 'workflows/ecad', 'workflows/onshape', 'projects/penny', 'projects/mocap', 'projects/knob', 'projects/robot-arm', 'projects/mr1']);
 const released = (s: string, p: string) => RELEASED.has(`${s}/*`) || RELEASED.has(`${s}/${p}`);
 const SOON: Tab[] = [{ slug: '', title: 'Overview', soon: true }];
 
