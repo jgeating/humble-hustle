@@ -1276,6 +1276,43 @@
      ]
     },
     {
+     "id": "tested",
+     "title": "See what we measured ourselves",
+     "text": [
+      "A few products we bought and tested. They carry a ring on the chart and a <b>Tested</b> badge in the gallery. Open one to see our numbers beside the data sheet's.",
+      "Click the numbers for the full test report: every value, the curves and how each was measured. All reports are under <b>Test Data</b> in the menu."
+     ],
+     "page": "actuators",
+     "state": {
+      "i": "eyou_rp90l",
+      "p": 1
+     },
+     "expect": [
+      "We tested this one"
+     ],
+     "alt": "One opened actuator with a box of measured values beside the data sheet's: peak torque, backlash, stiffness, friction and inertia",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       "#detail .tested"
+      ],
+      "pad": 10,
+      "max": [
+       380,
+       520
+      ]
+     },
+     "do": [
+      [
+       "top",
+       "#detail .tested"
+      ]
+     ]
+    },
+    {
      "id": "linked",
      "title": "Follow the parts inside",
      "text": [

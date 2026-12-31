@@ -19,6 +19,7 @@ Kept by the **library agent** ([`AGENT.md`](AGENT.md), session start: [`skills/l
 | `controllers/` | motor controllers for robots (started 2026-12-23) | `python3 libraries/controllers/build_controllers.py` |
 | `flying/` | flying machines: light ones that carry one person, and ornithopters (public since 2026-12-27) | `python3 libraries/flying/build_flying.py` |
 | `bearings/` | bearings for robot joints: crossed roller, thin section, four-point, matched sets (started 2026-12-29) | `python3 libraries/bearings/build_bearings.py` |
+| `test_data/` | parts we bought and measured ourselves, one report per unit, beside the data sheet (started 2026-12-30) | `python3 libraries/test_data/build_test_data.py` |
 | `gears/` | bare gears and gearsets without a housing (started 2026-12-27) | `python3 libraries/gears/build_gears.py` |
 | `tires/` | scooter tires up to 10 inch, tubeless first, solid last (started 2026-12-23) | `python3 libraries/tires/build_tires.py` |
 | `encoders/` | position sensors: chips, bearingless kits, housed and linear encoders (started 2026-12-22) | `python3 libraries/encoders/build_encoders.py` |

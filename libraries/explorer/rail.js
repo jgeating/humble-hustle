@@ -38,6 +38,7 @@ function filtersHTML() {
   const v = V[S.tab], t = T(), F = t.F, { xk, yk } = axes(), ty = t.type, c = counts();
   const opt = (sel) => fieldOptions(F, (k) => k, sel), find = !!(FIND && FIND.on);
   return `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${ICON}</button>${FIND ? FIND.tabs() : ""}</div>
+  ${window.TESTED && S.tab === "actuators" ? TESTED.line() : ""}
   ${find ? FIND.pane() : `<input type="search" id="q" placeholder="Filter by name" aria-label="Show only makers and models with this in the name" value="${esc(v.q)}">`}
   ${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0]), null, `${F[p[2]][0]} up, ${F[p[1]][0]} across`])))}
   ${sec("axes", "Axes", `<div class="ax">Y<select id="yk">${opt(yk)}</select>${logBtn("ly")}</div>${find ? "" : rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${logBtn("lx")}</div>${find ? "" : rngHTML(xk, F)}`)}

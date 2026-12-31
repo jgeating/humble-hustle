@@ -67,7 +67,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      <span class="pill ${r.tier === "T4" ? "good" : "warn"}" title="${r.tier === "T4" ? "Two independent sources agree on its main numbers" : "Its numbers have not been matched against a second, independent source"}">${r.tier === "T4" ? "Two sources agree" : "Single source"}</span>
      ${isMotor(r) ? `<span class="pill ${evc.slice(2)}" title="How many separate ways to Km agree within 10 %; see Ways to Km under All specs">Km: ${esc(evl)}</span>` : ""}
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
-   ${fomHTML(r)}<div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>${estHTML(r, F)}
+   ${window.TESTED && isAct(r) ? TESTED.html(r.id) : ""}${fomHTML(r)}<div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>${estHTML(r, F)}
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
    ${curveHTML(r)}${propHTML(r)}${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${riskHTML(r)}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${fwRow(r)}${kmRow(r)}${textSpecs(r, F)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>

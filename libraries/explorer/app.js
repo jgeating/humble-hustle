@@ -65,9 +65,10 @@ async function load() {
   // #id=<id> (a link from another library) opens that record; links load after the records, so redraw with them
   const go = () => { const id = window.linkedTarget && linkedTarget(); if (!id) return; const r = S.byId.get(id) || S.M.find((m) => m.id === id);
     if (!r && S.mlazy && !S.actsDone) { ensureActs().then(go).catch(() => {}); return; } // an actuator id on the motor page: fetch the list first
-    history.replaceState(null, "", location.pathname + location.search); route(); if (r) select(r); };
+    history.replaceState(null, "", location.pathname + location.search); route(); if (r) { showTested(r); select(r); } };
   go(); window.addEventListener("hashchange", go); if (window.SHARE) { SHARE.use(shared); SHARE.go(); }
   if (window.linkedReady) linkedReady.then(() => { if (S.sel) detail(S.sel); });
+  if (window.TESTED) TESTED.ready.then(() => { if (TESTED.all().length) { S.railKey = null; S.gal = null; render(true); if (S.sel) { showTested(S.sel); select(S.sel); } } });
   fetch(SHOWN[0] === "motors" ? "thumbs_motors.json" : "thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => { S.img = t; render(true); FIND && FIND.refresh(); }).catch(() => {});
 }
 // the heavy per-record detail (sources, links, specs_extra, lineage, ...) lives in shards fetched when a detail opens
@@ -292,6 +293,7 @@ function draw() {
     const photos = had ? S.picks.photos : gr || pts.filter((p) => imgOf(p.r)).length >= PICKS; // families and companies: only those with a picture get a big mark, so none overlap
     const every = pts; pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r);
     if (gr) { const shown = new Set(pts); pts = [...every.filter((p) => !shown.has(p)).map((p) => ({ ...p, dot: 1 })), ...pts]; } } // the families and companies without room for a photo stay as dots
+  let over1 = ""; // products we tested, drawn last
   const had = (p) => FIND && !p.ref && !p.hollow && many(p, FIND.has), tag = [];
   let g = "", last = -1e9; // skip labels that would collide; grid lines stay
   ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8 && X + lab.length * 3.3 < L + pw + 14; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
@@ -303,6 +305,9 @@ function draw() {
   pts.forEach((p, i) => {
     const X = sx(p.x), Y = sy(p.y), mine = had(p), sel = mine || (p.g ? p.g.k === S.grp : S.sel && p.r.id === S.sel.id), dim = !FIND || p.ref || p.hollow ? "" : !many(p, (r) => !FIND.dim(r)) ? " dim" : FIND.asked && !sel ? " lit" : "";
     if (mine) { tag.push([X, Y, p.g ? p.g.k : p.r.name]); g += `<circle cx="${X}" cy="${Y}" r="${pk && !p.dot ? pickR(W) + 4 : 11}" fill="none" stroke="${cssv("--accent")}" stroke-width="2.5"/>`; }
+    if (window.TESTED && !p.g && !p.ref && !p.hollow && TESTED.of(p.r.id)) { if (!pk && !mine) tag.push([X, Y, p.r.name + " · tested"]);
+      if (pk && !p.dot) { if (!mine) g += `<circle cx="${X}" cy="${Y}" r="${pickR(W) + 4}" fill="none" stroke="${cssv("--accent")}" stroke-width="2"/>`; }
+      else over1 += `<circle cx="${X}" cy="${Y}" r="13" fill="${cssv("--panel")}" fill-opacity=".9" stroke="${cssv("--accent")}" stroke-width="2.5"/><circle class="pt${dim}" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 7.5 : 6}" fill="${p.c}" stroke="${sel ? cssv("--ink") : cssv("--panel")}" stroke-width="${sel ? 2.5 : 1}"/>`; } // on top of the crowd
     if (pk && !p.dot) { const im = imgOf(p.r), w = pickR(W), z = w * 0.77, mk = esc(GRP.label(p));
       g += im ? `<g class="pk${sel ? " sel" : ""}"><circle cx="${X}" cy="${Y}" r="${w}" fill="#fff"/><image href="${esc(im)}" x="${X - z}" y="${Y - z}" width="${2 * z}" height="${2 * z}" clip-path="circle(${z}px at ${z}px ${z}px)" preserveAspectRatio="xMidYMid meet"/><circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${w}" fill="transparent" stroke="${sel ? cssv("--ink") : p.c}" stroke-width="${sel ? 3.5 : 2.5}"/><text class="pkl" x="${X}" y="${Y + w + 11}" text-anchor="middle">${mk}</text></g>`
         : `<circle class="pt" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 10 : 7}" fill="${p.c}" stroke="${cssv("--panel")}" stroke-width="1.5"/><text class="pkl" x="${X + (X > W - 150 ? -11 : 11)}" y="${Y + 4}"${X > W - 150 ? ' text-anchor="end"' : ""}>${esc(GRP.label(p))}</text>`; return; }
@@ -312,6 +317,7 @@ function draw() {
     else if (p.est && p.est.length) g += `<circle class="pt${dim}" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 7.5 : 5}" fill="${p.c}" fill-opacity="${(0.45 * buyOp(p.r)).toFixed(2)}" stroke="${sel ? cssv("--ink") : p.c}" stroke-width="${sel ? 2.5 : 1.6}" stroke-dasharray="2.2 1.6"/>`;
     else g += `<circle class="pt${dim}" data-i="${i}" cx="${X}" cy="${Y}" r="${sel ? 7.5 : 5}" fill="${p.c}" fill-opacity="${dim ? 0.95 : buyOp(p.r)}" stroke="${sel ? cssv("--ink") : cssv("--panel")}" stroke-width="${sel ? 2.5 : 1}"/>`;
   });
+  g += over1;
   if (!pk && tag.length && tag.length <= 14) g += tagNames(tag, L, L + pw, Tp, Tp + ph);
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g; FIND && FIND.paint();
   S.pts = pts; $("legend").innerHTML = legendHTML(rs);
@@ -369,7 +375,7 @@ function tipHTML(p, xk, yk, ck) {
   const estNote = p.hollow || p.ref ? "" : [...new Set([xk, yk, ck].filter((k) => k && isEst(r, k)))].map((k) => `<div class="estn"><b>≈ ${F[k][3]}</b> ${esc(r.est[k].how)}</div>`).join("");
   const ks = [...new Set([yk, xk, ck, "price_usd"].filter(Boolean))].slice(0, 4);
   const d = r.derived || {}, sub = p.ref === 1 ? "baseline, unvalidated" : `${esc(r.vendor || "")}${p.hollow ? " · actuator ÷ ratio · click to open" : ""}${!p.hollow && !p.ref && d.driver != null ? " · " + drvOf(r)[0].toLowerCase() : ""}${!p.hollow && !p.ref && d.hollow ? " · hollow" : ""}${!p.ref && d.stages ? " · " + stageTxt(r) : ""}`;
-  return `${im ? `<img src="${im}" alt="">` : ""}<div class="tt"><b>${p.ref === 1 ? "Reference" : esc(r.name)}</b><span class="v">${sub}</span><dl class="kv">${p.hollow ? `<dt>${F[xk][3]}</dt><dd>${fmt(p.x)}</dd><dt>${F[yk][3]}</dt><dd>${fmt(p.y)}</dd>` : ks.map(row).join("")}</dl>${estNote}</div>`;
+  return `${im ? `<img src="${im}" alt="">` : ""}<div class="tt"><b>${p.ref === 1 ? "Reference" : esc(r.name)}</b><span class="v">${sub}</span><dl class="kv">${p.hollow ? `<dt>${F[xk][3]}</dt><dd>${fmt(p.x)}</dd><dt>${F[yk][3]}</dt><dd>${fmt(p.y)}</dd>` : ks.map(row).join("")}</dl>${estNote}${window.TESTED && !p.ref && !p.hollow ? TESTED.tip(r.id) : ""}</div>`;
 }
 function applyThr() { // dim points failing the colour-bar threshold; returns how many pass
   const t = S.thr.thr; let n = 0;
@@ -444,7 +450,7 @@ function gallery(rs) {
   if (FIND && FIND.asked) list.sort((a, b) => FIND.rank(a) - FIND.rank(b)); // search mode: what matches first
   S.gal = { sig, img: S.img, rs: list, n: 0 }; // a new thumbnail index (it loads after the records) redraws the cards
   const v = (r, k) => { const x = F[k][2](r); return x == null ? "" : `${fmt(x)}${F[k][1] ? " " + F[k][1] : ""}`; };
-  const card = (r, i) => `<button type="button" class="agc${r === S.sel ? " on" : ""}${FIND ? FIND.cls(r) : ""}" data-gi="${i}">${thumb(r, "agp")}<b>${esc(r.name)}</b><span>${esc(r.vendor)}</span>`
+  const card = (r, i) => `<button type="button" class="agc${r === S.sel ? " on" : ""}${FIND ? FIND.cls(r) : ""}" data-gi="${i}">${thumb(r, "agp")}<b>${esc(r.name)}${window.TESTED ? TESTED.badge(r.id) : ""}</b><span>${esc(r.vendor)}</span>`
     + `<span class="muted">${[v(r, yk), v(r, xk)].filter(Boolean).map(esc).join(" · ") || "&nbsp;"}</span></button>`;
   const all = (S.tab === "motors" ? S.M : S.A).length;
   el.innerHTML = `<div class="agn">${list.length < all ? `${list.length.toLocaleString("en-US")} of ${all.toLocaleString("en-US")} ${S.tab} shown (the rest are filtered)` : `${all.toLocaleString("en-US")} ${S.tab}`}, ${FIND && FIND.asked ? `${list.filter((r) => FIND.hit(r)).length.toLocaleString("en-US")} that match first` : ROLE.label.toLowerCase()}</div><div class="agg"></div>`;
@@ -452,6 +458,11 @@ function gallery(rs) {
   el.scrollTop = 0; el.onscroll = () => { if (S.gal.n < S.gal.rs.length && el.scrollTop + el.clientHeight > el.scrollHeight - 800) more(); };
   grid.onclick = (e) => { const b = e.target.closest("[data-gi]"); if (b && !(FIND && FIND.shift(S.gal.rs[+b.dataset.gi], e))) select(S.gal.rs[+b.dataset.gi]); };
   more(); if (el.scrollHeight <= el.clientHeight + 10 && S.gal.n < S.gal.rs.length) more();
+}
+// a link to a product we tested opens on a chart that can place it, when the current one cannot
+function showTested(r) {
+  if (!window.TESTED || !TESTED.of(r.id) || !isAct(r) || S.tab !== "actuators") return; const { xk, yk } = axes(), F = FT(), can = (x, y) => F[x][2](r) > 0 && F[y][2](r) > 0; if (can(xk, yk)) return;
+  const i = T().presets.findIndex((p) => can(p[1], p[2])); if (i < 0) return; const v = V[S.tab]; v.p = i; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); render(true);
 }
 function select(r) { S.sel = r; panes(); detail(r); draw(); }
 // open a record that lives on the other tab (a reflected actuator, a related motor)

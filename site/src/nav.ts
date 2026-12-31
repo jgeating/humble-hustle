@@ -47,6 +47,8 @@ const ALL: Section[] = [
       { slug: 'gears', heading: 'Gear Library', title: 'Gears', group: 'Component libraries', blurb: 'Bare gears without a housing: miter, bevel, differential, planetary and spur. Strength, size, weight, price.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/gears/explorer/' } ] },
       { slug: 'linear-transmissions', heading: 'Linear Transmission Library', title: 'Linear transmissions', group: 'Component libraries', blurb: 'Ball screws, roller screws and efficient lead screws: lead, load rating, efficiency.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/linear_transmissions/explorer/' } ] },
       { slug: 'motor-controllers', heading: 'Motor Controller Library', title: 'Motor controllers', group: 'Component libraries', blurb: 'Drives for robot joints, wheels and hands: current, voltage, size, data bus, encoders, price.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/controllers/explorer/' } ] },
+      // owner, 2026-12-30: "publish this as a new library type on humblehustle. Call it 'Test Data'"
+      { slug: 'test-data', heading: 'Test Data', title: 'Test Data', group: 'Measured here', blurb: 'Parts we bought and measured, beside what the data sheet promises.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/test_data/explorer/' } ] },
       // The library dashboard (records per agent, gaps) is an operations page: it is not on the public site.
       // Its old entry framed this site inside itself, because libraries/dashboard/ is also the page's own address.
     ],

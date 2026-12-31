@@ -1,0 +1,373 @@
+{
+ "id": "eyou-rp90l-0004",
+ "lib": "actuators",
+ "part": "eyou_rp90l",
+ "maker": "EYOU",
+ "model": "RP90L",
+ "kind": "Planetary robot joint",
+ "ratio": "21.9:1",
+ "photo": "https://photos.humblehustle.dev/actuators/e014a10606e10811.webp",
+ "photo_credit": "Maker's product picture",
+ "tested": "2026-12-30",
+ "bought": "December 2026, new",
+ "version": "CAN FD version, firmware 2.0.13",
+ "serial": "CA020000772609300004",
+ "short": "0004",
+ "serial_how": "The serial number is stored in the motor's own firmware. Read it over CAN FD (parameter 1, item 2), or with EYOU's EYouPlanet program, to tell this unit from any other.",
+ "headline": "It delivers its peak torque and roughly the promised backlash. Its inertia measures about 2.6 times lower than the data sheet says.",
+ "key": [
+  {
+   "k": "Peak torque",
+   "m": "120 N·m",
+   "d": "120 N·m",
+   "v": "match",
+   "n": "held 0.4 s, by the motor's own reading"
+  },
+  {
+   "k": "Backlash",
+   "m": "11 to 13 arcmin",
+   "d": "12 or less",
+   "v": "edge",
+   "n": "bare output, then clamped"
+  },
+  {
+   "k": "Stiffness",
+   "m": "21 to 25 N·m/arcmin",
+   "d": null,
+   "v": "new",
+   "n": "at full torque, about 80,000 N·m/rad"
+  },
+  {
+   "k": "Friction at the output",
+   "m": "1.2 to 1.4 N·m",
+   "d": null,
+   "v": "new",
+   "n": "4 % of rated torque, nearly flat with speed"
+  },
+  {
+   "k": "Inertia at the output",
+   "m": "0.050 kg·m²",
+   "d": "0.129 kg·m²",
+   "v": "differs",
+   "n": "2.6 times lower"
+  }
+ ],
+ "table": [
+  {
+   "g": "Torque",
+   "rows": [
+    [
+     "Peak torque",
+     "120 N·m",
+     "119.7 N·m reported, held 0.4 s",
+     "match",
+     "Output clamped, stepped from 20 up to 120. One push at the top."
+    ],
+    [
+     "Rated torque",
+     "35 N·m",
+     "35 N·m held 2 s; 25 N·m held 5 min",
+     "part",
+     "Continuous torque was not tested to a steady temperature."
+    ],
+    [
+     "Torque limit as shipped",
+     null,
+     "60 N·m",
+     "new",
+     "The motor stops at 60 N·m until its torque range and a second, unlisted limit are raised."
+    ],
+    [
+     "Is 1 N·m really 1 N·m?",
+     null,
+     "About, by heat",
+     "part",
+     "At 25 N·m it warmed as fast as the 31 W its data sheet constants predict. No load cell or weight was used."
+    ],
+    [
+     "Torque ripple, turning slowly",
+     null,
+     "±0.45 N·m, 24 times per motor turn",
+     "new",
+     "Strongest repeating part, at 0.03 rad/s. It looks like cogging; some may come from the gears."
+    ]
+   ]
+  },
+  {
+   "g": "Gearbox",
+   "rows": [
+    [
+     "Backlash, bare output",
+     "12 arcmin or less",
+     "11 arcmin",
+     "match",
+     "10.8 and 11.4 in two slow sweeps, by comparing the motor's two encoders."
+    ],
+    [
+     "Backlash, output clamped",
+     "12 arcmin or less",
+     "13 arcmin",
+     "over",
+     "12.6 to 13.5, depending on where on the curve it is read."
+    ],
+    [
+     "Stiffness, 20 to 120 N·m",
+     null,
+     "25 one way, 21 the other, N·m/arcmin",
+     "new",
+     "Between the two encoders, so the output flange and bearing are not included."
+    ],
+    [
+     "Twist at 120 N·m, beyond backlash",
+     null,
+     "5 to 6 arcmin (0.1°)",
+     "new",
+     null
+    ],
+    [
+     "Gear ratio",
+     "21.913",
+     "agrees within 1 %",
+     "match",
+     "Both encoders compared over 34° of output travel."
+    ],
+    [
+     "Friction at the output",
+     null,
+     "1.2 N·m at 0.25 rad/s, 1.4 at 4",
+     "new",
+     "Same in both directions, no load."
+    ]
+   ]
+  },
+  {
+   "g": "Motor",
+   "rows": [
+    [
+     "Inertia at the output",
+     "0.129 kg·m²",
+     "0.050 kg·m²",
+     "differs",
+     "Data sheet: 269.4 kg·mm², read here as the motor side times the ratio squared. Measured two ways: shaking (0.049) and push-then-brake (0.052)."
+    ],
+    [
+     "Inertia on the motor side",
+     "269 kg·mm²",
+     "104 kg·mm²",
+     "differs",
+     "The same measurement, divided by the ratio squared."
+    ],
+    [
+     "Torque constant",
+     "0.16 N·m/A",
+     "not measured",
+     "none",
+     null
+    ],
+    [
+     "Phase resistance",
+     "0.205 Ω",
+     "not measured",
+     "none",
+     null
+    ],
+    [
+     "Peak current limit",
+     "49 A rms",
+     "49 A rms",
+     "match",
+     "Read from the motor's settings, not measured."
+    ],
+    [
+     "Rated and peak speed",
+     "115 and 135 rpm",
+     "57 rpm reached",
+     "part",
+     "Not run faster than 57 rpm (6 rad/s)."
+    ]
+   ]
+  },
+  {
+   "g": "Heat",
+   "rows": [
+    [
+     "Rise after 5 min at 25 N·m",
+     null,
+     "+10 °C and +8 °C",
+     "new",
+     "Its two built-in sensors, output still, no fan, in a printed clamp. Still rising about 1 °C a minute."
+    ],
+    [
+     "Hottest during the 120 N·m pushes",
+     null,
+     "41 °C",
+     "new",
+     "Short pushes with pauses."
+    ],
+    [
+     "Built-in temperature trip",
+     null,
+     "100 °C",
+     "new",
+     "Read from the motor's settings, not tripped."
+    ]
+   ]
+  },
+  {
+   "g": "Sensors, power and data",
+   "rows": [
+    [
+     "Encoders",
+     "17 bit motor, 19 bit output",
+     "17 bit motor, 19 bit output",
+     "match",
+     "From how far each count turns."
+    ],
+    [
+     "Output encoder error",
+     null,
+     "about 3 arcmin peak to peak",
+     "part",
+     "Estimated from the stiffness runs over 3° of travel."
+    ],
+    [
+     "Supply voltage",
+     "48 V ± 10 %",
+     "ran at 50 V",
+     "match",
+     null
+    ],
+    [
+     "Body diameter",
+     "96.5 mm",
+     "96.47 mm",
+     "match",
+     "Calipers."
+    ],
+    [
+     "Weight",
+     "1,075 g",
+     "not measured",
+     "none",
+     null
+    ],
+    [
+     "Data bus",
+     "CANopen, CAN FD on request",
+     "CAN FD, 1 and 5 Mbit/s",
+     "match",
+     "The CAN FD version does not follow the CANopen manual."
+    ],
+    [
+     "If messages stop",
+     null,
+     "stays enabled",
+     "new",
+     "It was still enabled after 6 minutes without a command. Plan a separate stop."
+    ]
+   ]
+  }
+ ],
+ "stiffness": [
+  [
+   "60 N·m",
+   46,
+   24
+  ],
+  [
+   "90 N·m",
+   34,
+   22
+  ],
+  [
+   "120 N·m",
+   25,
+   21
+  ]
+ ],
+ "method": [
+  [
+   "Backlash and stiffness",
+   "The motor has one encoder before the gearbox and one after it. Their difference is the gearbox's twist. For stiffness the output was clamped, pushed once to 120 N·m to seat the stand, then to each level one way without reversing, then the other way."
+  ],
+  [
+   "Inertia",
+   "The bare output was shaken with a known torque at 5 to 12 Hz (7 runs), then pushed and braked with equal torque (30 pulses), which cancels friction."
+  ],
+  [
+   "Friction",
+   "Steady speed with a bare output, up to six speeds each way."
+  ],
+  [
+   "Heat",
+   "25 N·m held against the clamp for 5 minutes, then off. Room about 22 °C."
+  ]
+ ],
+ "limits": [
+  "One unit, tested on one day.",
+  "Torque is the motor's own reading. It was checked only roughly, by heat, not with a load cell.",
+  "Stiffness below 60 N·m is uncertain: the output encoder's own error is about as large as the twist there, which is probably why the two directions differ.",
+  "EYOU does not say which temperature sensor is which. The faster one is probably the drive electronics."
+ ],
+ "not_tested": [
+  "Continuous torque",
+  "Top speed",
+  "Efficiency",
+  "Noise",
+  "Weight",
+  "Life"
+ ],
+ "sources": [
+  [
+   "EYOU RP series specification, V1.1 (2026-07-10)",
+   "https://file.eyoubot.com/document/RP_Series_Specification_EN%20V1.1%2020260710.pdf",
+   "torque, speed, backlash, inertia, encoders, size, weight"
+  ],
+  [
+   "EYOU RP series user manual, V1.0 (2026-06-08)",
+   "https://rcdrone.top/cdn/shop/files/eyou-rp-40-c-motor-series-product-user-manual-en-v-1-0-20260608_64871513-644e-4323-b2d3-2666d519a2d7.pdf",
+   "torque constant, resistance, currents (page 14)"
+  ]
+ ],
+ "charts": {
+  "stiffness": [
+   "Gearbox stiffness, both ways",
+   "The flat middle is backlash. Past it, the steeper the line, the stiffer the gearbox."
+  ],
+  "backlash_bare": [
+   "Backlash with a bare output",
+   "Turned slowly one way, then back. The gap between the lines is 11 arcmin."
+  ],
+  "friction": [
+   "Friction barely changes with speed",
+   "Torque needed to keep the bare output turning."
+  ],
+  "inertia": [
+   "Inertia is far below the data sheet",
+   "What the output feels when it speeds up, in kg·m².",
+   "Either EYOU's 269 kg·mm² means something else, or it is wrong. A torque scale error big enough to explain it would have heated the motor about seven times faster than it did."
+  ],
+  "thermal": [
+   "Heat: about 10 °C in 5 minutes at 25 N·m",
+   "Output held still, no fan. Motor off after 5 minutes. The sensors read whole degrees."
+  ],
+  "ripple": [
+   "Torque ripple when turning slowly",
+   "0.03 rad/s, bare output. The ripple repeats 24 times per motor turn."
+  ],
+  "impedance": [
+   "Acting as a soft spring",
+   "Asked to swing ±11°. With a soft setting (20 N·m/rad) friction makes it stick at each end. Stiffer (100) follows closely."
+  ]
+ },
+ "inertia": {
+  "measured": 0.05,
+  "sheet": 0.129
+ },
+ "backlash_band": [
+  -6.7,
+  6.7,
+  "backlash 13 arcmin"
+ ],
+ "stiffness_note": "N·m per arcmin. The 60 N·m row is the least certain: the output encoder's own error is about as big as the twist."
+}
