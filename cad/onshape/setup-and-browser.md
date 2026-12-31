@@ -44,3 +44,13 @@
 - **`y` hides a part and may not bring it back:** use the eye icon in the parts list.
 - **Search tools:** type the name and press Return. Clicking the highlighted menu entry can close the menu without starting the tool.
 - **Dialog fields move as picks are added:** take a new screenshot before typing.
+
+## Building a part on derived skeletons (2026-12-31)
+
+- **Extrude "Up to vertex" takes a mate connector plus an offset:** the clean way to drive a depth from a skeleton frame.
+- **A mate connector works as a sketch plane** and can be picked from the list while hidden.
+- **Hide the part before sketching or picking skeleton points,** or clicks snap to its edges. Then pick it in the parts list as merge scope.
+- **An arc or line end can snap to a hidden edge.** Turn on Show constraints and delete the stray one.
+- **Offset from a derived outline:** draw a short construction line from its end point, put the far end on your circle, dimension the line.
+- **The Derived picker reopens on the last-used tab.** Click "Current document" before searching.
+- **Expanding a Derived scrolls the feature list,** so row positions change.
