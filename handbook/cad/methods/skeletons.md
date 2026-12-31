@@ -9,6 +9,10 @@ sources: [owner feedback 2026-12-26, 2026-12-27 and 2026-12-31, a four-wheel swe
 
 Worked example: a swerve robot with four identical wheel modules, ported from Fusion to Onshape. The rules behind it are in [METHOD §1-5](../../../cad/METHOD.md); the Onshape clicks and traps are in [skeletons and frames](../../../cad/onshape/skeletons-and-frames.md).
 
+## First: find the skeletons that exist
+
+Before drawing anything, open the project's [CAD document page](handover-hygiene.md#one-page-per-project-says-what-is-in-the-cad-document) and look for the robot's and the actuators' skeletons. If one is out of date, update it; never build a part beside it. On 2026-12-31 an arm bracket was modelled with its own copy of every interface, although the arm and actuator skeletons had been in Onshape for two weeks. It had to be redone.
+
 ## What belongs in a skeleton
 
 **Only interfaces: geometry two or more parts share.** Bolt patterns, mating faces, bearing seats, joint axes, plate spacing, turning clearance.
