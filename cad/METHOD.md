@@ -100,7 +100,7 @@ Every part document carries an **owner attribute** on its root component (attrib
 | `human` | Built or taken over by the owner. | The owner only. The agent may export it (STEP, frames, mass) but never writes to it. |
 
 - **Agent-made is the default** (owner, 2026-12-23), for production parts too, from a script or built in the CAD program. Don't ask part by part. Each part has one home: a script or the CAD program, never both.
-- **The owner does not build on agent bodies.** If the owner wants a part by hand, they redraw it from the skeleton. Agent bodies stay agent-owned.
+- **The owner does not build on agent bodies.** If the owner wants a part by hand, they redraw it from the skeleton, or ask the agent for a starting version made of ordinary sketches and features ([hand-over](../handbook/cad/methods/handover-hygiene.md#a-part-the-owner-will-edit)). Agent bodies stay agent-owned.
 - **Taking a part over is explicit.** The owner either redraws it in a new document set to `human`, or asks the agent to Derive the skeleton into an empty part for the owner to model from scratch. The old agent part moves to `archived/`.
 - **The agent works only in the folders the owner gave it.** Each Fusion entry point activates its own document, works, and then gives the owner's active document back.
 - **One editor per model.** The CAD agent is the only one that edits its models. Reviewers report and never edit.

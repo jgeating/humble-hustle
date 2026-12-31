@@ -1,8 +1,8 @@
 ---
 owner: cad-architect
 status: working
-last_reviewed: 2026-12-16
-sources: [owner feedback 2026-12-15]
+last_reviewed: 2026-12-31
+sources: [owner feedback 2026-12-15, owner feedback 2026-12-31]
 ---
 
 # Handover hygiene
@@ -17,6 +17,25 @@ sources: [owner feedback 2026-12-15]
 3. **Visibility.** Hide default planes, construction planes and sketches, derived ones included. Parts stay visible. Keep one toggle (folder, configuration or display state) that brings back sketches, planes, points and mate connectors.
 4. **Browser tabs** (browser-driven CAD). One tab per document, reused with navigate; close every tab you are done with; at the end of a turn leave only the tab under review.
 5. **Report.** One screenshot of the tidy model plus a few lines: what changed, what is open.
+
+## A part the owner will edit
+
+"Put it in Onshape for me" means a part they can grab and reshape (owner, 2026-12-31). Do it without asking:
+
+1. **Ordinary features only:** dimensioned sketches, extrudes, holes, fillets, in build order, each named. Pasted FeatureScript or an imported STEP is for agent-owned parts: a custom step shows a list of numbers, not a sketch to drag.
+2. **By clicking in the browser,** zero API calls.
+3. **On the skeleton:** its own Part Studio, interfaces first, neighboring parts derived in and hidden.
+4. **Check it against the agent's version:** same volume, and one skeleton change carries through every feature (then undo it).
+5. **From then on it is theirs.** Never overwrite it. After their pass, compare the two, carry the changes back, and write down what they changed and why.
+
+## One page per project says what is in the CAD document
+
+The next session must not have to search. Keep one page with a dated heading, the document link and this table, and update it in the same change as the CAD:
+
+| Tab | What it is | Who edits it | Built from |
+|---|---|---|---|
+
+Mark superseded tabs in the table instead of dropping them.
 
 ## Check it worked
 
