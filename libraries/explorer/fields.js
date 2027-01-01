@@ -46,6 +46,9 @@ const HOL = { true: ["Hollow", "good", "through-bore"], false: ["Solid", "warn",
 const ENC = { true: ["2nd encoder", "good", "output-side encoder besides the motor one"], false: ["Motor encoder only", "warn", "no output-side encoder listed"], null: ["Encoder ?", "", "not stated"] };
 // can the built-in driver do field weakening (owner 2026-12-25; rules with their sources in actuators/field_weakening.json)
 const FW = { true: ["Field weakening", "good", "the built-in driver can do field weakening"], false: ["No field weakening", "warn", "the built-in driver cannot do field weakening"], null: ["Field weakening ?", "", "the maker does not say whether the built-in driver can do field weakening"] };
+// does it fit a dexterous robot (owner 2027-01-01; actuators/robot_fit.py): the page opens on "yes", the other groups wait behind the filter
+const fitOn = () => S.tab === "actuators" && !!S.meta.fits, fitAll = () => Object.keys(S.meta.fits || {}), fitOf = (r) => r.derived.fit || "unclear";
+const SENSE_TXT = { in: ["Load sensing", "good", "a torque sensor, or a spring that measures load, is built in"], opt: ["Load sensing optional", "warn", "offered as an option or as a sister version: ask for it when you order"] };
 const fwOf = (r) => (r.derived.driver ? FW[String(r.derived.fw ?? null)] : ["No driver, or not stated", "", "only joints with a built-in motor driver have an answer"]);
 const encOf = (r) => ENC[String(r.derived.enc2 ?? null)];
 const holOf = (r) => { const x = HOL[String(r.derived.hollow ?? null)]; return r.derived.hollow && r.derived.bore_any_mm ? [`Hollow Ø${fmt(r.derived.bore_any_mm)}`, x[1], x[2]] : x; };
@@ -159,7 +162,7 @@ const GROUPS = {
   motors: [["vendor", "Company", (r) => r.vendor], ["type", "Topology", (r) => TOPO_TXT[r.derived.class] || r.derived.class], ["made", "Country of manufacture", (r) => madeKey(r)],
     ["country", "Company's home country", (r) => (brandCC(r) ? ccName(brandCC(r)) : r.country || "Not stated")], ["clone", "Category", (r) => (r.category ? r.category.replace(/ \(.*\)$/, "") : "?")], ["form", "Form factor", (r) => r.form_factor || "?"]],
 };
-const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", fw: "any", risk: "any", hol: "any", enc: "any", cad: "any", focus: false, types: new Set(TAB[t].type.all),
+const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", fw: "any", risk: "any", hol: "any", enc: "any", cad: "any", focus: false, fit: new Set(["yes"]), types: new Set(TAB[t].type.all),
   refd: true, hasKm: t === "motors", reflect: false, rng: {}, lim: [] }); // also what "Clear filters" goes back to (rail.js)
 const V = {};
 Object.keys(TAB).forEach((t) => (V[t] = vDefault(t)));

@@ -69,6 +69,7 @@ main { min-height: 0; display: grid; --wf: 264px; --wr: 300px; grid-template-col
 #filters button.on, #filters button[aria-pressed=true] { background: var(--accent); color: light-dark(#fff,#0f1a18); border-color: var(--accent); }
 #filters button:disabled { opacity: .35; cursor: default; }
 #filters .pre { display: flex; flex-direction: column; gap: 3px; } #filters .pre button { text-align: left; display: flex; justify-content: space-between; gap: 8px; min-height: 28px; }
+.fitw { margin:0; padding:6px 10px; border-radius:8px; background:var(--soft); font-size:13px; border-left:3px solid var(--warn) } .fitw.ok { border-color:var(--good) }
 #filters .pre button::after { content: attr(data-n); opacity: .7; font-size: 12px; } /* count as a pseudo element: the phone quick bar copies textContent */
 #filters .cks { display: flex; flex-direction: column; max-height: 260px; overflow: auto; }
 #filters label.ck { display: grid; grid-template-columns: 16px 1fr auto; gap: 5px; align-items: center; padding: 1px 0; cursor: pointer; font-size: 13px; }

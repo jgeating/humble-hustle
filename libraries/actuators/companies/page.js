@@ -4,7 +4,7 @@
 "use strict";
 const PAGE = (() => {
   const $ = (s) => document.querySelector(s), E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), N = (n) => Number(n).toLocaleString("en-US");
-  const FIND = window.SEL || null, VIEWS = {}, F0 = () => ({ q: "", side: "", kinds: [], cc: "", sure: "", sort: "act" });
+  const FIND = window.SEL || null, VIEWS = {}, ROBOT = ["core", "some", "own", "parts"], F0 = () => ({ q: "", side: "", kinds: [], cc: "", sure: "", mk: [...ROBOT], sort: "act" }); // opens on companies with something for dexterous robots (owner 2027-01-01; markets.json)
   let D = null, V = [], BY = {}, F = F0(), S = { view: "table", id: "", who: "" }, shown = 250, sheet = true, bareOpen = false;
   // ---------- money ----------
   const r3 = (x) => (x >= 100 ? Math.round(x) : +x.toPrecision(2)), one = (v) => (v >= 999.5e6 ? `$${v >= 1e10 ? r3(v / 1e9) : +(v / 1e9).toFixed(1)}B` : v >= 999.5e3 ? `$${r3(v / 1e6)}M` : v >= 1e3 ? `$${r3(v / 1e3)}k` : `$${Math.round(v)}`);
@@ -24,7 +24,7 @@ const PAGE = (() => {
   const wv = (w) => (w.ov ? more(w.v) : w.lo ? range(w.lo, w.hi) : one(w.v));
   // ---------- which companies, in which order ----------
   const text = (r) => `${r.n} ${r.ln || ""} ${r.t} ${r.q || ""} ${cc(r.c)}`, low = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}+/gu, "");
-  const pass = (r, skip) => (skip === "side" || !F.side || (F.side === "cn") === !!r.cn) && (skip === "kinds" || !F.kinds.length || ofKind(r, F.kinds).length) && (skip === "cc" || !F.cc || r.c === F.cc)
+  const pass = (r, skip) => (skip === "side" || !F.side || (F.side === "cn") === !!r.cn) && (skip === "kinds" || !F.kinds.length || ofKind(r, F.kinds).length) && (skip === "cc" || !F.cc || r.c === F.cc) && (skip === "mk" || !r.mk || F.mk.includes(r.mk))
     && (!F.sure || (F.sure === "ok" ? r.ok : F.sure === "act" ? !!fig(r) : !!fig(r) && fig(r).f !== "plan" && !WORKED.includes(fig(r).b))) && (!F.q || low(F.q).split(/\s+/).every((w) => (r._t = r._t || low(text(r))).includes(w)));
   const LAST = 9, tierU = (r) => (!r.u ? 6 : r.u.old ? 5 : { sum: 1, part: 1, base: 2, plan: 3, wide: 4 }[r.u.f] || 0); // LAST: no sales, customer, factory or unit figure at all (r.e, set by the build)
   const plan = (r) => !!fig(r) && fig(r).f === "plan", guess = (r) => { const a = fig(r); return !!a && a.f !== "plan" && WORKED.includes(a.b) && !r.ok; }; // worked out by one researcher, and nobody has checked it
@@ -87,7 +87,8 @@ const PAGE = (() => {
     V.filter((r) => pass(r, "cc")).forEach((r) => (by[r.c] = (by[r.c] || 0) + 1)); if (F.cc && !by[F.cc]) by[F.cc] = 0;
     const seg = [["", "All"], ["cn", "Chinese"], ["x", "Other"]].map(([k, l]) => `<button type="button" data-side="${k}" aria-pressed="${F.side === k}">${l} <span class="sm">${n("side", (r) => !k || (k === "cn") === !!r.cn)}</span></button>`).join("");
     const ks = Object.entries(D.meta.kinds).map(([k, [l, t]]) => [k, l, t, n("kinds", (r) => ofKind(r, [k]).length)]).filter((x) => x[3] || F.kinds.includes(x[0]));
-    $("#groups").innerHTML = `<fieldset><legend>Where the company is from</legend><div class="seg">${seg}</div><small class="hk">Chinese means mainland China. Hong Kong and Taiwan are under Other.</small><select id="cc" aria-label="Country" style="margin-top:6px"><option value="">Any country</option>${Object.keys(by).sort((a, b) => by[b] - by[a] || cc(a).localeCompare(cc(b))).map((c) => `<option value="${E(c)}"${F.cc === c ? " selected" : ""}>${E(cc(c))} (${by[c]})</option>`).join("")}</select></fieldset>
+    const mk = Object.entries(D.meta.markets || {}).map(([k, [l, t]]) => [k, l, t, n("mk", (r) => r.mk === k)]), all = mk.every((x) => F.mk.includes(x[0]));
+    $("#groups").innerHTML = `${mk.length ? `<fieldset><legend>For dexterous robots</legend><div><label class="ck"><input type="checkbox" id="mkall"${all ? " checked" : ""}><span><b>Show what is hidden</b></span><span>${n("mk", (r) => r.mk && !F.mk.includes(r.mk))}</span></label>${mk.map(([k, l, t, c]) => `<label class="ck"><input type="checkbox" data-mk="${k}"${F.mk.includes(k) ? " checked" : ""}><span>${E(l)}<small>${E(t)}</small></span><span>${c}</span></label>`).join("")}</div></fieldset>` : ""}<fieldset><legend>Where the company is from</legend><div class="seg">${seg}</div><small class="hk">Chinese means mainland China. Hong Kong and Taiwan are under Other.</small><select id="cc" aria-label="Country" style="margin-top:6px"><option value="">Any country</option>${Object.keys(by).sort((a, b) => by[b] - by[a] || cc(a).localeCompare(cc(b))).map((c) => `<option value="${E(c)}"${F.cc === c ? " selected" : ""}>${E(cc(c))} (${by[c]})</option>`).join("")}</select></fieldset>
       <fieldset><legend>What the actuator figure covers</legend><div>${ks.map(([k, l, t, c]) => `<label class="ck"><input type="checkbox" data-kind="${k}"${F.kinds.includes(k) ? " checked" : ""}><span>${E(l)}<small>${E(t)}</small></span><span>${c}</span></label>`).join("")}</div></fieldset>
       <fieldset><legend>How sure</legend><select id="sure" aria-label="How sure">${[["", "Every company"], ["act", "With an actuator figure"], ["pub", "Published figures, no estimates"], ["ok", "Checked by a second reader"]].map(([k, l]) => `<option value="${k}"${F.sure === k ? " selected" : ""}>${l}</option>`).join("")}</select></fieldset>
       <button type="button" id="clear"${JSON.stringify({ ...F, sort: 0 }) === JSON.stringify({ ...F0(), sort: 0 }) ? " hidden" : ""}>Clear filters</button>`;
@@ -103,6 +104,7 @@ const PAGE = (() => {
   function read() {
     const p = new URLSearchParams(location.hash.slice(1)); if (p.has("v")) return; // a shared view: share.js opens it
     const was = S; S = { view: VIEWS[p.get("view")] || p.get("view") === "table" ? p.get("view") : "table", id: Object.hasOwn(BY, p.get("id") || "") ? p.get("id") : "", who: (p.get("who") || "").slice(0, 120) };
+    if (S.id && BY[S.id].mk && !F.mk.includes(BY[S.id].mk)) F.mk = [...F.mk, BY[S.id].mk]; // a company opened by a link brings its group along
     if (!read.done && S.view === "links") sheet = false; // a link to who sells to whom shows that first, the company's file on a tap
     if (S.id && S.id !== was.id) fold("noside", "#rtog", false); render(was.id !== S.id || !read.done); read.done = true; $("#right").classList.toggle("up", !!S.id && innerWidth <= 760 && sheet); sheet = false; // a phone shows the open company over the page, only when it was asked for
   }
@@ -117,7 +119,7 @@ const PAGE = (() => {
   function wire() {
     $("#q").oninput = (e) => set({ q: e.target.value });
     $("#filt").addEventListener("click", (e) => { const b = e.target.closest("[data-side]"); if (b) set({ side: b.dataset.side, cc: "" }); else if (e.target.id === "clear") set({ ...F0(), sort: F.sort }); });
-    $("#filt").addEventListener("change", (e) => { const t = e.target; if (t.dataset.kind) { const k = t.dataset.kind; set({ kinds: t.checked ? [...F.kinds, k] : F.kinds.filter((x) => x !== k) }); document.querySelector(`[data-kind="${k}"]`)?.focus(); } else if (t.id === "cc") set({ cc: t.value }); else if (t.id === "sure") set({ sure: t.value }); });
+    $("#filt").addEventListener("change", (e) => { const t = e.target; if (t.dataset.kind) { const k = t.dataset.kind; set({ kinds: t.checked ? [...F.kinds, k] : F.kinds.filter((x) => x !== k) }); document.querySelector(`[data-kind="${k}"]`)?.focus(); } else if (t.dataset.mk) { const k = t.dataset.mk; set({ mk: t.checked ? [...F.mk, k] : F.mk.filter((x) => x !== k) }); document.querySelector(`[data-mk="${k}"]`)?.focus(); } else if (t.id === "mkall") { set({ mk: t.checked ? Object.keys(D.meta.markets) : [...ROBOT] }); $("#mkall")?.focus(); } else if (t.id === "cc") set({ cc: t.value }); else if (t.id === "sure") set({ sure: t.value }); });
     $("#ftog").onclick = () => fold("nofilt", "#ftog"); $("#rtog").onclick = () => { fold("noside", "#rtog"); view(); };
     const pick = (e) => { if (e.target.closest("a[href]")) return; const s = e.target.closest("[data-sort]"); if (s) return set({ sort: s.dataset.sort }); if (e.target.id === "bare") { bareOpen = e.target.getAttribute("aria-expanded") !== "true"; if (!bareOpen && BY[S.id] && BY[S.id].e) return go({ id: "" }); view(); return $("#bare")?.focus(); } if (e.target.id === "more") { shown += 250; return view(); } const t = e.target.closest("tr.row[data-id]"); if (t && !(FIND && FIND.shift(BY[t.dataset.id], e))) open(t.dataset.id); };
     $("#mid").addEventListener("click", pick); $("#mid").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("tr.row")) pick(e); }); $("#mid").addEventListener("change", (e) => e.target.id === "sort" && set({ sort: e.target.value }));
@@ -133,7 +135,7 @@ const PAGE = (() => {
     if (innerWidth <= 1180) { $("#main").classList.add("nofilt"); $("#ftog").setAttribute("aria-expanded", false); }
     if (FIND) { FIND.use(HOST); findUI(); } wire(); read();
     if (window.SHARE) { SHARE.use({ built: D.meta.built, get() { const a = F0(), f = {}; for (const k in a) if (JSON.stringify(F[k]) !== JSON.stringify(a[k])) f[k] = F[k]; return { ...(FIND ? FIND.put() : {}), ...(Object.keys(f).length ? { f } : {}), ...(S.id ? { i: S.id } : {}), ...(S.view !== "table" ? { w: S.view } : {}), ...(S.who ? { p: S.who } : {}) }; },
-      set(o) { const f = o.f || {}, a = F0(); a.q = SHARE.str(f.q); a.side = ["cn", "x"].includes(f.side) ? f.side : ""; a.kinds = SHARE.list(f.kinds).filter((k) => SHARE.has(D.meta.kinds, k)); a.cc = SHARE.has(D.meta.countries, f.cc) ? f.cc : ""; a.sure = ["act", "pub", "ok"].includes(f.sure) ? f.sure : ""; a.sort = SHARE.has(SORTS, f.sort) ? f.sort : "act"; F = a;
+      set(o) { const f = o.f || {}, a = F0(); a.q = SHARE.str(f.q); a.side = ["cn", "x"].includes(f.side) ? f.side : ""; a.kinds = SHARE.list(f.kinds).filter((k) => SHARE.has(D.meta.kinds, k)); a.cc = SHARE.has(D.meta.countries, f.cc) ? f.cc : ""; a.sure = ["act", "pub", "ok"].includes(f.sure) ? f.sure : ""; if (Array.isArray(f.mk)) a.mk = SHARE.list(f.mk).filter((k) => SHARE.has(D.meta.markets, k)); a.sort = SHARE.has(SORTS, f.sort) ? f.sort : "act"; F = a;
         if (FIND) { FIND.take(o); findUI(); } S = { view: "table", id: "", who: "" }; go({ id: SHARE.has(BY, o.i) ? o.i : "", view: SHARE.has(VIEWS, o.w) ? o.w : "table", who: SHARE.str(o.p, 120) }); } }); SHARE.go(); }
   }
   return { start, VIEWS, FLAG, COUNT, WORKED, over, $, E, N, one, range, money, more, when, count, read, chip, mid, ceil, fig, kind, cc, wv, rows, bar, lazy, open, go, view, hash, BASIS, get S() { return S; }, get BY() { return BY; }, get D() { return D; }, get F() { return F; }, LOG: { X0, X1 } };
