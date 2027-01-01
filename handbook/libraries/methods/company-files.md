@@ -72,6 +72,7 @@ sources: [libraries/actuators/companies/BRIEF.md, libraries/actuators/companies/
 - **The researcher's aside (`note` or `notes`) always shows,** on every line of every list. A sale called "confirmed" whose own words say it is not verified shows as "Not confirmed".
 - **"Who sells to whom" marks every link from an unchecked file.**
 - **"Harmonic Drive" alone is a brand,** not one of the three companies of that name. Only a full company name joins one of them (`brands` in `parties.json`).
+- **The working log stays in the file.** Error codes, captchas, refused sites, our own file names and rate tables help the next researcher, not a reader. `plain.py` takes them out as the page is built and says "the page could not be read"; `test_companies.py` fails when one gets through.
 - **No names of people.** `check.py` refuses them and the build leaves them out: a role beside a name in several languages, names in document titles, authors by surname, account names with a number. What it wrongly takes for a person goes in `FIRMS` in `people.py`; never add a person there.
 - **Years and amounts must be numbers.** `check.py` refuses text there and the build leaves the file out.
 - **A range that starts at zero is only an upper limit.** Its middle means nothing, so those companies come after the ones with a real figure or estimate.

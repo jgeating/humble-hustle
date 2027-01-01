@@ -285,4 +285,17 @@ for i, cur, avg in (("semotor", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022:
             assert abs(n / x["usd"] / avg[x["year"]] - 1) < 0.03, (i, x["local"], x["usd"])
 assert "Optimal Expedition Technology" in by["faradyi"]["q"] and not any("encoder protocol" in e[9] for e in link.values())
 assert by["igus"]["h"] == 1 and by["hobbywing"]["a"][0]["b"] == by["seenpin"]["a"][0]["b"] == "sum"
+LOGS = re.compile(r"captcha|\bHTTP \d|robots\.txt|whole-domain|fx_rates|er-api|anti-?bot|cloudflare|\bWAF\b|refusal rule|(?<![/\w.-])[a-z_]+\.json\b|(?:claude|chatgpt|gemini)/|cross-link: |worktree|automated (?:reader|access)", re.I)   # the researchers' working log (plain.py)
+
+
+def texts(o):
+    for k, v in o.items() if isinstance(o, dict) else enumerate(o) if isinstance(o, list) else ():
+        if isinstance(v, str) and not str(k).endswith("url"):
+            yield v
+        elif isinstance(v, (dict, list)):
+            yield from texts(v)
+
+
+left = [(i, t[:120]) for i, j in J.items() for f in j["files"] for t in texts(f["d"]) if LOGS.search(t)]
+assert not left, left[:5]
 print("ok", len(ids), "companies")
