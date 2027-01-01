@@ -307,7 +307,6 @@ def build(write=True):
             d = people.redact(d)
         prob = [x for x in prob if not x.startswith("names a person")]
         tidy(d)
-        plain_words.clean(d)                                    # the working log stays in the research file
         files.append({"file": name, "d": d, "id": os.path.splitext(os.path.basename(p))[0], "soft": prob,
                       "checked": marked.get(name, {}).get("sha") == sha(p), "stale": name in marked and marked[name]["sha"] != sha(p)})
     moved = [m for f in files for m in ramp(f["d"])]
@@ -331,6 +330,8 @@ def build(write=True):
         years += periods.settle(f["d"], marks.SET["periods"].get(f["d"]["company"]) or ())
     known, hand = renown.load(renown.PATH), load(os.path.join(HERE, "parties.json"))
     groups = [lead(g) for g in group(files, known, hand["firms"], hand["not_one"])]
+    for f in files:
+        plain_words.clean(f["d"])                               # the working log stays in the research file; after the leading file is chosen, which goes by how much a file holds
     ids = [g[0]["id"] for g in groups]
     for g in groups:                                            # two companies must never share an id
         if ids.count(g[0]["id"]) > 1:

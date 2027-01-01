@@ -285,7 +285,7 @@ for i, cur, avg in (("semotor", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022:
             assert abs(n / x["usd"] / avg[x["year"]] - 1) < 0.03, (i, x["local"], x["usd"])
 assert "Optimal Expedition Technology" in by["faradyi"]["q"] and not any("encoder protocol" in e[9] for e in link.values())
 assert by["igus"]["h"] == 1 and by["hobbywing"]["a"][0]["b"] == by["seenpin"]["a"][0]["b"] == "sum"
-LOGS = re.compile(r"captcha|\bHTTP \d|robots\.txt|whole-domain|fx_rates|er-api|anti-?bot|cloudflare|\bWAF\b|refusal rule|(?<![/\w.-])[a-z_]+\.json\b|(?:claude|chatgpt|gemini)/|cross-link: |worktree|automated (?:reader|access)", re.I)   # the researchers' working log (plain.py)
+LOGS = re.compile(r"captcha|\bHTTP \d|robots\.txt|whole-domain|fx_rates|er-api|anti-?bot|cloudflare|\bWAF\b|refusal rule|(?<![/\w.-])[a-z_]+\.json\b|(?:claude|chatgpt|gemini)/|cross-link: |cross-model|cross-drop|worktree|automated (?:reader|access|read)|BRIEF\.md|\bbanned\b|hit \d+ quota|quota limit|(?:returned|hit|error|status) (?:403|404|429|503)\b|left alone|\bnull\b|\bfetch(?:es|ed)?\b|source blocks|blocked (?:\w+ )?(?:storefront|reseller|shop|site)|\w\[\]|(?:actuators?|motors?) library|MISSING from|in this pass|could not be read", re.I)   # the researchers' working log (plain.py)
 
 
 def texts(o):
