@@ -14,8 +14,8 @@ const PANEL = (() => {
   const li = (head, rest, right = "") => `<div class="li"><div class="h">${head}${right ? `<span class="rt">${right}</span>` : ""}</div>${rest.filter(Boolean).map((x) => `<p>${x}</p>`).join("")}</div>`;
   let pick = 0, cur = "", seq = 0, led = null;
   // ---------- the two figures ----------
-  const pct = (x) => `${+(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`;
-  function share(a) { if (a.share_low == null || a.share_high == null) return ""; return a.share_low <= 0 && a.share_high > 0 ? `at most ${pct(a.share_high)}` : a.share_high - a.share_low < 0.005 ? pct(a.share_high) : `${pct(a.share_low)} to ${pct(a.share_high)}`; }
+  const pct = (x) => x > 0 && x < 0.0005 ? "less than 0.1%" : `${+(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`;
+  function share(a) { if (a.share_low == null || a.share_high == null) return ""; return a.share_low <= 0 && a.share_high > 0 ? `at most ${pct(a.share_high)}`.replace("at most less", "less") : a.share_high - a.share_low < 0.005 ? pct(a.share_high) : `${pct(a.share_low)} to ${pct(a.share_high)}`; }
   function of(a, m, d, w) { // a share is only worth reading beside the total it is a share of
     const t = share(a), r = (d.revenue || [])[m.sb]; if (!t || !(a.high_usd > 0)) return "";
     if (!r) return `<p>${t} of ${w ? "another total than the one beside it" : "a total that is not published"}: see how it was ${a.basis === "estimate" ? "estimated" : "worked out"}</p>`;
