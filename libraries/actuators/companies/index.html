@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actuator companies</title>
+<meta name="description" content="Who makes actuators, how much they sell, who buys from them, who supplies them, and what their factories do.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header>
+<h1>Actuator companies</h1>
+<nav id="views" aria-label="Views"><a href="#view=table" data-view="table">Companies</a><a href="#view=chart" data-view="chart">Chart</a><a href="#view=links" data-view="links">Who sells to whom</a><a href="#view=sites" data-view="sites">Factories</a></nav>
+<span id="stamp"></span>
+</header>
+<main id="main">
+<aside class="card" id="filt" aria-label="Filters">
+<div class="ftop"><button id="ftog" aria-expanded="true" aria-controls="filt" title="Show or hide the filters" aria-label="Show or hide the filters"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M6.5 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button><div id="slm"></div><input id="q" type="search" placeholder="Company, customer, product" aria-label="Search companies"></div>
+<div id="slbox" hidden></div>
+<div id="groups"></div>
+<p id="fnote" class="mute">The search and filters are not used in this view. To look someone up, type a company or a customer into “Put in the middle”. Your filters come back in the other views.</p>
+</aside>
+<section class="card" id="mid"><p class="mute pad" id="loading">Loading…</p></section>
+<aside class="card" id="right" aria-label="The open company"><div id="pane"></div></aside>
+</main>
+</div>
+<div id="tip" hidden></div>
+<script src="share.js"></script>
+<script src="select.js"></script>
+<script src="page.js"></script>
+<script src="panel.js"></script>
+<script src="chart.js"></script>
+<script src="links.js"></script>
+<script src="sites.js"></script>
+<script>PAGE.start();</script>
+</body>
+</html>

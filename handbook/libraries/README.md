@@ -1,7 +1,7 @@
 ---
 owner: hh-site
 status: working
-last_reviewed: 2026-12-30
+last_reviewed: 2026-12-31
 sources: [owner feedback 2026-11-26 to 2026-12-16, libraries/AGENT.md, libraries/COSTS.md, libraries/common/]
 ---
 
@@ -31,6 +31,7 @@ How a benchmark library of bought parts is researched, built, reviewed and publi
 - [Manual hunt](methods/manual-hunt.md): finding the maker's user manual and reading the motor tables.
 - [Explorer rules](methods/explorer-rules.md): fields, families, photos, colours and links on a library page.
 - [Vendor lists](methods/vendor-lists.md): Components, Systems and Manufacturing: sweeps, resolve passes, ranking, Value, the machine catalog and its photos.
+- [Company files](methods/company-files.md): who sells how much to whom, from research files to the Actuator companies page.
 - [Publishing](methods/publishing.md): getting a library change live, photos and the room for them.
 - [Spare compute](methods/spare-compute.md): using allowance that would run out, by share per library.
 
