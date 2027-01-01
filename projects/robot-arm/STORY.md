@@ -467,3 +467,5 @@ On 30 December Josh dropped the clamp. Each joint becomes one solid piece of alu
 Josh took the boxy shoulder part into the CAD program and redrew it by hand. The motor now slides into one round drum, open at the back and cut away at a slant. A large, smooth radius carries it down to a round foot.
 
 As drawn it weighs about 272 g, against 327 g for the boxy one. This is the direction for every joint.
+
+The same round shape then went onto all six brackets that join one motor to the next. In the computer model every joint turns through its full travel without touching anything. Where the arm folds, a gap of about 25 mm stays open, wide enough for a finger. Strength and cooling still have to be checked.
