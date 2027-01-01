@@ -1,0 +1,708 @@
+{
+  "company": "Cone Drive",
+  "country": "US",
+  "side": "elsewhere",
+  "makes": [
+    "gearbox"
+  ],
+  "researched": "2027-01-01",
+  "by": "gemini",
+  "parent": {
+    "name": "The Timken Company",
+    "share": 1.0,
+    "consolidated": true,
+    "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000012/tkr123125exhibit21.htm"
+  },
+  "summary": "Cone Drive manufactures double-enveloping worm gears and speed reducers, solar tracking slewing drives and bearings, and Harmonic Solutions strain-wave gears and integrated gearmotor actuators from plants in Michigan and China, while also distributing sister unit Spinea cycloidal drives and Timken magnetic encoders. Wholly owned and consolidated by The Timken Company since September 2018, its standalone 2025 sales are estimated at around USD 135 million across industrial automation, solar trackers, marine and defense equipment, food processing, and robotics.",
+  "revenue": [
+    {
+      "usd": 135000000,
+      "local": "USD 135 million (estimated 2025 standalone sales, range USD 120-150 million)",
+      "year": 2025,
+      "scope": "company",
+      "of": "Cone Drive Operations Inc. & Cone Drive (Jiangsu) Power Transmission Co., Ltd. (Cone Drive business unit estimate)",
+      "basis": "estimate",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000012/tkr-20251231.htm"
+    },
+    {
+      "usd": 95000000,
+      "local": "USD 95.0 million (LTM ended June 30, 2018)",
+      "year": 2018,
+      "scope": "company",
+      "of": "Apiary Investments Holdings Limited (Cone Drive business, trailing 12 months ended Jun 30, 2018)",
+      "basis": "reported",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000119312518256285/d611771d424b5.htm"
+    },
+    {
+      "usd": 100000000,
+      "local": "USD 100 million (forecast annual run-rate at Sept 1, 2018 close)",
+      "year": 2018,
+      "scope": "company",
+      "of": "Apiary Investments Holdings Limited (Cone Drive business expected 2018 annual run-rate)",
+      "basis": "reported",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836219000038/tkr10k123118.htm",
+      "plan": true
+    },
+    {
+      "usd": 1563700000,
+      "local": "USD 1,563.7 million (parent Industrial Motion segment FY2025)",
+      "year": 2025,
+      "scope": "group",
+      "of": "The Timken Company - Industrial Motion segment (includes Cone Drive, Rollon, Spinea, CGI, Philadelphia Gear, Lubrication, Belts, Chain)",
+      "basis": "reported",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000012/tkr-20251231.htm"
+    },
+    {
+      "usd": 4581800000,
+      "local": "USD 4,581.8 million (parent consolidated FY2025)",
+      "year": 2025,
+      "scope": "group",
+      "of": "The Timken Company (consolidated total)",
+      "basis": "reported",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000012/tkr-20251231.htm"
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 40500000,
+      "high_usd": 67500000,
+      "year": 2025,
+      "covers": "strain-wave robot gears, integrated gearmotor actuators, and precision servo worm and planetary gearboxes",
+      "share_low": 0.3,
+      "share_high": 0.5,
+      "basis": "estimate",
+      "method": "Triangulated from reported USD 95.0M LTM Jun 2018 / USD 100M expected 2018 annual sales (424B5/10-K), Timken FY2025 Industrial Motion segment USD 1,563.7M (APAC total USD 103.1M across all Industrial Motion brands; organic decline in renewable energy in 2025), and Investor Day 2026 ranking Precision Drives as Top 2 Strain Wave Drives in North America. Guessing Cone Drive (Jiangsu) represents ~40% of Industrial Motion APAC sales (~USD 41M) and US/non-APAC worm/harmonic/service operations grew ~45% from a ~USD 65M 2018 base to ~USD 94M yields USD 41M + USD 94M = USD 135M (revenue[0]). Within USD 135M, guessing Harmonic Solutions strain-wave gearsets/gearheads and GMA-H/GMA-S actuators are 12%-22% (USD 16.2M-29.7M) and Accudrive Series W/RG/FS/S/HP-Servo/LE/P precision servo gearboxes are 18%-28% (USD 24.3M-37.8M), totaling 30%-50% (USD 40.5M-67.5M; excluding heavy HP/B industrial worm, DuoDrive, repair center, and utility solar slew drives).",
+      "url": "https://investors.timken.com/download/Timken-2026-Investor-Day_FINAL.pdf"
+    },
+    {
+      "low_usd": 16200000,
+      "high_usd": 29700000,
+      "year": 2025,
+      "covers": "strain-wave robot gears and integrated gearmotor actuators only",
+      "share_low": 0.12,
+      "share_high": 0.22,
+      "basis": "estimate",
+      "method": "Narrow robotics/strain-wave slice of the estimated USD 135M 2025 standalone Cone Drive sales (revenue[0]), covering Harmonic Solutions CBC/HBC/RLC/RBC component sets, CBG/HBG housed gearheads, and GMA-H/GMA-S/Harmonic Stepper integrated actuators while excluding double-enveloping worm gearboxes, planetary reducers, repair rebuilds, and solar slew drives. Using a guess of 12%-22% of USD 135M reflects 2017 product launch through Timken Investor Day 2026 reporting Top 2 Strain Wave Drives North America market share and ongoing US humanoid actuator prototyping, giving 0.12 * 135M = USD 16.2M to 0.22 * 135M = USD 29.7M.",
+      "url": "https://conedrive.com/harmonic-gearing/"
+    }
+  ],
+  "units": [
+    {
+      "n": 200000,
+      "year": 2018,
+      "what": "totals to date: over 200,000 solar thermal tracking slewing drives supplied by 2018 across CSP tower, trough, and Fresnel plants",
+      "kind": "sold",
+      "basis": "claim",
+      "url": "https://en.conedrive.com.cn/blog/2018/07/02/h-fangs-j80-slewing-drive-successfully-applied-to-huaqiang-zhaoyang-zhangjiakou-no-1-15mw-csp-plant/"
+    },
+    {
+      "n": 13000,
+      "year": 2017,
+      "what": "double-enveloping solar tracking slewing gearboxes ordered in 2017 for Delingha 50 MW tower plant",
+      "kind": "sold",
+      "basis": "claim",
+      "url": "https://conedrive.com.cn/news/2017/05/15/2017-trade-show-events/"
+    }
+  ],
+  "customers": [
+    {
+      "name": "U.S. Department of the Navy",
+      "buys": "Gearsets (7440F-217/317), worm reducers, slewing-arm davit drive components, winch speed reducers, and gearbox repair services (12 prime awards, USD 283,875.37)",
+      "year": 2024,
+      "value": "USD 283,875.37 across 12 prime awards (2005-2024), incl. N6833512P0257 USD 76,208.65 and N0016724P0072 USD 31,566.94",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0016724P0072_9700_-NONE-_-NONE-/"
+    },
+    {
+      "name": "U.S. Department of the Army",
+      "buys": "Lock and dam gate gearboxes (Morgantown, Belleville, Little Goose, Cheatham), double-reduction speed reducers, 7-inch stainless gearshafts, gearsets, seals, and rebuilds (25 prime awards, USD 431,433.50)",
+      "year": 2017,
+      "value": "USD 431,433.50 across 25 prime awards (2008-2017), incl. W9127N08P0324 USD 50,160.45 and W911WN12P0044 USD 49,570.80",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W911WN12P0044_9700_-NONE-_-NONE-/"
+    },
+    {
+      "name": "NASA (Goddard Space Flight Center)",
+      "buys": "Motor adapter to fit harmonic drive, custom housing and assembly, motor coupling, two shrink discs, and white epoxy paint (NNG12LB06P)",
+      "year": 2012,
+      "value": "USD 14,300.00",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_NNG12LB06P_8000_-NONE-_-NONE-/"
+    },
+    {
+      "name": "U.S. Department of the Air Force",
+      "buys": "Right-angle gear reducer (FA481910P0088) and worm gear set (FA945312M0157)",
+      "year": 2011,
+      "value": "USD 30,152.68 across 2 prime awards",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_FA481910P0088_9700_-NONE-_-NONE-/"
+    },
+    {
+      "name": "Defense Logistics Agency (DLA)",
+      "buys": "Gear sets and speed-assembly parts (3 prime awards, incl. SPMYM115M0428)",
+      "year": 2015,
+      "value": "USD 29,314.50 across 3 prime awards",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_SPMYM115M0428_9700_-NONE-_-NONE-/"
+    },
+    {
+      "name": "U.S. Coast Guard",
+      "buys": "Hangar door gearmotor (HSCG5217PPFB491), shim sets, and ship parts (3 prime awards)",
+      "year": 2017,
+      "value": "USD 15,126.69 across 3 prime awards",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_HSCG5217PPFB491_7008_-NONE-_-NONE-/"
+    },
+    {
+      "name": "General Dynamics Electric Boat Corporation",
+      "buys": "Defense subcontracts under US Navy submarine prime contracts N0002417C2100, N0002417C2117, N0002424C2110, and N0002416C2111 (13 unique USAspending subawards 2016-2026)",
+      "year": 2026,
+      "value": "USD 4,447,940.36 across 13 subawards (incl. USD 879,000 in Nov 2025 and USD 943,271.76 in Nov 2026)",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0002417C2117_9700_-NONE-_-NONE-"
+    },
+    {
+      "name": "Redstone Defense Systems",
+      "buys": "Defense subcontract R16PP03362 under prime contract W58RGZ12D0089",
+      "year": 2016,
+      "value": "USD 1,942,739.68",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_0627_9700_W58RGZ12D0089_9700"
+    },
+    {
+      "name": "Curtiss-Wright",
+      "buys": "Defense subcontract 528231 via Curtiss-Wright Electro-Mechanical Corporation under US Navy prime contract N0010423CZA20",
+      "year": 2025,
+      "value": "USD 117,895.70",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_N0010423CZA20_9700_-NONE-_-NONE-"
+    },
+    {
+      "name": "General Dynamics Land Systems Inc.",
+      "buys": "Defense subcontract 40445794 under US Army prime contract W56HZV23F0432",
+      "year": 2024,
+      "value": "USD 112,964.00",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://www.usaspending.gov/award/CONT_AWD_W56HZV23F0432_9700_W56HZV21D0085_9700"
+    },
+    {
+      "name": "Arctech Solar (中信博新能源)",
+      "buys": "Solar tracker slewing drive reducers over a 10-year supply relationship (named 2020 Outstanding Supplier with 98/100 score)",
+      "year": 2021,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://conedrive.com.cn/news/2021/04/19/%e7%8e%8b%e7%82%b8%e6%9d%a5%e8%a2%ad%ef%bd%9c%e5%8d%8e%e6%96%b9%e5%8c%85%e6%8f%bd%e4%b8%ad%e4%bf%a1%e5%8d%9a%e6%88%98%e7%95%a5%e5%90%88%e4%bd%9c%e4%be%9b%e5%ba%94%e5%95%86%e5%92%8c/"
+    },
+    {
+      "name": "Trina Solar",
+      "buys": "Solar tracking slewing reducers (with Nclave / TrinaTracker) across more than 30 projects exceeding 2 GW (awarded 2020 Global Supplier Excellent Quality Award)",
+      "year": 2021,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://conedrive.com.cn/news/2021/01/22/%e5%8f%88%e5%8f%88%e5%8f%88%e5%8f%88%e8%8e%b7%e5%a5%96%e5%95%a6%ef%bc%81%e4%b8%ba%e4%bd%95%e5%ae%a2%e6%88%b7%e9%83%bd%e5%a6%82%e6%ad%a4%e6%8c%9a%e7%88%b1%e5%8d%8e%e6%96%b9%e5%85%ac/"
+    },
+    {
+      "name": "SPIC Huanghe Hydropower (黄河水电)",
+      "buys": "Solar tracking slewing reducers for Qinghai UHV PV base (~2.5 GW supplied in 2020; >90% share in Qinghai ground-mount tracker projects)",
+      "year": 2020,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://conedrive.com.cn/news/2021/01/19/upupup%e5%8d%8e%e6%96%b92020%e5%b9%b4%e5%85%a8%e7%90%83%e8%a3%85%e6%9c%ba%e9%87%8f%e8%b6%8512gw%ef%bc%8c%e5%88%9b%e5%8e%86%e5%8f%b2%e6%96%b0%e9%ab%98%ef%bc%81/"
+    },
+    {
+      "name": "Supcon Solar (中控太阳能)",
+      "buys": "13,000 sets of DW double-enveloping solar tracking slewing reducers for Delingha 50 MW molten-salt tower CSP demonstration project",
+      "year": 2017,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://conedrive.com.cn/news/2017/05/15/2017-trade-show-events/"
+    },
+    {
+      "name": "SANY Palfinger (三一帕尔菲格)",
+      "buys": "Slewing drive reducers for multiple truck-mounted crane models (incl. 2020 emergency hospital construction)",
+      "year": 2020,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://conedrive.com.cn/news/2020/04/13/%e8%b6%85%e7%a1%ac%e6%a0%b8%e5%a4%8d%e5%b7%a5%ef%bc%8c%e5%8d%8e%e6%96%b9%e8%bf%8e%e6%9d%a5%e4%bb%8a%e6%98%a5%e5%bc%80%e9%97%a8%e7%ba%a2%ef%bc%81/"
+    },
+    {
+      "name": "Beijing TeraSolar Photothermal Technologies (北京兆阳光热技术有限公司)",
+      "buys": "J80 tracking slewing reducers for Huaqiang Zhaoyang Zhangjiakou No. 1 15 MW Fresnel CSP plant",
+      "year": 2018,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://en.conedrive.com.cn/blog/2018/07/02/h-fangs-j80-slewing-drive-successfully-applied-to-huaqiang-zhaoyang-zhangjiakou-no-1-15mw-csp-plant/"
+    },
+    {
+      "name": "Oshkosh Group",
+      "buys": "Slewing drives/bearings for aerial work platforms and specialty vehicles (named Best Supplier Award in 2014)",
+      "year": 2014,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://conedrive.com.cn/about-us-2/"
+    }
+  ],
+  "suppliers": [
+    {
+      "name": "Klüber Lubrication NA LP",
+      "sells": "Cone Drive Harmonic Solutions High Performance L1 synthetic hydrocarbon lithium-soap grease (Art. 320669) and HSP P1 polyurea grease (Art. 320776)",
+      "year": 2022,
+      "certainty": "confirmed",
+      "url": "https://conedrive.com/wp-content/uploads/2023/03/SDS_CONE_DRIVE_HSHP_L1_GREASE_320669_US_EN.pdf"
+    },
+    {
+      "name": "TECO-Westinghouse Motor Company",
+      "sells": "IP66 3-phase stainless steel washdown C-face motors (0.5-5.0 HP, frames 56C and 182/184TC) bundled with Series F stainless gearboxes",
+      "year": 2025,
+      "certainty": "claim",
+      "url": "https://conedrive.com/stainless-steel-motors/"
+    },
+    {
+      "name": "Spinea s.r.o.",
+      "sells": "TwinSpin, DriveSpin, and MoveSpin cycloidal reducers and traction/actuator drives manufactured in Slovakia and distributed/warranted in the US by Cone Drive Operations Inc.",
+      "year": 2025,
+      "certainty": "confirmed",
+      "url": "https://conedrive.com/wp-content/uploads/2025/09/Form-3000-5-Terms-Conditions.pdf"
+    },
+    {
+      "name": "The Timken Company",
+      "sells": "Timken tapered roller, angular contact, and crossed-roller bearings plus Timken absolute (49/80/100 mm) and modular (M9/M11/M15) magnetic encoders integrated into drives",
+      "year": 2025,
+      "certainty": "confirmed",
+      "url": "https://conedrive.com/encoders/"
+    }
+  ],
+  "factories": [
+    {
+      "name": "Traverse City Headquarters, Plant, Lab & Service Center",
+      "city": "Traverse City, MI",
+      "country": "US",
+      "address": "240 E. 12th Street, Traverse City, MI 49684, USA",
+      "floor_m2": 13935,
+      "land_m2": null,
+      "opened": 1950,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Global headquarters, precision double-enveloping worm gearsets and gearboxes, Harmonic Solutions strain-wave gears and integrated actuators, engineering test lab, and gearbox repair center",
+      "made_a_year": [],
+      "makes": [
+        "Double-enveloping worm gearsets",
+        "Series HP, HP-A, B, F/FS, RG, W, S, and DuoDrive gearboxes",
+        "Harmonic Solutions cup, hat, and ring strain-wave component sets and gearheads",
+        "GMA-H, GMA-S, and Harmonic Stepper integrated actuators",
+        "Reverse-engineered replacement gearsets and multi-brand gearbox rebuilds"
+      ],
+      "in_house": [
+        "Double-enveloping hourglass worm and gear machining",
+        "Harmonic strain-wave flexspline, circular spline, and wave generator machining",
+        "Controlled-environment assembly of Harmonic Solutions units",
+        "Reverse engineering, teardown inspection, and gearbox remanufacturing"
+      ],
+      "bought_in": [
+        "Raw alloy/stainless bar stock, forgings, and cast-iron/aluminum housings",
+        "Timken roller/ball/crossed-roller bearings and Timken magnetic encoders",
+        "Klüber L1/P1 synthetic greases and Viton output seals",
+        "TECO-Westinghouse stainless motors and Spinea Slovakia cycloidal drives"
+      ],
+      "machines": [
+        {
+          "what": "portable coordinate measuring machine (CMM) for reverse engineering and repair inspection",
+          "maker": "FARO",
+          "model": "FARO Edge",
+          "count": null,
+          "url": "https://conedrive.com/repair-and-rebuild-center/"
+        }
+      ],
+      "test_equipment": [
+        "Six product testing stands in adjacent Product Development Lab (servo cyclic control, simulated inertial loading, constant torque, durability/accelerated life, lubricant evaluation, static stiffness, displacement/motion, torque, thermal, efficiency, vibration, noise, transmission accuracy)"
+      ],
+      "certificates": [
+        "ISO 9001:2015 (BSI FM 531548, original registration 2007-11-15, effective 2026-01-17 to 2029-01-16)",
+        "ITAR (22 CFR 120-130) & EAR (15 CFR 730-774) export/defense flowdown compliance",
+        "EPA FRS Registry ID 110009596892 (NAICS 333612 / 333513, SIC 3566)"
+      ],
+      "utilisation": null,
+      "investment": "",
+      "basis": "reported",
+      "url": "https://www.timken.com/resources/timken-quality-certificate-michigan-cone-drive-iso-9001-7-22-19/"
+    },
+    {
+      "name": "Ludington Manufacturing Plant",
+      "city": "Ludington, MI",
+      "country": "US",
+      "address": "5115 W. Progress Drive, Ludington, MI 49431, USA",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 1985,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Manufacturing of double-enveloping worm gearing and power transmission equipment",
+      "made_a_year": [],
+      "makes": [
+        "Worm gearing and power transmission equipment"
+      ],
+      "in_house": [
+        "Gear machining and power transmission manufacturing"
+      ],
+      "bought_in": [
+        "Raw metals, castings, bearings, seals"
+      ],
+      "machines": [],
+      "test_equipment": [],
+      "certificates": [
+        "ISO 9001:2015 (BSI FM 531548, Site 2, effective 2026-01-17 to 2029-01-16)",
+        "EPA FRS Registry ID 110003703573 (NAICS 333612)"
+      ],
+      "utilisation": null,
+      "investment": "",
+      "basis": "reported",
+      "url": "https://www.timken.com/resources/timken-quality-certificate-michigan-cone-drive-iso-9001-7-22-19/"
+    },
+    {
+      "name": "Cone Drive (Jiangsu) Power Transmission Co., Ltd. (Jiangyin Plant, formerly H-Fang)",
+      "city": "Jiangyin",
+      "country": "CN",
+      "address": "No. 85 Changshou Yungu Road, Zhouzhuang Town, Jiangyin, Jiangsu 214424, China",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2008,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Design, development, and manufacturing of solar tracking and industrial slewing drives and slewing bearings",
+      "made_a_year": [],
+      "makes": [
+        "Slewing drives (S, SE/PE, SEA/PEA, SE-2, VE/PE, SDE/PDE, W, WE/WEA, HSE, R, DW, J80)",
+        "Slewing bearings (single/double-row ball and crossed roller)",
+        "Multi-point mechanical and electrical solar tracker drives"
+      ],
+      "in_house": [
+        "Double-enveloping CSP slew-drive production line (installed 2016 with >3x unit-time productivity gain)",
+        "Rigid/flexible slewing gearbox machining and assembly",
+        "Automated painting and salt-spray corrosion surface treatment"
+      ],
+      "bought_in": [
+        "Alloy steel forgings, hydraulic/electric drive motors, rolling elements, seals, coatings"
+      ],
+      "machines": [
+        {
+          "what": "coordinate measuring machine (CMM)",
+          "maker": "Carl Zeiss",
+          "model": "",
+          "count": null,
+          "url": "https://conedrive.com.cn/news/2018/01/19/%e5%8d%8e%e6%96%b9j80%e5%87%8f%e9%80%9f%e6%9c%ba%e6%88%90%e5%8a%9f%e5%ba%94%e7%94%a8%e4%ba%8e%e5%8d%8e%e5%bc%ba%e5%85%86%e9%98%b3%e5%bc%a0%e5%ae%b6%e5%8f%a3%e4%b8%80%e5%8f%b715mw%e5%85%89%e7%83%ad/"
+        }
+      ],
+      "test_equipment": [
+        "High/low-temperature environmental test chamber",
+        "720-hour salt-spray corrosion test and sealing verification test rigs"
+      ],
+      "certificates": [
+        "ISO 14001:2015 (DNV 772613-2025-AE-RGC-RvA, valid 2025-09-22 to 2028-09-21)",
+        "ISO 45001:2018 (DNV 772612-2025-ASA-RGC-RvA, valid 2025-09-22 to 2028-09-21)",
+        "ISO 9001 (since 2009)",
+        "CCS China Classification Society (since 2012)",
+        "TÜV / SVHC compliance (since 2011)"
+      ],
+      "utilisation": null,
+      "investment": "",
+      "basis": "reported",
+      "url": "https://www.timken.com/resources/gbt-14001-h-fang-cone-drive/"
+    }
+  ],
+  "business": [
+    {
+      "fact": "Founded in 1925 in Detroit, MI when the Michigan Tool Company established the Cone Drive Division after the founder patented a method for machining double-enveloping worm gears; relocated HQ to Traverse City, MI in 1950 and opened the Ludington plant in 1985.",
+      "year": 1950,
+      "url": "https://conedrive.com/100-years/"
+    },
+    {
+      "fact": "Owned by Textron Inc. inside its Fluid & Power (Gear Technologies) unit until 2008 divestiture to Clyde Blowers; Textron sold Fluid & Power in 2008, and UK holding company Apiary Investments Holdings Limited (SC428206) held Cone Drive from 2012 until 2018.",
+      "year": 2008,
+      "url": "https://www.sec.gov/Archives/edgar/data/217346/000110465908011718/a08-2392_110k.htm"
+    },
+    {
+      "fact": "Acquired China solar slewing drive manufacturer H-Fang (江阴市华方新能源高科设备有限公司, founded 2008 in Jiangyin, Jiangsu) in 2014; launched Cone Drive Harmonic Solutions strain-wave gearing in 2017; subsidiary formally renamed Cone Drive (Jiangsu) Power Transmission Co., Ltd. (科恩卓（江苏）传动有限公司) on June 13, 2024.",
+      "year": 2024,
+      "url": "https://conedrive.com.cn/news/2024/06/24/%e5%88%9b%e6%96%b0%e9%a9%b1%e5%8a%a8%e8%83%bd%e6%ba%90%e8%bd%ac%e5%9e%8b%e4%b9%8b%e8%b7%af%ef%bd%9c%e7%a7%91%e6%81%a9%e5%8d%93%e5%85%89%e4%bc%8f%e5%b1%95%e7%b2%be%e5%bd%a9%e5%9b%9e%e9%a1%be/"
+    },
+    {
+      "fact": "Acquired by The Timken Company on September 1, 2018 for USD 245.0 million aggregate purchase price (USD 243.1 million net after USD 2.9 million working-capital payment in Jan 2019 and USD 4.8 million escrow indemnification recovery in May 2019; ~12.9x FV/LTM EBITDA per peer M&A comps table, implying ~USD 19.0 million LTM EBITDA; ~$100 million expected annual sales and ~500 employees across US and China at close).",
+      "year": 2018,
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836220000045/tkr10k123119.htm"
+    },
+    {
+      "fact": "Regal Beloit / Rexnord Form 424B3 comparable transactions table records Timken's July 2018 acquisition of Cone Drive Operations Inc. at 12.9x FV/LTM EBITDA.",
+      "year": 2021,
+      "url": "https://www.sec.gov/Archives/edgar/data/82811/000110465921094179/tm2114810-13_424b3.htm"
+    },
+    {
+      "fact": "Active wholly owned legal entities per Timken FY2025 Exhibit 21: Cone Drive Operations Inc. (Delaware, US, 100%), Cone Drive (Jiangsu) Power Transmission Co., Ltd. (China, 100%), Apiary Investments Holdings Limited (UK SC428206, 100%), and Cone Drives Operations Ltd. (UK SC477864, 100%).",
+      "year": 2025,
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000012/tkr123125exhibit21.htm"
+    },
+    {
+      "fact": "Cumulative solar tracking drive deliveries exceeded 10 GW by May 2018, 15 GW by September 2018, 28 GW across 700+ projects by April 2020 (including >12 GW in 2020 alone), and 65 GW cumulative by June 2024; project sites include Ivanpah 392 MW (173,500 heliostats, California), Ashalim (Israel), Dubai 100 MW CSP tower, Oman Ibri II 575 MW PV, and portable dual-axis solar units deployed by NATO forces.",
+      "year": 2024,
+      "url": "https://conedrive.com.cn/news/2024/06/24/%e5%88%9b%e6%96%b0%e9%a9%b1%e5%8a%a8%e8%83%bd%e6%ba%90%e8%bd%ac%e5%9e%8b%e4%b9%8b%e8%b7%af%ef%bd%9c%e7%a7%91%e6%81%a9%e5%8d%93%e5%85%89%e4%bc%8f%e5%b1%95%e7%b2%be%e5%bd%a9%e5%9b%9e%e9%a1%be/"
+    },
+    {
+      "fact": "In Timken's 2025 Form 10-K, Industrial Motion segment net sales rose 1.6% reported to USD 1,563.7M (USD 1,538.7M in 2024) but declined 2.0% organically (-USD 31.0M), with the largest declines in renewable energy and industrial services. In 9M 2026 Industrial Motion sales rose 13.0% YoY to USD 1,319.0M (21.5% Adj. EBITDA margin), and Timken sold its Belts business (USD 105.2M FY2025 sales) to Gates on Sep 28, 2026.",
+      "year": 2026,
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000059/tkr-20260930.htm"
+    },
+    {
+      "fact": "Timken May 2026 Investor Day and December 2026 Investor Presentation rank Precision Drives Systems (combining Cone Drive, Spinea, CGI, and Timken encoders) as Top 2 in Strain Wave Drives in North America, cite an addressable 25%-30% share of humanoid robot BOM across bearings/encoders/precision drives/linear systems, and state Timken has cross-functional teams prototyping humanoid actuators with several U.S. companies.",
+      "year": 2026,
+      "url": "https://investors.timken.com/download/Timken-2026-Investor-Day_FINAL.pdf"
+    },
+    {
+      "fact": "Cone Drive serves over 3,000 customers across 30+ markets globally; June 2024 Terms and Conditions of Sale (Form 3000-5) include commercial space launch cross-waiver of liability clauses (14 C.F.R. 440.17 / 1266.102 / 1266.104) alongside ITAR/EAR/DFARS terms.",
+      "year": 2025,
+      "url": "https://conedrive.com/wp-content/uploads/2025/09/Form-3000-5-Terms-Conditions.pdf"
+    },
+    {
+      "fact": "Co-founded the China Solar Tracking System Alliance with Zhenfa New Energy (振发新能源) under CRES in 2012, and joined CNSTA in 2015.",
+      "year": 2015,
+      "url": "https://conedrive.com.cn/about-us-2/"
+    },
+    {
+      "fact": "USAspending records 46 direct federal prime contracts for Cone Drive Operations Inc. (UEI KYFUJ83L3UY9, DUNS 182182972) totaling USD 804,202.74 (2005-2024) plus 16 unique defense subawards totaling USD 6,621,539.74 (2016-2026).",
+      "year": 2026,
+      "url": "https://api.usaspending.gov/api/v2/recipient/b18acda5-43d3-a49c-6597-8c35fe5cd5b2-C/?year=all"
+    },
+    {
+      "fact": "Timken group-wide R&D plus engineering expenditure totaled 3.2% of consolidated sales in FY2025 (1.1% R&D + 2.1% engineering) and 3.2% in FY2024; Timken lists Traverse City, Michigan among its 29 global technology and engineering centers.",
+      "year": 2025,
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000012/tkr-20251231.htm"
+    }
+  ],
+  "products": [
+    {
+      "family": "Harmonic Solutions Component Gearsets (CBC, CBCF-, CBC-L, HBC, HBCF-, RLC, RBC)",
+      "models": "Cup (CBC, CBCF-, CBC-L sizes 11-32), Hat (HBC, HBCF- sizes 14-32), Ring (RLC, RBC sizes 14-32); ratios 50:1, 80:1, 100:1, 120:1, 160:1",
+      "price": "",
+      "note": "Continuous output torque 3.0-172 Nm at 2,000 rpm, peak torque up to 824 Nm, transmission error 0.29-0.59 mrad, efficiency 44%-78%, L10 life 10,000 h (CBC/HBC) or 3,000 h (RLC/RBC), 1-year warranty, 2-4 week standard lead time, made in Traverse City MI.",
+      "url": "https://conedrive.com/wp-content/uploads/2020/12/Harmonic_Catalog_Digital.pdf"
+    },
+    {
+      "family": "Harmonic Solutions Housed Gearheads (CBG, CBGF-, HBG, HBGT-, HBGHL-)",
+      "models": "Cup gearhead (CBG, CBGF- sizes 11-32), Hat gearhead (HBG, HBGT-, HBGHL- sizes 14-32); ratios 50:1-160:1",
+      "price": "",
+      "note": "Integrated crossed-roller output bearing, optional large hollow through-bore (HBGT-/HBGHL-), fully sealed HBGHL-, competitor F-style drop-in bolt patterns (CBCF-/CBGF-/HBCF-), 10,000 h L10 life, 1-year warranty.",
+      "url": "https://conedrive.com/harmonic-gearing/"
+    },
+    {
+      "family": "Harmonic Integrated Gearmotor Actuators (GMA-H, GMA-S, Harmonic Stepper)",
+      "models": "GMA-H (hollow shaft), GMA-S (solid shaft), CBG with integrated NEMA stepper motor; ratios up to 160:1",
+      "price": "",
+      "note": "Complete integrated motor + harmonic strain-wave actuators; GMA-H claims up to half axial length of comparable actuators and GMA-S claims up to 65% lower weight; 1-year warranty.",
+      "url": "https://conedrive.com/harmonic-actuators/"
+    },
+    {
+      "family": "Accudrive Precision Right-Angle Servo Worm Gearboxes (Series W, RG, S, FS, HP Servo)",
+      "models": "Series W (38-89 mm Al), Series RG (1.5-3.5 in cast iron), Series S (1.33-3.54 in Al Conex), Series FS (39-76 mm 316SS IP69K), Series HP Servo (3.0-8.0 in cast iron)",
+      "price": "",
+      "note": "Single-stage ratios 5:1-70:1; backlash 0-24 arcmin (Series W, adjustable split-worm zero backlash option) and up to 97,100 lb-in continuous / 121,000 lb-in accel (HP Servo); 5-year warranty (Series S 2-year).",
+      "url": "https://conedrive.com/wp-content/uploads/2022/03/Product_Range_SellSheet_Digital.pdf"
+    },
+    {
+      "family": "Accudrive Inline Precision Planetary & Helical Servo Gearheads (Series LE, Series P)",
+      "models": "Series LE (frame sizes 50-235), Series P Type N and Type S; 3:1-10:1 single-stage, up to 100:1 two-stage",
+      "price": "",
+      "note": "Grease-lubricated-for-life helical planetary servo gearheads with dimensional interchangeability and 5-year warranty.",
+      "url": "https://conedrive.com/wp-content/uploads/2020/03/SeriesLEP_03252020.pdf"
+    },
+    {
+      "family": "Slewing Drives & Slewing Bearings (S, SE, SEA, SE-2, VE/PE, SDE/PDE, W, WE/WEA, HSE, DW, J80, MTO/MTE/RK)",
+      "models": "Slew drives 3-28 in; slew bearings 3.1-49.2 in ball pitch diameter (MTO, MTE, RK6 series)",
+      "price": "",
+      "note": "Output torque up to 44,220 lb-ft, holding torque up to 116,535 lb-ft; solar tracking DW/PE accuracy <=1 mrad (<0.05 deg); bearing moment capacity up to 2,400,000 lb-ft; 2-year warranty.",
+      "url": "https://conedrive.com/slew-drives/"
+    },
+    {
+      "family": "Industrial Double-Enveloping Worm Gearboxes & Gearsets (Series HP, HP-A, B, F Stainless, DuoDrive)",
+      "models": "Series HP (1.5-28 in, 5:1-343,000:1, up to 2,900,000 lb-in), Series HP-A (100-200 mm), Series B (Conex), Series F (316SS IP69K), DuoDrive pinch-roll",
+      "price": "",
+      "note": "Multi-tooth hourglass worm engagement rated for 300% shock overload; 5-year warranty (Series B 2-year, standalone gearsets 1-year); TECO-Westinghouse stainless washdown motors (0.5-5 HP) available bundled.",
+      "url": "https://conedrive.com/wp-content/uploads/2025/06/ConeDrive_HPCatalog_060525.pdf"
+    },
+    {
+      "family": "Distributed Spinea Cycloidal Reducers & Timken Magnetic Encoders",
+      "models": "TwinSpin (E, H, G, GH, T, M, W, DS), DriveSpin (DSH, DSM, DSF), MoveSpin (MS 140-200); Timken encoders M9/M11/M15 & 49/80/100 mm",
+      "price": "",
+      "note": "Sold across North America/China through Timken Precision Drives; 2-year warranty on standard Spinea units and 1-year on non-standard units per Form 3000-5.",
+      "url": "https://conedrive.com/cycloidal-gearing/"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Independent industrial gear rebuilders frequently stock and reverse-engineer Cone Drive replacement gearsets and shafts, advertising 24-month overhaul warranties and claiming 50%+ cost savings compared with buying new factory units.",
+      "where": "YouTube / Industrial Gearbox & National Gear Repair",
+      "url": "https://www.youtube.com/watch?v=6f8A24kRdX0"
+    },
+    {
+      "says": "Field maintenance technicians highlight that replacing bearings on Cone Drive worm gearboxes (up to 12 in) requires carefully tracking shim stack thicknesses and double-checking bearing looseness with a dial indicator during assembly.",
+      "where": "YouTube maintenance video",
+      "url": "https://www.youtube.com/watch?v=eT-B1vaugEY"
+    },
+    {
+      "says": "Cone Drive technical FAQs and lubrication manuals caution that worm self-locking cannot be guaranteed (requiring an external brake), zero-backlash worm gearsets generate higher friction/heat so are restricted to intermittent positioning >=20:1 ratio, worm sump temperatures above 93 C cause failure, and sulfur-phosphorus EP oils or unapproved lubricants void warranty.",
+      "where": "Cone Drive official technical FAQ & approved lubricant guide",
+      "url": "https://conedrive.com/faqs/"
+    }
+  ],
+  "shops": [
+    {
+      "site": "ConeTools (Official Cone Drive Configurator)",
+      "name": "Cone Drive Online Product Builder",
+      "facts": "Official browser configurator generating instant 2D/3D CAD models, ratio/torque specs, and factory RFQs across worm, harmonic, planetary, and slewing lines; standard harmonic units list 2-4 week lead times on RFQ.",
+      "url": "https://conedrive.com/tools/"
+    },
+    {
+      "site": "Cone Drive Direct / Customer Service",
+      "name": "Cone Drive Operations Inc. Direct Sales & Service Center",
+      "facts": "Accepts direct factory quotes, credit card orders, and expedite requests for new units, spare parts, and multi-brand gearbox rebuilds.",
+      "url": "https://conedrive.com/faqs/"
+    }
+  ],
+  "documents": [
+    {
+      "title": "The Timken Company FY2025 Form 10-K (Industrial Motion segment USD 1,563.7M, consolidated USD 4,581.8M, Traverse City tech center)",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000012/tkr-20251231.htm",
+      "read": true
+    },
+    {
+      "title": "The Timken Company FY2025 Form 10-K Exhibit 21 (Subsidiaries: Cone Drive Operations Inc., Cone Drive Jiangsu, Apiary Investments, Cone Drives Ltd.)",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000012/tkr123125exhibit21.htm",
+      "read": true
+    },
+    {
+      "title": "The Timken Company Q3 2026 Form 10-Q (9M 2026 Industrial Motion USD 1,319.0M; Belts USD 105.2M FY2025 divestiture)",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836226000059/tkr-20260930.htm",
+      "read": true
+    },
+    {
+      "title": "The Timken Company Form 424B5 Aug 23, 2018 (USD 245.0M purchase price, USD 95.0M LTM Jun 30, 2018 Cone Drive sales)",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000119312518256285/d611771d424b5.htm",
+      "read": true
+    },
+    {
+      "title": "The Timken Company FY2018 & FY2019 Form 10-K (USD 100M expected 2018 sales, ~500 staff, Jan/May 2019 WC & escrow purchase adjustments)",
+      "url": "https://www.sec.gov/Archives/edgar/data/98362/000009836220000045/tkr10k123119.htm",
+      "read": true
+    },
+    {
+      "title": "Regal Beloit / Rexnord Form 424B3 Jul 21, 2021 (Timken / Cone Drive 12.9x FV/LTM EBITDA transaction multiple)",
+      "url": "https://www.sec.gov/Archives/edgar/data/82811/000110465921094179/tm2114810-13_424b3.htm",
+      "read": true
+    },
+    {
+      "title": "Textron Inc. FY2007 Form 10-K (pre-2008 Cone Drive ownership inside Textron Fluid & Power)",
+      "url": "https://www.sec.gov/Archives/edgar/data/217346/000110465908011718/a08-2392_110k.htm",
+      "read": true
+    },
+    {
+      "title": "The Timken Company 2026 Investor Day Deck (May 2026: Top 2 Strain Wave Drives North America, humanoid BOM share)",
+      "url": "https://investors.timken.com/download/Timken-2026-Investor-Day_FINAL.pdf",
+      "read": true
+    },
+    {
+      "title": "The Timken Company December 2026 Investor Presentation (Humanoid actuator counts & US prototyping)",
+      "url": "https://investors.timken.com/download/December+2026+Investor+Presentation_TKR.pdf",
+      "read": true
+    },
+    {
+      "title": "BSI ISO 9001:2015 Certificate FM 531548 (Traverse City & Ludington addresses, scope, 2026-2029 validity)",
+      "url": "https://www.timken.com/resources/timken-quality-certificate-michigan-cone-drive-iso-9001-7-22-19/",
+      "read": true
+    },
+    {
+      "title": "DNV ISO 14001:2015 & ISO 45001:2018 Certificates (Cone Drive Jiangsu, Jiangyin address & scope, 2025-2028)",
+      "url": "https://www.timken.com/resources/gbt-14001-h-fang-cone-drive/",
+      "read": true
+    },
+    {
+      "title": "Cone Drive Harmonic Solutions Catalog (ratings, L10, efficiencies, dimensional interchange)",
+      "url": "https://conedrive.com/wp-content/uploads/2020/12/Harmonic_Catalog_Digital.pdf",
+      "read": true
+    },
+    {
+      "title": "Cone Drive Series HP Catalog (2025) & Series LE/P Catalog",
+      "url": "https://conedrive.com/wp-content/uploads/2025/06/ConeDrive_HPCatalog_060525.pdf",
+      "read": true
+    },
+    {
+      "title": "Cone Drive Form 3000-5 Terms and Conditions of Sale (warranties, ITAR/EAR, 14 CFR space launch waivers)",
+      "url": "https://conedrive.com/wp-content/uploads/2025/09/Form-3000-5-Terms-Conditions.pdf",
+      "read": true
+    },
+    {
+      "title": "Klüber Lubrication SDS for Cone Drive HSHP L1 Grease (320669) & HSP P1 Grease (320776)",
+      "url": "https://conedrive.com/wp-content/uploads/2023/03/SDS_CONE_DRIVE_HSHP_L1_GREASE_320669_US_EN.pdf",
+      "read": true
+    },
+    {
+      "title": "Timken Precision Drives Automation/Humanoids/Semicon/AeroDef/Renewables Brochures",
+      "url": "https://timkenprecisiondrives.com/wp-content/uploads/2026/08/TimkenPD-Humanoids.pdf",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Disclosed post-2018 standalone annual sales, EBITDA, and employee headcount for Cone Drive",
+      "where": "The Timken Company Form 10-K (2018-2025), Q3 2026 10-Q, Investor Day 2026",
+      "result": "not found"
+    },
+    {
+      "looked_for": "UK Companies House full statutory account PDFs (SC428206 Apiary Investments Holdings Ltd & SC477864 Cone Drive Operations Ltd)",
+      "where": "find-and-update.company-information.service.gov.uk (HTML overview/filings 200 OK; /document?format=pdf redirects to GOV.UK about-our-services page requiring session/API key)",
+      "result": "login needed"
+    },
+    {
+      "looked_for": "Factory annual output units, CNC machine models/counts, and Ludington/Jiangyin floor area m2",
+      "where": "conedrive.com, conedrive.com.cn, Timken 10-K Item 2, EPA ECHO/FRS, ISO certificates",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Published unit pricing and online storefront listings",
+      "where": "conedrive.com/tools/, conedrive.com/faqs/",
+      "result": "not found"
+    },
+    {
+      "looked_for": "USAspending subaward list via HTTP GET",
+      "where": "api.usaspending.gov/api/v2/subawards/ (405 Method Not Allowed on GET; subaward records verified via POST /api/v2/search/spending_by_award/ backing 200 OK award pages)",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Web search, Wikipedia, and search engines",
+      "where": "search_web tool (429), en.wikipedia.org (429), duckduckgo.com (202 bot challenge), bing.com (CAPTCHA)",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Forums, marketplaces, and third-party distributor catalogs",
+      "where": "reddit.com, practicalmachinist.com, ebay.com, radwell.com, motion.com, galco.com, applied.com, zoro.com, designworldonline.com, globenewswire.com (all HTTP 403); grainger.com (WAF block); alibaba.com (JS/WAF shell)",
+      "result": "refused"
+    }
+  ],
+  "notes": "Consolidation boundary: Cone Drive Operations Inc., Cone Drive (Jiangsu) Power Transmission Co., Ltd., Apiary Investments Holdings Limited (UK), and Cone Drives Operations Ltd. (UK) are wholly owned subsidiaries of The Timken Company (acquired Sep 1, 2018 for USD 245.0M / USD 243.1M adjusted) and consolidate inside Timken's Industrial Motion segment ($1,563.7M FY2025). Do not sum Cone Drive standalone estimates on top of Timken consolidated totals. Cone Drive also distributes sister Timken subsidiary SPINEA, s.r.o. cycloidal drives."
+}
