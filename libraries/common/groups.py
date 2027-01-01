@@ -84,7 +84,7 @@ def companies():
     has = {"sales figure": sum(bool(r.get("w") or r.get("h") is not None) for r in L), "actuator sales figure": sum(r.get("h") is not None for r in L),
            "customers or suppliers": sum(bool(r.get("nc") or r.get("ns")) for r in L), "factories": sum(bool(r.get("nf")) for r in L), "checked": sum(bool(r.get("ok")) for r in L)}
     built = d["meta"]["built"]
-    return [{"id": "companies", "title": "Actuator companies", "page": "actuators/companies/", "records": n, "makers": None, "growth": [["2026-12-31", 0], [built, n]],
+    return [{"id": "companies", "title": "Actuator companies", "page": "actuators/companies/", "records": n, "makers": None, "growth": [[built, n]],
              "added_7d": n if built < "2027-01-08" else None, "last_built": built, "drops_7d": None, "drop_runs_7d": 0, "maturity_pct": None, "blocker": BLOCKERS.get("companies"),
              "steps": {k: round(100 * v / n, 1) for k, v in has.items()}, "counts": has, "spare": {}}]
 
