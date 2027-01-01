@@ -1,0 +1,660 @@
+{
+  "company": "Ti5 Robot",
+  "local_name": "钛虎机器人科技（上海）有限公司",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-01",
+  "by": "gemini",
+  "summary": "Ti5 Robot builds integrated joint modules, frameless motors, cobots, and humanoids at an 80,000 m2 Shanghai base, expanding into Taizhou, Shaoxing, and Hangzhou. It reports over 100,000 joints shipped cumulatively and more than CNY 100 million (USD 13.91 million floor) in 2025 revenue, mostly from humanoid joints, with Q1 2026 precision plant sales of CNY 50 million. Confirmed suppliers include Ruidi Zhiqu and KRS CNC; CATL and State Grid are end users only.",
+  "revenue": [
+    {
+      "url": "https://finance.sina.cn/stock/jdts/2026-04-16/detail-inhuryef7858227.d.html?vt=4",
+      "year": 2025,
+      "usd": 13913237,
+      "local": "More than CNY 100 million (USD figure is the threshold)",
+      "scope": "company",
+      "of": "Ti5 Robot (钛虎机器人科技（上海）有限公司), consolidation unspecified",
+      "basis": "press",
+      "method": "Converted the CNY 100,000,000 2025 sales floor stated at the April 2026 Canton Fair using the 2025 ECB period-average rate of 7.1874 CNY/USD (100,000,000 / 7.1874 = 13,913,237 USD)."
+    },
+    {
+      "url": "https://www.jfdaily.com/sgh/detail?id=1733909",
+      "year": 2026,
+      "to": 3,
+      "usd": 7284913,
+      "local": "CNY 50 million (Jan-Mar 2026, Maqiao precision plant Q1 sales)",
+      "scope": "company",
+      "of": "Maqiao precision machining plant only (part of Ti5 Shanghai manufacturing base, standalone plant Q1 sales)",
+      "basis": "press",
+      "method": "Converted CNY 50,000,000 Q1 2026 sales for the Maqiao precision machining plant reported by Jiefang Daily using the H1 2026 ECB period-average rate of 6.8635 CNY/USD (50,000,000 / 6.8635 = 7,284,913 USD)."
+    },
+    {
+      "url": "https://finance.sina.cn/stock/jdts/2026-04-16/detail-inhuryef7858227.d.html?vt=4",
+      "year": 2026,
+      "plan": 1,
+      "usd": 44215832,
+      "local": "CNY 300 million (forecast for 2026)",
+      "scope": "company",
+      "of": "Ti5 Robot full-year 2026 sales target stated at the April 2026 Canton Fair",
+      "basis": "claim",
+      "method": "Converted the CNY 300,000,000 full-year 2026 sales target stated at the April 2026 Canton Fair using the 2026 ECB period-average rate of 6.7849 CNY/USD (300,000,000 / 6.7849 = 44,215,832 USD)."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "url": "https://finance.sina.cn/stock/jdts/2026-04-16/detail-inhuryef7858227.d.html?vt=4",
+      "year": 2025,
+      "low_usd": 6956619,
+      "high_usd": 11130590,
+      "share_low": 0.5,
+      "share_high": 0.8,
+      "covers": "Standalone integrated joints sold to robot builders; complete humanoid robots, cobot arms, and bionic hands are excluded",
+      "basis": "estimate",
+      "method": "Step-by-step arithmetic at the reported 2025 company revenue floor of CNY 100,000,000 (USD 13,913,237 at the 2025 ECB rate of 7.1874 CNY/USD): low = 0.50 * 13,913,237 = USD 6,956,619 (CNY 50 million floor); high = 0.80 * 13,913,237 = USD 11,130,590 (CNY 80 million floor). At the April 2026 Canton Fair, Ti5 stated humanoid robot joint sales accounted for the larger share of revenue alongside contract complete-robot assembly, while a January 2026 founder interview reported ~170 complete humanoid deliveries in 2025 versus nearly 1,000 customer wheeled robots using Ti5 joints. Actual actuator revenue scales up proportionally above these floors if 2025 sales exceeded CNY 100 million."
+    }
+  ],
+  "units": [
+    {
+      "url": "https://www.ti5robotics.com/",
+      "n": 100000,
+      "what": "Integrated joint actuator modules shipped globally, cumulative total to date (stated as 100,000+ units)",
+      "kind": "sold",
+      "basis": "claim",
+      "year": 2026
+    },
+    {
+      "url": "https://news.qq.com/rain/a/20260126A06W2L00",
+      "n": 170,
+      "what": "Full-size humanoid robot hardware platforms delivered to customers, excluding standalone joints",
+      "kind": "sold",
+      "basis": "claim",
+      "year": 2025
+    }
+  ],
+  "customers": [
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=52",
+      "name": "BYD",
+      "buys": "Named by Ti5 as a downstream customer for integrated joints; exact model, program, and volume unspecified",
+      "certainty": "claim"
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=52",
+      "name": "Tesla",
+      "buys": "Named by Ti5 as a downstream customer for integrated joints; exact model, program, and volume unspecified",
+      "certainty": "claim"
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=52",
+      "name": "Zero Gravity (零重力)",
+      "buys": "Named by Ti5 as a downstream customer for integrated joints; exact model, program, and volume unspecified",
+      "certainty": "claim"
+    },
+    {
+      "url": "https://news.qq.com/rain/a/20260126A06W2L00",
+      "name": "China Mobile Information Technology (Hangzhou)",
+      "buys": "Named in business press as a Ti5 Robot customer; exact unit count and module mix unspecified",
+      "certainty": "press",
+      "year": 2026
+    },
+    {
+      "url": "https://news.qq.com/rain/a/20260126A06W2L00",
+      "name": "Ant Lingbo (蚂蚁灵波)",
+      "buys": "Named in business press as a Ti5 Robot customer; Ti5 wheeled T170C hardware also demonstrated Ant Lingbo LingBot-VLA 2.0 software at WRC 2026",
+      "certainty": "press",
+      "year": 2026
+    },
+    {
+      "url": "https://www.taileisz.com/productinfo/2365068.html",
+      "name": "Tailei",
+      "buys": "Affiliated Kunshan sales channel sharing Ti5 Shanghai's Building 3C floor; sells Ti5 CRA-RI harmonic joints, Eblm and Arm cobots, CoolHand bionic hands, and T170A humanoids",
+      "certainty": "confirmed",
+      "year": 2025
+    },
+    {
+      "url": "https://eriksenroboticparts.com/d/file/p/TD-30-40.zip",
+      "name": "TINSMITH",
+      "buys": "Resells Ti5 CRA-RI-PRO harmonic joint modules and TH-RH-1 bionic hands under TD and TD-RH-1 labels; TD-30-40 drawing title blocks carry Ti5 codes CRA-RI30-40-PRO-XX-B",
+      "certainty": "confirmed",
+      "year": 2024
+    },
+    {
+      "url": "https://faradyi.com/wp-content/uploads/2026/01/0021-Light_Joint_Module2025-1.pdf",
+      "name": "Faradyi",
+      "buys": "Resells Ti5 CRA-RI-PRO lightweight joint modules (catalog 0021), EBLM-1/2 6-axis cobot arms, and TH-RH-1 bionic hands",
+      "certainty": "claim",
+      "year": 2026
+    }
+  ],
+  "suppliers": [
+    {
+      "url": "https://data.eastmoney.com/notices/detail/301596/AN202510161763221253.html",
+      "name": "Chengdu Ruidi Zhiqu Technology (成都瑞迪智驱科技股份有限公司)",
+      "sells": "Harmonic speed reducers; Ruidi's SZSE investor filings confirm Ti5 among its top two harmonic reducer buyers",
+      "certainty": "confirmed",
+      "year": 2025
+    },
+    {
+      "url": "https://data.eastmoney.com/notices/detail/688827/AN202612161832784347.html",
+      "name": "Guangdong Keyuisi CNC Technology (广东钶锐锶数控技术股份有限公司)",
+      "sells": "Five-axis full-direct-drive CNC machine tools used to machine structural parts, dexterous-hand fingers, joints, and thigh components",
+      "certainty": "confirmed",
+      "year": 2026
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=147",
+      "name": "Atlas Copco",
+      "sells": "Controlled smart bolt-tightening assembly systems and micro-torque tightening tools on Shanghai joint and whole-robot lines",
+      "certainty": "claim",
+      "year": 2026
+    },
+    {
+      "url": "https://www.renesas.com/en/about/customer-success-stories/ti5",
+      "name": "Renesas",
+      "sells": "RZ/N2L industrial network MPU, IPS2550 and RAA2P3226 inductive position sensors integrated into Ti5 encoders since 2023, plus RA8T2 MCU prototype units and application engineering",
+      "certainty": "claim",
+      "year": 2026
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=4",
+      "name": "OYMotion (傲意科技)",
+      "sells": "Six-DOF dexterous bionic hands integrated into T170A and T140A humanoid robot configurations",
+      "certainty": "claim",
+      "year": 2026
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=4",
+      "name": "Sunrise Instruments (宇立)",
+      "sells": "Optional six-axis force/torque end sensors (M3552D1 with M8123B2) on T170A and T140A dual arms",
+      "certainty": "claim",
+      "year": 2026
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=4",
+      "name": "NVIDIA",
+      "sells": "Jetson AGX Orin 64GB compute developer kits specified on T170A and T140A humanoid robots",
+      "certainty": "claim",
+      "year": 2026
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=4",
+      "name": "Intel",
+      "sells": "RealSense D435i and D405 depth cameras specified on T170A and T140A humanoid robots",
+      "certainty": "claim",
+      "year": 2026
+    }
+  ],
+  "factories": [
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=147",
+      "name": "Shanghai manufacturing base",
+      "city": "Shanghai",
+      "country": "CN",
+      "basis": "claim",
+      "floor_m2": 80000,
+      "address": "2nd Floor, Building 3C, Liandong U-Valley, No. 55 Zidong Road, Maqiao Town, Minhang District, Shanghai (HQ), plus Maqiao precision machining plant (<2 km away)",
+      "makes": [
+        "Precision gears and custom bearings",
+        "M Series frameless torque motors",
+        "Integrated joints (30-120 mm OD on ten flexible automated lines, <=90 s cycle time)",
+        "Humanoid and wheeled whole robots on two assembly lines"
+      ],
+      "in_house": [
+        "Gear forming",
+        "Grinding",
+        "Bearing design and assembly",
+        "Reduction gears",
+        "Frameless torque motors",
+        "Encoders and servo drives"
+      ],
+      "machines": [
+        {
+          "what": "Over 1,000 machining and assembly machines across the network (incl. 122 machines at Maqiao precision plant scaling toward ~200 machines)",
+          "url": "https://www.ti5robot.com/index/news/detail?id=147",
+          "maker": "",
+          "model": ""
+        },
+        {
+          "what": "Smart bolt-tightening assembly systems and micro-torque tightening tools",
+          "url": "https://www.ti5robot.com/index/news/detail?id=147",
+          "maker": "Atlas Copco",
+          "model": ""
+        },
+        {
+          "what": "Five-axis full-direct-drive CNC machine tools for structural parts, joints, fingers, and thighs",
+          "url": "https://data.eastmoney.com/notices/detail/688827/AN202612161832784347.html",
+          "maker": "Guangdong Keyuisi CNC Technology (KRS)",
+          "model": ""
+        }
+      ],
+      "test_equipment": [
+        "Press-fit deviation interlocks",
+        "Automated noise, vibration, and performance test stations on each joint",
+        "24-hour continuous endurance test for every completed robot"
+      ],
+      "capacity": [
+        {
+          "url": "https://news.qq.com/rain/a/20260126A06W2L00",
+          "n": 100000,
+          "year": 2025,
+          "unit": "integrated joint modules per year",
+          "status": "installed"
+        },
+        {
+          "url": "https://news.qq.com/rain/a/20260126A06W2L00",
+          "n": 3000,
+          "year": 2025,
+          "unit": "humanoid robots per year",
+          "status": "installed"
+        }
+      ],
+      "made_a_year": [],
+      "dedicated_to": "Frameless motors; Integrated joints on ten flexible lines; Whole robots on two lines",
+      "note": "Maqiao precision machining plant (>6,000 m2 Phase 1, 130 staff scaling to <=160 staff, 5,000 units/month capacity in Apr 2026) is included inside this 80,000 m2 Shanghai footprint. Motor clean room plans automated stator, vacuum potting, and rotor lines from late 2026."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=52",
+      "name": "Core components center project (Minhang)",
+      "city": "Shanghai",
+      "country": "CN",
+      "basis": "claim",
+      "capacity": [
+        {
+          "url": "https://www.ti5robot.com/index/news/detail?id=52",
+          "n": 300000,
+          "year": 2025,
+          "unit": "lightweight joint modules per year",
+          "status": "planned"
+        }
+      ],
+      "makes": [
+        "Planned precision components and joint assembly"
+      ],
+      "machines": [],
+      "made_a_year": [],
+      "dedicated_to": "Planned precision components and joint assembly",
+      "note": "WAIC 2025 framework agreement with Minhang District People's Government for constant-temperature micron-level machining and lightweight joint lines."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=45",
+      "name": "Taizhou embodied-intelligence production base",
+      "city": "Taizhou",
+      "country": "CN",
+      "basis": "claim",
+      "land_m2": 33334,
+      "floor_m2": 33000,
+      "address": "East of Zhenzhong Road, North of Wenchangge Road, Fengjiang Subdistrict, Luqiao District, Taizhou",
+      "dedicated_to": "Integrated joints and humanoid robots; two-phase EPC pre-qualification tender issued July 2026 (~50,000 m2 FAR area, ~33,000 m2 gross floor area); permit procedure completed Oct 29, 2026",
+      "capacity": [
+        {
+          "url": "https://m.bidcenter.com.cn/news-17-450320315.html",
+          "n": 300000,
+          "year": 2026,
+          "unit": "integrated joints a year",
+          "status": "planned"
+        },
+        {
+          "url": "https://m.bidcenter.com.cn/news-17-450320315.html",
+          "n": 200,
+          "year": 2026,
+          "unit": "humanoid robots a year",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=42",
+      "name": "Shaoxing entertainment robot and core components base",
+      "city": "Shaoxing",
+      "country": "CN",
+      "basis": "claim",
+      "land_m2": 46667,
+      "floor_m2": 43874,
+      "address": "South of Shunyuan Road, West of Xinxing 1st Road, Hangzhou Bay Shangyu Economic and Technological Development Zone, Shaoxing",
+      "dedicated_to": "Entertainment robots and core robot joints; Phase 1 construction tender issued July 2026 (~70 mu / 46,667 m2 land, 43,873.76 m2 GFA, CNY 520M Phase 1 of CNY 1.02B / 171.5 mu total project), ground broken Oct 2026",
+      "capacity": [
+        {
+          "url": "https://www.gasgoo.com/robot/news/70481095-上海人工智能产业基金等入股钛虎机器人/",
+          "n": 10000000,
+          "year": 2026,
+          "unit": "robot joints per year",
+          "status": "planned"
+        },
+        {
+          "url": "https://www.gasgoo.com/robot/news/70481095-上海人工智能产业基金等入股钛虎机器人/",
+          "n": 166000,
+          "year": 2026,
+          "unit": "entertainment robots per year",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "url": "https://www.163.com/dy/article/KNVQNLB405568W0A.html",
+      "name": "Hangzhou Yuhang embodied-intelligence super factory",
+      "city": "Hangzhou",
+      "country": "CN",
+      "basis": "press",
+      "address": "Yuhang Economic Development Zone, Hangzhou",
+      "dedicated_to": "Humanoid robot and core joint module R&D center and production base (CNY 1.0 billion two-phase investment signed March 2026; unit output not disclosed)",
+      "capacity": [],
+      "note": "Projects over CNY 1.4 billion annual output value at full ramp."
+    }
+  ],
+  "business": [
+    {
+      "url": "https://news.pedaily.cn/202612/573913.shtml",
+      "year": 2026,
+      "fact": "Founded in August 2020 in Minhang, Shanghai (USCC 91310112MA1GDGFC1W); designated national-level Specialized & Innovative 'Little Giant' in July 2026 and High-Tech Enterprise in December 2025. Registered capital increased 17.5% to CNY 5.5266 million in December 2026."
+    },
+    {
+      "url": "https://news.pedaily.cn/202612/573913.shtml",
+      "year": 2026,
+      "fact": "Completed over seven equity rounds totaling nearly CNY 1 billion cumulatively through late 2026, backed by Shanghai AI Industry Fund, Lingang Sci-Tech VC, Guotai Junan Innovation Investment, China Mobile Chain Leader Fund, Matrix Partners China (held 11.82% prior to restructuring), SenseCapital, Hangzhou Capital, Yuhang Guotou, Taizhou Zhihu, Kyland Technology, and Ant Group."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=42",
+      "year": 2026,
+      "fact": "Operates wholly owned regional subsidiaries in Taizhou (CNY 10M capital, Jul 2026), Shaoxing (tender issuer Jul 2026), and Tianjin (CNY 10M capital, Nov 2026). English portal ti5robotics.com displays Axion Motion Technologies (Suzhou) Co., Ltd. while sharing Ti5 Shanghai's Building 3C floor."
+    },
+    {
+      "url": "https://www.renesas.com/en/about/customer-success-stories/ti5",
+      "year": 2026,
+      "fact": "1,000 employees described in a December 2026 supplier profile, with over 30% in R&D and integrated machining, 3D printing, injection molding, and assembly capabilities (headcount date unspecified)."
+    },
+    {
+      "url": "https://www.jfdaily.com/sgh/detail?id=1733909",
+      "year": 2026,
+      "fact": "Maqiao precision machining plant operated with 130 staff and 122 machines in April 2026 (scaling toward <=160 staff and ~200 machines), compared with 118 staff recorded in 2024 social-insurance filings."
+    },
+    {
+      "url": "https://finance.sina.cn/stock/jdts/2026-04-16/detail-inhuryef7858227.d.html?vt=4",
+      "year": 2026,
+      "fact": "By April 2026, year-to-date company sales approached CNY 100 million (USD 14.57 million at H1 2026 ECB rate 6.8635 CNY/USD) toward the CNY 300 million 2026 goal, with over 10 complete robots exported alongside primarily domestic joint and ODM customers."
+    },
+    {
+      "url": "https://news.qq.com/rain/a/20260126A06W2L00",
+      "year": 2026,
+      "fact": "Reports over 100 deep customers and 300+ global partners under a dual distributor and direct-sales model. Customers built nearly 1,000 full-size wheeled robots with Ti5 joints in 2025, while CATL and State Grid are end users rather than confirmed direct buyers."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=147",
+      "year": 2026,
+      "fact": "Shanghai base runs ten flexible joint assembly lines (90 s cycle time per joint, 30-120 mm OD), two whole-robot lines, and a Siemens PLM/MES digital workshop; bringing custom bearings in-house cut bearing lead time from ~2 months to 2 weeks and annual joint capacity expanded from 30,000 to 100,000 in 2025."
+    },
+    {
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "year": 2026,
+      "fact": "Currency conversions use ECB period-average CNY/USD rates: 7.1874 for 2025, 6.8635 for H1 2026 (Q1 precision plant and April YTD figures), and 6.7849 for full-year 2026 targets."
+    }
+  ],
+  "products": [
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=38",
+      "family": "PRO-2 & PRO-S Harmonic Joints",
+      "models": "CRA-RI30-40-PRO-2 through CRA-RI110-170-PRO-2 (30-170 mm OD, 51-161:1 harmonic, 1.8-363 Nm rated / 3.3-800 Nm peak, CAN/EtherCAT); PRO-S variants (CRA-RI50-60-PRO-S to CRA-RI100-120-PRO-S)",
+      "price": "USD 729-1,699 (PRO equivalents on Foxtech); USD 859-1,019 (50-60-PRO-S); USD 1,467 (100-120-PRO)",
+      "note": "Core legacy harmonic joint lines; Foxtech 100-120 listing uses PRO/PRO-S mixed labeling."
+    },
+    {
+      "url": "https://www.ti5robot.com/uploads/20261008/6f1e6a8b5b0b2a958e53b8182f5574f8.pdf",
+      "family": "PRO-5 Harmonic Joints",
+      "models": "CRA-RI30-40-PRO-5 through CRA-RI70-80-PRO-5 (51-101:1 harmonic, 1.25-50 Nm rated, CAN)",
+      "note": "Compact mid-speed harmonic actuator family documented in quick-reference table."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=10",
+      "family": "Lite-1 Lightweight Joints",
+      "models": "CRA-RI30-40-Lite-1 through CRA-RI70-80-Lite-1 (5 sizes, 40-80 mm OD, 51/101:1 harmonic, 1.25-30 Nm rated, dual encoders, CAN/EtherCAT)",
+      "price": "USD 316-425 (Foxtech dealer retail, 40-80 mm)",
+      "note": "Launched Nov 2026; streamlined to 6 structural parts with side cable exit and up to 22.5% shorter axial length."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=44",
+      "family": "Core-1 High-Performance Joints",
+      "models": "CRA-RI40-52-Core-1 through CRA-RI100-120-Core-1 (6 core launch models 40-120 mm OD plus 30-40 selector option; 101:1 harmonic, optional -B brake & -T torque sensor, CAN/CAN FD/EtherCAT)",
+      "note": "Launched Dec 4, 2026; integrates FOC drive + dual 16/18-bit encoders and unitary crossed-roller bearing; Ti5 claims 60% cost and price reduction versus PRO-2."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=46",
+      "family": "PG Planetary Joints",
+      "models": "CRA-RI40-45-PG-25 through CRA-RI100-105-PG (5 sizes, 45-105 mm OD, 25:1 two-stage planetary, 5-100 Nm rated / up to 3.3x peak, <=7 arcmin backlash, 18-bit dual inductive encoders, CAN/EtherCAT)",
+      "note": "Launched Dec 15, 2026 for high-impact humanoid hip and knee joints (101.5 Nm/arcmin torsional stiffness, >1.2 peak safety factor)."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=48",
+      "family": "Micro-1 Miniature Planetary Joints",
+      "models": "Micro-1 25-29 and Micro-1 32-35 (29-35 mm OD, all-steel 3-stage planetary 27:1, 1.0 Nm rated / 1.7 Nm peak, 0.05 deg repeatability, dual encoders)",
+      "note": "Launched Dec 25, 2026 for toy and compact quadruped/humanoid robots."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/news/detail?id=149",
+      "family": "M Series Frameless Torque Motors",
+      "models": "8 sizes spanning 32-115 mm OD (segmented stator core, 60% copper slot fill, up to 16.60 Nm/kg torque density, 15% lower thermal loss)",
+      "note": "Used across all 2026 Ti5 joint families and released for standalone external sale on Dec 11, 2026."
+    },
+    {
+      "url": "https://www.ti5robot.com/index/index/detail?id=27",
+      "family": "Collaborative Robot Arms (Eblm, Arm, Ti5-A6)",
+      "models": "Eblm-1/1.5A/2/2A (1-2 kg), Arm-3/5 (3-5 kg), Ti5-A6 7-DOF dual force-controlled arm (6 kg/arm, 691 mm reach, +/-0.03 mm repeatability, <=0.15 N force sensitivity)",
+      "note": "Ti5-A6 won the 2026 CIIF Grand Award; built on Ti5 integrated joints."
+    },
+    {
+      "url": "https://www.ti5robot.com/uploads/20260904/50ec64d7a2f93524007442232f9d1361.pdf",
+      "family": "CoolHand Bionic Hand & Humanoid Platforms",
+      "models": "TH-RH-1 CoolHand 6-DOF bionic hand (480 g, 3 kg grip); T140A (1.4 m, 30 joints), T170A V2 (1.75 m, 30-32 joints), T170C V2.0 wheeled humanoid, T230A/C platforms",
+      "note": "Whole humanoid platforms use Ti5 PRO/Lite harmonic joints internally alongside third-party Orin compute, RealSense depth cameras, and optional OYMotion hands or SRI force sensors."
+    }
+  ],
+  "opinions": [
+    {
+      "url": "https://www.youtube.com/watch?v=wi3zdXA-nXE",
+      "source": "YouTube (Skyentific)",
+      "says": "Manufacturer-requested hands-on review of the compact desktop Eblm-1 arm (1 kg payload), noting its small footprint and harmonic-drive positioning accuracy while observing sample limitations as a compact learning arm."
+    },
+    {
+      "url": "https://news.qq.com/rain/a/20260126A06W2L00",
+      "source": "36Kr / Tencent News founder interview",
+      "says": "Company founder acknowledged industry reliability bottlenecks, stating even top 1.7 m humanoid robots frequently return to the factory under six-axis dynamic vibration (bolt fracture and wire fatigue) and noting a 2024 outsourced part supplier delivered late with an 85% second-batch defect rate."
+    }
+  ],
+  "shops": [
+    {
+      "url": "https://store.foxtech.com/robot/robot-joint-motor/ti5/",
+      "site": "Foxtech",
+      "name": "Ti5",
+      "facts": "Lists 11 Ti5 joint module SKUs spanning Lite-1 (USD 316-425), CRA-RI30-40-PRO through CRA-RI110-170-PRO (USD 729-1,699), CRA-RI50-60-PRO-S (USD 859-1,019), and CRA-RI100-120-PRO-S/PRO (USD 1,467)."
+    },
+    {
+      "url": "https://www.ti5robotics.com/",
+      "site": "ti5robotics.com",
+      "name": "Ti5ROBOT / Axion Motion Technologies",
+      "facts": "English direct storefront and inquiry portal listing Lightweight Joint Modules, Bionic Hands, Collaborative Arms, and Humanoid Actuators; states 100,000+ global shipments and 300+ global partners."
+    }
+  ],
+  "documents": [
+    {
+      "title": "Canton Fair Robot Zone Report (2025 revenue >CNY 100M, 2026 goal CNY 300M, April YTD ~CNY 100M)",
+      "url": "https://finance.sina.cn/stock/jdts/2026-04-16/detail-inhuryef7858227.d.html?vt=4",
+      "read": true
+    },
+    {
+      "title": "36Kr Founder Interview (170 humanoids, ~1,000 customer wheeled robots, Mobile Hangzhou & Ant Lingbo buyers, capacity expansion)",
+      "url": "https://news.qq.com/rain/a/20260126A06W2L00",
+      "read": true
+    },
+    {
+      "title": "Jiefang Daily Maqiao Precision Plant Report (Q1 2026 sales CNY 50M, 130 staff, 122 machines)",
+      "url": "https://www.jfdaily.com/sgh/detail?id=1733909",
+      "read": true
+    },
+    {
+      "title": "Ti5 Shanghai 80,000 m2 Factory & 10 Automated Joint Lines Disclosure (90 s cycle, Atlas Copco, Siemens MES)",
+      "url": "https://www.ti5robot.com/index/news/detail?id=147",
+      "read": true
+    },
+    {
+      "title": "Ti5 WAIC 2025 Minhang Core Components Center Signing (BYD, Tesla, Zero Gravity; CATL & State Grid end users; 300k/yr plan)",
+      "url": "https://www.ti5robot.com/index/news/detail?id=52",
+      "read": true
+    },
+    {
+      "title": "Ti5 Taizhou New Factory EPC Pre-Qualification Tender Notice & Scanned Tender Pages (33,334 m2 land, ~33,000 m2 GFA)",
+      "url": "https://www.ti5robot.com/index/news/detail?id=45",
+      "read": true
+    },
+    {
+      "title": "Taizhou Luqiao 300,000 joints/yr and 200 humanoid robots/yr construction permit notice (title and completion date 2026-10-29)",
+      "url": "https://m.bidcenter.com.cn/news-17-450320315.html",
+      "read": false
+    },
+    {
+      "title": "Ti5 Shaoxing New Factory Construction Pre-Qualification Tender & Scanned Pages (43,873.76 m2 GFA)",
+      "url": "https://www.ti5robot.com/index/news/detail?id=42",
+      "read": true
+    },
+    {
+      "title": "Gasgoo Capital & Shaoxing Base Report (CNY 5.5266M capital, Shanghai AI Fund, Taizhou Zhihu, 10M joints/yr plan)",
+      "url": "https://www.gasgoo.com/robot/news/70481095-上海人工智能产业基金等入股钛虎机器人/",
+      "read": true
+    },
+    {
+      "title": "Hangzhou Yuhang CNY 1.0B Super Factory Signing Report",
+      "url": "https://www.163.com/dy/article/KNVQNLB405568W0A.html",
+      "read": true
+    },
+    {
+      "title": "Pedaily Nearly CNY 1B Cumulative Financing & Dual Sales Channel Disclosure",
+      "url": "https://news.pedaily.cn/202612/573913.shtml",
+      "read": true
+    },
+    {
+      "title": "Renesas Ti5 Customer Success Story (1,000 staff, >30% R&D, RZ/N2L, IPS2550, RAA2P3226, RA8T2)",
+      "url": "https://www.renesas.com/en/about/customer-success-stories/ti5",
+      "read": true
+    },
+    {
+      "title": "Ruidi Zhiqu (301596.SZ) SZSE Investor Record Naming Ti5 Top-Two Harmonic Reducer Customer",
+      "url": "https://data.eastmoney.com/notices/detail/301596/AN202510161763221253.html",
+      "read": true
+    },
+    {
+      "title": "Ruidi Zhiqu (301596.SZ) 2025 Annual Report",
+      "url": "https://data.eastmoney.com/notices/detail/301596/AN202604221821445805.html",
+      "read": true
+    },
+    {
+      "title": "Ruidi Zhiqu (301596.SZ) 2026 Interim Report",
+      "url": "https://data.eastmoney.com/notices/detail/301596/AN202608250006748768.html",
+      "read": true
+    },
+    {
+      "title": "Keyuisi CNC (688827.SH) Investor Disclosure Confirming Ti5 5-Axis CNC Purchases",
+      "url": "https://data.eastmoney.com/notices/detail/688827/AN202612161832784347.html",
+      "read": true
+    },
+    {
+      "title": "Ruineng Technology (603933.SH) Filing Disclosing MPC 11.82% Historical Shareholding in Ti5",
+      "url": "https://data.eastmoney.com/notices/detail/603933/AN202612131832673206.html",
+      "read": true
+    },
+    {
+      "title": "Taizhou Subsidiary Registration Report (CNY 10M capital)",
+      "url": "https://news.qq.com/rain/a/20260709A073D500",
+      "read": true
+    },
+    {
+      "title": "Tianjin Subsidiary Registration Report (CNY 10M capital)",
+      "url": "https://finance.eastmoney.com/a/202611053923780128.html",
+      "read": true
+    },
+    {
+      "title": "Huxiu Core-1 & In-House Bearing Lead-Time Article",
+      "url": "https://www.huxiu.com/article/4918011.html",
+      "read": true
+    },
+    {
+      "title": "M Series Frameless Torque Motor Product Manual (2026-12-11)",
+      "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf",
+      "read": true
+    },
+    {
+      "title": "Core-1 Joint Module Product Manual (2026-12-14)",
+      "url": "https://www.ti5robot.com/uploads/20261214/6f40c8ca2c169037602b99502fef61aa.pdf",
+      "read": true
+    },
+    {
+      "title": "Lite-1 Joint Module Product Manual (2026-12-14)",
+      "url": "https://www.ti5robot.com/uploads/20261214/412c26c7cbf647dad93a0f51d6b7cdf2.pdf",
+      "read": true
+    },
+    {
+      "title": "PG Planetary Joint Module Product Manual (2026-12-28)",
+      "url": "https://www.ti5robot.com/uploads/20261228/7a88d3e94bb92054cad82668a32b2444.pdf",
+      "read": true
+    },
+    {
+      "title": "PRO-2 & PRO-5 Joint Quick Parameter Table (2026-10-08)",
+      "url": "https://www.ti5robot.com/uploads/20261008/6f1e6a8b5b0b2a958e53b8182f5574f8.pdf",
+      "read": true
+    },
+    {
+      "title": "Ti5 Product Series Manual 260907",
+      "url": "https://www.ti5robot.com/uploads/20261008/a710823c913128f58c146046a860ca3e.pdf",
+      "read": true
+    },
+    {
+      "title": "Ti5 Collaborative Robot Datasheet 20260113",
+      "url": "https://www.ti5robot.com/uploads/20260904/ee88b29f1c48d5b384c21fa3b52fe24f.pdf",
+      "read": true
+    },
+    {
+      "title": "Ti5 Overall Solution Brochure 260326",
+      "url": "https://www.ti5robot.com/uploads/20260904/e6f0559b8838f5acc07cc601d65a7012.pdf",
+      "read": true
+    },
+    {
+      "title": "Ti5 CoolHand Bionic Hand User Manual",
+      "url": "https://www.ti5robot.com/uploads/20260904/50ec64d7a2f93524007442232f9d1361.pdf",
+      "read": true
+    },
+    {
+      "title": "Ti5 PRO-2 Joint User Manual V3.1 (non-extractable image pages)",
+      "url": "https://www.ti5robot.com/uploads/20261010/6e0f85df0a771d261ea1972d18f6a2a4.pdf",
+      "read": false
+    },
+    {
+      "title": "T170A Humanoid Technical Specification Page",
+      "url": "https://www.ti5robot.com/index/index/detail?id=4",
+      "read": true
+    },
+    {
+      "title": "Foxtech Ti5 Robot Joint Motor Storefront",
+      "url": "https://store.foxtech.com/robot/robot-joint-motor/ti5/",
+      "read": true
+    },
+    {
+      "title": "Ti5Robotics English Storefront & Shipment Disclosure",
+      "url": "https://www.ti5robotics.com/",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Audited consolidated financial statements and exact joint vs robot revenue breakdown",
+      "where": "Chinese business press, Shanghai/Zhejiang investment notices, A-share supplier filings (301596.SZ, 688827.SH, 603933.SH)",
+      "result": "not found (company remains privately held; 2025 total revenue stated only as more than CNY 100 million)"
+    },
+    {
+      "looked_for": "Signed environmental impact assessment (EIA) approvals and exact unit output schedules for Taizhou, Shaoxing, and Hangzhou expansions",
+      "where": "Ti5 news tender notices, Zhejiang/Hangzhou/Taizhou/Shaoxing project announcements",
+      "result": "partial (EPC/construction tenders and investment agreements verified; full EIA texts and exact unit ramp schedules not published)"
+    },
+    {
+      "looked_for": "Exact machine inventory counts by model and independent multi-thousand-hour field life tests",
+      "where": "Ti5 manufacturing disclosures, product manuals, YouTube and industry reviews",
+      "result": "not found"
+    }
+  ],
+  "notes": "Shanghai 80,000 m2 footprint counts the Maqiao precision machining plant (>6,000 m2 Phase 1) once without double-counting. Minhang (300k/yr), Taizhou (300k/yr), Shaoxing (10M/yr joints, 166k/yr entertainment robots), and Hangzhou (CNY 1.0B investment) are separate planned capacity projects not added to Shanghai's 100k/yr installed joint capacity. CATL and State Grid are end users only, not confirmed direct buyers. English portal ti5robotics.com lists Axion Motion Technologies (Suzhou) Co., Ltd. while sharing Ti5 Shanghai's Building 3C floor alongside affiliated reseller Tailei."
+}
