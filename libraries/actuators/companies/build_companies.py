@@ -24,6 +24,7 @@ sys.path[:0] = [LIBS, HERE]
 import check                                       # noqa: E402  the drop checker the researchers use
 import facts                                       # noqa: E402
 import kinds                                       # noqa: E402
+import plain as plain_words                        # noqa: E402
 import marks                                       # noqa: E402
 import people                                      # noqa: E402
 import periods                                     # noqa: E402
@@ -306,6 +307,7 @@ def build(write=True):
             d = people.redact(d)
         prob = [x for x in prob if not x.startswith("names a person")]
         tidy(d)
+        plain_words.clean(d)                                    # the working log stays in the research file
         files.append({"file": name, "d": d, "id": os.path.splitext(os.path.basename(p))[0], "soft": prob,
                       "checked": marked.get(name, {}).get("sha") == sha(p), "stale": name in marked and marked[name]["sha"] != sha(p)})
     moved = [m for f in files for m in ramp(f["d"])]

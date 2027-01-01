@@ -74,6 +74,21 @@ def _new_from_zero(growth, first_drop, built=None):
     return [[day, 0]] + mid + growth
 
 
+def companies():
+    """The row of the actuator companies, a vendor list with its own build (actuators/companies). It takes no share of the spare compute."""
+    f = OUT.parent / "actuators/companies/data/index.json"
+    if not f.exists():
+        return []
+    d = json.loads(f.read_text())
+    L, n = d["companies"], len(d["companies"])
+    has = {"sales figure": sum(bool(r.get("w") or r.get("h") is not None) for r in L), "actuator sales figure": sum(r.get("h") is not None for r in L),
+           "customers or suppliers": sum(bool(r.get("nc") or r.get("ns")) for r in L), "factories": sum(bool(r.get("nf")) for r in L), "checked": sum(bool(r.get("ok")) for r in L)}
+    built = d["meta"]["built"]
+    return [{"id": "companies", "title": "Actuator companies", "page": "actuators/companies/", "records": n, "makers": None, "growth": [["2026-12-31", 0], [built, n]],
+             "added_7d": n if built < "2027-01-08" else None, "last_built": built, "drops_7d": None, "drop_runs_7d": 0, "maturity_pct": None, "blocker": BLOCKERS.get("companies"),
+             "steps": {k: round(100 * v / n, 1) for k, v in has.items()}, "counts": has, "spare": {}}]
+
+
 def build(libs, hist, sh):
     by = {L["id"]: L for L in libs}
     vend = {v["id"]: v for v in spare._vendor_rows()}
@@ -113,9 +128,11 @@ def build(libs, hist, sh):
                          "maturity_pct": s.get("maturity_pct"), "blocker": BLOCKERS.get(k), **mat,
                          **({"metrics": L["metrics"]} if L.get("metrics") else {}),   # the owner's seven, for motor-like libraries (common/metrics.py)
                          "spare": {x: s.get(x) for x in ("share_pct", "pinned", "why", "spent_points_30d", "runs_30d")}})
+        if gid == "vendors":
+            rows += companies()
         groups.append({"id": gid, "title": title, "records": sum(r["records"] for r in rows), "libs": rows,
-                       "spare": {"share_pct": round(sum((r["spare"]["share_pct"] or 0) for r in rows), 1),
-                                 "spent_points_30d": round(sum((r["spare"]["spent_points_30d"] or 0) for r in rows), 2)}})
+                       "spare": {"share_pct": round(sum((r["spare"].get("share_pct") or 0) for r in rows), 1),
+                                 "spent_points_30d": round(sum((r["spare"].get("spent_points_30d") or 0) for r in rows), 2)}})
     return {"generated": dt.date.today().isoformat(), "spare_next": sh.get("next"), "spare_rule": sh.get("rule"),
             "groups": groups}
 

@@ -20,7 +20,7 @@ const runs = libs.reduce((a, l) => a + (l.drop_runs_7d || 0), 0);
 // how many entries are far enough to use, and how many are complete (owner 2026-12-23: numbers of entries, not percentages)
 const cnt = (l: any, k: string): number | null => l.counts?.[k] ?? null;
 const FULL = libs.some((l) => cnt(l, 'full set') != null); // vendor lists have no key specs or full set: their own first facts stand in
-const main = (l: any) => cnt(l, FULL ? 'key specs' : l.id === 'shops' ? 'machine list' : 'profile') ?? 0, full = (l: any) => (FULL ? cnt(l, 'full set') ?? 0 : 0);
+const main = (l: any) => cnt(l, FULL ? 'key specs' : ({ shops: 'machine list', companies: 'sales figure' } as any)[l.id] || 'profile') ?? 0, full = (l: any) => (FULL ? cnt(l, 'full set') ?? 0 : 0);
 const most = Math.max(1, ...libs.map((l) => l.records || 0)), w = (v: number, of: number) => `width:${Math.max(0, Math.min(100, (100 * v) / Math.max(1, of))).toFixed(2)}%`;
 const sum = (f: (l: any) => number) => libs.reduce((a, l) => a + f(l), 0);
 // every row's line covers the same 30 days, so the lines compare (a library newer than that starts part-way)
@@ -51,7 +51,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   <ul class="tiles">
     <li><b>{n(total)}</b><span>entries in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
     {hasBuilt && <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>entries, last 7 days</span></li>}
-    <li><b>{n(sum(main))}</b><span>{FULL ? 'with the key specs' : 'with a profile or a machine list'}</span></li>
+    <li><b>{n(sum(main))}</b><span>{FULL ? 'with the key specs' : 'with a profile, a machine list or a sales figure'}</span></li>
     {FULL && <li><b>{n(sum(full))}</b><span>with the full set of specs</span></li>}
     {hasRuns && <li><b>{n(runs)}</b><span>agent searches, last 7 days</span></li>}
   </ul>
@@ -59,11 +59,11 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   <p class="sug"><a class="btn" href={url(`suggest/?about=${encodeURIComponent(g.title)}`)}>Something missing? Suggest it</a></p>
 
   <h2 class="h-label">Entries in each library</h2>
-  <div class="key" aria-hidden="true">{FULL && <span><i class="k3"></i>full set</span>}<span><i class="k2"></i>{FULL ? 'key specs' : 'profile or machine list'}</span><span><i class="k1"></i>listed</span></div>
+  <div class="key" aria-hidden="true">{FULL && <span><i class="k3"></i>full set</span>}<span><i class="k2"></i>{FULL ? 'key specs' : 'profile, machine list or sales figure'}</span><span><i class="k1"></i>listed</span></div>
   <ul class="ent">{sorted.map((l) => <li>
     <span class="en">{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</span>
-    <span class="eb" role="img" aria-label={`${n(l.records)} entries, ${n(main(l))} ${FULL ? 'with the key specs' : 'with a profile or machine list'}${FULL ? `, ${n(full(l))} with the full set` : ''}`}><i class="k1" style={w(l.records, most)}></i><i class="k2" style={w(main(l), most)}></i>{FULL && <i class="k3" style={w(full(l), most)}></i>}</span>
-    <span class="ev"><b>{n(l.records)}</b>{FULL ? ` · ${n(full(l))} full` : ` · ${n(main(l))} with ${l.id === 'shops' ? 'machines' : 'a profile'}`}</span>
+    <span class="eb" role="img" aria-label={`${n(l.records)} entries, ${n(main(l))} ${FULL ? 'with the key specs' : 'with a profile, machine list or sales figure'}${FULL ? `, ${n(full(l))} with the full set` : ''}`}><i class="k1" style={w(l.records, most)}></i><i class="k2" style={w(main(l), most)}></i>{FULL && <i class="k3" style={w(full(l), most)}></i>}</span>
+    <span class="ev"><b>{n(l.records)}</b>{FULL ? ` · ${n(full(l))} full` : ` · ${n(main(l))} with ${({ shops: 'machines', companies: 'sales' } as any)[l.id] || 'a profile'}`}</span>
   </li>)}</ul>
 
   <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : hasRuns ? 'Size and recent changes' : 'Size'}</h2>
