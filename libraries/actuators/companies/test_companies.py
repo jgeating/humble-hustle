@@ -285,7 +285,7 @@ for i, cur, avg in (("semotor", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022:
             assert abs(n / x["usd"] / avg[x["year"]] - 1) < 0.03, (i, x["local"], x["usd"])
 assert "Optimal Expedition Technology" in by["faradyi"]["q"] and not any("encoder protocol" in e[9] for e in link.values())
 assert by["igus"]["h"] == 1 and by["hobbywing"]["a"][0]["b"] == by["seenpin"]["a"][0]["b"] == "sum"
-LOGS = re.compile(r"captcha|\bHTTP \d|robots\.txt|whole-domain|fx_rates|er-api|anti-?bot|cloudflare|\bWAF\b|refusal rule|(?<![/\w.-])[a-z_]+\.json\b|(?:claude|chatgpt|gemini)/|cross-link: |cross-model|cross-drop|worktree|automated (?:reader|access|read)|BRIEF\.md|\bbanned\b|hit \d+ quota|quota limit|(?:returned|hit|error|status) (?:403|404|429|503)\b|left alone|\bnull\b|\bfetch(?:es|ed)?\b|source blocks|blocked (?:\w+ )?(?:storefront|reseller|shop|site)|\w\[\]|(?:actuators?|motors?) library|MISSING from|in this pass|(?:in|at) the check\b|catalog assignment|joint catalog|first researcher|this researcher|earlier (?:versions? listed|estimate of|guess)|was taken out|removed because|removed as customers|first cited|was excluded|checked against the|preserved transparently|the prompt wrote|the old file|were listed as|archive download|excerpts (?:saved|only)|downloaded and|extracted (?:text|locally)|could not be read", re.I)   # the researchers' working log (plain.py)
+LOGS = re.compile(r"captcha|\bHTTP \d|robots\.txt|whole-domain|fx_rates|er-api|anti-?bot|cloudflare|\bWAF\b|refusal rule|(?<![/\w.-])[a-z_]+\.json\b|(?:claude|chatgpt|gemini)/|cross-link: |cross-model|cross-drop|worktree|automated (?:reader|access|read)|BRIEF\.md|\bbanned\b|hit \d+ quota|quota limit|(?:returned|hit|error|status) (?:403|404|429|503)\b|left alone|\bnull\b|\bfetch(?:es|ed)?\b|source blocks|blocked (?:\w+ )?(?:storefront|reseller|shop|site)|\w\[\]|(?:actuators?|motors?) library|MISSING from|in this pass|(?:in|at) the check\b|catalog assignment|joint catalog|first researcher|this researcher|earlier (?:versions? listed|estimate of|guess)|was taken out|removed because|removed as customers|first cited|was excluded|checked against the|assignments? overlap|twd_yahoo|tracked separately|sales added|preserved transparently|the prompt wrote|the old file|were listed as|archive download|excerpts (?:saved|only)|downloaded and|extracted (?:text|locally)|could not be read", re.I)   # the researchers' working log (plain.py)
 
 
 def texts(o):
@@ -296,6 +296,10 @@ def texts(o):
             yield from texts(v)
 
 
+CUT = re.compile(r"\(\s*[/;,.)]|[/;,(]\s*\)|\[\s*\]|(?:^|[.;] )\([A-Z][^()]{40,}\)(?:;|$)|[;,:] ?[;,:](?!/)| key \(1\)|\band \.")   # what a cut leaves when it takes a word and not its brackets
+SRC = "\n".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(HERE, "drops/*/*.json")))
+torn = [(i, m[0][:60], t[max(0, m.start() - 60):m.end() + 30]) for i, j in J.items() for f in j["files"] for t in texts(f["d"]) for m in CUT.finditer(t) if t[max(0, m.start() - 12):m.end() + 6] not in SRC]
+assert not torn, torn[:12]
 left = [(i, t[:120]) for i, j in J.items() for f in j["files"] for t in texts(f["d"]) if LOGS.search(t)]
 assert not left, left[:5]
 print("ok", len(ids), "companies")
