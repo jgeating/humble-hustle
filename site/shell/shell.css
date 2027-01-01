@@ -105,16 +105,20 @@ button { font: inherit; color: inherit; }
   :root[data-rail]:not([data-peek]) .sb-head { flex-direction: column; padding: 14px 0 8px; } :root[data-rail]:not([data-peek]) .rail-btn { display: grid; }
 }
 @media (prefers-reduced-motion: reduce) { :root[data-rail] .sidebar { transition: none; } }
-/* a mouse or trackpad: the sidebar is always the rail (no toggle). The current section is open inside it; hovering any other section
-   with pages flies them out beside it (Shell.astro sets .fly and the top). */
+/* a mouse or trackpad: the sidebar is always the rail (no toggle). It only lists the sections; hovering one with pages
+   flies them out beside it, the current one too (Shell.astro sets .fly, the top and the columns). Each subsection is a block: its name in full-strength text over a rule, its pages indented. */
 @media (min-width: 861px) and (hover: hover) {
   .rail-btn { display: none !important; }
-  .sec:not([data-open]) .chev { pointer-events: none; }
-  .sidebar .sec.fly > .kids { display: block; position: fixed; left: calc(var(--nav-w) - 1px); min-width: 230px; max-width: 320px; max-height: calc(100dvh - 16px); overflow: auto;
+  .sec .chev { pointer-events: none; } .sec[data-open] .chev .icon { transform: none; } .sec[data-open]:not(.fly) > .kids { display: none; }
+  .sidebar .sec.fly > .kids { display: block; position: fixed; left: calc(var(--nav-w) - 1px); width: calc(var(--cols, 1) * 244px + 18px); max-height: calc(100dvh - 16px); overflow: auto; columns: var(--cols, 1); column-gap: 24px; column-rule: 1px solid var(--line);
     margin: 0 !important; padding: 8px !important; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 8px 32px rgb(0 0 0 / .18); z-index: 60; }
-  .sidebar .sec.fly > .kids .kid-group { margin-left: 0; } .sidebar .sec.fly > .kids .kid-group:first-child { margin-top: 0; }
+  .sidebar .sec.fly > .kids .kid-group { margin: 16px 2px 5px; padding: 5px 8px 6px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); color: var(--ink); opacity: 1; font-size: 12px; font-weight: 700; break-after: avoid; }
+  .sidebar .sec.fly > .kids .kid-group::after { display: none; } .sidebar .sec.fly > .kids .kid-group:is(:first-child, .col-start) { margin-top: 0; }
+  .sidebar .sec.fly > .kids .col-start { break-before: column; } .sidebar .sec.fly > .kids li { break-inside: avoid; }
+  .sidebar .sec.fly > .kids .kid-group a { padding: 0; font: inherit; } .sidebar .sec.fly > .kids .in-group > a { padding-left: 20px; }
   .sidebar .sec.fly > .kids a { padding: 6px 10px; font-size: 14px; }
   .sidebar .sec.fly .sec-row { background: var(--soft); }
+  .sidebar .sec.fly > .kids li:not(.kid-group) > a.on:not(.private) { background: var(--accent-soft); color: var(--accent); }
 }
 
 /* ── main column ───────────────────────────────────── */

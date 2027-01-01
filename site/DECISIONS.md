@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2027-01-01 **Submenus live only in flyouts** (where there is a pointer): the sidebar lists the sections and nothing else, on every page. Hovering a section, the current one too, flies its pages out; picking one closes the flyout. Subsections in a flyout are clearly separate blocks, side by side when the list is long, so nothing has to be scrolled. Replaces the open current section of 2026-12-19; phones keep the tap-to-open list.
 - 2026-12-31 **Every tool on the Onshape page has its own tutorial, and it is kept up to date** (owner). The build stops when a tool changed after its tutorial (`cad/onshape/tutorial_shots.py --check`).
 - 2026-12-31 **Workflows also holds "Onshape tools",** a list of custom features and add-ons that grows (owner: "begin a new list of onshape custom features etc. and put it under workflows on humblehustle").
 - 2026-12-30 **Test Data is a library type of its own** (owner, in chat: "publish this as a new library type on humblehustle. Call it 'Test Data'"): parts we bought and measured, one report per unit under its own serial number, measured values beside the data sheet's wherever there are both. The actuator page marks a tested product and leads to its report; the report leads back to the product, opened and ringed.

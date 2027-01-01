@@ -81,9 +81,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
         const s = li.dataset.sec, btn = li.querySelector('[data-sec-toggle]');
         if (!btn) return;
         const set = (open) => { li.toggleAttribute('data-open', open); btn.setAttribute('aria-expanded', String(open)); };
-        if (!desk.matches && s in saved && !li.querySelector('.sec-row.on')) set(saved[s]); // on a pointer device only the current section is open; the others fly out on hover
+        if (desk.matches) btn.setAttribute('aria-expanded', 'false'); // on a pointer device every list is a flyout, the current section's too
+        else if (s in saved && !li.querySelector('.sec-row.on')) set(saved[s]);
         btn.addEventListener('click', () => {
           if (root.hasAttribute('data-rail') && !root.hasAttribute('data-peek') && !root.hasAttribute('data-drawer')) { location.href = li.querySelector('.sec-link').href; return; }
+          if (desk.matches) { li.classList.contains('fly') ? shut() : fly(li); return; } // the keyboard's way in
           const open = !li.hasAttribute('data-open'); set(open); const o = get(); o[s] = open; put(o);
         });
       };
@@ -94,20 +96,32 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
       const nameToggle = () => { const b = document.querySelector('[data-rail-toggle]'), t = root.hasAttribute('data-rail') ? 'Keep sidebar open' : 'Collapse sidebar'; b.title = t; b.setAttribute('aria-label', t); };
       nameToggle();
       // A folded sidebar opens while the pointer or the keyboard focus is in it (owner, 2026-12-16).
-      const side = document.getElementById('sidebar'); let timer = 0, opened = 0, aimed = null;
-      // Hovering another section that has pages flies them out to the right, so a page can be picked without opening its parent first (owner, 2026-12-19).
-      let ft = 0; const shut = () => { clearTimeout(ft); document.querySelectorAll('.sec.fly').forEach((x) => x.classList.remove('fly')); };
+      const side = document.getElementById('sidebar'); let timer = 0;
+      // Hovering any section that has pages flies them out to the right; the sidebar itself only ever lists the sections (owner, 2027-01-01).
+      let ft = 0;
+      const shut = () => { clearTimeout(ft); document.querySelectorAll('.sec.fly').forEach((x) => { x.classList.remove('fly'); x.querySelector('[data-sec-toggle]')?.setAttribute('aria-expanded', 'false'); }); };
+      // A long list goes side by side, a subsection never split, so nothing needs scrolling. Counted each time: owner.js adds pages later.
+      const columns = (k) => {
+        const parts = []; for (const li of k.children) { li.classList.remove('col-start'); if (!parts.length || li.matches('.kid-group')) parts.push([]); parts[parts.length - 1].push(li); }
+        const room = Math.max(13, ...parts.map((p) => p.length + 5)); let n = 1, used = 0;
+        for (const p of parts) { if (used && used + p.length > room) { p[0].classList.add('col-start'); n++; used = 0; } used += p.length; }
+        k.style.setProperty('--cols', n);
+      };
+      const fly = (li) => {
+        shut(); const k = li.querySelector('.kids'); columns(k); li.classList.add('fly'); li.querySelector('[data-sec-toggle]')?.setAttribute('aria-expanded', 'true');
+        const r = li.querySelector('.sec-row').getBoundingClientRect(); k.style.top = Math.max(8, Math.min(r.top - 8, innerHeight - k.offsetHeight - 8)) + 'px';
+      };
       const flies = (li) => {
-        const k = li.querySelector('.kids'); if (!k || li.hasAttribute('data-open')) return;
-        li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch' || !desk.matches) return; clearTimeout(ft);
-          ft = setTimeout(() => { document.querySelectorAll('.sec.fly').forEach((x) => x.classList.remove('fly')); li.classList.add('fly');
-            const r = li.querySelector('.sec-row').getBoundingClientRect(); k.style.top = Math.max(8, Math.min(r.top - 8, innerHeight - k.offsetHeight - 8)) + 'px'; }, 120); });
+        const k = li.querySelector('.kids'); if (!k) return;
+        li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch' || !desk.matches) return; clearTimeout(ft); if (li.classList.contains('fly')) return;
+          const passing = e.movementX > 0 && document.querySelector('.sec.fly'); // on its way across to the open flyout: give it time to get there
+          ft = setTimeout(() => fly(li), passing ? 320 : 120); });
         li.addEventListener('pointerleave', () => { clearTimeout(ft); ft = setTimeout(shut, 200); });
+        li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget) && !li.matches(':hover') && li.classList.contains('fly')) shut(); });
       };
       const wire = () => document.querySelectorAll('.sec:not([data-wired])').forEach((li) => { li.dataset.wired = ''; toggles(li); flies(li); });
       wire(); document.addEventListener('hh:nav', wire); // public/owner.js adds the owner's sections later
       const peek = (open, wait) => { clearTimeout(timer); timer = setTimeout(() => {
-        if (open && !root.hasAttribute('data-peek')) { opened = performance.now(); aimed = side.querySelector('.sec-row:hover')?.closest('.sec'); }
         root.toggleAttribute('data-peek', open && root.hasAttribute('data-rail')); if (!open) shut(); }, wait); };
       side.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && peek(true, 70));
       side.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && !side.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null) && peek(false, 160));
@@ -115,14 +129,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
       side.addEventListener('focusin', (e) => e.target.matches(':focus-visible') && peek(true, 0));
       side.addEventListener('focusout', (e) => !side.contains(e.relatedTarget) && !side.matches(':hover') && peek(false, 0));
       side.addEventListener('click', (e) => {
-        // opening moves the lower sections down: a click already on its way goes to the icon it was aimed at
-        if (aimed && performance.now() - opened < 350 && !aimed.contains(e.target)) { e.preventDefault(); e.stopPropagation(); location.href = aimed.querySelector('.sec-link').href; }
-        if (root.hasAttribute('data-peek')) try { sessionStorage.setItem('hb-peek', '1'); } catch {} // still open on the next page
+        if (root.hasAttribute('data-peek') && !e.target.closest('.sec.fly > .kids')) try { sessionStorage.setItem('hb-peek', '1'); } catch {} // still open on the next page, unless the page was picked in a flyout
       }, true);
       const drawer = (open) => { root.toggleAttribute('data-drawer', open); if (open) document.querySelector('.sb-nav a')?.focus(); };
       document.querySelector('[data-drawer-open]').addEventListener('click', () => drawer(true));
       document.querySelector('[data-drawer-close]').addEventListener('click', () => drawer(false));
-      document.addEventListener('keydown', (e) => e.key === 'Escape' && drawer(false));
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && (shut(), drawer(false)));
       // keep the active tab in view on narrow screens
       document.querySelector('.tabs a.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
       // ```mermaid blocks become diagrams, loaded only on pages that have them
