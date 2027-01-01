@@ -19,6 +19,7 @@
     return ((L.sort((a, b) => b[0].ok - a[0].ok || b[1] - a[1] || b[0].nc + b[0].ns - a[0].nc - a[0].ns)[0] || [{}])[0].id) || ""; }
   PAGE.VIEWS.links = async (el) => {
     if (!J) { el.innerHTML = `<p class="pad mute">Loading…</p>`; try { J = await lazy("data/links.json"); } catch (e) { el.innerHTML = `<p class="pad">The links could not be loaded: ${E(e.message)}</p>`; return; } if (PAGE.S.view !== "links") return; }
+    if (PAGE.S.who && !Object.hasOwn(J.names, PAGE.S.who) && !Object.hasOwn(J.ids, PAGE.S.who)) { const w = PAGE.S.who.toLowerCase(), k = [J.names, J.ids].flatMap((o) => Object.keys(o)).find((x) => x.toLowerCase() === w); if (k) { history.replaceState(null, "", PAGE.hash({ who: k })); return PAGE.read(); } } // typed with other capitals
     if (PAGE.S.who && !Object.hasOwn(J.names, PAGE.S.who) && Object.hasOwn(J.ids, PAGE.S.who)) { history.replaceState(null, "", PAGE.hash({ id: J.ids[PAGE.S.who], who: "" })); return PAGE.read(); } // that customer has a file of its own since the link was made
     const lost = PAGE.S.who && !Object.hasOwn(J.names, PAGE.S.who) ? PAGE.S.who : "";
     const who = PAGE.S.who && Object.hasOwn(J.names, PAGE.S.who) ? PAGE.S.who : "", id = who ? "" : PAGE.S.id || start(), me = who || "@" + id; if (me === "@") { el.innerHTML = `<p class="pad mute">No company here names a customer or supplier.</p>`; return; }
