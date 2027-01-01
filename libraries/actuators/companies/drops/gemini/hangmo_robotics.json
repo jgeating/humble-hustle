@@ -15,7 +15,7 @@
       "of": "北京航墨科技有限公司, 杭州航墨机器人有限公司, and IRMO BOT LIMITED (combined Hangmo Robotics)",
       "basis": "estimate",
       "url": "https://sz.ifeng.com/c/8yOZ0jUp0ib",
-      "notes": "No audited revenue is published for any Hangmo entity. Estimate arithmetic for full-year 2026 (converted at 2026 ECB period-average 1 USD = 6.7849 CNY): Low bound USD 1.10M (CNY 7.46M) = USD 1.10M verified IRMO M1 Kickstarter gross bookings (1,200+ backers across Nov 2025-Jan 2026, overseas shipments started by Sep 2026 per leikeji.com and finance.sina.com.cn) x 0.90 net realization after platform/payment fees (guess = USD 0.99M) + USD 0.11M (guess) for standalone Flexmo joint samples and early Lingjing engineering/pilot fees. High bound USD 4.00M (CNY 27.14M) = USD 1.10M Kickstarter + 1,000 post-Kickstarter M1 units in H2 2026 (guess) x USD 1,400 blended direct/wholesale ASP (guess, vs ~CNY 8,000 consumer price in 163.com and USD 399-1,249 campaign pledges in newatlas.com = USD 1.40M) + USD 1.50M (guess) for initial Lingjing wire-harness robot pilots/deliveries and standalone Flexmo sales. Midpoint = (1,100,000 + 4,000,000) / 2 = USD 2,550,000 (CNY 17.30M). Hangmo's uncorroborated Aug 2026 blog claim of 'CNY 100M-class' automotive wire-harness orders is explicitly excluded from 2026 realized revenue because no buyer or delivery schedule is named, 2025 insured headcount totaled 22 staff, Nov 2026 press still describes Lingjing in process validation, and Hangzhou was still hiring its first mass-production robot system leader in 2026."
+      "notes": "No audited revenue is published for any Hangmo entity (Gasgoo lists revenue as null). Estimate arithmetic for full-year 2026 (converted at 2026 ECB period-average 1 USD = 6.7849 CNY): Low bound USD 1.10M (CNY 7.46M) = USD 1.10M verified IRMO M1 Kickstarter gross bookings (1,200+ backers across Nov 2025-Jan 2026, overseas shipments started by Sep 2026 per leikeji.com and finance.sina.com.cn) x 0.90 net realization after platform/payment fees (guess = USD 0.99M) + USD 0.11M (guess) for standalone Flexmo joint samples and early Lingjing engineering/pilot fees. High bound USD 4.00M (CNY 27.14M) = USD 1.10M Kickstarter + 1,000 post-Kickstarter M1 units in H2 2026 (guess) x USD 1,400 blended direct/wholesale ASP (guess, vs ~CNY 8,000 consumer price in 163.com and USD 399-1,249 campaign pledges in newatlas.com = USD 1.40M) + USD 1.50M (guess) for initial Lingjing wire-harness robot pilots/deliveries and standalone Flexmo sales. Midpoint = (1,100,000 + 4,000,000) / 2 = USD 2,550,000 (CNY 17.30M). Hangmo's uncorroborated Aug 2026 blog claim of 'CNY 100M-class' automotive wire-harness orders is explicitly excluded from 2026 realized revenue because no buyer or delivery schedule is named, 2025 insured headcount totaled 22 staff, Nov 2026 press still describes Lingjing in process validation, and Hangzhou was still hiring its first mass-production robot system leader in 2026."
     },
     {
       "usd": 550000,
@@ -186,7 +186,7 @@
       "family": "Flexmo Star Series (星辰系列) Variable-Stiffness Planetary Joint Modules",
       "models": "FJPG-18 (9.67:1, 310 rpm rated, 6 Nm rated / 18 Nm peak, 0.5-2.5 Nm/deg torsion spring, 0.8 kg); FJPG-30 (9.25:1, 160 rpm rated, 10 Nm rated / 30 Nm peak, 0.5-3 Nm/deg spring, 1.5 kg); FJPG-50 (28.13:1, 100 rpm rated, 16 Nm rated / 50 Nm peak, 0.5-4 Nm/deg spring, 1.8 kg)",
       "price": "RFQ only (no public unit price)",
-      "note": "Integrates reducer, frameless torque motor, servo driver, planar torsion spring, and dual absolute encoders; 15-48 V DC (website prints typo '供电(M)'), EtherCAT/CAN. OD, length, Kt, and R_ohm are unpublished.",
+      "note": "Integrates reducer, frameless torque motor, servo driver, planar torsion spring, and dual absolute encoders; 15-48 V DC (website prints typo '供电(M)'), EtherCAT/CAN. Note exact catalog spec parity flagged in clone_candidates.json: FJPG-18/30/50 share identical gear ratios (9.67, 9.25, 28.13), rated speeds (310, 160, 100 rpm), rated torques (6, 10, 16 Nm), and peak torques (18, 30, 50 Nm) with SigGear planetary actuators SG-6010C/SG-6010HB (0.377/0.299 kg), SG-8021 (0.671 kg), and SG-6010D (0.791 kg), while weighing ~2.0-2.3x more due to Hangmo's series-elastic spring housing and dual encoders. OD, length, Kt, and R_ohm are unpublished.",
       "url": "https://www.hmobot.com/products/flexmo"
     },
     {
@@ -197,14 +197,14 @@
       "url": "https://www.hmobot.com/products/flexmo"
     },
     {
-      "family": "IRMO M1 Vision-Guided Powered Knee Exoskeleton (M1 Neo, M1 Pure, M1 Pro, M1 Ultra)",
+      "family": "IRMO M1 Vision-Guided Powered Knee Exoskeleton (M1 Neo, M1 Pure, M1 Pro, M1 Ultra) [absent from actuator library]",
       "models": "IRMO M1 Neo, M1 Pure (800 W, IP54, 6 h), M1 Pro (800 W, IP54, 8 h), M1 Ultra (1,000 W, 18 Nm, IP67, 8 h, 2.0-2.4 kg carbon/titanium build, 0-145 deg joint range)",
       "price": "USD 399 (M1 Neo Kickstarter pledge) to USD 1,249 (M1 Ultra Kickstarter pledge); ~CNY 8,000 (~USD 1,179) retail reference in Chinese press",
       "note": "Combines two Flexmo variable-stiffness knee actuators with a 120-deg camera + LADAR sensor (up to 2.5 m range), 9-axis IMU, and EPA/FlowAdapt gait AI; claims up to 45% leg assist, 60% knee impact reduction, and 50% kinetic energy recovery (31.2% energy saving claimed on Flexmo).",
       "url": "https://newatlas.com/outdoor-gear/irmo-m1-predictive-laser-exoskeleton/"
     },
     {
-      "family": "Lingjing (凌鲸) Series Flexible Industrial Robot & Wire-Harness Solution",
+      "family": "Lingjing (凌鲸) Series Flexible Industrial Robot & Wire-Harness Solution [absent from actuator library]",
       "models": "Lingjing 7-DOF industrial arm (1,200 mm reach, 10 kg rated / 15 kg max payload, +/-0.02 mm repeatability, 3.5 m/s max TCP speed) and dual-7-DOF mobile-column wire-harness robot",
       "price": "RFQ only (no public unit price)",
       "note": "Pairs Flexmo compliant actuators with visual, tactile, and force sensing for flexible automotive wire-harness routing, threading, and connector insertion.",
@@ -285,7 +285,7 @@
       "read": true
     },
     {
-      "title": "Gasgoo Embodied AI Profile: Hangzhou Hangmo Robot Co., Ltd. (SAIC 2025 insured staff = 16, USCC 91330110MADPHCNT20)",
+      "title": "Gasgoo Embodied AI Profile #537: Hangzhou Hangmo Robot Co., Ltd. (SAIC 2025 insured staff = 16, USCC 91330110MADPHCNT20)",
       "url": "https://www.gasgoo.com/robot/data/537-%E6%9D%AD%E5%B7%9E%E8%88%AA%E5%A2%A8%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/",
       "read": true
     },
@@ -362,5 +362,5 @@
       "result": "refused"
     }
   ],
-  "notes": "FX rates (ECB period averages): 2025 = 7.1874 CNY/USD; 2026 = 6.7849 CNY/USD. The parent PRC legal entity is 北京航墨科技有限公司 (Beijing Hangmo Technology Co., Ltd., USCC 91110400MAC1JCE56C, est. 2022-10-24), its Hangzhou hardware/robotics arm is 杭州航墨机器人有限公司 (Hangzhou Hangmo Robot Co., Ltd., USCC 91330110MADPHCNT20, est. 2024-06-13), and its Hong Kong consumer exoskeleton entity is IRMO BOT LIMITED (verified via CES 2027, Apple App Store, and Google Play linking Hangmo's hmo.net.cn domain). Hangmo's weights (0.8-1.8 kg) are ~2.0-2.8x SigGear's bare actuator weights (0.30-0.79 kg), consistent with adding Hangmo's patented planar torsion spring (0.5-5 Nm/deg), SEA housing, and dual absolute encoders onto a bought-in motor/reducer core (Hangmo states it uses low-cost motors and a domestic supply chain) or targeting SigGear catalog ratings; direct supplier status is unconfirmed. (2) Beijing address appears as 'Building 3' (3号楼) on hmobot.com vs 'Building 31' (31号楼) on Gasgoo. (3) flexmo product table prints supply voltage as '供电(M) 15~48' (typo for V)."
+  "notes": "FX rates from fx_rates_ecb.json (ECB period averages): 2025 = 7.1874 CNY/USD; 2026 = 6.7849 CNY/USD. IDENTITY & ALIASES: actuators.json and wave2.json list 'Hangmo Robotics' (vendor_local '航墨机器人'). The parent PRC legal entity is 北京航墨科技有限公司 (Beijing Hangmo Technology Co., Ltd., USCC 91110400MAC1JCE56C, est. 2022-10-24), its Hangzhou hardware/robotics arm is 杭州航墨机器人有限公司 (Hangzhou Hangmo Robot Co., Ltd., USCC 91330110MADPHCNT20, est. 2024-06-13), and its Hong Kong consumer exoskeleton entity is IRMO BOT LIMITED (verified via CES 2027, Apple App Store, and Google Play linking Hangmo's hmo.net.cn domain). CLONE / SPEC-PARITY OBSERVATION (clone_candidates.json): All 6 Flexmo joint modules in actuators.json (FJPG-18/30/50 and FJCG-50/52/75) share identical reduction ratios (9.67, 9.25, 28.13, 25, 39, 25), rated speeds (310, 160, 100, 120, 48, 60 rpm), rated torques (6, 10, 16, 10, 20, 25 Nm), and peak torques (18, 30, 50, 50, 52, 75 Nm) with SigGear planetary (SG-6010C/SG-6010HB, SG-8021, SG-6010D) and cycloidal (CPM-80-25, CPM-78-39, CPM-100-25) actuators (which also match DMK Motor ratings). Hangmo's weights (0.8-1.8 kg) are ~2.0-2.8x SigGear's bare actuator weights (0.30-0.79 kg), consistent with adding Hangmo's patented planar torsion spring (0.5-5 Nm/deg), SEA housing, and dual absolute encoders onto a bought-in motor/reducer core (Hangmo states it uses low-cost motors and a domestic supply chain) or targeting SigGear catalog ratings; direct supplier status is unconfirmed. DISCREPANCIES: (1) Aug 2026 company blog claims CNY 100M-class automotive wire-harness orders, whereas May 2026 and Nov 2026 reports describe factory field validation with unnamed assemblers and Gasgoo lists 22 combined insured staff in 2025 with null revenue. (2) Beijing address appears as 'Building 3' (3号楼) on hmobot.com vs 'Building 31' (31号楼) on Gasgoo. (3) flexmo product table prints supply voltage as '供电(M) 15~48' (typo for V). (4) Library gaps: IRMO M1 exoskeleton actuators and Lingjing 7-DOF industrial robot are absent from actuators.json."
 }

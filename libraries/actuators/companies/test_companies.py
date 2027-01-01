@@ -302,4 +302,8 @@ torn = [(i, m[0][:60], t[max(0, m.start() - 60):m.end() + 30]) for i, j in J.ite
 assert not torn, torn[:12]
 left = [(i, t[:120]) for i, j in J.items() for f in j["files"] for t in texts(f["d"]) if LOGS.search(t)]
 assert not left, left[:5]
+SAID = re.compile(r"(?:\b(?:20\d\d|March|December)\b[^.]{0,60}\b(?:sales|revenue|turnover)\b[^.]{0,40}|\b(?:sales|revenue|turnover)\b (?:were|was|totaled|of(?: about)?|at) )(?:about )?(?:USD|EUR|CNY|KRW|INR|JPY|TWD|CHF|DKK|€|\$) ?[\d.,]+ ?(?:million|billion)?", re.I)
+LATER = {"axflux", "akribis-systems", "plettenberg", "faradyi", "stm", "aros"}   # the words speak of another firm, a forecast or no currency
+mute = [(i, m[0]) for i, j in J.items() if not by[i].get("w") and i not in LATER for m in [SAID.search(" ".join([j["files"][0]["d"].get("summary") or "", *(b["fact"] for b in j["files"][0]["d"].get("business") or [])]))] if m]
+assert not mute, mute[:9]     # "does not publish its sales" beside the sales
 print("ok", len(ids), "companies")
