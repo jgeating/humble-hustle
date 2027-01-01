@@ -1,0 +1,458 @@
+{
+  "company": "ThinGap",
+  "local_name": "ThinGap, Inc.",
+  "country": "US",
+  "side": "elsewhere",
+  "researched": "2027-01-01",
+  "by": "gemini",
+  "parent": {
+    "name": "Allient",
+    "share": 1.0,
+    "consolidated": true,
+    "url": "https://www.sec.gov/Archives/edgar/data/46129/000110465926024123/alnt-20251231xex21.htm"
+  },
+  "summary": "California maker (founded 1998, wholly owned and consolidated by Allient Inc. since May 2022) producing thin-wall, ironless slotless brushless and brushed motors with zero cogging torque: bare frameless kits (TG, LS, TGR), housed direct-drive motors, and custom aerospace starter-generators from a leased Camarillo plant. Standalone 2025 revenue is estimated at USD 3.5-7.0 million (USD 5.25 million midpoint), nearly all motors and motor kits.",
+  "revenue": [
+    {
+      "usd": 5250000,
+      "local": "USD 5.25 million (estimated range USD 3.5 to 7.0 million)",
+      "year": 2025,
+      "scope": "company",
+      "of": "ThinGap, Inc. standalone (consolidated 100% subsidiary of Allient Inc.; already inside Allient's USD 554.478M group sales, do not double-count)",
+      "basis": "estimate",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837023003041/amot-20221231x10k.htm",
+      "notes": "No standalone revenue is broken out after the May 24, 2022 acquisition. Arithmetic: (1) SEC FY2021 vs FY2023 pro-forma disclosures show FPH Group + ThinGap + Airex combined generated USD 27.579M in 2021 ($470,589k minus $443,010k) and USD 27.145M in 2022 ($513,803k pro-forma minus $502,988k actual = $10,815k pre-acq plus $12,113k FPH and $4,217k ThinGap+Airex post-acq); (2) subtracting FPH's ~7.07-month post-acq annualized run-rate (~$20.47M-$20.77M) leaves ~$6.4M-$6.7M for ThinGap+Airex in 2022, consistent with H2 2022 ThinGap+Airex reported sales of $3.809M ($2,154k Q3 + $1,655k Q4) annualized to $7.62M; (3) assigning ThinGap 45%-65% of ThinGap+Airex (~$2.9M-$4.9M in 2022) is a guess guided by nearly equal 2022 leased plants (14,500 sq ft Camarillo vs 15,000 sq ft Somersworth NH); (4) scaling by +15% to +45% cumulative 2022-2025 growth (a guess anchored to Allient Aerospace & Defense rising +15.9% from $70.193M in 2022 to $81.337M in 2025 while Somersworth exited properties after 2022) yields $3.5M-$7.0M (midpoint $5.25M)."
+    },
+    {
+      "usd": 4217000,
+      "local": "USD 4.217 million (May 24 / June 17 to December 31, 2022 post-acquisition only)",
+      "year": 2022,
+      "scope": "group",
+      "of": "ThinGap, Inc. and sister company Airex, LLC combined, post-acquisition period only (excluded from full-year standalone base)",
+      "basis": "reported",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837023003041/amot-20221231x10k.htm",
+      "notes": "Quarterly breakdown in Allied Motion 2022 SEC filings: Q2 2022 (from May 24 for ThinGap, Jun 17 for Airex to Jun 30) USD 408,000; Q3 2022 (first full quarter of both) USD 2,154,000 (9M USD 2,562,000); Q4 2022 implied USD 1,655,000; H2 2022 USD 3,809,000; FY2022 post-acquisition earnings USD 337,000 after USD 653,000 intangible amortization."
+    },
+    {
+      "usd": 554478000,
+      "local": "USD 554.478 million",
+      "year": 2025,
+      "scope": "group",
+      "of": "Allient Inc. parent group (consolidated whole group including ThinGap)",
+      "basis": "reported",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000110465926024123/alnt-20251231x10k.htm",
+      "notes": "Parent consolidated sales by market in 2025: Industrial $268,394k (48.4%), Vehicle $97,015k (17.5%), Medical $81,687k (14.7%), Aerospace & Defense $81,337k (14.7%), Distribution & Other $26,045k (4.7%). ThinGap is a single-site subsidiary inside this total."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 4462500,
+      "high_usd": 5145000,
+      "year": 2025,
+      "covers": "Zero-cogging brushless and brushed motors, bare stator-and-rotor motor kits, housed direct-drive motors, and custom starter-generators; leaves out standalone engineering and integration services",
+      "share_low": 0.85,
+      "share_high": 0.98,
+      "basis": "estimate",
+      "method": "Allient reports ThinGap neither as a standalone subsidiary nor by product mix, so 2025 sales are built top-down from SEC acquisition disclosures: (1) 2021 vs 2023 SEC pro-forma revenue deltas give $27.579M (2021) and $27.145M (2022) for FPH + ThinGap + Airex combined, and subtracting FPH's ~7-month annualized run-rate (~$20.47M-$20.77M from $12.113M reported) leaves ~$6.4M-$6.7M for ThinGap + Airex in 2022, matching H2 2022 ThinGap + Airex reported revenue of $3.809M x 2 = $7.62M annualized; (2) splitting ThinGap at 45% to 65% of ThinGap + Airex (~$2.9M-$4.9M in 2022) is a guess based on equal 2022 plant footprints (14,500 sq ft Camarillo vs 15,000 sq ft Somersworth) and high-ASP defense/space motor kits; (3) scaling 2022 to 2025 by +15% to +45% is a guess tied to Allient Aerospace & Defense revenue growing +15.9% ($70.19M to $81.34M) and Industrial +38.9% ($193.29M to $268.39M), giving $3.5M to $7.0M (midpoint $5,250,000 = revenue[0]['usd']); (4) taking 85% to 98% of $5,250,000 ($4,462,500 to $5,145,000) is a guess separating manufactured motors and motor kits (TG, LS, TGR, TGB, H-LSI, starter-generators) from the remaining 2% to 15% non-hardware engineering/integration services (such as US Navy integration/engineering subawards PSC-0464 and PSC 0548).",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837023003041/amot-20221231x10k.htm"
+    }
+  ],
+  "units": [
+    {
+      "n": 2,
+      "year": 2022,
+      "what": "totals to date: 2 starter generators sold to U.S. Army on contract W911QX22P0096 (USD 535,151 purchase order, 2022-2025 delivery)",
+      "kind": "sold",
+      "basis": "reported",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W911QX22P0096_9700_-NONE-_-NONE-/"
+    },
+    {
+      "n": 1,
+      "year": 2023,
+      "what": "housed starter-generator with encoder for uncrewed aircraft sold in 2023 to U.S. Army on contract W911QX23P0031 (USD 229,163 purchase order)",
+      "kind": "sold",
+      "basis": "reported",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W911QX23P0031_9700_-NONE-_-NONE-/"
+    },
+    {
+      "n": 8,
+      "year": 2019,
+      "what": "three-phase zero-cogging brushless DC motors sold in 2019 through ATA Aerospace for NASA Goddard contract NNG15CR64C (USD 360,995 subcontract)",
+      "kind": "sold",
+      "basis": "reported",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_NNG15CR64C_8000/"
+    }
+  ],
+  "customers": [
+    {
+      "name": "US Army",
+      "buys": "Two starter generators under PO W911QX22P0096 ($535,151, signed Sep 2022, delivery extended to Oct 2025) and one housed starter-generator with encoder for UAS applications under PO W911QX23P0031 ($229,163, signed Jan 2023), via ACC-APG Adelphi (NAICS 335312, PSC 6115)",
+      "year": 2023,
+      "value": "USD 764,314 across two prime POs (2022-2023)",
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W911QX22P0096_9700_-NONE-_-NONE-/"
+    },
+    {
+      "name": "ATA Aerospace, LLC",
+      "buys": "Quantity 8 three-phase, cogless, brushless DC motors ($360,995 subaward #170901, Nov 2019) for NASA Goddard Space Flight Center Mechanical Systems Division contract NNG15CR64C",
+      "year": 2019,
+      "value": "USD 360,995",
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_NNG15CR64C_8000/"
+    },
+    {
+      "name": "Astrion Group, LLC",
+      "buys": "LSI 75 motors (via Engineering Research and Consulting, Inc.; $258,100 subaward PO00022972, reported Sep 2026) under NASA Kennedy Space Center LASSO II prime contract 80KSC022CA010",
+      "year": 2026,
+      "value": "USD 258,100",
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_80KSC022CA010_8000_-NONE-_-NONE-/"
+    },
+    {
+      "name": "General Dynamics Mission Systems, Inc.",
+      "buys": "Three U.S. Navy / DCMA subcontracts: RSP integration and test support ($97,184, subaward PSC-0464 under N0002418C4012, 2018), engineering services ($70,039, subaward PSC 0548 under N0002418C6265, 2020), and goods/services ($76,230, subaward 55P169172 under N0002418C6265, 2024)",
+      "year": 2024,
+      "value": "USD 243,453 cumulative across three subawards",
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0002418C6265_9700_-NONE-_-NONE-/"
+    },
+    {
+      "name": "Massachusetts Institute of Technology",
+      "buys": "Electrical supplies ($70,370 subaward #7000613621, Apr 2024) under USAF Lincoln Laboratory contract FA870215D0001 Task Order 0001",
+      "year": 2024,
+      "value": "USD 70,370",
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_0001_9700_FA870215D0001_9700/"
+    },
+    {
+      "name": "Aerojet Rocketdyne",
+      "buys": "Ironless core generator ($43,288 subaward S126217735 from Aerojet-General Corporation, Sep 2013) under USAF Great Horned Owl UAV contract FA865012C7240",
+      "year": 2013,
+      "value": "USD 43,288",
+      "certainty": "confirmed",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_FA865012C7240_9700_-NONE-_-NONE-/"
+    },
+    {
+      "name": "DARPA",
+      "buys": "60 kW 14-inch Series 14050 brushless permanent-magnet ring motor developed under direct DARPA contract",
+      "certainty": "press",
+      "url": "https://www.motioncontroltips.com/brushless-pm-ring-motor-from-thingap/"
+    }
+  ],
+  "suppliers": [],
+  "factories": [
+    {
+      "name": "ThinGap motor engineering and manufacturing facility (Camarillo)",
+      "city": "Camarillo, CA",
+      "country": "US",
+      "address": "4035 Via Pescador, Camarillo, CA 93012-5050",
+      "floor_m2": 1347,
+      "land_m2": null,
+      "opened": null,
+      "staff": null,
+      "owned": false,
+      "capacity": [],
+      "dedicated_to": "Zero-cogging ironless wave-wound slotless motor kits (TG, LS, TGR), housed direct-drive motor assemblies, and custom aerospace/defense starter-generators and ring motors",
+      "made_a_year": [],
+      "makes": [
+        "Ironless wave-wound composite stators (<1% back-EMF THD, <1 deg phase balance)",
+        "Frameless brushless DC motor kits (TG, LS, TGR series, 25 to 393 mm OD catalog and custom up to 600 mm OD / 400 kW)",
+        "Housed direct-drive assemblies (H-LSI, framed TG)",
+        "Brushed ironless slotless motors (TGB series)",
+        "Custom aerospace/defense starter-generators"
+      ],
+      "in_house": [
+        "Electromagnetic analytical modeling and custom winding engineering",
+        "Precision copper coil winding and chemically etched copper sheet lamination stator fabrication",
+        "Composite stator encapsulation and thermally conductive potting",
+        "Rotor magnet assembly and quick-turn OEM production"
+      ],
+      "bought_in": [
+        "Rare-earth permanent magnets and magnetic rotor back-iron",
+        "Copper conductor foil and wire",
+        "Encoders, Hall-effect sensors, and precision bearings"
+      ],
+      "machines": [],
+      "test_equipment": [],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "",
+      "basis": "reported",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000110465926024123/alnt-20251231x10k.htm",
+      "notes": "Leased 14,500 sq ft (1,347 m2) office and manufacturing facility in Allient's FY2022 through FY2025 Form 10-Ks; 4035 Via Pescador address verified in 2019 Form D filings and 2022-2023 US Army contract awards. Parent Allient achieved corporate CMMC Level 2 cybersecurity certification for DoD CUI in 2025-2026; Camarillo is not separately listed with AS9100 or ISO 9001 on Allient's site certifications page."
+    }
+  ],
+  "business": [
+    {
+      "fact": "Acquired 100% by Allied Motion Technologies Inc. (renamed Allient Inc. in 2023) on May 24, 2022. Allied Motion acquired ThinGap, Inc. (Delaware C-corp) and Airex, LLC (June 17, 2022) collectively for $16.618M net ($8.224M cash, 376,500 shares worth $8.303M at $22.05/sh, plus $0.091M working capital adjustment; opening combined assets included $6.0M intangibles, $7.072M goodwill, $0.202M PP&E, and $0.888M ROU lease assets). ThinGap goodwill was non-tax-deductible, indicating a stock purchase.",
+      "year": 2022,
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837023003041/amot-20221231x10k.htm"
+    },
+    {
+      "fact": "Corporate lineage spans predecessor ThinGap Corporation (operating by 2003-2006), G&G Technology, Inc. d/b/a ThinGap Motor Technologies (2005-2009, 2140 Eastman Ave Suite 112, Ventura, CA), Thingap, LLC (California LLC formed 2007 at 2064 Eastman Ave Suite 109, Ventura, CA; raised $500,000 debt/security in May 2010 Form D while reporting $1-$1,000,000 revenue), ThinGap Holdings, LLC (listed as a US subsidiary of Sensata Technologies Holding N.V. in FY2015 and FY2016 Exhibit 21.1 filings following Sensata's Dec 2015 CST deal, absent by FY2017), ThinGap, LLC (Delaware LLC at 4035 Via Pescador, Camarillo, CA; sold $2,468,304 equity to 27 accredited investors beginning Dec 6, 2018), and ThinGap, Inc. (Delaware corporation acquired by Allied Motion in May 2022).",
+      "year": 2019,
+      "url": "https://www.sec.gov/Archives/edgar/data/1760166/000176016619000002/primary_doc.xml"
+    },
+    {
+      "fact": "Named as permanent-magnet synchronous motor supplier on Aurora Flight Sciences' DARPA VTOL X-Plane Phase 1B program team alongside Rolls-Royce LibertyWorks (propulsion) and Honeywell (electrical power generation and distribution).",
+      "year": 2014,
+      "url": "https://www.unmannedsystemstechnology.com/2014/10/darpa-awards-aurora-phase-1b-funding-for-vtol-x-plane-program/"
+    },
+    {
+      "fact": "Early SEC records document broad evaluation and sales outreach: Asyst Technologies listed a Non-Disclosure Agreement with G&G Technology, Inc. d/b/a ThinGap Motor Technologies in its 2009 bankruptcy Exhibit G-10 (semiconductor automation); portable oxygen concentrator maker Inogen listed 'Data for Thin Gap' and 'ThinGap Motor.jpg' alongside Air Squared and Scroll Labs pumps in a 2006/2013 motor efficiency testing log (evaluation only, not a confirmed production sale); and Cyber Defense Systems listed ThinGap Motor Technologies among target non-government end-user prospects in a 2005 sales-commission exhibit.",
+      "year": 2013,
+      "url": "https://www.sec.gov/Archives/edgar/data/1294133/000119312513457162/d597508dex1019.htm"
+    },
+    {
+      "fact": "Allied Motion's August 2022 Amended Credit Agreement Schedule 5.18 records issued patents assigned to ThinGap Inc.: US 6,873,085 (Brushless Motor), US 6,958,564 (Armature with Unitary Coil and Commutator), US 7,305,752 (Method for Fabricating an Inductive Coil), US 8,174,141 (Turbo Generator), and US 9,425,664 (Composite Stator for Electromechanical Power Conversion, plus JP 6,346,172 and CA 2,873,049).",
+      "year": 2022,
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837022014053/amot-20220823xex10d1.htm"
+    },
+    {
+      "fact": "In 2022, Allied Motion acquired approximately 185 employees combined across ThinGap, FPH Group, and Airex (FY2023 DEF 14A). Parent Allient employed 2,478 full-time staff worldwide at December 31, 2025, with 14% in engineering and 63% in North America.",
+      "year": 2025,
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000114036123014809/ny20006763x1_def14a.htm"
+    },
+    {
+      "fact": "Parent Allient achieved CMMC Level 2 certification (NIST SP 800-171 110 security controls for handling DoD Controlled Unclassified Information) and exhibits ThinGap zero-cogging motors alongside Vyxalon UAV motors, KinetiMax, and MegaFlux at AUVSI XPONENTIAL 2026.",
+      "year": 2026,
+      "url": "https://allient.com/press-releases/allient-inc-achieves-cybersecurity-maturity-model-certification-cmmc-level-2/"
+    },
+    {
+      "fact": "Predecessor 2010 Form D reported revenue range '$1 - $1,000,000' and $500,000 raised from 6 accredited investors as a California LLC in Ventura, CA (year of incorporation listed as 2007).",
+      "year": 2010,
+      "url": "https://www.sec.gov/Archives/edgar/data/1493034/000149303410000001/primary_doc.xml"
+    },
+    {
+      "fact": "Sister company Somersworth, New Hampshire facility (15,000 sq ft, Airex) appeared in Allient's FY2022 10-K properties table but exited in FY2023-2025 filings, whereas ThinGap's 14,500 sq ft Camarillo facility remained active through December 31, 2025.",
+      "year": 2025,
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837024002487/alnt-20231231x10k.htm"
+    },
+    {
+      "fact": "Asyst Technologies bankruptcy Exhibit G-10 (2009) recorded a Non-Disclosure Agreement with predecessor G&G Technology, Inc. d/b/a ThinGap Motor Technologies (then at 2140 Eastman Ave Suite 112, Ventura, CA), alongside neighbor Advanced Motion Controls.",
+      "year": 2009,
+      "url": "https://www.sec.gov/Archives/edgar/data/909326/000095012309013029/f52702exv99w1.htm"
+    },
+    {
+      "fact": "At AUVSI XPONENTIAL 2026 in Detroit, Allient showcased ThinGap zero-cogging motors alongside Allient drone propulsion motors, KinetiMax brushless motors, and MegaFlux frameless torque motors.",
+      "year": 2026,
+      "url": "https://www.unmannedsystemstechnology.com/2026/05/allient-to-present-advanced-motion-control-technologies-at-xponential-mdex-2026/"
+    }
+  ],
+  "products": [
+    {
+      "family": "LS Series (LSI, LSO, H-LSI housed assembly)",
+      "models": "31 frameless models (28 LSI inner-rotor 25-267 mm OD + 3 LSO outer-rotor 225-393 mm OD) plus H-LSI 75-12 housed direct-drive assembly",
+      "price": "Quote-only via Allient and Electromate",
+      "note": "Ironless composite stator torque motor kits for low-speed high-precision gimbals, optics, robotics, and medical/semiconductor motion; 0.0163 to 25.5 Nm continuous torque (to 241 Nm peak, <1% torque ripple), zero cogging, large through-bore, Wye Series/Wye Parallel/Delta Parallel winding options, housed ratings 10-15% higher. H-LSI 75-12 adds precision bearings and 20-bit absolute encoder. LSI 25-10 is 25 mm OD x 10 mm axial.",
+      "url": "https://www.electromate.com/thingap-ls-series-slotless-motor-kits/"
+    },
+    {
+      "family": "TG Series (TGI, TGO, TGD, TGO 385)",
+      "models": "17 standard models (46 to 190 mm OD; 2/3/4/5/7 sub-series) plus large custom TGO 385 and ring motors up to 600 mm OD",
+      "price": "Quote-only via Allient and Electromate",
+      "note": "Slotless frameless or framed brushless DC kits with ironless wave-wound stator (<1% back-EMF THD) between inner and outer rotating back iron; 0.14 to 9.46 Nm continuous torque and up to 30,600 rpm on standard models. Custom capability demonstrated up to 100+ kW (385 x 223 mm TGO 385 prototype) and 10-400 kW shipped up to 600 mm OD; DARPA 14-inch Series 14050 ring motor rated to 60 kW / 10,000 rpm.",
+      "url": "https://www.electromate.com/thingap-tg-series-slotless-motor-kits/"
+    },
+    {
+      "family": "TGR Series",
+      "models": "29 to 89 mm OD reaction wheel assembly motor kits",
+      "price": "Quote-only via Allient",
+      "note": "Optimized slotless motor kits built specifically for satellite and cubesat Reaction Wheel Assemblies (RWAs), placing the heavy magnetic circuit in the rotor to maximize rotational inertia per unit mass/volume while eliminating cogging and iron saturation; <1% back-EMF THD and <1 deg phase balance; 0.0135 to 0.745 Nm continuous torque, 7,000-14,000 rpm, 12.7-1,570 W.",
+      "url": "https://allient.com/product/tgr-series-brushless-motors/"
+    },
+    {
+      "family": "TGB Series (Legacy / Industrial Brushed Slotless)",
+      "models": "TGB1612 (38 mm / 1.5 in OD, 170 W cont), TGB1710 (43 mm / 1.7 in OD, 183 W cont)",
+      "price": "Not published",
+      "note": "Early housed brushed ironless DC motors using ThinGap's unitary-coil/etched-copper low-inductance architecture for portable heavy-duty power tools; zero cogging and hysteresis torque with longer brush life; current Allient/Electromate catalogs highlight brushless LS/TG/TGR.",
+      "url": "https://www.motioncontroltips.com/thingaps-tgb1612-brush-motor/"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "End-user integrating a ThinGap LSI 75-12 motor with ODrive v3.5 and v3.6 controllers reported differing phase inductance measurements (0.18 mH vs 0.23 mH) and velocity/position gain whining sensitivity when swapping drive hardware revisions on the low-inductance ironless stator.",
+      "where": "ODrive Robotics Discourse forum",
+      "url": "https://discourse.odriverobotics.com/t/issue-v3-6-56v-vs-v3-5-24v/10953"
+    },
+    {
+      "says": "Motor builder comparing frameless/gimbal motors for vibration-free turntable platters noted ThinGap makes coreless brushless motors, but characterized pricing as high-end ('if you have to ask, you can't afford it').",
+      "where": "SimpleFOC Community forum",
+      "url": "https://community.simplefoc.com/t/open-loop-vs-closed-loop-for-smooth-running/3495"
+    },
+    {
+      "says": "Engineering buyer compiling a benchmark shortlist of frameless torque motor suppliers for >1,000-unit scaling listed ThinGap LS Series alongside Mosrac, Delta Line, TQ-RoboDrive, Celera Motion, Tecnotion, ETEL, HIWIN, Leaderdrive, and Beetle Motor.",
+      "where": "SimpleFOC Community forum",
+      "url": "https://community.simplefoc.com/t/frameless-motor-manufacturers/7227"
+    }
+  ],
+  "shops": [
+    {
+      "site": "Allient Inc.",
+      "name": "Allient — ThinGap Slotless Motors (LS, TG, TGR)",
+      "facts": "Parent brand catalog and RFQ application portal covering LS, TG, and TGR series slotless brushless motors.",
+      "url": "https://allient.com/product/ls-series-brushless-motors/"
+    },
+    {
+      "site": "Electromate Inc.",
+      "name": "Electromate — ThinGap LS & TG Series Slotless Motor Kits",
+      "facts": "Authorized North American/Canadian mechatronics distributor listing 31 LS models (25-393 mm OD) and 17 TG models (46-190 mm OD) on a quote-to-application basis.",
+      "url": "https://www.electromate.com/mechatronic-automation/mechatronic-manufacturers/allient-motion/"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Allient Inc. FY2025 Form 10-K & Exhibit 21 Subsidiaries",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000110465926024123/alnt-20251231x10k.htm",
+      "read": true
+    },
+    {
+      "title": "Allied Motion Technologies Inc. FY2022 Form 10-K (ThinGap & Airex Acquisition Note 2, Post-Acquisition Revenue & Pro-Forma)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837023003041/amot-20221231x10k.htm",
+      "read": true
+    },
+    {
+      "title": "Allient Inc. FY2023 Form 10-K (2021-2022 Pro-Forma Revenue & Properties)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837024002487/alnt-20231231x10k.htm",
+      "read": true
+    },
+    {
+      "title": "Allied Motion Technologies Inc. FY2021 Form 10-K (2021 Pro-Forma Baseline)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837022003139/amot-20211231x10k.htm",
+      "read": true
+    },
+    {
+      "title": "Allied Motion Technologies Inc. Form 8-K Ex. 10.1 (ThinGap Inc. Schedule 5.18 Patents & Entities)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000155837022014053/amot-20220823xex10d1.htm",
+      "read": true
+    },
+    {
+      "title": "Allied Motion Technologies Inc. FY2023 DEF 14A (~185 Employees Across ThinGap/FPH/Airex)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000114036123014809/ny20006763x1_def14a.htm",
+      "read": true
+    },
+    {
+      "title": "ThinGap, LLC Form D & Form D/A (2019 Equity Offering $2.468M, Camarillo CA)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1760166/000176016619000002/primary_doc.xml",
+      "read": true
+    },
+    {
+      "title": "Thingap, LLC Form D (2010 Offering $500k, Revenue < $1M, Ventura CA)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1493034/000149303410000001/primary_doc.xml",
+      "read": true
+    },
+    {
+      "title": "Sensata Technologies Holding N.V. FY2015 & FY2016 Exhibit 21.1 (ThinGap Holdings, LLC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477294/000147729417000010/exhibit211_123116.htm",
+      "read": true
+    },
+    {
+      "title": "USAspending Prime Award W911QX22P0096 (US Army Starter Generators)",
+      "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W911QX22P0096_9700_-NONE-_-NONE-/",
+      "read": true
+    },
+    {
+      "title": "Magnetics Magazine: Allied Motion and ThinGap Merge (2022)",
+      "url": "https://magneticsmag.com/specialty-motor-providers-allied-motion-and-thingap-merge/",
+      "read": true
+    },
+    {
+      "title": "Magnetics Magazine: ThinGap 100 kW TGO 385 Motor Kit & Up to 600 mm OD / 400 kW Capability (2023)",
+      "url": "https://magneticsmag.com/thingap-demonstrates-high-power-motor-capability-with-100-kw-motor-kit/",
+      "read": true
+    },
+    {
+      "title": "Motion Control Tips: ThinGap DARPA 14-Inch 60 kW Ring Motor (Series 14050)",
+      "url": "https://www.motioncontroltips.com/brushless-pm-ring-motor-from-thingap/",
+      "read": true
+    },
+    {
+      "title": "Electromate: ThinGap LS Series (31 models) & TG Series (17 models) Specifications",
+      "url": "https://www.electromate.com/thingap-ls-series-slotless-motor-kits/",
+      "read": true
+    },
+    {
+      "title": "Allient Inc. Q3 2026 Form 10-Q (Market Disaggregation & 9M 2026 Results)",
+      "url": "https://www.sec.gov/Archives/edgar/data/46129/000110465926122681/alnt-20260930x10q.htm",
+      "read": true
+    },
+    {
+      "title": "Asyst Technologies 8-K Ex. 99.1 (2009 NDA List Naming G&G Technology / ThinGap)",
+      "url": "https://www.sec.gov/Archives/edgar/data/909326/000095012309013029/f52702exv99w1.htm",
+      "read": true
+    },
+    {
+      "title": "Inogen S-1 Ex. 10.19 (Motor Efficiency Test Log Comparing ThinGap Motor & BLDC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1294133/000119312513457162/d597508dex1019.htm",
+      "read": true
+    },
+    {
+      "title": "Cyber Defense Systems 8-K Ex. 10.4 (2005 Sales Target List Naming ThinGap Motor Technologies)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1118480/000116415005000053/cyber8ka-ex10_4.txt",
+      "read": true
+    },
+    {
+      "title": "Sensata Technologies FY2015 Form 10-K Exhibit 21.1 (ThinGap Holdings, LLC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1477294/000147729416000154/exhibit211_123115.htm",
+      "read": true
+    },
+    {
+      "title": "Allient TG Series & TGR Series Slotless Motor Pages",
+      "url": "https://allient.com/product/tg-series-brushless-motors/",
+      "read": true
+    },
+    {
+      "title": "Magnetics Magazine: New 39 mm LSI 39 & Smallest 25 mm LSI 25-10 Motor Kits",
+      "url": "https://magneticsmag.com/new-39-mm-sized-ls-motor-kits-from-thingap/",
+      "read": true
+    },
+    {
+      "title": "Motion Control Tips: ThinGap LSI 105 & TGO77 Ring Motor Releases",
+      "url": "https://www.motioncontroltips.com/new-high-torque-density-motor-thingap/",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "ThinGap official website (www.thingap.com), product datasheets, and CSI series specs",
+      "where": "www.thingap.com",
+      "result": "refused"
+    },
+    {
+      "looked_for": "CSI series thin-gap / slotless motor specs across open parent, distributor, trade, and SEC archives",
+      "where": "allient.com, electromate.com, motioncontroltips.com, magneticsmag.com, efts.sec.gov",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Component, magnet, copper, encoder, and machine-tool suppliers selling to ThinGap",
+      "where": "SEC EDGAR exhibits, USAspending, Magnetics Magazine, Motion Control Tips",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Camarillo plant headcount and annual motor unit volume",
+      "where": "Allient FY2022-FY2025 10-Ks, Q3 2026 10-Q, DEF 14As",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Full patent text and USPTO prosecution records for ThinGap patents",
+      "where": "patents.justia.com, patents.google.com, worldwide.espacenet.com, freepatentsonline.com, api.patentsview.org, data.uspto.gov",
+      "result": "refused"
+    },
+    {
+      "looked_for": "SBIR/STTR awards, NASA NTRS reports, and OSTI reports for ThinGap",
+      "where": "api.www.sbir.gov, ntrs.nasa.gov, www.osti.gov",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Local Ventura County press, California Secretary of State, and trade feature articles",
+      "where": "www.vcstar.com, www.pacbiztimes.com, bizfileonline.sos.ca.gov, www.designworldonline.com, www.techbriefs.com, www.globenewswire.com",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Community forum, Q&A, Wikipedia, and academic citation searches",
+      "where": "www.reddit.com, www.rcgroups.com, www.eevblog.com, electronics.stackexchange.com, en.wikipedia.org, api.openalex.org, api.semanticscholar.org",
+      "result": "refused"
+    }
+  ],
+  "notes": "Consolidation boundary: ThinGap, Inc. has been 100% owned and consolidated inside Allient Inc. (FY2025 USD 554.478M group revenue) since May 24, 2022, so ThinGap's estimated USD 5.25M 2025 sales sit inside Allient's consolidated revenue and should not be added separately. NDAs, engineering evaluations, and teaming agreements without confirmed purchases: Asyst Technologies (2009 NDA), Inogen (2006/2013 engineering evaluation), and Aurora Flight Sciences (2014 teaming agreement)."
+}
