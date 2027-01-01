@@ -153,3 +153,14 @@ match only because both use one catalogue part (e.g. a size-20 strain-wave gear'
 `unrelated` = looked alike, checked, not related. Vendor entries may add `designs_own` (bool); links may add
 `company_relation` (free text). Matching spec sheets alone are `suspected`; a
 shared drawing, manual, photo, factory address or a statement makes it `likely` or `confirmed`.
+
+## Does it suit a dexterous robot (owner, 2027-01-01)
+
+`derived.fit` (a group of `robot_fit.json`), `derived.sense` (`in` = load sensing built in, `opt` = an option) and `fit` = {why, url}. Written by
+`robot_fit.py` from `robot_fit.json`, where a reader sorted every product family of every maker. The page opens on `yes`.
+
+- In: planetary joints of one or two stages in a compact body; harmonic joints with load sensing, built in or orderable; cycloids of about 80 % efficiency or
+  more, easily turned from the output, or with load sensing; any other joint sold for humanoid, legged, hand or force-controlled arm robots.
+- A version without a sensor whose sister product has one is out; an option in the order code is in.
+- "Not found" is not "no": `sensor` and `cycloid` are groups of their own, so a later find moves a family without touching the rules.
+- A new product gets `rule()` until someone reads it; the page says "Sorted by rule, not read yet".

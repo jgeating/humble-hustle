@@ -73,6 +73,7 @@ sources: [libraries/actuators/companies/BRIEF.md, libraries/actuators/companies/
 - **"Who sells to whom" marks every link from an unchecked file.**
 - **"Harmonic Drive" alone is a brand,** not one of the three companies of that name. Only a full company name joins one of them (`brands` in `parties.json`).
 - **The working log stays in the file.** Error codes, captchas, refused sites, our own file names and rate tables help the next researcher, not a reader. `plain.py` takes them out as the page is built: pieces of a text, whole sentences of the researcher's notes, and every search whose page did not open. `test_companies.py` fails when one gets through.
+- **Each company is sorted by what it makes for dexterous robots** in `markets.json` (joints for robots, some, for its own robots, parts, other industries). The page opens without the last group. A company missing there is shown and listed in `report.json` under `market_not_read`.
 - **No names of people.** `check.py` refuses them and the build leaves them out: a role beside a name in several languages, names in document titles, authors by surname, account names with a number. What it wrongly takes for a person goes in `FIRMS` in `people.py`; never add a person there.
 - **Years and amounts must be numbers.** `check.py` refuses text there and the build leaves the file out.
 - **A range that starts at zero is only an upper limit.** Its middle means nothing, so those companies come after the ones with a real figure or estimate.
