@@ -1718,6 +1718,39 @@
       ],
       "do": []
      }
+    },
+    {
+     "id": "who-sells",
+     "title": "See who sells to whom",
+     "text": [
+      "On <b>Actuator companies</b>, open <b>Who sells to whom</b>. The company is in the middle, its suppliers on the left, its customers on the right. A solid line is confirmed; the more broken the line, the less sure it is.",
+      "Click a linked name to move it to the middle, or type a customer such as Tesla to see who says they supply it."
+     ],
+     "page": "companies",
+     "state": {
+      "w": "links",
+      "i": "fourier"
+     },
+     "expect": [
+      "Who supplies it",
+      "Suppliers: who it buys from"
+     ],
+     "alt": "Fourier in the middle of a diagram, four suppliers on the left and one customer on the right, joined by solid, dashed and dotted lines",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       ".dia",
+       ".dh"
+      ],
+      "pad": 0,
+      "max": [
+       820,
+       460
+      ]
+     }
     }
    ]
   },

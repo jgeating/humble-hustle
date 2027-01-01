@@ -10,7 +10,7 @@
 window.SHARE = (() => {
   const PAGE = { shops: "manufacturing", vendors: "components", printers: "3d-printers", flying: "flying-machines", hub_motors: "hub-motors", gearboxes: "rotary-transmissions",
     linear_transmissions: "linear-transmissions", controllers: "motor-controllers", robots: "robots", arms: "arms", grippers: "grippers", collectors: "collectors", actuators: "actuators",
-    motors: "motors", tires: "tires", encoders: "encoders", fans: "fans", extrusions: "extrusions", gears: "gears", bearings: "bearings" };
+    motors: "motors", tires: "tires", encoders: "encoders", fans: "fans", extrusions: "extrusions", gears: "gears", bearings: "bearings", companies: "actuator-companies" };
   const seg = location.pathname.replace(/[^/]*$/, "").split("/").filter(Boolean), own = seg.at(-1) === "explorer" ? seg.at(-2) : seg.at(-1), LIB = Object.hasOwn(PAGE, own || "") ? own : "actuators"; // libraries/explorer/ is the actuator page
   const MAX = 12000; let A = null;
   // ---------- text <-> state ----------
@@ -38,7 +38,7 @@ window.SHARE = (() => {
   const framed = (() => { try { return window.top !== window.self && !!window.top.location.pathname; } catch (e) { return false; } })();
   const site = /(^|\.)humblehustle\.dev$/.test(location.hostname);
   const page = (lib) => site ? `https://humblehustle.dev/libraries/${PAGE[lib]}/` // the public address, also from the owner's signed-in copy: anyone can open it
-    : framed ? `${window.top.location.origin}/libraries/${PAGE[lib]}/` : new URL((seg.at(-1) === "explorer" ? (LIB === "actuators" ? "../" : "../../") : "../") + (lib === "actuators" ? "explorer/" : lib + (/^(shops|vendors)$/.test(lib) ? "/" : "/explorer/")), location.href).href;
+    : framed ? `${window.top.location.origin}/libraries/${PAGE[lib]}/` : new URL((seg.at(-1) === "explorer" ? (LIB === "actuators" ? "../" : "../../") : LIB === "companies" ? "../../" : "../") + (lib === "actuators" ? "explorer/" : lib === "companies" ? "actuators/companies/" : lib + (/^(shops|vendors)$/.test(lib) ? "/" : "/explorer/")), location.href).href;
   function visit(lib, code) { const u = new URL(page(lib)); if (site) u.host = location.host; u.hash = "v=" + code; (framed ? window.top : window).location.assign(u.href); }
   // ---------- opening ----------
   function say(t, reset) {

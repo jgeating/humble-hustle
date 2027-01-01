@@ -5,7 +5,7 @@ import Shell from '../../layouts/Page.astro';
 import { pageUrl, url } from '../../nav';
 import L from '../../../howto/lessons.json';
 import M from '../../../howto/made.json';
-const PAGE: Record<string, string> = { actuators: 'actuators', motors: 'motors', arms: 'arms', fans: 'fans', vendors: 'components', shops: 'manufacturing', bearings: 'bearings' }; // library folder → page, as in share.js
+const PAGE: Record<string, string> = { actuators: 'actuators', motors: 'motors', arms: 'arms', fans: 'fans', vendors: 'components', shops: 'manufacturing', bearings: 'bearings', companies: 'actuator-companies' }; // library folder → page, as in share.js
 const made = M as Record<string, any>;
 const tryUrl = (l: any) => { if (l.path) return url(l.path); if (!PAGE[l.page] || !made[l.id]?.code) throw new Error(`how-to-use: no link for "${l.id}". Run node howto/make.mjs ${l.id}`); return `${pageUrl('libraries', PAGE[l.page])}#v=${made[l.id].code}`; };
 const groups: any[] = L.groups, start: any = L.start;

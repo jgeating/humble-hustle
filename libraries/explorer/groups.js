@@ -8,6 +8,7 @@
 "use strict";
 S.lv = "item"; S.grp = null;
 const GS = { co: "rev", fam: "fame" };
+let FILES = null; // {company: id} of those with a file on the actuator companies page
 const GRP = (() => {
   const N = (n) => n.toLocaleString("en-US"), on = () => S.lv !== "item" && !!TAB[S.tab];
   const factsOf = (r) => ROLE.facts(r) || {}, coOf = (r) => r.co || r.vendor, keyOf = (r) => (S.lv === "co" ? coOf(r) : familyOf(r));
@@ -106,11 +107,12 @@ const GRP = (() => {
     const { xk, yk } = axes(), ks = [...new Set([yk, xk, ...t.tiles.map((x) => x[0]), "price_usd"])].filter((k) => F[k]).slice(0, 9);
     el.innerHTML = `<div class="dbar"><button class="tg" id="gBack">← Filters</button><span style="flex:1"></span>${S.lv === "fam" ? `<button class="tg" data-goco="1">See the company</button>` : ""}<button class="tg" id="gCmp">Compare its ${one}s</button></div>
       <div class="hero">${imgOf(g.lead) ? `<img src="${esc(imgOf(g.lead))}" alt="">` : `<div class="none">no picture</div>`}</div>
-      <div><h2>${esc(g.k)}</h2><div class="sub">${S.lv === "co" ? esc(f.why || "") : esc(g.co)}</div></div>
+      <div><h2>${esc(g.k)}</h2><div class="sub">${S.lv === "co" ? esc(f.why || "") : esc(g.co)}</div></div><div id="coFile" hidden></div>
       <dl class="kv">${kv.map(([l, v]) => `<dt>${l}</dt><dd>${v}</dd>`).join("")}</dl>
       ${((h) => (h ? `<details open><summary>${g.rs.length === 1 ? "Its numbers" : `Range over its ${N(g.rs.length)} ${one}s`}</summary><div><dl class="kv">${h}</dl></div></details>` : ""))(ks.map((k) => { const s = rng(g, k); return s ? `<dt>${F[k][0]}</dt><dd>${s}</dd>` : ""; }).join(""))}
       ${fams.length > 1 ? `<details open><summary>Families (${N(fams.length)})</summary><div class="sblist">${fams.map(([k, n]) => `<button class="sbi" data-gofam="${esc(k)}"><span class="nm">${esc(k)}</span><span class="ct">${N(n)}</span></button>`).join("")}</div></details>` : ""}
       <details open><summary>${one[0].toUpperCase() + one.slice(1)}s (${N(g.rs.length)})</summary><div>${g.rs.slice(0, panel.cap || 30).map((x, i) => `<div class="rel" data-gi2="${i}" role="button" tabindex="0">${thumb(x)}<div>${esc(x.name)}<br><span class="muted">${[yk, xk].map((k) => { const v = F[k][2](x); return v == null ? "" : `${isEst(x, k) ? "≈ " : ""}${fmt(v)} ${F[k][1]}`; }).filter(Boolean).join(" · ") || "&nbsp;"}</span></div></div>`).join("")}${g.rs.length > (panel.cap || 30) ? `<button class="tg" id="gMore">Show all ${N(g.rs.length)}</button>` : ""}</div></details>`;
+    if (S.lv === "co") (FILES = FILES || fetch("company_files.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))).then((m) => { const e = $("coFile"); if (e && S.grp === g.k && Object.hasOwn(m, g.k)) e.hidden = false, e.innerHTML = `<a href="${location.pathname.replace(/libraries\/(motors\/)?explorer\/.*$/, "")}libraries/actuator-companies/#id=${encodeURIComponent(m[g.k])}" target="_top">Sales, customers, suppliers and factories ›</a>`; }); // actuators/companies/
     $("gBack").onclick = () => { S.grp = null; render(); };
     $("gCmp").onclick = () => FIND && FIND.add(g.rs); if (!FIND) $("gCmp").hidden = true;
     const c = el.querySelector("[data-goco]"); if (c) c.onclick = () => { S.lv = "co"; S.picks = null; S.grp = g.co; render(true); };

@@ -5,6 +5,7 @@ Kept by the **library agent** ([`AGENT.md`](AGENT.md), session start: [`skills/l
 | Folder | What | Build |
 |---|---|---|
 | `actuators/` | COTS robot-joint actuators; page in `explorer/` | `python3 libraries/actuators/build_actuators.py` |
+| `actuators/companies/` | who makes actuators: sales, customers, suppliers, factories, one file per company (started 2026-12-31); page `/libraries/actuator-companies/` | `python3 libraries/actuators/companies/build_companies.py` |
 | `arms/` | robot arms | `python3 libraries/arms/build_arms.py` |
 | `extrusions/` | closed aluminium profiles | `python3 libraries/extrusions/build_extrusions.py` |
 | `common/` | shared pipeline, viewer, template for a new library | `python3 libraries/common/new_library.py <lib>` |

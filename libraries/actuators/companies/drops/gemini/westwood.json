@@ -1,0 +1,458 @@
+{
+ "company": "Westwood Robotics",
+ "local_name": null,
+ "country": "US",
+ "side": "elsewhere",
+ "researched": "2026-12-31",
+ "by": "gemini",
+ "summary": "Westwood Robotics, near Los Angeles, makes robot joint actuators (the BEAR series) and the BRUCE and THEMIS humanoid robots built with them, mostly for universities. It publishes no sales figure; our rough estimate is USD 1-3 million for 2025.",
+ "revenue": [
+  {
+   "usd": 2000000,
+   "local": "USD 1-3 million, rough estimate",
+   "year": 2025,
+   "scope": "company",
+   "of": "Westwood Robotics Corporation",
+   "basis": "estimate",
+   "url": "https://news.qq.com/rain/a/20250423A09KUO00",
+   "notes": "Low confidence. Nearly 100 BRUCE robots had shipped by April 2025; at about USD 8,900 each that is roughly USD 0.9 million over more than a year. Large robots and loose actuators come on top, and their number is not known. The only public contract is USD 145,780 in September 2026."
+  }
+ ],
+ "actuator_revenue": [
+  {
+   "low_usd": 150000,
+   "high_usd": 900000,
+   "year": 2025,
+   "covers": "BEAR actuators and their accessories sold on their own; not the actuators inside its robots",
+   "share_low": 0.075,
+   "share_high": 0.45,
+   "basis": "estimate",
+   "method": "Low confidence. Takes 15% of the lowest sales estimate (USD 1 million) and 30% of the highest (USD 3 million). Those percentages are guesses; the firm gives no split. Each BRUCE also holds ten actuators, which are not counted here. Shares are of the USD 2 million middle estimate.",
+   "url": "https://store.westwoodrobotics.io/wp-json/wc/store/v1/products?per_page=100"
+  }
+ ],
+ "units": [
+  {
+   "n": 100,
+   "year": 2025,
+   "what": "nearly this many BRUCE humanoid robots shipped so far by April 2025; each holds 10 of its actuators",
+   "kind": "sold",
+   "basis": "press",
+   "url": "https://news.qq.com/rain/a/20250423A09KUO00"
+  }
+ ],
+ "customers": [
+  {
+   "name": "National Institute of Standards and Technology (NIST), Engineering Laboratory (U.S. Dept. of Commerce)",
+   "buys": "Humanoid robot procurement (Purchase Order 1333ND26PNB730572, solicitation 1333ND26QNB730241; NAICS 334516, PSC 3695; period 2026-09-18 to 2027-04-15)",
+   "year": 2026,
+   "value": "USD 145,780",
+   "share": null,
+   "certainty": "confirmed",
+   "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_1333ND26PNB730572_1341_-NONE-_-NONE-/"
+  },
+  {
+   "name": "UCLA Robotics & Mechanisms Laboratory (RoMeLa)",
+   "buys": "Panda BEAR Plus and Koala BEAR Muscle Build actuators for its film robot Kid Cosmo; the two also developed BRUCE together",
+   "year": 2025,
+   "value": "",
+   "share": null,
+   "certainty": "confirmed",
+   "url": "https://arxiv.org/html/2508.11884v1"
+  },
+  {
+   "name": "University at Buffalo (SUNY) - Spatial AI & Robotics Lab (SAIR Lab)",
+   "buys": "BRUCE humanoid robot (incorporating 10 Koala BEAR KB02 actuators), acquired January 2024 and used in IROS 2025 iWalker publication",
+   "year": 2025,
+   "value": "",
+   "share": null,
+   "certainty": "confirmed",
+   "url": "https://sairlab.org/bruce/"
+  },
+  {
+   "name": "TU Wien - Automation & Control Institute (ACIN), Robotic Systems Lab",
+   "buys": "BRUCE humanoid robot by Westwood Robotics deployed in Locomotion Lab",
+   "year": 2026,
+   "value": "",
+   "share": null,
+   "certainty": "confirmed",
+   "url": "https://www.acin.tuwien.ac.at/en/robotic-systems-lab/ausstattung/"
+  },
+  {
+   "name": "University College London (UCL) - Robot Perception and Learning Lab (RPL)",
+   "buys": "1x BRUCE humanoid robot (Westwood Robotics)",
+   "year": 2026,
+   "value": "",
+   "share": null,
+   "certainty": "confirmed",
+   "url": "https://rpl-as-ucl.github.io/robots/"
+  },
+  {
+   "name": "USTC (University of Science and Technology of China), Tsinghua University, and BIGAI (Beijing Institute for General Artificial Intelligence)",
+   "buys": "BRUCE humanoid robots (part of ~100 units shipped to global universities and research institutes)",
+   "year": 2025,
+   "value": "",
+   "share": null,
+   "certainty": "press",
+   "url": "https://news.qq.com/rain/a/20250423A09KUO00"
+  },
+  {
+   "name": "Beijing SouVR Technology (北京搜维尔科技有限公司)",
+   "buys": "Official Mainland China distribution/agency agreement covering Westwood Robotics THEMIS, BRUCE, and related robotics products (sales, consulting, and after-sales support)",
+   "year": 2026,
+   "value": "",
+   "share": null,
+   "certainty": "press",
+   "url": "https://www.163.com/dy/article/L2OTN5FG055625DP.html"
+  }
+ ],
+ "suppliers": [
+  {
+   "name": "ROBOTIS Co., Ltd.",
+   "sells": "DYNAMIXEL small servos for the robots' hands and BRUCE's arms",
+   "year": 2026,
+   "certainty": "confirmed",
+   "url": "https://raw.githubusercontent.com/Westwood-Robotics/AOS/main/Main%20PC/THEMIS/THEMIS/Setting/Macros/dxl_macros.py"
+  },
+  {
+   "name": "HBK (Hottinger Bruel & Kjaer) / MicroStrain",
+   "sells": "MicroStrain 3DM-CV7-AHRS tactical-grade 1 kHz IMU integrated into THEMIS chest",
+   "year": 2026,
+   "certainty": "confirmed",
+   "url": "https://docs.westwoodrobotics.io/themis/user-manual.html"
+  },
+  {
+   "name": "STMicroelectronics",
+   "sells": "Processor chips (STM32) inside its actuators",
+   "year": 2026,
+   "certainty": "claim",
+   "url": "https://docs.westwoodrobotics.io/bear/firmware-calibration.html",
+   "notes": "Inferred: the firmware guide loads the actuators with ST's STM32 tool."
+  },
+  {
+   "name": "Stereolabs",
+   "sells": "ZED 2i stereo camera (head) and ZED X Mini stereo camera with ZED Link GMSL2 capture card (front torso) on THEMIS",
+   "year": 2026,
+   "certainty": "confirmed",
+   "url": "https://docs.westwoodrobotics.io/themis/user-manual.html"
+  },
+  {
+   "name": "NVIDIA",
+   "sells": "Jetson Orin NX 16GB and Jetson Orin NX 8GB vision compute modules on THEMIS",
+   "year": 2026,
+   "certainty": "confirmed",
+   "url": "https://docs.westwoodrobotics.io/themis/user-manual.html"
+  },
+  {
+   "name": "Beelink (Shenzhen AZW Technology)",
+   "sells": "Beelink SER7 Mini PC (AMD Ryzen 7 7840HS / Radeon 780M) used as THEMIS Main Computer",
+   "year": 2026,
+   "certainty": "confirmed",
+   "url": "https://docs.westwoodrobotics.io/themis/user-manual.html"
+  },
+  {
+   "name": "Khadas",
+   "sells": "Khadas Edge2 (Rockchip RK3588S) onboard single-board computer for BRUCE",
+   "year": 2025,
+   "certainty": "confirmed",
+   "url": "https://wiki.bruce-op.com/index.php/Main_Page"
+  },
+  {
+   "name": "Raspberry Pi",
+   "sells": "Raspberry Pi Pico (RP2040) MCU board used in BRUCE SENSE and Wireless ESTOP transmitter/receiver",
+   "year": 2025,
+   "certainty": "confirmed",
+   "url": "https://raw.githubusercontent.com/Westwood-Robotics/Wireless_ESTOP/main/README.md"
+  },
+  {
+   "name": "Molex",
+   "sells": "PicoBlade 53047 6-pin signal connectors on all BEAR actuators and Mini-SPOX 5268/5264 headers on USB2BEAR",
+   "year": 2026,
+   "certainty": "confirmed",
+   "url": "https://docs.westwoodrobotics.io/files/bear/BEAR-Product-Manual-1.3.0-EN.pdf"
+  },
+  {
+   "name": "FTDI (Future Technology Devices International)",
+   "sells": "USB-to-serial chip in the actuator debugger",
+   "year": 2026,
+   "certainty": "claim",
+   "url": "https://docs.westwoodrobotics.io/bear/firmware-calibration.html",
+   "notes": "The cited guide shows the debugger but does not name the chip maker."
+  },
+  {
+   "name": "Dassault Systemes SOLIDWORKS",
+   "sells": "SOLIDWORKS CAD, SOLIDWORKS Simulation, and topology optimization software (SOLIDWORKS for Startups graduate)",
+   "year": 2026,
+   "certainty": "confirmed",
+   "url": "https://www.goengineer.com/blog/3dexperience-world-2026-recap"
+  }
+ ],
+ "factories": [
+  {
+   "name": "Marina del Rey Headquarters, Engineering & US Assembly/Service Center",
+   "city": "Marina del Rey, CA",
+   "country": "US",
+   "address": "13206 Fiji Way, Unit K, Marina del Rey, CA 90292",
+   "floor_m2": null,
+   "land_m2": null,
+   "opened": 2018,
+   "staff": null,
+   "owned": null,
+   "capacity": [],
+   "dedicated_to": "Corporate HQ, actuator/humanoid R&D (SOLIDWORKS CAD & simulation), US system assembly/calibration/fulfillment (NIST PO 1333ND26PNB730572 marked 'MFG IN U.S.' in FPDS), and US customer RMA repair hub ('Los Angeles location' per FAQ)",
+   "made_a_year": [],
+   "makes": [
+    "THEMIS and BRUCE humanoid robot assembly and testing",
+    "BEAR series actuator calibration, software, and US RMA repairs"
+   ],
+   "in_house": [
+    "Electromechanical and humanoid design (SOLIDWORKS CAD, FEA, topology optimization)",
+    "FOC motor firmware (STM32F4/G4), AOS, PyBEAR, CBEAR, and RL locomotion software",
+    "Factory zeroing, calibration (BEAR Calibration Tool), and US RMA repairs"
+   ],
+   "bought_in": [
+    "DYNAMIXEL servos",
+    "motion sensors, cameras and computers for the robots",
+    "Molex connectors"
+   ],
+   "machines": [],
+   "test_equipment": [
+    "BEAR Calibration Tool & BEAR Debugger V3 (ADC offset, electric offset, encoder, friction & torque compensation rigs)",
+    "Gantry crane test fixtures for THEMIS dynamic locomotion and safety verification"
+   ],
+   "certificates": [
+    "SAM.gov active small business registrant (UEI DNN8M3CKPYD5, CAGE 24AG9, primary NAICS 333998)",
+    "IATA PI953 magnetic-material air-shipping inspection compliance"
+   ],
+   "utilisation": null,
+   "investment": "",
+   "basis": "reported",
+   "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_1333ND26PNB730572_1341_-NONE-_-NONE-/",
+   "notes": "Corporate trackers (Tracxn) estimate 1-10 total employees; exact facility floor area, staff split, and machine tool list are not publicly disclosed."
+  },
+  {
+   "name": "China Repair, Fulfillment & Supply-Chain Operation (exact city/address undisclosed)",
+   "city": "",
+   "country": "CN",
+   "address": "",
+   "floor_m2": null,
+   "land_m2": null,
+   "opened": null,
+   "staff": null,
+   "owned": null,
+   "capacity": [],
+   "dedicated_to": "Non-US customer RMA repair center ('Customers outside of the US will need to ship their units to our location in China' per FAQ) and international actuator fulfillment (store ships DDP via 'USA Air Special Line' with IATA PI953 magnetic checks)",
+   "made_a_year": [],
+   "makes": [
+    "Non-US RMA actuator/robot servicing and international e-commerce dispatch"
+   ],
+   "in_house": [
+    "Non-US warranty inspection/repair and IATA PI953 magnetic freight preparation"
+   ],
+   "bought_in": [],
+   "machines": [],
+   "test_equipment": [],
+   "certificates": [],
+   "utilisation": null,
+   "investment": "",
+   "basis": "claim",
+   "url": "https://www.westwoodrobotics.io/faq/",
+   "notes": "Exact China city, entity name, floor area, and whether actuator machining/PCBA/winding is performed in-house or via Chinese contract manufacturers are not disclosed."
+  }
+ ],
+ "business": [
+  {
+   "fact": "Founded in 2018 by researchers from UCLA's robotics lab, RoMeLa.",
+   "year": 2018,
+   "url": "https://news.qq.com/rain/a/20250423A09KUO00"
+  },
+  {
+   "fact": "Privately held, bootstrapped company with zero SEC filings / Form D offerings on EDGAR and no publicly disclosed institutional venture capital rounds.",
+   "year": 2026,
+   "url": "https://www.bizprofile.net/ca/marina-del-rey/89"
+  },
+  {
+   "fact": "Registered in SAM.gov in August 2026 (UEI DNN8M3CKPYD5, CAGE 24AG9, primary NAICS 333998) and won first federal prime contract on 2026-09-18: USD 145,780 NIST purchase order 1333ND26PNB730572 (marked 'MFG IN U.S.' in FPDS).",
+   "year": 2026,
+   "url": "https://www.highergov.com/awardee/westwood-robotics-corporation-1661450897/"
+  },
+  {
+   "fact": "Launched THEMIS V2 full-size humanoid (Apr 2025) and THEMIS Gen 2.5 / TH02-A7 with AOS and Mountain BEAR hip actuators (Feb 2026); all prior THEMIS models except TH02-A7 were discontinued 2025-09-25.",
+   "year": 2026,
+   "url": "https://interestingengineering.com/ai-robotics/westwood-robotics-new-humanoid-robot"
+  },
+  {
+   "fact": "Signed Mainland China official agency agreement with Beijing SouVR Technology (搜维尔科技) reported July 2026.",
+   "year": 2026,
+   "url": "https://www.163.com/dy/article/L2OTN5FG055625DP.html"
+  }
+ ],
+ "products": [
+  {
+   "family": "Gummy BEAR (GB01, GB01X)",
+   "models": "GB01 (235 g, 15:1, 3.8 Nm rated / 14 Nm 1.5s stall, Kt 0.59 Nm/A, Kv 14 RPM/V); GB01X (248 g, adds integrated crossed-roller bearing); GB01X-P (pink promo only)",
+   "price": "USD 318 (GB01); USD 368 (GB01X)",
+   "note": "9-48 V, XT30, dual Molex PicoBlade 6-pin 8 Mbps RS-485, 7075-T6 aluminum housing, passive cooling only.",
+   "url": "https://store.westwoodrobotics.io/product/gummy-bear/"
+  },
+  {
+   "family": "Koala BEAR (KB02, KBMB02)",
+   "models": "KB02 (250 g, 9:1, 2.1/2.6 Nm rated air/LC, 10.5 Nm 1.5s stall, Kt 0.35 Nm/A, Kv 23.63 RPM/V, LC-ready); KBMB02 Muscle Build V2 (285 g, 20:1, 6.0 Nm rated, 35 Nm 1.5s stall, Kt 1.17 Nm/A, Kv 8.19 RPM/V, passive cooling; replaced discontinued KBMB01)",
+   "price": "USD 362 (KB02); USD 388 (KBMB02)",
+   "note": "9-33.6 V, XT30, 3+/-2 arcmin backlash standard. 10x KB02 power BRUCE legs; KBMB02 powers THEMIS arms/ankles and UCLA Kid Cosmo.",
+   "url": "https://store.westwoodrobotics.io/product/koala-bear/"
+  },
+  {
+   "family": "Panda BEAR (PB02, PB02P)",
+   "models": "PB02 (685 g, 6:1, 11.8/25.1 Nm rated air/LC, 33.5 Nm 1.5s stall, Kt 0.67 Nm/A, Kv 12.34 RPM/V); PB02P Panda BEAR Plus (925 g, 6:1, 23/50 Nm rated air/LC, 56-67 Nm 1.5s stall, Kt 1.12-1.30 Nm/A, Kv 7.1-7.38 RPM/V)",
+   "price": "USD 1,189 (PB02); USD 1,459 (PB02P)",
+   "note": "113x113x49.7 mm, 9-50.4 V, XT60, liquid-cooling ready (4 mm OD), battery-backed multi-turn absolute encoder.",
+   "url": "https://store.westwoodrobotics.io/product/panda-bear-plus/"
+  },
+  {
+   "family": "Mountain BEAR (TB01)",
+   "models": "TB01 (1,180 g, 14:1, 53/115 Nm rated air/LC, 52.5/65 Nm 15s, 130 Nm 1.5s stall, Kt 2.61 Nm/A, Kv 3.16 RPM/V)",
+   "price": "USD 2,190",
+   "note": "113x113x51.7 mm, 9-50.4 V, XT60, 4 mm OD liquid cooling; introduced for THEMIS Gen 2.5 hip joints (+120% torque, ~80% less heat vs prior unit).",
+   "url": "https://store.westwoodrobotics.io/product/mountain-bear/"
+  },
+  {
+   "family": "Kodiak BEAR (CB01)",
+   "models": "CB01 (2,500 g, 7.7:1, 145/265 Nm rated air/LC, 180/240 Nm 15s, >=350 Nm 1.5s stall, 430-450 Nm instant peak >200 A, Kt 2.86 Nm/A, Kv 2.89 RPM/V)",
+   "price": "USD 4,200",
+   "note": "194x194x50 mm, 9-50.4 V, XT90, M4 threaded liquid-cooling ports, integrated four-point contact output bearing (handles axial loads directly). Powers THEMIS hip pitch and knee pitch.",
+   "url": "https://store.westwoodrobotics.io/product/kodiak-bear/"
+  },
+  {
+   "family": "BEAR Ecosystem Accessories & Bundles",
+   "models": "USB2BEAR 8 Mbps RS-485 dongle, BEAR Debugger V3, ST-Link, Braking Unit (36/48 V), Miniature Turbine Pump (60 g), KB02/KBMB02 Idlers, Wireless ESTOP Kit/Remote/Receiver, BEAR Dev Kit, Christmas 2026 Starter/Explorer/Versatile/Heavy-Duty Packs",
+   "price": "USD 0.50 - 5,999",
+   "note": "Official WooCommerce catalog includes 34 live SKUs across actuators, accessories, robots, and bundles.",
+   "url": "https://store.westwoodrobotics.io/product-category/actuators/"
+  },
+  {
+   "family": "BRUCE, THEMIS & EN02-OP Robots / Hands",
+   "models": "BRUCE BR01 (70 cm, 4.8 kg, 16 DoF: 10x KB02 + 6x Dynamixel, currently out of stock); THEMIS TH02-A7 / Gen2.5 (1.6 m, 36.5 kg, 42 DoF: 28x BEAR + 14x Dynamixel); EN02 / EN02-OP 7-DoF 3-finger hand",
+   "price": "BRUCE USD 8,950 (USD 8,890 promo / 15,290 list); EN02 USD 950 (servos-only USD 723.73 at ROBOTIS); THEMIS quote-only (est. USD 150k-250k; NIST PO USD 145,780)",
+   "note": "Complete robotic platforms incorporating BEAR actuators; BRUCE and EN02-OP software/hardware are open-source (GPLv3).",
+   "url": "https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf"
+  }
+ ],
+ "opinions": [
+  {
+   "says": "Opinion/support ticket: Customer operating THEMIS reported intermittent right-arm communication dropout ('Actuator No 19 is offline' despite green LED) and a broken foot pad whose internal bolts were tight to access between toes; the company replied within 2 days with TH02-FOOTPAD_RevB CAD and material specs (TPU/CF/nylon).",
+   "where": "GitHub (THEMIS-Customer-Support-for-Research #1)",
+   "url": "https://github.com/Westwood-Robotics/THEMIS-Customer-Support-for-Research/issues/1"
+  },
+  {
+   "says": "Opinion/support ticket: BRUCE user reported one knee BEAR actuator losing holding torque under load (drawing ~10 A max vs ~25 A on the opposite knee and free-falling when powered off); Westwood support diagnosed FOC recalibration via BEAR Debugger V3 or unit replacement.",
+   "where": "GitHub (BRUCE-OP #5)",
+   "url": "https://github.com/Westwood-Robotics/BRUCE-OP/issues/5"
+  },
+  {
+   "says": "Opinion/support ticket: BRUCE user experienced leg BEAR actuators shutting down during walking on a 16 V / 10.2 A bench supply while Dynamixel upper-limb servos stayed online; resolved by upgrading to a 16 V / 20 A supply (echoing manual warnings on >20 A impulses and back-EMF tripping bench PSUs).",
+   "where": "GitHub (BRUCE-OP #7)",
+   "url": "https://github.com/Westwood-Robotics/BRUCE-OP/issues/7"
+  },
+  {
+   "says": "Opinion/code audit: External reviewer running RoboCAD on TH02-A7-FULL.urdf flagged all 44 revolute joints having zero range/effort/velocity limits (SolidWorks URDF exporter default), physically impossible THUMB_MIDDLE inertia tensors blocking MuJoCo loading, and YAML joint-name mismatches.",
+   "where": "GitHub (THEMIS-Simulation-Model #1)",
+   "url": "https://github.com/Westwood-Robotics/THEMIS-Simulation-Model/issues/1"
+  },
+  {
+   "says": "Opinion/developer PR: Community contributor found PyBEAR PKT.bulk_read_packet() checks single_try_num instead of bulk_try_num in its retry loop (PR #19 open) and earlier issues documented noisy RS-485 bus hangs on get_mode() plus strict warning never to call save_config() while torque is enabled.",
+   "where": "GitHub (PyBEAR #19 & #2)",
+   "url": "https://github.com/Westwood-Robotics/PyBEAR/pull/19"
+  }
+ ],
+ "shops": [
+  {
+   "site": "Westwood Robotics Official Online Store",
+   "name": "store.westwoodrobotics.io (WooCommerce)",
+   "facts": "34 live SKUs in USD across 8 saleable BEAR actuators ($318-$4,200), 1 promo-only pink GB01X, 4 Christmas 2026 bundles, EN02 hand ($950), BRUCE ($8,950, out of stock), and accessories; ships globally including DDP USA Air Special Line.",
+   "url": "https://store.westwoodrobotics.io/product-category/actuators/"
+  },
+  {
+   "site": "ROBOTIS America",
+   "name": "EN02-OP (Servos Only)",
+   "facts": "Official ROBOTIS kit supplying the 7x DYNAMIXEL XC330-M288-T actuators for Westwood's EN02-OP hand at USD 723.73 (SKU INC-405).",
+   "url": "https://robotis.us/products/en02-op-servos-only"
+  },
+  {
+   "site": "Beijing SouVR Technology (北京搜维尔科技有限公司)",
+   "name": "Official Mainland China Distributor",
+   "facts": "Appointed official Mainland China agent per July 2026 NetEase article for sales, consulting, and after-sales support.",
+   "url": "https://www.163.com/dy/article/L2OTN5FG055625DP.html"
+  }
+ ],
+ "documents": [
+  {
+   "title": "BEAR Product Manual v1.3.0 (English, 17 pp.)",
+   "url": "https://docs.westwoodrobotics.io/files/bear/BEAR-Product-Manual-1.3.0-EN.pdf",
+   "read": true
+  },
+  {
+   "title": "BEAR Series Actuators Brochure (English, 6 pp., v2 Sep 2026)",
+   "url": "https://www.westwoodrobotics.io/wp-content/uploads/2026/09/Westwood-Robotics-Brochures-v2.pdf",
+   "read": true
+  },
+  {
+   "title": "THEMIS TH02 Gen2.5 Brochure (3 pp., May 2026)",
+   "url": "https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf",
+   "read": true
+  },
+  {
+   "title": "BEAR SDK Manual v1.3.0 & Firmware Calibration Guide",
+   "url": "https://docs.westwoodrobotics.io/bear/sdk-manual.html",
+   "read": true
+  },
+  {
+   "title": "THEMIS User Manual v0.2.8 & Development Reference v0.2.0",
+   "url": "https://docs.westwoodrobotics.io/themis/user-manual.html",
+   "read": true
+  },
+  {
+   "title": "USAspending Award Detail: NIST PO 1333ND26PNB730572",
+   "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_1333ND26PNB730572_1341_-NONE-_-NONE-/",
+   "read": true
+  }
+ ],
+ "searched": [
+  {
+   "looked_for": "SEC Form D / EDGAR filings",
+   "where": "SEC EDGAR EFTS API (Westwood Robotics, UEI DNN8M3CKPYD5)",
+   "result": "not found"
+  },
+  {
+   "looked_for": "California SOS corporate officers & exact filing details",
+   "where": "bizfileonline.sos.ca.gov API",
+   "result": "refused (CA SOS API HTTP 429)"
+  },
+  {
+   "looked_for": "SBIR/STTR federal grants & additional DoD/NASA contracts",
+   "where": "sbir.gov, api.usaspending.gov",
+   "result": "not found (only 1 prime award: NIST PO 1333ND26PNB730572 USD 145,780)"
+  },
+  {
+   "looked_for": "Exact factory floor area, staff headcount, machine tool makes/models, and China site street address",
+   "where": "westwoodrobotics.io, docs.westwoodrobotics.io, Chinese & English press, SAM/HigherGov",
+   "result": "not found"
+  },
+  {
+   "looked_for": "'Polar BEAR' actuator model in Westwood Robotics lineup",
+   "where": "store.westwoodrobotics.io WooCommerce API, BEAR Product Manual v1.3.0, BEAR_Calibration_Tool firmware list",
+   "result": "not found (8 models exist: GB01, GB01X, KB02, KBMB02, PB02, PB02P, TB01, CB01; 'Polar Bear' refers only to unrelated combat robots)"
+  },
+  {
+   "looked_for": "Reddit threads r/robotics 1h1j83v and 1hnvkln full JSON/RSS and solidworks.com full case study",
+   "where": "reddit.com, solidworks.com",
+   "result": "refused (Reddit HTTP 403/429; solidworks.com timed out)"
+  },
+  {
+   "looked_for": "Winding resistance (R_phase) and internal encoder/MOSFET/gearbox OEM supplier names",
+   "where": "BEAR Product Manual v1.3.0, SDK Manual v1.3.0, PyBEAR, BEAR_Calibration_Tool",
+   "result": "not found (firmware notes STM32F4/G4 and FT232H, while motor/gear/encoder OEMs remain undisclosed)"
+  }
+ ],
+ "notes": "1) Dual US/China operational structure: US HQ & repair hub at 13206 Fiji Way Unit K, Marina del Rey, CA (NIST PO 1333ND26PNB730572 marked 'MFG IN U.S.' in FPDS), alongside an undisclosed China location handling non-US repairs (FAQ) and DDP air-freight fulfillment with IATA PI953 magnetic inspections (Store Shipping Policy). 2) Model spec discrepancies across official docs: PB02P 1.5s stall torque / Kt / Kv differ slightly between Store/THEMIS Manual (67 Nm, 1.3 Nm/A, 7.1 RPM/V) and BEAR Product Manual v1.3.0 / Brochure (56 Nm, 1.12 Nm/A, 7.38 RPM/V); brochure dimensions (e.g. GB01 57x50 mm, KB02 62x60 mm) also differ slightly from Store/Manual v1.3.0 (56x56 mm, 63.5x62 mm). 3) 'Polar BEAR' does not exist in Westwood's commercial lineup. 4) Disambiguate from Bear Robotics (hospitality Servi robots) and FRC Team 2478 'Westwood Robotics' (Mesa, AZ high school team in Stretto docket 24-11164). 5) Assignments overlap: confirmed customer/supplier relationship with ROBOTIS (Dynamixel XC330/XL330 servos in EN02-OP/THEMIS hands and BRUCE arms; ROBOTIS sells EN02-OP servo kit); academic lab deployments alongside Unitree (G1/B1/Go2 at TU Wien & UCL) and Deep Robotics (Lite2 at UCL)."
+}

@@ -27,7 +27,7 @@ const lessons = [start, ...groups.flatMap((g) => g.lessons)];
 let made = {}; try { made = JSON.parse(readFileSync(MADE, 'utf8')); } catch { /* first run */ }
 const args = process.argv.slice(2), check = args[0] === '--check' ? args[1]?.replace(/\/$/, '') : null, only = check ? [] : args;
 const bad = only.filter((id) => !lessons.some((l) => l.id === id)); if (bad.length) throw new Error(`No lesson called ${bad.join(', ')}`);
-const folder = (lib) => (lib === 'actuators' ? 'explorer/' : /^(shops|vendors)$/.test(lib) ? `${lib}/` : `${lib}/explorer/`);
+const folder = (lib) => (lib === 'actuators' ? 'explorer/' : lib === 'companies' ? 'actuators/companies/' : /^(shops|vendors)$/.test(lib) ? `${lib}/` : `${lib}/explorer/`);
 
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 const newPage = async (o = {}) => { const p = await (await browser.newContext({ colorScheme: 'light', ...o })).newPage(); p.setDefaultTimeout(6000); return p; };

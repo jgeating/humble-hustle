@@ -1,0 +1,882 @@
+{
+ "_note": "Customer and supplier names as written in the files, settled by hand. same: another name for a company; split: one line that names several; apart: a name that must not be joined to the company it looks like; unnamed: words that name nobody; fine: looked at, one party as written. firms: two names for one company that has a file under each (name in the one file: name in the other); not_one: pairs the report suggests as one company that are two. The build's report lists names that still need a look. one: other spellings of a party, whatever stands in brackets; two: pairs that look like one firm and are two. brands: a product name that is no single company, by its bare form; overlap: a company and the one on the list whose sales include its own. group_staff: companies whose staff count in common/companies.json is the whole group's. overlap: daughter: parent, or {in, as} when the figure shown for that company is a third one's. Single lines that are no sale, or were denied, are in marks.json.",
+ "same": {
+  "MinebeaMitsumi subsidiaries": "MinebeaMitsumi",
+  "Hyundai Motor and its subsidiaries": "Hyundai Motor",
+  "Kia and its subsidiaries": "Kia",
+  "Foxconn plant in Nanning (富桂精密)": "Foxconn",
+  "Harmonic Drive Systems (parent, Japan)": "Harmonic Drive Systems",
+  "Smyczek (wholly owned)": "Smyczek",
+  "NASA / Jet Propulsion Laboratory": "NASA",
+  "China Mobile (Hangzhou) Information Technology (中移杭州)": "China Mobile Information Technology (Hangzhou)",
+  "Changan Automobile": "Changan",
+  "BYD Auto Industry, Shenzhen, and affiliates": "BYD",
+  "Siasun (buys from DUCO)": "Siasun (DUCO)",
+  "Zhongke Xinsong / DUCO (buys from Siasun)": "Siasun (DUCO)",
+  "LG Electronics itself (CLOiD home robot)": "LG Electronics",
+  "igus itself": "igus",
+  "Commonplace Robotics, Bissendorf (igus holds the majority)": "Commonplace Robotics",
+  "Shenzhen Boke Supply Chain (深圳市博科供应链)": "Shenzhen Boke Supply Chain",
+  "US Army (research contract)": "US Army",
+  "Shanghai Nabtesco Transmission (上海纳博特斯克传动设备), 51 % Shanghai Mechanical & Electrical, 49 % Nabtesco": "Shanghai Nabtesco Transmission (上海纳博特斯克传动设备)",
+  "CMU": "Carnegie Mellon",
+  "Carnegie Mellon University": "Carnegie Mellon",
+  "Carnegie Mellon University (CMU)": "Carnegie Mellon",
+  "Massachusetts Institute of Technology": "MIT",
+  "Massachusetts Institute of Technology (MIT)": "MIT",
+  "California Institute of Technology (Caltech)": "Caltech",
+  "Hyundai Motor Company": "Hyundai Motor",
+  "Hyundai Motor Group": "Hyundai Motor",
+  "Analog Devices / Maxim Integrated (MAX15062BATA+T, MAX17760ATC+, MAX17504ATP+T DC/DC bucks; ADP5301ACBZ-4-R7; LTC2875; LT1787HVIMS8)": "Analog Devices",
+  "Analog Devices / Trinamic": "Analog Devices",
+  "B&B Manufacturing / Stock Drive Products (SDP/SI)": "SDP/SI",
+  "Delta Electronics internal plants (Wujiang, Taoyuan, Thailand, Krishnagiri)": "Delta Electronics",
+  "In-house Motor, Encoder & Drive Manufacturing (Nagoya, Owariasahi, Shinshiro, Changshu MEAMC)": "Mitsubishi Electric",
+  "Xiaomi Robotics Lab / Beijing Xiaomi Robotics (internal captive demand)": "Xiaomi",
+  "Demaishi / Dalian D-Max Precision (大连德迈仕精密科技股份有限公司, 301007.SZ)": "Dalian D-Max Precision (大连德迈仕精密科技股份有限公司)",
+  "DexRobot / Lingqiao Intelligent (灵巧智能)": "DexRobot (灵巧智能)",
+  "Eaton Corporation / Ulusoy Elektrik (伊顿)": "Eaton",
+  "Defense Health Agency / US Army MRDC": "US Army",
+  "GeekDesk / EvoDesk": "GeekDesk",
+  "German Aerospace Center / DLR (德国航天局)": "DLR",
+  "Guangzhou CNC / GSK (广州数控)": "Guangzhou CNC (广州数控)",
+  "HAT Contract / Workrite": "Workrite",
+  "HBK (Hottinger Bruel & Kjaer) / MicroStrain": "HBK",
+  "Han's Optoelectronics / HANS ATT (深圳市大族封测科技股份有限公司, sister subsidiary)": "Han's Optoelectronics (深圳市大族封测科技股份有限公司)",
+  "Hanwha Momentum / Hanwha Robotics": "Hanwha Robotics",
+  "Herman Miller / MillerKnoll (including Fully / Ergo Depot)": "MillerKnoll",
+  "Hitec RCD (cross-model link: gemini/elsewhere 'hitec')": "Hitec",
+  "JD Industrials / JD Logistics (京东工业 / 京东物流)": "JD.com",
+  "LIRMM / CNRS": "LIRMM",
+  "Mercedes-Benz Group AG / Mercedes-AMG GmbH": "Mercedes-Benz",
+  "NASA / Ingenuity": "NASA",
+  "NASA / Phoenix": "NASA",
+  "NASA / Sojourner": "NASA",
+  "NASA / Spirit and Opportunity": "NASA",
+  "Nippon Thompson Co., Ltd. / IKO (日本トムソン)": "IKO (日本トムソン)",
+  "ORCA Dexterity / ETH Zurich Soft Robotics Lab": "ORCA Dexterity",
+  "Qingdao Benyuan Microelectronics / CAS-Original (青岛本原微电子有限公司 / 中科本原)": "Qingdao Benyuan Microelectronics (青岛本原微电子有限公司)",
+  "SF Express / SF Holding (顺丰集团)": "SF Express",
+  "SF Express / SF Holding": "SF Express",
+  "Scuola Superiore Sant'Anna / IIT (Wearable-Walker exoskeleton)": "Scuola Superiore Sant'Anna",
+  "Shanghai Moons' Electrical (鸣志电工) and its Taicang plants": "Shanghai Moons' Electrical (鸣志电工)",
+  "Shanghai Tianyong Intelligent Equipment Co., Ltd. (上海天永智能装备股份有限公司, 603895.SH) / Besky Tech (百思凯科技)": "Shanghai Tianyong Intelligent Equipment",
+  "Siemens Healthineers / Varian (claimed medical imaging/radiotherapy motor customer — unverified on accessible URLs)": "Siemens Healthineers",
+  "Siemens Healthineers (Shanghai and Germany)": "Siemens Healthineers",
+  "Siemens Medical (西门子医疗)": "Siemens Healthineers",
+  "Sitcores / Xinli Semiconductor (湖南芯力特电子科技有限公司)": "Sitcores (湖南芯力特电子科技有限公司)",
+  "Textron / Bell": "Bell",
+  "Tianpeng Power / Azure (蔚蓝锂芯, 002245)": "Tianpeng Power (蔚蓝锂芯)",
+  "WCH / Nanjing QinHeng Microelectronics (南京沁恒微电子)": "WCH (南京沁恒微电子)",
+  "Wuxi Star Drive Technology / Geely": "Wuxi Star Drive Technology",
+  "Zhejiang Honghui Motor Co., Ltd. / Xinzhi Group (浙江鸿辉电机有限公司 / 信质集团 002664.SZ)": "Zhejiang Honghui Motor (浙江鸿辉电机有限公司)",
+  "Keje Machine Tool / Guangdong Keje Technology (科杰机床)": "Guangdong Keje Technology",
+  "Pollen Robotics (acquired by Hugging Face)": "Pollen Robotics",
+  "Toyota Motor Corporation, Frontier Research Center": "Toyota",
+  "Huazhong University of Science and Technology, intelligent manufacturing laboratory": "Huazhong University of Science and Technology",
+  "Italian Institute of Technology, ergoCub humanoid robot": "Italian Institute of Technology",
+  "Istituto Italiano di Tecnologia (IIT / robotology)": "Italian Institute of Technology",
+  "TU Wien - Automation & Control Institute (ACIN), Robotic Systems Lab": "TU Wien",
+  "University of California, Los Angeles (UCLA MAE — LITHE controller testbed using pi3hat, moteus, and mj5208)": "UCLA",
+  "UCLA Robotics & Mechanisms Laboratory (RoMeLa)": "UCLA",
+  "University College London (UCL) - Robot Perception and Learning Lab (RPL)": "University College London",
+  "University at Buffalo (SUNY) - Spatial AI & Robotics Lab (SAIR Lab)": "University at Buffalo",
+  "National Institute of Standards and Technology (NIST), Engineering Laboratory (U.S. Dept. of Commerce)": "NIST",
+  "National and Local Co-Built Humanoid Robotics Innovation Center, Shanghai (Qinglong robot)": "National and Local Co-built Humanoid Robotics Innovation Center (国家地方共建人形机器人创新中心)",
+  "National-Local Humanoid Innovation Center (人形机器人)": "National and Local Co-built Humanoid Robotics Innovation Center (国家地方共建人形机器人创新中心)",
+  "VinMotion Multi Functional Robot Research Development & Application JSC": "VinMotion",
+  "Vinrobotics Robotics Research Development & Application JSC": "Vinrobotics",
+  "PERKESO (Malaysian social security body), rehabilitation centre": "PERKESO",
+  "Codian Robotics B.V. (ABB Robotics)": "Codian Robotics",
+  "Upkie / Inria (academic team and open-source builders)": "Inria",
+  "NASA Jet Propulsion Laboratory": "NASA",
+  "NASA Jet Propulsion Laboratory (JPL)": "NASA",
+  "NASA Jet Propulsion Laboratory (JPL) (compliant open-source biped using 6x qdd100)": "NASA",
+  "Universal Robots A/S": "Universal Robots",
+  "Microvast Power Systems, Huzhou (微宏动力)": "Microvast",
+  "Lin Engineering at Nanjing / 林氏电机工程（南京）有限公司 (wholly owned subsidiary)": "Lin Engineering Nanjing (林氏电机工程（南京）有限公司)",
+  "Unitree Robotics": "Unitree",
+  "Unitree Robotics (宇树科技)": "Unitree",
+  "Unitree Robotics (杭州宇树科技)": "Unitree",
+  "Yaskawa Electric": "Yaskawa",
+  "Yaskawa Electric Corporation": "Yaskawa",
+  "Yaskawa Electric Corporation (安川電機)": "Yaskawa",
+  "Zhongda Leader (中大力德, 002896)": "ZD Leader",
+  "maxon motor Korea (맥슨모터코리아)": "maxon motor Korea",
+  "Amatsuji Steel Ball Mfg. Co., Ltd. (天辻鋼球製作所, 100%) & AKS Precision Ball affiliates": "Amatsuji Steel Ball (天辻鋼球製作所)",
+  "Boston Gear & Huco (Regal Rexnord siblings)": "Boston Gear",
+  "AgiBot (智元机器人) & Zhiyuan Research Institute (智元研究院)": "AgiBot",
+  "CHARA Array / University of Michigan (MYSTIC interferometer)": "University of Michigan",
+  "Tsinghua University Qiuzhen College (清华大学求真书院)": "Tsinghua University",
+  "elpimous / Ylo-2 open-source 12-DOF quadruped (12x qdd100 beta 2, moteus r4.5, power_dist r4.3b)": "Ylo-2 open-source quadruped",
+  "Wuxi Municipal Government / Liangxi District & Liangxi Sci-Tech City (无锡市政府 / 梁溪区 / 梁溪科技城)": "Wuxi Municipal Government",
+  "Fourier Intelligence (傅利叶智能)": "Fourier",
+  "Fourier Intelligence": "Fourier",
+  "CAS / CASIA (中科院 / 中国科学院自动化研究所)": "CASIA (中国科学院自动化研究所)",
+  "CAS Deep Valley / Zhongke Shengu (中科深谷)": "Zhongke Shengu (中科深谷)",
+  "Cosin Solar / Supcon Solar (浙江中控太阳能技术有限公司)": "Cosin Solar (浙江中控太阳能技术有限公司)",
+  "Haier Smart Home (海尔智家) / Haier": "Haier",
+  "Haier Smart Home (海尔智家)": "Haier",
+  "Nanping Rihui / Dayu": "Nanping Rihui",
+  "TQ-Systems GmbH (TQ-RoboDrive)": "TQ-RoboDrive",
+  "UBTECH Robotics (优必选)": "UBTECH",
+  "UBTECH Robotics": "UBTECH",
+  "富兴机电 (Fulling Motor, Changzhou)": "Fulling Motor",
+  "江苏富兴电机 (Fulling Motor)": "Fulling Motor",
+  "Internal robot platform integration (PHYBOT M1, C1, C2, D1)": "PHYBOT",
+  "TECO Electric & Machinery Co., Ltd. / 东元电机 (Taiwan)": "TECO",
+  "Guangdong Huayan Robotics Co., Ltd. (广东华沿机器人股份有限公司, 01021.HK, formerly Shenzhen Han's Robot / 大族机器人)": "Huayan Robotics",
+  "Suzhou Inovance Automotive (汇川联合动力)": "Inovance Automotive (汇川联合动力)",
+  "AUBO Robotics": "AUBO",
+  "SF Holding": "SF Express",
+  "Toyota Motor Corporation": "Toyota",
+  "Honda Motor": "Honda",
+  "Rokae": "Rokae Robotics Group Inc. (ROKAE Robotics)",
+  "Rokae Robotics": "Rokae Robotics Group Inc. (ROKAE Robotics)",
+  "Sanhua": "Sanhua Intelligent Controls",
+  "Tamagawa": "Tamagawa Seiki",
+  "INDEX-Werke GmbH & Co. KG Hahn & Tessky": "INDEX",
+  "United States Army": "US Army",
+  "United States Air Force": "US Air Force",
+  "US Air Force Materiel Command": "US Air Force",
+  "The Boeing Company": "Boeing",
+  "Boeing Commercial Airplanes": "Boeing",
+  "Miracle Automation Engineering Co., Ltd.": "Tianqi Automation Engineering",
+  "Tianqi Automation Engineering Co., Ltd.": "Tianqi Automation Engineering",
+  "Tianqi Group": "Tianqi Automation Engineering",
+  "Wuzhou Xinchun": "Zhejiang Wuzhou Xinchun Group",
+  "Zhejiang Xiaxia Precision Manufacturing Co., Ltd.": "Zhejiang Xiaxia Precision Machinery",
+  "AWS": "Amazon Web Services",
+  "University of Pennsylvania": "UPenn",
+  "Georgia Institute of Technology": "Georgia Tech",
+  "Huashu Robot": "Huashu",
+  "Yijiahe Technology": "Yijiahe",
+  "Ecovacs Robotics": "Ecovacs",
+  "Ecovacs Robotics Co., Ltd.": "Ecovacs",
+  "Huawei Technologies": "Huawei",
+  "NVIDIA Corporation": "NVIDIA",
+  "Noetix Robotics": "Noetix",
+  "GSK (广州数控)": "Guangzhou CNC (广州数控)",
+  "Ford Motor Company": "Ford",
+  "Ford-Werke GmbH": "Ford",
+  "BMW Group": "BMW",
+  "GigaDevice Semiconductor": "GigaDevice",
+  "JAKA Robotics": "JAKA",
+  "JAKA Robotics Co., Ltd.": "JAKA",
+  "Foxconn Industrial Internet": "Foxconn",
+  "University of Massachusetts Amherst": "UMass Amherst",
+  "Midea Group": "Midea",
+  "Mercedes-Benz Group AG": "Mercedes-Benz",
+  "Istituto Italiano di Tecnologia": "Italian Institute of Technology",
+  "Eckstein Komponente": "Eckstein",
+  "ETH Zürich": "ETH Zurich",
+  "Elmo Motion Control": "Elmo",
+  "Volvo Cars": "Volvo",
+  "Dreame Technology": "Dreame",
+  "Hanwha Momentum": "Hanwha Robotics",
+  "Microsoft Azure": "Microsoft",
+  "Changan Auto": "Changan",
+  "Fudan University": "Fudan",
+  "Univ. of Tokyo": "University of Tokyo",
+  "Ylo-2 open-source 12-DOF quadruped (12x qdd100 beta 2, moteus r4.5, power_dist r4.3b)": "Ylo-2 open-source quadruped",
+  "Magna International / Magna (Taicang) Automotive Technology (麦格纳（太仓）汽车科技有限公司)": "Magna International",
+  "AMain Hobbies / AMain Distributing (Chico, CA)": "AMain Hobbies",
+  "Aiper / Yuanding Intelligent (元鼎智能)": "Aiper",
+  "Damiao Technology (达妙科技 / DAMIAO)": "DAMIAO",
+  "Hitec RCD": "Hitec",
+  "Mitsubishi Electric Intelligent Manufacturing Technology (China) Group (三菱电机智能制造科技（中国）集团有限公司)": "Mitsubishi Electric",
+  "Nanotec Electronic GmbH & Co. KG (Germany)": "Nanotec",
+  "Newstart Planetary Transmission System Technology (Zibo) Co., Ltd. (纽氏达特行星传动系统技术（淄博）股份有限公司)": "Newstart (Niushi Date)",
+  "Shenzhen Inovance Technology Co., Ltd. (深圳市汇川技术股份有限公司, incl. Suzhou Inovance Automotive)": "Inovance",
+  "ZeroErr Control Co., Ltd. (零差云控)": "ZeroErr",
+  "RealMan Robotics / 睿尔曼智能": "RealMan",
+  "Suzhou Leaderdrive Drive Technology Co., Ltd. (绿的谐波, 688017.SH)": "Leaderdrive",
+  "Zhejiang Laifual Drive Co., Ltd. (来福谐波)": "Laifual"
+ },
+ "split": {
+  "FANUC and Sodick": [
+   "FANUC",
+   "Sodick"
+  ],
+  "Yasda, Mikron and Röders": [
+   "Yasda",
+   "Mikron",
+   "Röders"
+  ],
+  "Xpeng, Xiaomi": [
+   "Xpeng",
+   "Xiaomi"
+  ],
+  "Hyundai and Kia": [
+   "Hyundai Motor",
+   "Kia"
+  ],
+  "POSCO, Hyundai Steel": [
+   "POSCO",
+   "Hyundai Steel"
+  ],
+  "Hyundai EP, GS Caltex, Samyang": [
+   "Hyundai EP",
+   "GS Caltex",
+   "Samyang"
+  ],
+  "Caltech, Carnegie Mellon, TU Munich, West Point": [
+   "Caltech",
+   "Carnegie Mellon",
+   "TU Munich",
+   "West Point"
+  ],
+  "Allwinner Technology (全志科技) & Dreame (追觅科技)": [
+   "Allwinner Technology (全志科技)",
+   "Dreame (追觅科技)"
+  ],
+  "AMASS (艾迈斯) & Hirose Electric (广濑电机)": [
+   "AMASS (艾迈斯)",
+   "Hirose Electric (广濑电机)"
+  ],
+  "Amass & JST (XT30PW-M, XT30UPB-F, XT90PW-M power connectors; S3B-PH-SM4-TB, SM06B/SM07B/SM08B-GHS-TB, S6B-ZR-SM4A-TF signal headers)": [
+   "Amass",
+   "JST (XT30PW-M, XT30UPB-F, XT90PW-M power connectors; S3B-PH-SM4-TB, SM06B/SM07B/SM08B-GHS-TB, S6B-ZR-SM4A-TF signal headers)"
+  ],
+  "Auburn University & CFD Research Corporation": [
+   "Auburn University",
+   "CFD Research Corporation"
+  ],
+  "Batel Elektromekanik (Turkey) & EFACEC (Portugal)": [
+   "Batel Elektromekanik (Turkey)",
+   "EFACEC (Portugal)"
+  ],
+  "Beidou Demonstration Industrial Park Exhibition Center (北斗示范产业园展示中心) & Modern Art Museum Shanghai": [
+   "Beidou Demonstration Industrial Park Exhibition Center (北斗示范产业园展示中心)",
+   "Modern Art Museum Shanghai"
+  ],
+  "Bosch Sensortec & TDK InvenSense (BMI088 and ICM-42688-P 6-axis IMUs on pi3hat r4.5)": [
+   "Bosch Sensortec",
+   "TDK InvenSense (BMI088 and ICM-42688-P 6-axis IMUs on pi3hat r4.5)"
+  ],
+  "CADENAS GmbH & Software AG (ADAMOS)": [
+   "CADENAS GmbH",
+   "Software AG (ADAMOS)"
+  ],
+  "CAE & FlightSafety International": [
+   "CAE",
+   "FlightSafety International"
+  ],
+  "California Institute of Technology (Caltech) & NASA Jet Propulsion Laboratory (JPL) (compliant open-source biped using 6x qdd100)": [
+   "Caltech",
+   "NASA"
+  ],
+  "Cambridge GaN Devices Ltd & HORIBA MIRA Ltd (UK APC Project Re-Gen consortium)": [
+   "Cambridge GaN Devices Ltd",
+   "HORIBA MIRA Ltd (UK APC Project Re-Gen consortium)"
+  ],
+  "Copley Controls (compatible EtherCAT drive partner) & OMRON (E2S proximity sensors)": [
+   "Copley Controls (compatible EtherCAT drive partner)",
+   "OMRON (E2S proximity sensors)"
+  ],
+  "DFKI Robotics Innovation Center & University of Bremen (Underactuated Lab — AcroMonk & RealAIGym hopper)": [
+   "DFKI Robotics Innovation Center",
+   "University of Bremen (Underactuated Lab — AcroMonk & RealAIGym hopper)"
+  ],
+  "DS51150-Manipulator-MATLAB-IK (kimsh039) & DS51150-12V_Servo (timholthuijsen)": [
+   "DS51150-Manipulator-MATLAB-IK",
+   "DS51150-12V_Servo"
+  ],
+  "DigiKey & Mouser Electronics": [
+   "DigiKey",
+   "Mouser Electronics"
+  ],
+  "Domin & Cranfield University (UK APC Project Additive consortium)": [
+   "Domin",
+   "Cranfield University (UK APC Project Additive consortium)"
+  ],
+  "Eni & GE Vernova": [
+   "Eni",
+   "GE Vernova"
+  ],
+  "Foshan Chenshun Machinery (佛山陈顺机械设备) & Dongguan Longchenhui (东莞市龙辰晖机械设备, Takisawa agent)": [
+   "Foshan Chenshun Machinery (佛山陈顺机械设备)",
+   "Dongguan Longchenhui (东莞市龙辰晖机械设备, Takisawa agent)"
+  ],
+  "Georgia Institute of Technology (EPIC Lab) & Emory University": [
+   "Georgia Institute of Technology (EPIC Lab)",
+   "Emory University"
+  ],
+  "Ghent University & Aalborg University (WECfarm)": [
+   "Ghent University",
+   "Aalborg University (WECfarm)"
+  ],
+  "HAOKAI & Yuexin": [
+   "HAOKAI",
+   "Yuexin"
+  ],
+  "HiPNUC (超核电子) & Yesense (元生创新)": [
+   "HiPNUC (超核电子)",
+   "Yesense (元生创新)"
+  ],
+  "Hokuyo & Xsens": [
+   "Hokuyo",
+   "Xsens"
+  ],
+  "Huarui Electric Co., Ltd. (华瑞电器股份有限公司) & Suzhou Kegu": [
+   "Huarui Electric Co., Ltd. (华瑞电器股份有限公司)",
+   "Suzhou Kegu"
+  ],
+  "Hugging Face (LeRobot / SO-ARM100 & SO-ARM101) & TheRobotStudio": [
+   "Hugging Face (LeRobot / SO-ARM100 & SO-ARM101)",
+   "TheRobotStudio"
+  ],
+  "Hyundai Motor Company & Kia (현대자동차·기아)": [
+   "Hyundai Motor",
+   "Kia (현대자동차·기아)"
+  ],
+  "Istituto Italiano di Tecnologia (IIT / robotology) & commercial aerospace inquiries": [
+   "Italian Institute of Technology"
+  ],
+  "Keje Machine Tool / Guangdong Keje Technology (科杰机床) & Taiyu Machine Tool (台钰机床)": [
+   "Guangdong Keje Technology",
+   "Taiyu Machine Tool (台钰机床)"
+  ],
+  "Kokoku Seiko Co., Ltd. (21.7%) & Tokyo Seimitsu Kigu Seisakusho Co., Ltd. (20.0%)": [
+   "Kokoku Seiko Co., Ltd. (21.7%)",
+   "Tokyo Seimitsu Kigu Seisakusho Co., Ltd. (20.0%)"
+  ],
+  "Kollmorgen (Regal Rexnord) & Siemens AG": [
+   "Kollmorgen (Regal Rexnord)",
+   "Siemens AG"
+  ],
+  "Kunshan Yuwei Steel Products (昆山昱纬钢铁制品有限公司) & Shanghai San'en Metal Products (上海三恩金属制品有限公司)": [
+   "Kunshan Yuwei Steel Products (昆山昱纬钢铁制品有限公司)",
+   "Shanghai San'en Metal Products (上海三恩金属制品有限公司)"
+  ],
+  "Kyodo Yushi Co., Ltd. & NOK Kluber Co., Ltd.": [
+   "Kyodo Yushi Co., Ltd.",
+   "NOK Kluber Co., Ltd."
+  ],
+  "Lufthansa Airlines & Austrian Airlines": [
+   "Lufthansa Airlines",
+   "Austrian Airlines"
+  ],
+  "Maple Advanced Robotics Inc. (MARI, Canada) & Cobot Lift (Denmark)": [
+   "Maple Advanced Robotics Inc. (MARI, Canada)",
+   "Cobot Lift (Denmark)"
+  ],
+  "Massachusetts Institute of Technology (MIT) & MIT Lincoln Laboratory": [
+   "MIT",
+   "MIT Lincoln Laboratory"
+  ],
+  "Microsoft Azure & AWS (AWS Edukit)": [
+   "Microsoft",
+   "AWS (AWS Edukit)"
+  ],
+  "Mobilint (모빌린트) & DeepX (딥엑스)": [
+   "Mobilint (모빌린트)",
+   "DeepX (딥엑스)"
+  ],
+  "NASA and the US Department of Defense": [
+   "NASA",
+   "US Department of Defense"
+  ],
+  "NVIDIA Corporation & Huawei Technologies": [
+   "NVIDIA",
+   "Huawei"
+  ],
+  "NVIDIA and Intel": [
+   "NVIDIA",
+   "Intel"
+  ],
+  "Nairui (奈瑞儿) & Haozhi Health Technology (昊志大健康, related party)": [
+   "Nairui (奈瑞儿)",
+   "Haozhi Health Technology (昊志大健康, related party)"
+  ],
+  "Nimble (USA) & Mentee Robotics Ltd.": [
+   "Nimble (USA)",
+   "Mentee Robotics Ltd."
+  ],
+  "Ningbo Zhicheng Bearing Co., Ltd. (宁波志诚轴承有限公司) & Shanghai Niulun Bearing Co., Ltd. (上海纽轮轴承有限公司)": [
+   "Ningbo Zhicheng Bearing Co., Ltd. (宁波志诚轴承有限公司)",
+   "Shanghai Niulun Bearing Co., Ltd. (上海纽轮轴承有限公司)"
+  ],
+  "Photoneo & Duwe-3D AG (PolyWorks)": [
+   "Photoneo",
+   "Duwe-3D AG (PolyWorks)"
+  ],
+  "Public Procurement Service (PPS) & KOSHA Smart Safety Equipment Program": [
+   "Public Procurement Service (PPS)",
+   "KOSHA Smart Safety Equipment Program"
+  ],
+  "Rotzinger PharmaPack & Favema": [
+   "Rotzinger PharmaPack",
+   "Favema"
+  ],
+  "SAP Labs China & Capsio (SAP中国研究院 / 盈数智能)": [
+   "SAP Labs China",
+   "Capsio (SAP中国研究院 / 盈数智能)"
+  ],
+  "Schuler & ARBURG": [
+   "Schuler",
+   "ARBURG"
+  ],
+  "Shanghai Shenrui Electric Co., Ltd. (上海申睿电气有限公司) & Zhejiang Yuyang Electronics Co., Ltd. (浙江榆阳电子有限公司)": [
+   "Shanghai Shenrui Electric Co., Ltd. (上海申睿电气有限公司)",
+   "Zhejiang Yuyang Electronics Co., Ltd. (浙江榆阳电子有限公司)"
+  ],
+  "Shirley Ryan AbilityLab & Northwestern University": [
+   "Shirley Ryan AbilityLab",
+   "Northwestern University"
+  ],
+  "Skild AI & Galaxea AI (星海图)": [
+   "Skild AI",
+   "Galaxea AI (星海图)"
+  ],
+  "Stanford University & Chalmers University of Technology (co-authors on DFKI AcroMonk / Hopper QDD100 platforms)": [
+   "Stanford University",
+   "Chalmers University of Technology (co-authors on DFKI AcroMonk / Hopper QDD100 platforms)"
+  ],
+  "Stanford University & UC Berkeley (BAIR / IPS Lab)": [
+   "Stanford University",
+   "UC Berkeley (BAIR / IPS Lab)"
+  ],
+  "Suzhou Inovance Automotive (汇川联合动力) & UAES (联合汽车电子)": [
+   "Inovance Automotive (汇川联合动力)",
+   "UAES (联合汽车电子)"
+  ],
+  "Synapticon GmbH & Elmo Motion Control": [
+   "Synapticon GmbH",
+   "Elmo"
+  ],
+  "TAKEBISHI Corporation (7510.T) & TACHIBANA ELETECH Co., Ltd. (8159.T)": [
+   "TAKEBISHI Corporation (7510.T)",
+   "TACHIBANA ELETECH Co., Ltd. (8159.T)"
+  ],
+  "TL Aerotek & Expand Machinery": [
+   "TL Aerotek",
+   "Expand Machinery"
+  ],
+  "TOPPAN Inc. & Yokowo Co., Ltd.": [
+   "TOPPAN Inc.",
+   "Yokowo Co., Ltd."
+  ],
+  "Taiyuan Aoteli Logistics Technology & Shanghai XingJian Intelligent Technology": [
+   "Taiyuan Aoteli Logistics Technology",
+   "Shanghai XingJian Intelligent Technology"
+  ],
+  "Tesla & Figure AI": [
+   "Tesla",
+   "Figure AI"
+  ],
+  "Tsinghua University Dept. of Electrical Engineering & China FAW New Concept Vehicle Institute (清华大学电机系、中国一汽新概念汽车研究院)": [
+   "Tsinghua University",
+   "FAW"
+  ],
+  "Tsinghua University Qiuzhen College (清华大学求真书院) & Wuhan University Robotics Dept. (武汉大学机器人系)": [
+   "Tsinghua University",
+   "Wuhan University"
+  ],
+  "University of South Carolina & Florida Institute of Technology (USA)": [
+   "University of South Carolina",
+   "Florida Institute of Technology (USA)"
+  ],
+  "University of Tsukuba (Japan) & Sumatera Institute of Technology (Indonesia)": [
+   "University of Tsukuba (Japan)",
+   "Sumatera Institute of Technology (Indonesia)"
+  ],
+  "Willsemi (豪威/韦尔股份) & Diyi Electronics (迪一电子)": [
+   "Willsemi (豪威/韦尔股份)",
+   "Diyi Electronics (迪一电子)"
+  ],
+  "Wuxi Municipal Public Security Bureau & Wuxi Traffic Police (无锡市公安局 / 无锡交警)": [
+   "Wuxi Municipal Public Security Bureau",
+   "Wuxi Traffic Police (无锡市公安局 / 无锡交警)"
+  ],
+  "de Crignis & Frank Präzisionsteile": [
+   "de Crignis",
+   "Frank Präzisionsteile"
+  ],
+  "中山市新迈五金制品有限公司 & 东莞市花阳五金制品有限公司": [
+   "中山市新迈五金制品有限公司",
+   "东莞市花阳五金制品有限公司"
+  ],
+  "江苏富兴电机 (Fulling Motor) and 苏州科爱佳 (Keaijia)": [
+   "Fulling Motor",
+   "苏州科爱佳 (Keaijia)"
+  ],
+  "深圳大华轴承有限公司 & 上海新日升传动科技股份有限公司 (NSK / NMB authorized domestic agent)": [
+   "深圳大华轴承有限公司",
+   "上海新日升传动科技股份有限公司 (NSK / NMB authorized domestic agent)"
+  ],
+  "智元机器人 and Galbot": [
+   "智元机器人",
+   "Galbot"
+  ],
+  "苏州弘谷精密机械 (Honggu) and 苏州东鹏铝业 (Dongpeng)": [
+   "苏州弘谷精密机械 (Honggu)",
+   "苏州东鹏铝业 (Dongpeng)"
+  ],
+  "EZO, NMB and NSK (bearing brands)": [
+   "EZO",
+   "NMB",
+   "NSK (bearing brands)"
+  ],
+  "NVIDIA, Intel, Allwinner Technology (全志科技) & Dreame (追觅科技)": [
+   "NVIDIA",
+   "Intel",
+   "Allwinner Technology (全志科技)",
+   "Dreame (追觅科技)"
+  ],
+  "Emmi, Mittelland Molkerei AG": [
+   "Emmi",
+   "Mittelland Molkerei"
+  ],
+  "General Dynamics Land Systems UK, Milrem Robotics": [
+   "General Dynamics Land Systems UK",
+   "Milrem Robotics"
+  ],
+  "Hyundai Rotem, LIG Nex1": [
+   "Hyundai Rotem",
+   "LIG Nex1"
+  ],
+  "Jaguar Land Rover / Williams Advanced Engineering & Jaguar Vector Racing": [
+   "Jaguar Land Rover",
+   "Williams Advanced Engineering",
+   "Jaguar Vector Racing"
+  ],
+  "Kier, Overbury & CPW (Facility Construction & Fit-Out)": [
+   "Kier",
+   "Overbury",
+   "CPW"
+  ],
+  "Klingelnberg AG, KISSsoft AG & FVA": [
+   "Klingelnberg",
+   "KISSsoft",
+   "FVA"
+  ],
+  "Koo Hospital (Daegu) & Min Hospital (Seoul) via Erop, plus 977 Robotics (Chuncheon/Daegu schools)": [
+   "Koo Hospital (Daegu)",
+   "Min Hospital (Seoul)",
+   "977 Robotics"
+  ],
+  "London Bagel Museum (LBM) & CJ Foodville (VIPS) & Lotte Duty Free": [
+   "London Bagel Museum",
+   "CJ Foodville",
+   "Lotte Duty Free"
+  ],
+  "MOONS' Robot Ltd. Co. (Taicang) & Shanghai AMP & Moons' Automation Co., Ltd. (MOONS' subsidiaries)": [
+   "MOONS' Robot (Taicang)",
+   "Shanghai AMP & Moons' Automation"
+  ],
+  "Samsung, LG, Hyundai (Korea), plus Kaierda (凯尔达), Huaxiang Qiyuan (华翔启源), National-Local Humanoid Innovation Center (人形机器人), Vingroup": [
+   "Samsung",
+   "LG",
+   "Hyundai (Korea)",
+   "Kaierda (凯尔达)",
+   "Huaxiang Qiyuan (华翔启源)",
+   "National and Local Co-built Humanoid Robotics Innovation Center (国家地方共建人形机器人创新中心)",
+   "Vingroup"
+  ],
+  "Peitian (配天), Flexiv (非夕)": [
+   "Peitian Robotics (配天机器人)",
+   "Flexiv (非夕)"
+  ],
+  "NS Solutions Corporation (NSSOL) / Exa Enterprise AI": [
+   "NS Solutions",
+   "Exa Enterprise AI"
+  ],
+  "Suzhou Pioneer Electric Materials / Ningbo Jintian (苏州市开拓者电工材料有限公司 / 宁波金田新材料)": [
+   "Suzhou Pioneer Electric Materials (苏州市开拓者电工材料有限公司)",
+   "Ningbo Jintian (宁波金田新材料)"
+  ],
+  "Taobao Shangou (淘宝闪购), Renmin University of China & Beijing Sport University": [
+   "Taobao Shangou (淘宝闪购)",
+   "Renmin University of China",
+   "Beijing Sport University"
+  ],
+  "United Launch Alliance, Stratolaunch": [
+   "United Launch Alliance",
+   "Stratolaunch"
+  ],
+  "AgiBot / 智元机器人 and Galbot / 银河通用": [
+   "AgiBot",
+   "Galbot (银河通用)"
+  ],
+  "PUMA and DINGO 2 military vehicles; T-50 training jet": [
+   "PUMA and DINGO 2 military vehicles; T-50 training jet"
+  ],
+  "Chongqing Han's Time-Grating Technology Co., Ltd. (重庆大族时栅科技有限公司) & Chongqing University of Technology": [
+   "Chongqing Han's Time-Grating Technology Co., Ltd. (重庆大族时栅科技有限公司)",
+   "Chongqing University of Technology"
+  ],
+  "DS51150-Manipulator-MATLAB-IK & DS51150-12V_Servo": [
+   "DS51150-Manipulator-MATLAB-IK",
+   "DS51150-12V_Servo"
+  ],
+  "Other large customers up to mid 2025: 广州伊特国际贸易, 山东浩泽进出口, Liqfeed OU, 上海悬拓电子, 广州极飞科技 (XAG), Raphe mPhibr, NTT e-Drone, 航天电子 and others": [
+   "广州伊特国际贸易有限公司",
+   "山东浩泽进出口",
+   "Liqfeed OU",
+   "上海悬拓电子",
+   "广州极飞科技股份有限公司",
+   "Raphe mPhibr",
+   "NTT e-Drone",
+   "航天电子"
+  ],
+  "100+ Domestic Korean Hospitals (Yonsei Severance, Samsung Medical Center, Seoul National University Bundang, National Traffic Rehab, etc.)": [
+   "Yonsei Severance Hospital",
+   "Samsung Medical Center",
+   "Seoul National University Bundang Hospital",
+   "National Traffic Rehabilitation Hospital"
+  ],
+  "Hospital Al-Sultan Abdullah (UiTM Malaysia) and Southeast Asian Medical Distributors (Thailand, Vietnam, Malaysia)": [
+   "Hospital Al-Sultan Abdullah (UiTM Malaysia)",
+   "Southeast Asian medical distributors"
+  ],
+  "Universities, National Research Institutes & Robotics Startups (incl. KAIST, Seoul National University)": [
+   "KAIST",
+   "Seoul National University"
+  ],
+  "Haleon / US consumer-healthcare EOL customers (Advil & Theraflu lines)": [
+   "Haleon"
+  ],
+  "Regional US distributors (BRAAS, OTP Industrial Solutions, Walker EMD, GCF, Sloan Fluid Accessories, Shepherd Controls)": [
+   "BRAAS",
+   "OTP Industrial Solutions",
+   "Walker EMD",
+   "GCF",
+   "Sloan Fluid Accessories",
+   "Shepherd Controls"
+  ],
+  "SUS Corporation regional subsidiaries (SUS Singapore, Standard Units Supply Vietnam, Standard Units Supply Philippines, Standard Units Supply India, System Upgrade Solution BKK)": [
+   "SUS Corporation"
+  ],
+  "Distributors: 品行机电 (Pinxing), 苏州东茂 (Dongmao), ASSAG and others": [
+   "品行机电 (Pinxing)",
+   "苏州东茂 (Dongmao)",
+   "ASSAG"
+  ],
+  "ETH Zurich, University of Oxford & ANYmal Research beta customers": [
+   "ETH Zurich",
+   "University of Oxford"
+  ],
+  "AliExpress Cross-Border Resellers (incl. VoiFly)": [
+   "VoiFly"
+  ],
+  "Other names on MAB's client list: Arquimea, Fraunhofer IPA, TU Munich, Michigan, Wisconsin-Madison, Chalmers, Czech Technical University, Deakin, IIT Kanpur, ISAE-SUPAERO, Instituto Cajal, Meiji, Myongji, NORCE, Silesian University of Technology, UPC, UVSQ": [
+   "ARQUIMEA",
+   "Fraunhofer IPA",
+   "TU Munich",
+   "University of Michigan",
+   "University of Wisconsin-Madison",
+   "Chalmers University of Technology",
+   "Czech Technical University",
+   "Deakin University",
+   "IIT Kanpur",
+   "ISAE-SUPAERO",
+   "Instituto Cajal",
+   "Meiji Univ.",
+   "Myongji University",
+   "NORCE",
+   "Silesian University of Technology",
+   "UPC",
+   "UVSQ"
+  ],
+  "AMASS (XT30 2+2 connectors) & Kevlar harness makers": [
+   "AMASS",
+   "Kevlar harness makers"
+  ],
+  "Authorized B2B & RC Distributors (ServoCity / RobotZone, Horizon Hobby, Tower Hobbies, Motion RC, AMain Hobbies, Digiware Store)": [
+   "ServoCity",
+   "Horizon Hobby",
+   "Tower Hobbies",
+   "Motion RC",
+   "AMain Hobbies",
+   "Digiware Store"
+  ],
+  "MelodyAI (name left out) & open-source RL developers (e.g. name left out)": [
+   "MelodyAI"
+  ],
+  "Tamagawa, Panasonic, Nikon, and Sanyo (encoder protocol/interface ecosystem)": [
+   "Tamagawa Seiki",
+   "Panasonic",
+   "Nikon",
+   "Sanyo Denki"
+  ],
+  "Hunan Lirui Precision Machinery (湖南立锐精密机械有限公司 — 15% associate) & Taicang Chenghong Precision Mold (太仓澄泓精密模具 — 8.9% associate)": [
+   "Hunan Lirui Precision Machinery (湖南立锐精密机械有限公司)",
+   "Taicang Chenghong Precision Mold (太仓澄泓精密模具)"
+  ],
+  "Ryosan Ryoyo Holdings, Inc. / Tokai Electronics Co., Ltd.": [
+   "Ryosan Ryoyo Holdings, Inc.",
+   "Tokai Electronics Co., Ltd."
+  ],
+  "Sabanci University and Istanbul Medipol University": [
+   "Sabanci University",
+   "Istanbul Medipol University"
+  ],
+  "Supermicro / Lenovo": [
+   "Supermicro",
+   "Lenovo"
+  ]
+ },
+ "apart": [
+  "Nidec",
+  "Nidec (尼得科 / 日本电产)",
+  "Nidec / Control Techniques",
+  "ServoCity"
+ ],
+ "unnamed": [
+  "140th China Import and Export Fair (Canton Fair Pazhou Complex)",
+  "Companies, universities, and national research institutes (direct angel KIT buyers)",
+  "Elderly-care institutions",
+  "Germany and South Korea (unnamed)",
+  "Humanoid Benchmark 'Company A' (A公司; widely identified by Chinese financial press as Tesla Optimus)",
+  "Humanoid OEMs 'Company B', 'Company C', 'Company D', 'Company G' (anonymous IPO customer codes; press reports cite Unitree & AgiBot as industry peers/rumoured buyers)",
+  "ODrive Robotics forum builder (MA330 breakout integration)",
+  "PUMA and DINGO 2 military vehicles; T-50 training jet",
+  "Steel makers in Taiwan, Japan, Germany and South Korea (unnamed)",
+  "US schools and districts"
+ ],
+ "fine": [
+  "Acme Engineering & Manufacturing Corporation",
+  "Dr. Willi Knoll GmbH & Co. KG (Krumbach)",
+  "Espressif Systems (乐鑫信息科技（上海）股份有限公司, 688018.SH)",
+  "FALCON RC RESEARCH & TECHNOLOGY, LLC",
+  "German Institutes of Textile and Fiber Research (DITF Denkendorf)",
+  "Guangxi Fangchenggang Humanoid Robot Data Collection & Test Center Project",
+  "Gyrari / Stigy (Benelux)",
+  "HIWIN Mikrosystem",
+  "Hangzhou Linping Economic Development & Construction Co., Ltd. (杭州临平经济开发建设有限公司)",
+  "Haozhi Health Technology (昊志大健康, related party)",
+  "Harbin Institute of Technology, Shenzhen (哈尔滨工业大学（深圳）research team)",
+  "Huazhong University of Science and Technology",
+  "Härterei TANDLER",
+  "Inovance Automotive (汇川联合动力)",
+  "JSP Group Intl BV (savox-servo.com, Olen, Belgium)",
+  "Jiujiang Humanoid Robot Data Collection & Training Center (江西九江)",
+  "K&J Magnetics",
+  "Koenig & Bauer AG",
+  "LVP Powder and Paints",
+  "Leadshine Robotics",
+  "Lin Engineering Nanjing (林氏电机工程（南京）有限公司)",
+  "Matex Co., Japan",
+  "NOVENCO Building & Industry",
+  "NTNU / SINTEF Ocean (Bachelor Automation Project)",
+  "Nanjing University of Science and Technology",
+  "National and Local Co-built Humanoid Robotics Innovation Center (国家地方共建人形机器人创新中心)",
+  "Nidec Machine Tool",
+  "Pololu Robotics & Electronics",
+  "Regal Rexnord (Thomson Industries & Kollmorgen)",
+  "Ruishuo Semiconductor Technology, Nanjing (锐硕半导体)",
+  "Schaeffler Trading (Shanghai) Co., Ltd. (舍弗勒贸易（上海）有限公司, FAG bearings)",
+  "Shanghai AMP & Moons' Automation",
+  "Shanghai Nabtesco Transmission (上海纳博特斯克传动设备)",
+  "Shanghai Pratt & Whitney Aircraft Engine Maintenance Co., Ltd. / 上海普惠发动机",
+  "Shengzhou Wuzhou Xinhua Bearing and Forging Co., Ltd.",
+  "Shenzhen Dingcheng Import and Export",
+  "Shenzhen FRD Science & Technology Co., Ltd. (深圳市飞荣达科技股份有限公司, 300602.SZ)",
+  "Shihlin Electric & Engineering Corp. (TWSE: 1503)",
+  "Siemens Energy",
+  "Siemens Energy (Omterra Ventures)",
+  "Siemens Healthineers",
+  "Strothmann Machines & Handling GmbH",
+  "Tianbo Intelligent (天博智能科技（山东）股份有限公司, 603448.SH)",
+  "Tripod/HannStar PCB (健鼎/瀚宇博德)",
+  "University of Electro-Communications, Tokyo (robot 'Yui' at Expo 2025 Osaka)",
+  "Wuhan Farley Laserlab Cutting & Welding System Engineering Co., Ltd. (武汉法利莱切焊系统工程有限公司)",
+  "maxon motor Korea"
+ ],
+ "firms": {
+  "Shenzhen ZHAOWEI Machinery & Electronics": "Zhaowei Machinery",
+  "Juwei Technology": "MICBOT",
+  "Atarrobot": "Avatar Intelligent Equipment"
+ },
+ "not_one": [
+  "Harmonic Drive SE / Harmonic Drive LLC",
+  "Sumitomo Drive Technologies / Sumitomo Heavy Industries"
+ ],
+ "one": {
+  "三菱重工": "Mitsubishi Heavy Industries",
+  "海克斯康": "Hexagon",
+  "Hexagon AB": "Hexagon",
+  "常州市艾迈斯电子": "AMASS",
+  "RLS": "RLS merilna tehnika",
+  "RLS merilna tehnika d.o.o.": "RLS merilna tehnika",
+  "CRP Robot": "CRP",
+  "Han's CNC": "Shenzhen Han's CNC Technology",
+  "Tianchi Electronics": "Tianchuang Electronics",
+  "Tianchuang Robotics": "Tianchuang Electronics",
+  "Ningbo Jintian New Materials": "Ningbo Jintian",
+  "Zeiss": "Carl Zeiss",
+  "Carl Zeiss Industrielle Messtechnik": "Carl Zeiss",
+  "Honda Motor": "Honda",
+  "Ecovacs Robotics": "Ecovacs",
+  "Makino Milling Machine": "Makino",
+  "AWS": "Amazon Web Services",
+  "深圳大华轴承有限公司": "Shenzhen Dahua Bearing",
+  "Genesis Group": "Create Century",
+  "Yamazaki Mazak": "Mazak",
+  "Kia Motors": "Kia",
+  "DFKI Robotics Innovation Center": "DFKI",
+  "Georgia Institute of Technology": "Georgia Tech",
+  "Brother Industries": "Brother",
+  "Hangzhou Hikvision Technology": "Hikvision",
+  "DuPont de Nemours": "DuPont",
+  "ByteDance Seed": "ByteDance",
+  "Lockheed": "Lockheed Martin",
+  "Estun Automation group": "Estun",
+  "HAN'S Laser": "Han's Laser",
+  "Han's Laser Technology Industry Group": "Han's Laser",
+  "Huashu Robot": "Huashu",
+  "SJTU": "Shanghai Jiao Tong University",
+  "Servotronix Motion Control": "Servotronix",
+  "QinFeng Robotics": "Hunan Qinfeng Robot",
+  "Bell Flight": "Bell",
+  "Daedong Group": "Daedong",
+  "Gree Group": "Gree",
+  "KAPP NILES": "Kapp",
+  "Volkswagen including Traton": "Volkswagen",
+  "Volkswagen Group": "Volkswagen",
+  "Carnegie Mellon University Robotics Institute": "Carnegie Mellon",
+  "常州富兴机电有限公司": "Fulling Motor",
+  "Technosoft Motion AG": "Technosoft",
+  "Waveshare Electronics": "Waveshare",
+  "Bosch China": "Bosch",
+  "Citizen": "Citizen Machinery",
+  "Murata": "Murata Manufacturing",
+  "Emmi Group": "Emmi",
+  "JD.com Group": "JD.com",
+  "Lens": "Lens Technology",
+  "Nissan Motor": "Nissan",
+  "SAIC": "SAIC Motor",
+  "SCREEN Holdings": "SCREEN Holdings Co., Ltd.",
+  "SCREEN": "SCREEN Holdings Co., Ltd.",
+  "Tencent Holdings": "Tencent"
+ },
+ "two": [
+  "Hyundai / Hyundai Motor",
+  "Samsung / Samsung Electronics",
+  "Toyota / Toyota Industries",
+  "Murata Machinery / Murata Manufacturing",
+  "Sany / Sany International"
+ ],
+ "brands": {
+  "harmonicdrive": "Harmonic Drive (brand)"
+ },
+ "overlap": {
+  "WITTENSTEIN alpha": "WITTENSTEIN",
+  "Lin Engineering": "MOONS' Industries",
+  "Technosoft": "MOONS' Industries",
+  "Harmonic Drive SE": "Harmonic Drive Systems",
+  "Harmonic Drive LLC": "Harmonic Drive Systems",
+  "Infranor": "Haozhi",
+  "Sierramotion": "Allient",
+  "Sumitomo Drive Technologies": "Sumitomo Heavy Industries",
+  "KUKA": {
+   "in": "Welling (Midea)",
+   "as": "Midea Group's sales"
+  }
+ },
+ "group_staff": {
+  "TQ-RoboDrive": "TQ-Group",
+  "Siasun (DUCO)": "listed Siasun group"
+ }
+}

@@ -18,6 +18,7 @@ def targets():
     app) gets the phone layer only."""
     out = {"explorer": ("mobile.css", "mobile.js", "linked.js", "role.js", "limits.js", "share.js", "glossary.js", "varpick.js", "select.js", "kmways.js", "tscurve.js")}
     out["vendors"] = out["shops"] = ("role.js", "share.js", "select.js")   # their own pages, the same role switch and shared views
+    out["actuators/companies"] = ("share.js", "select.js")
     for d in sorted(os.listdir(BENCH)):
         page = os.path.join(BENCH, d, "explorer", "index.html")
         if os.path.exists(page) and "scatter.js" in open(page, encoding="utf-8").read():
