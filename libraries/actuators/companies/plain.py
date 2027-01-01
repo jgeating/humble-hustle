@@ -12,11 +12,16 @@ LOG = re.compile(r"captcha|\bHTTP[ /]*[345]\d\d|\b(?:returned|error|status|gave|
                  r"\b(?:clone_candidates|claude|chatgpt|gemini)[\w/]*\.json|\bdrops/|(?<![\w/.-])[a-z][a-z_-]+\.json\b|(?:claude|chatgpt|gemini)(?:'s)?[/ ](?:china|elsewhere)|logged in searched|see searched|earlier library record|(?:refused|not open to) (?:the|a|our) (?:check|second reader|second check|direct read\w*)|\bbanned\b|\bhit (?:a |the )?(?:\d+ )?quota|quota limit|left alone|could not be read|\bnull\b|isAuthed|\bfetch(?:es|ed)?\b|\bautomated reads?\b|(?:source|domain|IP) blocks?\b|\bblocked (?:\w+ )?(?:storefronts?|resellers?|shops?|sites?|stores?|registr\w+|director\w+)|Shopify endpoints|"
                  r"cross-(?:model|drop)|company drops|dedicated entry|cleanly scoped|in this pass|api\.frankfurter|\bBRIEF\.md|"
                  r"(?:actuators?|motors?)(?: motor)? librar(?:y|ies)\b|\b(?:in|from) (?:this |the |our )?library\b|\bthe library(?:'s| recorded)|\bLibrary (?:lacks|already)|existing library|libraries/actuators|library (?:capture|reading)|refused (?:it|direct read\w*|20\d\d)|site refused\b", re.I)
-OURS = re.compile(r"cross-?(?:link|model|ref)|\bwave ?2|assignments\b|\blibrary\b|structured fields|\brepo(?:sitory)?\b|shared_platform|peer (?:competitors|suppliers)|second (?:reader|check)|\bfields? set to null|answer 'not found'|blocked automated|excluding refused", re.I)   # the researchers' notes only: how our own files hang together
+OURS = re.compile(r"cross-?(?:link|model|ref)|\bwave ?2|assignments\b|\blibrary\b|structured fields|\brepo(?:sitory)?\b|shared_platform|peer (?:competitors|suppliers)|second (?:reader|check)|\bfields? set to null|answer 'not found'|blocked automated|excluding refused|catalog(?:ue)? assignment|joint catalog|inherited|first researcher|earlier (?:versions?|estimate|guess|figure|draft)|was taken out|archive download|indexed (?:text|filing text)|excerpts only|seen in search results|search results|as text extracted|this (?:file|record)\b|not checked again|checked against the|redone here", re.I)   # the researchers' notes only: how our own files hang together
 LEANS = re.compile(r"(?:neither|both|it|they|that|this|these|those|which|so|hence|therefore|thus|excluded|omitted|not cited)\b", re.I)
-NAMES = [(re.compile(a, re.I), b) for a, b in ((r"\bcross-link(?:ed|s)?: ", ""), (r"\s*\((?:claude|chatgpt|gemini)/[\w-]+\.json\)", ""), (r"[;,—–]* ?(?:—|–)? ?(?:missing|absent) from actuators\.json", ""), (r"\bactuator_revenue\b", "actuator sales"), (r"\brevenue\[\d\](?:\.usd|\['usd'\])?", "whole-company sales"), (r"\bshare_low\b", "the low share"), (r"\bshare_high\b", "the high share"),
+NAMES = [(re.compile(a, re.I), b) for a, b in (
+         (r",? which could not be opened in the check", ", and were read only once"), (r"\bThey not read in the check\b", "They were read only once"), (r"(?<=\. )Not (?:read|opened) in the check", "Read only once"), (r"\bnot (?:read|opened) in the check", "read only once"),
+         (r"could not be opened (?:in|at) the check(?:, so it was not read a second time)?", "was read only once"), (r"\bthat could not be opened a second time", "read only once"), (r"could not be opened a second time", "was read only once"), (r" opened in the check\b", ""),
+         (r"^[^:()]{0,90}\bdownloaded and (?:text-)?extracted(?: \([^)]*\))?: ", ""), (r"\bAlso extracted\b", "Also:"), (r",? (?:indexed )?text excerpts saved|,? indexed excerpts only|, extracted text$| extracted locally|; minimal extractable text, not OCR-rendered", ""),
+         (r"\bis this researcher's reading\b", "is our reading"), (r"\bby this researcher\b", "by us"),
+         (r"\bcross-link(?:ed|s)?: ", ""), (r"\s*\((?:claude|chatgpt|gemini)/[\w-]+\.json\)", ""), (r"[;,—–]* ?(?:—|–)? ?(?:missing|absent) from actuators\.json", ""), (r"\bactuator_revenue\b", "actuator sales"), (r"\brevenue\[\d\](?:\.usd|\['usd'\])?", "whole-company sales"), (r"\bshare_low\b", "the low share"), (r"\bshare_high\b", "the high share"),
          (r"\blow_usd\b", "the low end"), (r"\bhigh_usd\b", "the high end"), (r"\b(factories|customers|suppliers|units|products|revenue|business)\[\]", r"\1"), (r"\bsets the (low|high) end\b", r"sets the \1 end"))]
-SKIP = {"url", "site", "name", "title", "address", "refs", "file", "by", "certainty", "basis", "kind", "scope", "status"}
+SKIP = {"url", "site", "name", "address", "refs", "file", "by", "certainty", "basis", "kind", "scope", "status"}
 
 
 def _parts(s, ends=".;。；"):
@@ -66,7 +71,7 @@ def clean(d):
                 if k in SKIP or k.endswith("url"):
                     continue
                 if isinstance(v, str):
-                    new = plain(v, k == "notes" and not path)
+                    new = plain(v, k == "notes" and not path) or (v if k == "title" else "")
                     if new != v:
                         out.append((f"{path}.{k}", v, new))
                         o[k] = new
