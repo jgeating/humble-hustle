@@ -18,7 +18,7 @@
       "local": "CNY 302.26 million (30,226万元)",
       "year": 2025,
       "scope": "company",
-      "of": "Lin Engineering, Inc. standalone (美国LIN, consolidated subsidiary of Shanghai Moons' Electric Co., Ltd. 603728.SH; FY2025 operating profit CNY 54.43M, net profit CNY 58.09M, total assets CNY 297.42M, net assets CNY 242.08M; converted at ECB 2025 avg 7.1874 CNY/USD from fx_rates_ecb.json)",
+      "of": "Lin Engineering, Inc. standalone (美国LIN, consolidated subsidiary of Shanghai Moons' Electric Co., Ltd. 603728.SH; FY2025 operating profit CNY 54.43M, net profit CNY 58.09M, total assets CNY 297.42M, net assets CNY 242.08M; converted at ECB 2025 avg 7.1874 CNY/USD)",
       "basis": "reported",
       "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225188634.PDF"
     },
@@ -68,19 +68,8 @@
       "share_low": 0.13,
       "share_high": 0.27,
       "basis": "estimate",
-      "method": "MOONS' audited filings report standalone Lin Engineering 2025 sales of CNY 302.26M (USD 42,054,150 at 7.1874 CNY/USD) without a product mix. Historically (2016 IPO), Lin's output was overwhelmingly bare hybrid stepper motors (792,977 units); at parent MOONS' in 2025, brushless motors were 12.2% and linear drives 4.0% (16.2% combined) alongside ~61% steppers, and Lin was added in May 2024 to MOONS' brushless expansion. Using a guessed share of 13% to 27% (anchored around the 16.2% parent brushless+linear share plus integrated steppers and DriveCore actuators) gives 0.13 x USD 42,054,150 = USD 5,467,040 to 0.27 x USD 42,054,150 = USD 11,354,620.",
+      "method": "No product split is published for Lin Engineering. At its parent MOONS', 2025 sales of motors and drives were CNY 2,293.0 million, of which brushless motors CNY 280.8 million (12.2%) and precision linear drives CNY 91.3 million (4.0%), 16.2% together. Lin's share is a guess set around that 16.2%: from 13%, because its main product is bare stepper motors (792,977 made in 2016), to 27%, to allow for its motors with built-in drives and its rotary actuators. 0.13 x USD 42,054,150 = USD 5,467,040 and 0.27 x USD 42,054,150 = USD 11,354,620.",
       "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225188634.PDF"
-    },
-    {
-      "low_usd": 36166569,
-      "high_usd": 40792526,
-      "year": 2025,
-      "covers": "All Lin Engineering electric motors and electromechanical actuators, leaving out standalone driver boards, controllers, cables and dampers",
-      "share_low": 0.86,
-      "share_high": 0.97,
-      "basis": "estimate",
-      "method": "Lin Engineering's main business is OEM motors and electromechanical actuators (792,977 motors made in 2016). Deducting a guessed 3% to 14% share for standalone drives, controllers, dampers and accessories gives 86% to 97%: 0.86 x USD 42,054,150 = USD 36,166,569 to 0.97 x USD 42,054,150 = USD 40,792,526.",
-      "url": "https://pdf.dfcfw.com/pdf/H2_AN201703160412950437_1.PDF"
     }
   ],
   "units": [
@@ -97,48 +86,42 @@
   "customers": [
     {
       "name": "Bio-Rad Laboratories",
-      "buys": "Lin Engineering 416-07-05-29 stepper motor (0.60 A) integrated internally for aperture/filter control inside the Bio-Rad VersaDoc 5000 MP molecular luminescent imaging system",
-      "year": null,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://recycledgoods.com/bio-rad-5000-mp-molecular-luminescent-imager-versadoc-5000-system/"
+      "buys": "Stepper motor (part 416-07-05-29) that moves the aperture and filters inside the VersaDoc 5000 MP laboratory imaging system",
+      "certainty": "press",
+      "url": "https://recycledgoods.com/bio-rad-5000-mp-molecular-luminescent-imager-versadoc-5000-system/",
+      "note": "A reseller of used equipment found the Lin motor inside the machine."
     },
     {
-      "name": "Asyst Technologies, Inc.",
-      "buys": "Precision motion / stepper components bought for wafer-handling tools (USD 9,465 unpaid trade payable in 2009 Chapter 11 Schedule F)",
-      "year": 2009,
-      "value": "USD 9,465 trade payable balance",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://www.sec.gov/Archives/edgar/data/909326/000095012309013029/f52702exv99w1.htm"
-    },
-    {
-      "name": "NASA Glenn Research Center (NEPP / NGST evaluation)",
-      "buys": "Commercial stepper motors (P/N 213-10-12, 4018S-20, 4218S-15) procured and evaluated under NASA Electronic Parts and Packaging (NEPP) ultra-low temperature cryogenic actuator/controller study",
+      "name": "NASA Glenn Research Center",
+      "buys": "Three stepper motor models (213-10-12, 4018S-20 and 4218S-15) used to try out motor controllers at very low temperatures",
+      "certainty": "press",
+      "url": "https://nepp.nasa.gov/DocUploads/C1D260DE-C547-42E4-9D11E4B952A96A46/LT-Test-Report-Motor-Controllersr-FY02.pdf",
       "year": 2002,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://nepp.nasa.gov/DocUploads/C1D260DE-C547-42E4-9D11E4B952A96A46/LT-Test-Report-Motor-Controllersr-FY02.pdf"
+      "note": "The report shows the motors in use; it does not describe the purchase."
     },
     {
-      "name": "CHARA Array / University of Michigan (MYSTIC interferometer)",
-      "buys": "R256 stepper motor driver/controller operating 1-inch field steering mirror stage at 0.02° resolution",
+      "name": "CHARA Array",
+      "buys": "R256 stepper motor driver for a rotating stage in the MYSTIC telescope instrument",
+      "certainty": "press",
+      "url": "https://arxiv.org/html/1807.11569v1",
       "year": 2018,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://arxiv.org/html/1807.11569v1"
+      "note": "The paper shows the driver in use; it does not describe the purchase."
     },
     {
-      "name": "University & national research instrumentation teams (arXiv:2407.08072, arXiv:2503.21726)",
-      "buys": "LN17D2200-E06008-070EN linear actuator + R525P controller (in-situ tensile imaging rig, 4 µm step, 530 N load, 2024) and R256 / R365 stepper drivers (kHz laser-plasma electron/proton experiment, 2025)",
+      "name": "University of Illinois Urbana-Champaign",
+      "buys": "Linear actuator (LN17D2200-E06008-070EN) and R525P controller that stretch parachute cloth inside an X-ray scanner",
+      "certainty": "press",
+      "url": "https://arxiv.org/html/2407.08072",
+      "year": 2024,
+      "note": "The paper shows the actuator in use; it does not describe the purchase."
+    },
+    {
+      "name": "The Ohio State University",
+      "buys": "R256 and R365 stepper motor drivers in a laser experiment",
+      "certainty": "press",
+      "url": "https://arxiv.org/html/2503.21726",
       "year": 2025,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://arxiv.org/html/2407.08072"
+      "note": "The paper shows the drivers in use; it does not describe the purchase."
     }
   ],
   "suppliers": [
@@ -172,37 +155,46 @@
     },
     {
       "name": "MOONS' Industries (Vietnam) Co., Ltd. (MOONS' subsidiary)",
-      "sells": "Stepping motors and stator core assemblies shipped from Hai Phong, Vietnam to Lin Engineering in Long Beach / Morgan Hill (e.g., Dec 3, 2026 shipments)",
+      "sells": "Stepping motors and stator cores: 45 recorded shipments from Hai Phong to Lin Engineering in the 12 months to December 2026",
       "year": 2026,
       "certainty": "confirmed",
       "url": "https://importkey.com/i/moons-industries-vietnam-co-ltd"
     },
     {
-      "name": "MOONS' Robot Ltd. Co. (Taicang) & Shanghai AMP & Moons' Automation Co., Ltd. (MOONS' subsidiaries)",
-      "sells": "MOONS' Robot: 7 US shipments in 12 months to Dec 2026 (stepping motors, sliders, lead screws); Shanghai AMP & Moons': servo motors, gearboxes, and brushless drives (e.g., Dec 16, 2026 shipment)",
-      "year": 2026,
+      "name": "MOONS' Robot Ltd. Co. (Taicang)",
+      "sells": "Stepping motors, sliders and lead screws: 7 recorded shipments to the United States in the 12 months to December 2026",
       "certainty": "confirmed",
-      "url": "https://importkey.com/i/lin-engineering-inc"
+      "url": "https://importkey.com/i/lin-engineering-inc",
+      "year": 2026,
+      "note": "Subsidiary of the same parent, MOONS'."
+    },
+    {
+      "name": "Shanghai AMP & Moons' Automation Co., Ltd.",
+      "sells": "Servo motors, gearboxes and brushless drives, such as a shipment of 16 December 2026",
+      "certainty": "confirmed",
+      "url": "https://importkey.com/i/lin-engineering-inc",
+      "year": 2026,
+      "note": "Subsidiary of the same parent, MOONS'."
     },
     {
       "name": "US Digital",
-      "sells": "E2, E4T, and E5 optical encoders offered as factory-integrated feedback options and covered under Lin Engineering's Jan 20, 2025 RoHS master compliance declaration",
+      "sells": "E5 optical encoders, listed as parts of Lin Engineering products in its January 2025 declaration on hazardous substances",
       "year": 2025,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://lin-docs.s3.us-west-2.amazonaws.com/documents/Declaration+of+RoHS+Compliance_Master_01.20.2025_SameSky_US+Digital.pdf"
     },
     {
       "name": "Same Sky (formerly CUI Devices / CUI Inc.)",
-      "sells": "AMT modular capacitive encoders partnered/integrated on Lin Engineering G3718V and hybrid stepper motor assemblies; listed in Jan 2025 RoHS master compliance declaration",
+      "sells": "AMT encoders built onto Lin Engineering stepper motors: announced for the G3718V motor, and AMT11 encoder parts are listed in Lin's January 2025 declaration on hazardous substances",
       "year": 2025,
-      "certainty": "confirmed",
+      "certainty": "press",
       "url": "https://www.motioncontroltips.com/lin-engineering-partners-cui-release-efficient-stepper-motor-encoder-combo/"
     },
     {
       "name": "Technosoft Motion AG (MOONS' Swiss subsidiary)",
-      "sells": "iPOS8010 and iPOS4815 XZ-CAT intelligent servo drives integrated with Lin Engineering's R173 and 60SV motorized AGV traction wheel offerings",
+      "sells": "iPOS8010 and iPOS4815 motor drives shown with Lin Engineering's motorized wheels for driverless carts; the brochure does not name their maker",
       "year": 2025,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://lin-docs.s3.us-west-2.amazonaws.com/documents/Lin+Engineering-Specialty+Motors+and+Innovative+Solutions.pdf"
     }
   ],
@@ -568,5 +560,5 @@
       "result": "not found"
     }
   ],
-  "notes": "Parent double-count note: Lin Engineering, Inc. (100% consolidated subsidiary of Shanghai Moons' Electric Co., Ltd., 603728.SH) is fully consolidated in MOONS' group revenue (CNY 2,761.98M in FY2025); do not add Lin Engineering's standalone CNY 302.26M on top of MOONS' group revenue. Legal name is Lin Engineering, Inc. (Delaware corp. formed July 31, 1991, California ID 1801175). USD conversions use fx_rates_ecb.json ECB period averages: 2025=7.1874, H1_2026=6.8635, 2024=7.1956, 2016=6.6444, 2014=6.1612. Marketing figures of '1.5M sq ft across 8 facilities' and 'Over 30M motors annually' reflect parent MOONS' global footprint rather than Lin's 2,180 m² Morgan Hill site. linengineering.com/usa-production mentions ISO 13485, whereas /lins-capabilities/certifications provides only AS9100D & ISO 9001:2015 (exp. Oct 2027)."
+  "notes": "Parent double-count note: Lin Engineering, Inc. (100% consolidated subsidiary of Shanghai Moons' Electric Co., Ltd., 603728.SH) is fully consolidated in MOONS' group revenue (CNY 2,761.98M in FY2025); do not add Lin Engineering's standalone CNY 302.26M on top of MOONS' group revenue. Legal name is Lin Engineering, Inc. (Delaware corp. formed July 31, 1991, California ID 1801175). USD conversions use ECB period averages: 2025=7.1874, H1_2026=6.8635, 2024=7.1956, 2016=6.6444, 2014=6.1612. Marketing figures of '1.5M sq ft across 8 facilities' and 'Over 30M motors annually' reflect parent MOONS' global footprint rather than Lin's 2,180 m² Morgan Hill site. linengineering.com/usa-production mentions ISO 13485, whereas /lins-capabilities/certifications provides only AS9100D & ISO 9001:2015 (exp. Oct 2027)."
 }

@@ -15,7 +15,7 @@
       "of": "江苏富兴电机技术股份有限公司",
       "basis": "reported",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=9",
-      "notes": "Company presentation for WRC 2026 (2026-07-29, p. 9 revenue chart '销售额（单位：万人民币）', 2025 = 70,083万元; FY2026 target shown as 80,500万元 = CNY 805.00M / $120.58M). Converted at the 2025 average, 1 USD = 7.1874 CNY."
+      "notes": "Company presentation for the World Robot Conference, July 2026. The target for 2026 is CNY 805 million. Converted at the 2025 average, 1 USD = 7.1874 CNY."
     },
     {
       "usd": 82689422,
@@ -95,7 +95,7 @@
       "share_low": 0.1518,
       "share_high": 0.2743,
       "basis": "estimate",
-      "method": "Derived from Fulling Motor's 2025 sales-by-industry table (WRC 2026 presentation p. 39) on CNY 700.83M ($97.51M) total revenue: low bound = Humanoid (13.00%, CNY 91.11M / $12.68M) + Cobot (2.18%, CNY 15.28M / $2.13M) = 15.18% (CNY 106.39M / $14.80M); high bound = full Broad Robotics ('泛机器人') segment at 27.43% (CNY 192.24M / $26.75M), which adds pool-cleaning robots (5.26%), AGV/AMR (3.77%), agricultural robots (2.74%), and lawnmowers (0.48%).",
+      "method": "The company's own split of 2025 sales of CNY 700.83 million. Low: humanoid robots (13.00%) plus collaborative robot arms (2.18%) = 15.18%, CNY 106.4 million. High: all robots, 27.43%, CNY 192.2 million, which adds pool cleaners (5.26%), warehouse vehicles (3.77%), farm robots (2.74%) and mowers (0.48%). Assumes that everything these robot makers bought was a motor or a joint; joint modules alone are not published.",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=39"
     },
     {
@@ -106,23 +106,22 @@
       "share_low": 0.2743,
       "share_high": 0.5625,
       "basis": "estimate",
-      "method": "Low bound = Broad Robotics 27.43% (CNY 192.24M / $26.75M) from WRC 2026 p. 39. High bound = 56.25% (CNY 394.22M / $54.85M) from WRC 2026 p. 18 monthly capacity split: 450,000/month servo, BLDC, frameless motors & joint modules divided by 800,000/month total own capacity (450k + 350k hybrid steppers), noting servo/BLDC/joint units carry higher ASPs than steppers while automation (46.32%) and medical (12.70%) buy both bare motors and geared/linear actuators.",
+      "method": "Low: all robots, 27.43% of 2025 sales, CNY 192.2 million. High is a guess: servo, brushless and frameless motors and joints are 450,000 of the 800,000 units a month the company can make (56.25%), and that share of units is applied to sales, CNY 394.2 million. The split of sales between these and stepper motors is not published.",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=18"
     }
   ],
   "units": [
     {
       "n": 7500000,
-      "year": 2025,
-      "what": "motors and gearboxes produced/sold yearly across group and JV partners (7.5M+ on Fulling NA & Delta Line company profiles; vs >7.0M total sold / >6.0M own-plant in 2022 HM2023)",
-      "kind": "sold",
+      "what": "motors and gearboxes made a year, according to its part owner and distributor Delta Line; no year given",
+      "kind": "made",
       "basis": "claim",
       "url": "https://en.delta-line.com/cat.pag/company-about-czk228kzpsxzk520.html"
     },
     {
       "n": 9600000,
       "year": 2026,
-      "what": "own-plant annual control motor & joint module capacity (800,000/month: 450,000/month servo, BLDC, frameless & joint modules + 350,000/month hybrid steppers)",
+      "what": "motors and joint modules a year the company can make: 450,000 servo, brushless and frameless motors and joints plus 350,000 stepper motors a month",
       "kind": "capacity",
       "basis": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=18"
@@ -130,23 +129,15 @@
     {
       "n": 20000000,
       "year": 2025,
-      "what": "Phase 2 factory planned/nameplate design capacity ('2000万台/年' across 75,000 m² facility moved into in 2025)",
+      "what": "motors a year, the capacity stated for the new 75,000 m2 plant it moved into in 2025; its monthly figures add up to 9.6 million a year",
       "kind": "capacity",
       "basis": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=3"
     },
     {
-      "n": 2000000,
-      "year": 2026,
-      "what": "annual shipments expected to exceed 2M units per Dec 2026 Nanjing Broadcasting report (orders +100-200% from 2024-H1 2026; likely reflects newer embodied-AI/servo/joint lines vs 7.5M legacy motor total)",
-      "kind": "sold",
-      "basis": "press",
-      "url": "https://www.nbs.cn/news/7/202612/t20261227_803773.html"
-    },
-    {
       "n": 7000000,
       "year": 2022,
-      "what": "motors sold worldwide per year including joint-venture partners (>6.0M own capacity: 300k/mo hybrid stepper + 250k/mo BLDC; JV partners: 500k/mo PM stepper + 50k/mo DC motor & gearbox)",
+      "what": "motors sold a year worldwide together with its joint-venture partners, nearly this many",
       "kind": "sold",
       "basis": "claim",
       "url": "https://www.hannovermesse.de/apollo/hannover_messe_2023/obs/Binary/A1240471/Company%20Presentation%20-%20Fulling%20Motor%202023-01.pdf#page=2"
@@ -154,7 +145,7 @@
     {
       "n": 5000000,
       "year": 2018,
-      "what": "annual control motor production volume milestone reached in 2018",
+      "what": "motors made in the year, over this many",
       "kind": "made",
       "basis": "claim",
       "url": "https://www.fullingmotor.com/en/company"
@@ -162,26 +153,26 @@
   ],
   "customers": [
     {
-      "name": "Delta Line SA (Switzerland) [cross-link: chatgpt/elsewhere]",
-      "buys": "Stepper, BLDC, slotless, out-rotor frameless (49-135mm), and DJB-046/057/078/088/110/120 Dynamic Robotic Joints (identical specs to Fulling iSVD series); 16.48% co-owner and European/US sales partner ('Shareholder' segment = 22.20% of Fulling FY2022 sales together with Nanotec; Switzerland was #3 export market at $11.98M)",
-      "year": 2026,
-      "value": "$11.98M to Switzerland (2022); 22.20% combined shareholder channel",
+      "name": "Delta Line SA (Switzerland)",
+      "buys": "Brushless and stepper motors, which it sells on in Europe and the US; owns 16.48% of Fulling",
+      "year": 2020,
+      "value": "Fulling sold $11.98 million to Switzerland in 2022, all buyers; its shareholders together took 22.20% of sales",
       "share": null,
       "certainty": "confirmed",
-      "url": "https://en.delta-line.com/cat.pag/dynamic-robotic-joints--czk548.html"
+      "url": "https://www.roboticstomorrow.com/news/2020/03/25/delta-line-presents-the-new-flat-brushless-from-fulling/15092"
     },
     {
       "name": "Nanotec Electronic GmbH & Co. KG (Germany)",
-      "buys": "Hybrid stepper motors, BLDC motors, and controllers under long-term supply-chain partnership (2005 JV founder; Germany was Fulling's #4 export market at $10.66M in 2022; reduced equity stake from 30.77% to 4.63% in 2024 while remaining strategic partner)",
-      "year": 2025,
-      "value": "$10.66M to Germany (2022)",
+      "buys": "Motors, as part owner and long-term partner; it cut its stake from 30.77% to 4.63% and said the deal keeps its supply stable",
+      "year": 2024,
+      "value": "Fulling sold $10.66 million to Germany in 2022, all buyers; its shareholders together took 22.20% of sales",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://www.interchinapartners.com/site/transactiondetail/226"
     },
     {
-      "name": "AgiBot / Zhiyuan Robotics (智元机器人) [cross-link: chatgpt/china]",
-      "buys": "Jointly developed multiple custom frameless torque motors in mass production for humanoid/embodied robots; also invested in Fulling's Oct 2024 Series A",
+      "name": "AgiBot (智元机器人)",
+      "buys": "Several frameless motors for its robots, developed together and in series production; also an investor in Fulling",
       "year": 2025,
       "value": "",
       "share": null,
@@ -189,78 +180,109 @@
       "url": "https://www.agibot.com.cn/news/company/wrc-25"
     },
     {
-      "name": "RobStride Dynamics (北京灵足时代科技有限公司) [cross-link: gemini/china]",
-      "buys": "Core Changzhou supply-chain/manufacturing partner ('核心合作商富兴机电') supplying proximity-manufactured actuator motor/subassembly capacity; RobStride RS05/00/01/02/06/03/04 mirror Fulling iSVD46C-120C and Delta Line DJB-046-120 specs",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://news.qq.com/rain/a/20260205A04UXH00"
-    },
-    {
-      "name": "Xiaomi (小米) [cross-link: gemini/china]",
-      "buys": "Motors and motion-control actuators (named top downstream customer in Series B financing releases and IPO tutoring coverage)",
+      "name": "Xiaomi (小米)",
+      "buys": "Motors or motion parts, type not stated; named as a customer by the investor Highlight Capital",
       "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "press",
+      "certainty": "claim",
       "url": "https://news.pedaily.cn/202506/550547.shtml"
     },
     {
-      "name": "GE Healthcare (通用电气), Roche (罗氏), Beckman Coulter (贝克曼), Canon (佳能), Siemens Medical (西门子医疗)",
-      "buys": "Precision stepper and BLDC motors for ultrasound imaging, biochemistry analyzers, diagnostic workstations, and respiratory pumps (medical = 12.70% of 2025 revenue)",
-      "year": 2025,
+      "name": "GE Healthcare",
+      "buys": "Motors for medical devices such as ultrasound imaging, blood analysers and breathing pumps",
+      "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=43"
     },
     {
-      "name": "Faurecia (佛吉亚), Volvo (沃尔沃), Alfa Romeo (阿尔法·罗密欧), BMW (宝马)",
-      "buys": "Automotive BLDC seat pumps, door actuators, SCR pumps, and custom 51mm BLDC motor actuating the Alfa Romeo Giulia active front aero lip (automotive = 6.61% of 2025 revenue)",
+      "name": "Roche",
+      "buys": "Motors for medical devices such as ultrasound imaging, blood analysers and breathing pumps",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=43"
+    },
+    {
+      "name": "Beckman Coulter",
+      "buys": "Motors or motion parts, type not stated; named as a customer by the investor Highlight Capital",
       "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://news.pedaily.cn/202506/550547.shtml"
+    },
+    {
+      "name": "Canon",
+      "buys": "Motors or motion parts, type not stated; named as a customer by the investor Highlight Capital",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://news.pedaily.cn/202506/550547.shtml"
+    },
+    {
+      "name": "Faurecia",
+      "buys": "Brushless motors for cars: electric seats, electric doors and exhaust-fluid pumps",
+      "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=50"
     },
     {
-      "name": "Shanghai Ahwit Precision Machinery (上海阿为特精密机械股份有限公司, NEEQ: 873693)",
-      "buys": "Motors/subassemblies for medical & analytical instrument integration (Fulling listed as #5 prepayment recipient in Ahwit's H1 2022 report)",
-      "year": 2022,
-      "value": "CNY 44,663.09 prepayment balance (Jun 30, 2022)",
+      "name": "Volvo",
+      "buys": "Brushless motors for cars: electric seats, electric doors and exhaust-fluid pumps",
+      "year": 2026,
+      "value": "",
       "share": null,
-      "certainty": "confirmed",
-      "url": "http://static.cninfo.com.cn/finalpage/2022-08-24/1214392010.PDF"
+      "certainty": "claim",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=50"
     },
     {
-      "name": "Unnamed Pool-Cleaner & Lawnmower Robot, Elevator Door, and AGV/AMR OEMs",
-      "buys": "500,000/yr custom 42BL41 & 57BL70 motors (lawnmower/pool wheel & cutter drives), 200,000/yr 57BL elevator door motors, and 80,000/yr 86BLC AGV drive/lift motors (up from 20k/yr in 2023)",
+      "name": "Alfa Romeo",
+      "buys": "A custom 51 mm brushless motor that moves the front air flap of the Giulia car",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=50"
+    },
+    {
+      "name": "Makers of pool cleaners and robot mowers, unnamed",
+      "buys": "500,000 custom brushless motors a year for wheels and blades",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=40"
+    },
+    {
+      "name": "Makers of lift doors, unnamed",
+      "buys": "200,000 custom brushless motors a year",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=42"
+    },
+    {
+      "name": "Makers of warehouse vehicles, unnamed",
+      "buys": "80,000 custom brushless motors a year for driving and lifting, up from 20,000 in early 2023",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=41"
     }
   ],
   "suppliers": [
     {
-      "name": "Qingdao Benyuan Microelectronics / CAS-Original (青岛本原微电子有限公司 / 中科本原)",
-      "sells": "RISC-V architecture real-time control DSP chips (BY320RV0025, benchmarked vs TI C2000) and co-developed sliding-mode FOC driver boards/algorithms for humanoid robotic joint modules (strategic partnership July 2026)",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://www.iceasy.com/news/2087048516452286465"
-    },
-    {
-      "name": "Leaderdrive (苏州绿的谐波传动科技股份有限公司, 688017.SH) [cross-link: gemini/china]",
-      "sells": "Strategic equity partner investing CNY 15.00M in Fulling Motor in H1 2026 (Leaderdrive H1 2026 report p. 120); Leaderdrive supplies China's leading strain-wave gears matching Fulling's 11#/14#/17#/20# harmonic joint modules",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "http://static.cninfo.com.cn/finalpage/2026-08-27/1225513912.PDF"
-    },
-    {
       "name": "Anhui Hanhai New Materials Co., Ltd. (安徽省瀚海新材料股份有限公司)",
-      "sells": "Sintered NdFeB rare-earth permanent magnet materials ('烧结钕铁硼永磁材料') for stepper and servo motors (named customer in Hanhai NEEQ prospectus pp. 63, 76, 150)",
+      "sells": "Sintered neodymium magnets for stepper and servo motors (the magnet maker's 2016 prospectus names Fulling among its main customers)",
       "year": 2016,
       "certainty": "confirmed",
       "url": "http://pdf.dfcfw.com/pdf/H2_AN201610310042159094_01.pdf"
@@ -273,11 +295,39 @@
       "url": "https://www.digiwin.com/Industry_Trends/2151"
     },
     {
-      "name": "Citizen Machinery, Brother Industries, Yaskawa Electric, Carl Zeiss, Magtrol",
-      "sells": "Swiss-type CNC lathes (Citizen), CNC tapping centers (Brother TC-S2DN2), 6-axis honing robots (Yaskawa Motoman), 3D CMMs (Zeiss), and speed-torque dynamometers (Magtrol)",
+      "name": "Citizen Machinery",
+      "sells": "Sliding-head lathes",
       "year": 2026,
       "certainty": "confirmed",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=19"
+    },
+    {
+      "name": "Brother Industries",
+      "sells": "Machining centres",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=19"
+    },
+    {
+      "name": "Yaskawa Electric",
+      "sells": "Robot arm loading the honing machines",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=20"
+    },
+    {
+      "name": "Carl Zeiss",
+      "sells": "Coordinate measuring machine",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=16"
+    },
+    {
+      "name": "Magtrol",
+      "sells": "Motor test benches for speed and torque",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=16"
     }
   ],
   "factories": [
@@ -294,35 +344,28 @@
       "capacity": [
         {
           "n": 5400000,
-          "unit": "servo, BLDC, frameless motors & robotic joint modules a year (450,000/month active 2026 capacity)",
+          "unit": "servo, brushless and frameless motors and joint modules a year (450,000 a month)",
           "status": "installed",
           "year": 2026,
           "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=18"
         },
         {
           "n": 4200000,
-          "unit": "hybrid stepper motors a year (350,000/month active 2026 capacity)",
+          "unit": "stepper motors a year (350,000 a month)",
           "status": "installed",
           "year": 2026,
           "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=18"
         },
         {
           "n": 20000000,
-          "unit": "motors and actuators a year (Phase 2 design capacity '2000万台/年' moved into in 2025)",
+          "unit": "motors a year, the capacity stated for the whole new plant",
           "status": "planned",
           "year": 2025,
           "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=3"
         }
       ],
       "dedicated_to": "Global corporate HQ, R&D center (9,000 m²), and automated manufacturing base for servo, frameless, slotless, BLDC, and hybrid stepper motors, planetary/harmonic/linear robotic joint modules, and FOC drivers (built via wholly-owned subsidiary 江苏富诺智能控制技术有限责任公司)",
-      "made_a_year": [
-        {
-          "n": 7500000,
-          "unit": "motors and gearboxes produced/sold yearly (group incl. JV partners per Delta Line 2026)",
-          "year": 2025,
-          "url": "https://en.delta-line.com/cat.pag/company-about-czk228kzpsxzk520.html"
-        }
-      ],
+      "made_a_year": [],
       "makes": [
         "Planetary QDD joint modules (iSVD46C..120C / DJB-046..120)",
         "Harmonic joint modules (11#/52mm, 14#/70mm, 17#/80mm, 20#/90mm)",
@@ -404,7 +447,7 @@
         "RoHS / REACH",
         "UL (selected models)"
       ],
-      "utilisation": 0.48,
+      "utilisation": null,
       "investment": "CNY 320M planned Phase 2 investment (9,000 m² R&D center, CNY 108.00M general construction contract for 67,403 m² Workshops 2 & 3/parking/guardhouse awarded Jul 2023 to 江苏龙洋建设; CNY 2.25M Workshop 2 5F line-relocation fit-out awarded Mar 2025 to 江苏常利机电); plus CNY 150M / +8,000 m² (12 mu) Xinqiao Nanotec/Fulling expansion broke ground Feb 2025",
       "basis": "reported",
       "url": "https://zaojiahome.oss-cn-shanghai.aliyuncs.com/xxj/js/cz/2023-8.pdf#page=9"
@@ -422,7 +465,7 @@
       "capacity": [
         {
           "n": 6600000,
-          "unit": "motors a year (300k/mo hybrid stepper + 250k/mo BLDC; company cited >6.0M-6.5M/yr)",
+          "unit": "motors a year (300,000 stepper and 250,000 brushless a month)",
           "status": "installed",
           "year": 2023,
           "url": "https://www.hannovermesse.de/apollo/hannover_messe_2023/obs/Binary/A1240471/Company%20Presentation%20-%20Fulling%20Motor%202023-01.pdf#page=21"
@@ -432,7 +475,7 @@
       "made_a_year": [
         {
           "n": 5000000,
-          "unit": "control motors made in 2018",
+          "unit": "motors, over this many",
           "year": 2018,
           "url": "https://www.fullingmotor.com/en/company"
         }
@@ -574,6 +617,11 @@
       "fact": "Geographic & end-market shift (2022 -> 2025): Mainland China grew from 32% to 50% of sales, while Europe shifted from 35% to 28%, USA 13% to 14%, Others 20% to 8%; Broad Robotics surged from 7.70% (2022) to 27.43% (2025), led by humanoid robotics at 13.00% of company revenue.",
       "year": 2025,
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729152522000931_20260729152522A726.pdf#page=10"
+    },
+    {
+      "fact": "Fulling and the chip maker Qingdao Benyuan Microelectronics are developing a driver for humanoid robot joints around the latter's RISC-V processor. No chip sales have been announced.",
+      "year": 2026,
+      "url": "https://www.iceasy.com/news/2087048516452286465"
     }
   ],
   "products": [
@@ -771,5 +819,5 @@
       "result": "login needed"
     }
   ],
-  "notes": "Amounts of 2025 and earlier are converted at the average rate of their year. FX reference for 2026: 1 USD = 6.676298 CNY and 1 USD = 0.945885 EUR (open.er-api.com spot, 2027-01-01 UTC). Discrepancies and key cross-links: (1) Revenue & capacity: WRC 2026 presentation p. 9 reports 2022 = CNY 704.00M (vs CNY 705M in Changzhou Release and $106M in HM2023 p. 10), 2025 = CNY 700.83M, 2026 target = CNY 805.00M ($120.58M). HM2023 p. 4 had a '150 million motors/Y' typo for future planning, superseded by WRC 2026 p. 3 showing 75,000 m² Phase 2 design capacity = 20,000,000 units/year ('2000万台/年'), with 9.6M/yr active capacity on p. 18. Separately, nbs.cn (2026-12-27) reports 2026 shipments exceeding 2M units after 100-200% annual order growth (likely covering newer embodied-AI/servo/joint lines rather than the 7.5M legacy stepper+BLDC group total). (2) Headcount: 2025 corporate annual report insured staff = 383 (gasgoo.com) vs 1,100 group employees in Jul 2026 WRC 2026 p. 7 (860 frontline workers) and >1,100 on Delta Line's site. (3) Product spec parity & discrepancies: Fulling's EN site shows iSVD46C weight as 310g (10:1, 28P) on en/product/72_262 vs 191g (7.75:1, 20P) on CN product/74_319 and Delta Line DJB-046; iSVD78C-48V-230 is 405g (1 enc, 36V) on en/product/72_215 vs 380g (2 enc, 48V) on en/product/72_246. Fulling iSVD46C..120C and Delta Line DJB-046..120 share identical electromechanical constants with RobStride RS05/00/01/02/06/03/04 (RobStride is also based in Changzhou Xinbei and names Fulling as core partner). (4) Corporate distinctions: Swiss Delta Line SA owns 16.48% of Fulling (Applied Motion Products is owned by MOONS' Industries 603728.SS, NOT Fulling; Jiangsu Leili 300660.SZ and DINGS' 873593.BJ are independent Changzhou peers). Note adjacent Changzhou automotive motor maker FULLING & CORPORATION LTD. (fpcmotor.com, 苏ICP备05002291号, est. 1985, 2003 MBO, 28,000 m² plant) operates separately from Fulling Motor (苏ICP备05002292号-1). Other Chinese actuator/motor/gearbox makers met: 江苏富诺智能控制技术有限责任公司 (Fulling subsidiary), 纳诺达克电子（常州）有限公司 (Nanotec CN), 江苏润泰机器人有限公司 (Changzhou planetary roller screws), 常州宝龙电机股份有限公司, 常州三协电机股份有限公司, 常州精纳电机有限公司 (Kinco sub), 常州市旭泉精密电机有限公司, 无锡市红湖电机有限公司, 青岛本原微电子有限公司 (中科本原 RISC-V DSP), 安徽省瀚海新材料股份有限公司 (NdFeB), FULLING & CORPORATION LTD. (fpcmotor.com)."
+  "notes": "Amounts of 2025 and earlier are converted at the average rate of their year. (1) Revenue & capacity: The company's 2026 presentation reports 2022 = CNY 704.00M (vs CNY 705M in Changzhou Release and $106M in HM2023 p. 10), 2025 = CNY 700.83M, 2026 target = CNY 805.00M. HM2023 p. 4 had a '150 million motors/Y' typo for future planning, superseded by WRC 2026 p. 3 showing 75,000 m² Phase 2 design capacity = 20,000,000 units/year ('2000万台/年'), with 9.6M/yr active capacity on p. 18. (2) Headcount: 2025 corporate annual report insured staff = 383 (gasgoo.com) vs 1,100 group employees in Jul 2026 WRC 2026 p. 7 (860 frontline workers) and >1,100 on Delta Line's site. (3) Product spec parity & discrepancies: Fulling's EN site shows iSVD46C weight as 310g (10:1, 28P) on en/product/72_262 vs 191g (7.75:1, 20P) on CN product/74_319 and Delta Line DJB-046; iSVD78C-48V-230 is 405g (1 enc, 36V) on en/product/72_215 vs 380g (2 enc, 48V) on en/product/72_246. Fulling iSVD46C..120C and Delta Line DJB-046..120 share identical electromechanical constants with RobStride RS05/00/01/02/06/03/04 (RobStride is also based in Changzhou Xinbei and names Fulling as core partner). (4) Corporate distinctions: Swiss Delta Line SA owns 16.48% of Fulling (Applied Motion Products is owned by MOONS' Industries 603728.SS, NOT Fulling; Jiangsu Leili 300660.SZ and DINGS' 873593.BJ are independent Changzhou peers). Note adjacent Changzhou automotive motor maker FULLING & CORPORATION LTD. (fpcmotor.com, 苏ICP备05002291号, est. 1985, 2003 MBO, 28,000 m² plant) operates separately from Fulling Motor (苏ICP备05002292号-1). Other Chinese actuator/motor/gearbox makers met: 江苏富诺智能控制技术有限责任公司 (Fulling subsidiary), 纳诺达克电子（常州）有限公司 (Nanotec CN), 江苏润泰机器人有限公司 (Changzhou planetary roller screws), 常州宝龙电机股份有限公司, 常州三协电机股份有限公司, 常州精纳电机有限公司 (Kinco sub), 常州市旭泉精密电机有限公司, 无锡市红湖电机有限公司, 青岛本原微电子有限公司 (中科本原 RISC-V DSP), 安徽省瀚海新材料股份有限公司 (NdFeB), FULLING & CORPORATION LTD. (fpcmotor.com)."
 }

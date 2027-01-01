@@ -5,17 +5,17 @@
   "side": "elsewhere",
   "researched": "2027-01-01",
   "by": "gemini",
-  "summary": "US-China embodied-AI hardware maker (Fremont, California and affiliated Ruodong Technology in China) selling YAM 6- and 7-axis research robot arms, teleoperation stations, mobile bases and GF-series joint modules. Its public software and manuals show the arms use Damiao CAN-bus actuators internally; estimated 2026 group sales are USD 4 to 14 million (midpoint USD 9 million).",
+  "summary": "I2RT sells the YAM robot arms used by research labs, teleoperation stations, mobile bases and joint motors, from Fremont, California, with an affiliate in China, Ruodong Technology. Its own manuals name Damiao as maker of motors it uses. Sales in 2026 are estimated at $4 to 14 million, nearly all of it complete arms and stations.",
   "revenue": [
     {
       "usd": 9000000,
-      "local": "USD 4.0 to 14.0 million estimate (midpoint USD 9.0 million; private company, no audited filings)",
+      "local": "USD 4 million to 14 million, estimated; the figure is the middle",
       "year": 2026,
       "scope": "company",
       "of": "I2RT Robotics, LLC (US and China operating group)",
       "basis": "estimate",
       "url": "https://eraofembodiedai.substack.com/p/in-depth-four-turbulent-years-of",
-      "notes": "Private startup with no SEC Form D or public filings. Estimated from a Nov 2026 interview saying orders of several hundred arms are common and thousand-unit orders have been received, plus over 200,000 hours of data collection on YAM hardware. Guess: 1,500 to 4,500 arm-equivalents a year times a guessed average price of USD 2,500 to 3,200 (retail USD 2,999 to 4,999; >500-unit tier USD 2,039 to 3,399, plus stations and LinearBots up to USD 27,999) gives USD 3.75 million to 14.40 million, rounded to USD 4.0 to 14.0 million (midpoint USD 9.0 million)."
+      "note": "Private; it publishes no accounts. In a November 2026 interview it said orders of several hundred arms are common and some reach about a thousand. Guess: 1,500 to 4,500 arms, or the same value in other products, a year. Guess: an average price of $2,500 to $3,200 (the price list runs from $2,999 to $4,999 for most single six-axis arms and from $2,039 for orders over 500). 1,500 x 2,500 = $3.75 million; 4,500 x 3,200 = $14.4 million; rounded to $4 million and $14 million."
     }
   ],
   "actuator_revenue": [
@@ -23,124 +23,42 @@
       "low_usd": 50000,
       "high_usd": 1120000,
       "year": 2026,
-      "covers": "Robot joint actuators sold on their own (GF series), leaving out complete robot arms, grippers and mobile bases",
+      "covers": "Robot joint motors sold on their own (GF series). Complete robot arms, grippers and mobile bases are left out.",
       "share_low": 0.0056,
       "share_high": 0.1244,
       "basis": "estimate",
-      "method": "Low-confidence guess because standalone component sales are not published: GF-series actuators (USD 229 to 529 each) are mainly sold as spare parts while I2RT primarily sells complete YAM arms, teleoperation cells and mobile bases. Taking a 1.25% guess of the USD 4.0 million low company estimate (0.0125 x 4,000,000 = USD 50,000, or 0.56% of the USD 9.0 million midpoint) up to an 8.0% guess of the USD 14.0 million high estimate (0.08 x 14,000,000 = USD 1,120,000, or 12.44% of the USD 9.0 million midpoint) gives USD 50,000 to 1,120,000. Each 6-axis YAM arm holds 7 actuators (USD 1,760 to 2,620 at standalone GF list prices), but SDK configs show those embedded units run Damiao DM protocols.",
+      "method": "The firm does not publish sales of joint motors on their own, and its main products are complete arms and stations. Guess: 1.25% of the low company estimate, 0.0125 x $4.0 million = $50,000, up to 8% of the high one, 0.08 x $14.0 million = $1,120,000. The shares shown are of the middle figure, $9.0 million.",
       "url": "https://i2rt.com/collections/i2rt-actuator"
     }
   ],
   "units": [],
   "customers": [
     {
-      "name": "UC Berkeley / MIT / Amazon FAR / XDOF (ABC-130K consortium)",
-      "buys": "Bimanual YAM arms and leader-follower setups (134,806 episodes / 3,553 hours collected on bimanual YAM stations; XDOF engineering staff also contribute to i2rt SDK) (shown in published lab papers; purchase price/terms not published)",
+      "name": "Robotics Center",
+      "buys": "YAM arms, grippers and stations, which it resells in its online shop",
       "year": 2026,
       "value": "",
       "share": null,
-      "certainty": "press",
-      "url": "https://arxiv.org/abs/2606.27375"
-    },
-    {
-      "name": "Toyota Research Institute (TRI)",
-      "buys": "Bimanual 6-DOF YAM arms and YAM leader arms (TRI-ML Raiden open-source data collection & digital-twin toolkit) (shown in published lab papers; purchase price/terms not published)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://arxiv.org/abs/2612.36361"
-    },
-    {
-      "name": "Stanford University & UC Berkeley (BAIR / IPS Lab)",
-      "buys": "Bimanual YAM arms for SARM (arXiv:2509.25358), EyeRobot 2.0 (arXiv:2610.03710), and BerkeleyAutomation/i2rt2; Stanford IPS Lab also contributed SDK fixes (shown in published lab papers; purchase price/terms not published)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://arxiv.org/abs/2610.03710"
-    },
-    {
-      "name": "NVIDIA / UPenn / CMU / UT Austin (PLD & AW-0 teams)",
-      "buys": "Bimanual YAM setups used in Probe-Learn-Distill (arXiv:2511.00091) and Agentic World Action Models AW-0 (arXiv:2610.30136) (shown in published lab papers; purchase price/terms not published)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://arxiv.org/abs/2511.00091"
-    },
-    {
-      "name": "Formic",
-      "buys": "4 YAM arms (2 follower arms + 2 leader arms with teaching handles) used in continuous 50-minute pi0.5/pi0.7 packing trials",
-      "year": 2026,
-      "value": "~USD 11,996 at retail ($2,999/arm)",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://www.alexkoven.com/project/bimanual_yam_cycles"
-    },
-    {
-      "name": "CMU / Purdue / UCLA / Georgia Tech / MIT HAN Lab",
-      "buys": "YAM and bimanual YAM stations for FlowDPG (arXiv:2606.22303), SkipVLA (arXiv:2609.20648), RoboHarm (arXiv:2610.14043), FloMo (arXiv:2611.05062), and Robot-Use RL (shown in published lab papers; purchase price/terms not published)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://arxiv.org/abs/2606.22303"
-    },
-    {
-      "name": "Dream Labs / Dexmal / Runway / Amazon FAR / LatentVerse / PokeBot",
-      "buys": "Bimanual YAM, YAM-7, and YAM + Enpire/UMI gripper rigs for Dream-1, DM1-Flash, Praxis-1, Ora 9B, Versal-4B, and Poke-Aurora evaluations (shown in published lab papers; purchase price/terms not published)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://dreamlabs.ai/research/dream-1/"
-    },
-    {
-      "name": "Robotics Center (San Francisco)",
-      "buys": "Authorized/listed online reseller stocking YAM 6-DOF, Pro, Ultra 2, Big YAM, YAM 7, Teleoperation Station, Flow Base, LinearBot, and grippers (despite i2RT FAQ claiming no distributors)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-ultra-2-6dof"
+      "certainty": "claim",
+      "url": "https://www.roboticscenter.ai/store/product/i2rt-yam-ultra-2-6dof",
+      "note": "I2RT says it has no distributors and sells directly. The shop lists the YAM Ultra 2 arm as in stock at $4,399."
     }
   ],
   "suppliers": [
     {
-      "name": "Shenzhen Damiao Technology Co., Ltd. (深圳市达妙科技有限公司 / DAMIAO)",
-      "sells": "Integrated QDD planetary joint motors and CAN register protocol/host tool (DM4310, DM4340, DM6248, DM8009, DM3507, DM4310V, DMH6215). Every YAM arm YAML config, Flow Base manual, motor_params.yml ('GF4340_10 is the driver's DM4340; GF4310_10 its DM4310'), and GitHub issue #18 ('DM motor current loop') uses Damiao motor types, registers (0x7FF), and DMChainCanInterface; GF43X40-16 and GF62X48-10 share the protocol/DM6248 driver constants with heavier/longer housings",
+      "name": "Damiao (深圳市达妙科技有限公司)",
+      "sells": "Joint motors for its mobile base, two in each of the four wheel units",
       "year": 2026,
       "certainty": "confirmed",
-      "url": "https://raw.githubusercontent.com/i2rt-robotics/i2rt/main/i2rt/robot_models/motor_params.yml"
-    },
-    {
-      "name": "Intel RealSense",
-      "sells": "Intel RealSense D405 and D435 depth cameras bundled/bracketed on YAM stations, ABC Box, and MolmoAct 2 Research Kit",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://i2rt.com/pages/frequently-asked-questions"
-    },
-    {
-      "name": "CANable (USB-to-CAN open-hardware converters)",
-      "sells": "USB-to-CAN adapter included in YAM Standard, YAM Ultra 2, and YAM 7 packing lists (and sold standalone at $79)",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://doc.i2rt.com/products/yam-cell.html"
+      "url": "https://raw.githubusercontent.com/i2rt-robotics/i2rt/main/i2rt/flow_base/README.md",
+      "note": "I2RT's own manual for the base names Damiao motors. Its software also runs the YAM arm's joints as Damiao types DM4310 and DM4340, while the shop calls the arm's motors its own."
     },
     {
       "name": "3M",
-      "sells": "High-friction silicone contact surface on FlexPoint Adaptive Flexible Gripper fingertips (TPE body)",
+      "sells": "High-friction surface on the fingertips of the FlexPoint gripper",
       "year": 2026,
       "certainty": "claim",
       "url": "https://drive.google.com/drive/folders/1et1BCPRL1p-zUde3mMlmilPYLowDVnn3"
-    },
-    {
-      "name": "AMASS (XT30 2+2 connectors) & Kevlar harness makers",
-      "sells": "XT30(2+2) power+CAN cabling specified in YAM Box / ABC Box systems; custom Kevlar wiring harnesses cited in Substack report",
-      "year": 2026,
-      "certainty": "press",
-      "url": "https://eraofembodiedai.substack.com/p/in-depth-four-turbulent-years-of"
     }
   ],
   "factories": [
@@ -241,11 +159,6 @@
       "url": "https://eraofembodiedai.substack.com/p/in-depth-four-turbulent-years-of"
     },
     {
-      "fact": "No SEC Form D filings found in SEC EDGAR database under 'I2RT Robotics' or 'I2RT' as of 2027-01-01.",
-      "year": 2027,
-      "url": "https://efts.sec.gov/LATEST/search-index?q=I2RT+Robotics&forms=D"
-    },
-    {
       "fact": "Runs an 'i2RT Startup Program' offering up to 30% off hardware, dedicated Slack engineering support, same-day in-stock shipping, and optional 'strategic investment from i2RT' (next cohort opens summer 2027).",
       "year": 2026,
       "url": "https://i2rt.com/pages/i2rt-startup-program"
@@ -264,6 +177,21 @@
       "fact": "Actively recruiting onsite Assembly Technician and Operations Assistant in Fremont, CA (both listing Mandarin speaking as a plus).",
       "year": 2026,
       "url": "https://i2rt.com/pages/careers"
+    },
+    {
+      "fact": "Toyota Research Institute published open software for collecting data with pairs of YAM arms in December 2026. The paper does not say how it got the arms.",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2612.36361"
+    },
+    {
+      "fact": "Researchers from UC Berkeley, MIT, Amazon and XDOF published about 3,500 hours of recordings made with pairs of YAM arms in June 2026. The paper does not say how they got the arms.",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.27375"
+    },
+    {
+      "fact": "Researchers from NVIDIA, Carnegie Mellon and UC Berkeley used two YAM arms to fit graphics cards in a 2025 paper, which does not say how they got the arms.",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2511.00091"
     }
   ],
   "products": [
@@ -373,11 +301,6 @@
   ],
   "searched": [
     {
-      "looked_for": "SEC Form D / EDGAR filings for I2RT Robotics and company principals",
-      "where": "SEC EDGAR EFTS API (efts.sec.gov)",
-      "result": "not found"
-    },
-    {
       "looked_for": "California SOS entity filing details on ltddir.com (Entity B20250293983)",
       "where": "ltddir.com",
       "result": "refused"
@@ -408,5 +331,5 @@
       "result": "not found"
     }
   ],
-  "notes": "Key finding on actuator sourcing: i2rt.com markets GF43X10-10 ($229), GF43X40-10 ($349), GF43X40-16 ($369), and GF62X48-10 ($529) as 'i2RT's own proprietary actuators' (and https://rovomotor.com redirects to https://i2rt.com/), yet I2RT's own GitHub SDK (motor_params.yml, motor_drivers/utils.py, yam_*.yml, flow_base/README.md) and docs explicitly map GF4310_10 -> DM4310, GF4340_10 -> DM4340, and YAM 7 J1/J2 (GF62X48-10) -> DM6248, and instruct users to configure IDs with 'the Damiao motor host tool (上位机)'. Retail prices closely match Robotics Center's Damiao prices ($235 DM-J4310, $315 DM-J4340, $380 DM-J4340P, $520 DM-J6248P), though GF43X40-16 (57x62.5 mm, 464.5 g) and GF62X48-10 (78x72.4 mm, 767 g) are slightly longer/heavier than catalog DM-J4340P/DM-J6248P, indicating either OEM-housed Damiao modules or second-source Damiao-protocol hardware. No RobStride motor usage was found. Discrepancies observed: (1) i2rt.com product pages and the 0912 PDF swap peak torque between GF43X40-10 (23.5 Nm, 409 g) and GF43X40-16 (28 Nm, 464.5 g) compared to doc.i2rt.com (GF43X40-10 listed as 28 Nm, 362 g; GF43X40-16 as 23.5 Nm, 464.5 g); (2) i2rt.com FAQ claims no distributors while Robotics Center acts as an online reseller/repair partner. Unverified search leads not directly fetched due to 403/login walls on business directories: California SOS entity B20250293983 (filed 2025-09-10, Fremont CA) and Chinese affiliates 浙江若动科技有限公司 (founded 2026-02-03, CNY 10M, Yongkang/Jinhua/Shenzhen Bao'an, affiliated with leadership of Zhejiang Unite Motor Co., Ltd.) and 金华若动智能科技有限公司 (founded 2026-12-11, CNY 1M, Jinhua), plus a Taobao storefront ('i2RT若动科技')."
+  "notes": "Key finding on actuator sourcing: i2rt.com markets GF43X10-10 ($229), GF43X40-10 ($349), GF43X40-16 ($369), and GF62X48-10 ($529) as 'i2RT's own proprietary actuators' (and https://rovomotor.com redirects to https://i2rt.com/), yet I2RT's own GitHub SDK (motor_params.yml, motor_drivers/utils.py, yam_*.yml, flow_base/README.md) and docs explicitly map GF4310_10 -> DM4310, GF4340_10 -> DM4340, and YAM 7 J1/J2 (GF62X48-10) -> DM6248, and instruct users to configure IDs with 'the Damiao motor host tool (上位机)'. Retail prices closely match Robotics Center's Damiao prices ($235 DM-J4310, $315 DM-J4340, $380 DM-J4340P, $520 DM-J6248P), though GF43X40-16 (57x62.5 mm, 464.5 g) and GF62X48-10 (78x72.4 mm, 767 g) are slightly longer/heavier than catalog DM-J4340P/DM-J6248P, indicating either OEM-housed Damiao modules or second-source Damiao-protocol hardware. No RobStride motor usage was found. Discrepancies observed: (1) i2rt.com product pages and the 0912 PDF swap peak torque between GF43X40-10 (23.5 Nm, 409 g) and GF43X40-16 (28 Nm, 464.5 g) compared to doc.i2rt.com (GF43X40-10 listed as 28 Nm, 362 g; GF43X40-16 as 23.5 Nm, 464.5 g); (2) i2rt.com FAQ claims no distributors while Robotics Center acts as an online reseller/repair partner."
 }

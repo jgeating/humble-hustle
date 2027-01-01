@@ -5,67 +5,51 @@
   "side": "elsewhere",
   "researched": "2027-01-01",
   "by": "gemini",
-  "summary": "RobCo builds modular industrial robot arms from interchangeable joint modules. It was spun out of the Technical University of Munich in 2020 and has a US subsidiary in Austin, Texas. It does not sell single joints from a catalogue; it mostly rents out complete robot cells for about EUR 2,000 to 4,000 a month. It has raised about USD 200 million and deployed over 1,000 robots. Its sales are not published.",
+  "summary": "RobCo builds modular industrial robot arms from interchangeable joint modules. It left the Technical University of Munich in 2020. It does not sell single joints from a catalogue; it mostly rents out complete robot cells for about EUR 2,000 to 4,000 a month. It has raised about USD 200 million and deployed over 1,000 robots. Its sales are not published; a rough estimate for 2025 is EUR 11 to 22 million (USD 12 to 24 million).",
   "revenue": [
     {
-      "usd": 15225000,
-      "local": "EUR 9.0M-18.0M estimated (EUR 13.5M midpoint; statutory turnover omitted under HGB small-corp exemption)",
+      "usd": 18306000,
+      "local": "EUR 10.8 to 21.6 million (estimate; the company does not publish its sales)",
       "year": 2025,
       "scope": "group",
       "of": "RobCo GmbH (Munich) & RobCo Inc. (Austin)",
       "basis": "estimate",
       "url": "https://sequoiacap.com/article/robco-spotlight",
-      "notes": "Bottom-up RaaS/fleet estimate: Sequoia Spotlight (Feb 2025) states RobCo charges EUR 2,000-4,000/month per robot (EUR 24,000-48,000/yr). Assuming 300-600 active revenue-generating robot equivalents in FY2025 (consistent with 'hundreds of robots' in production in 2025, Rapid Robotics US customer assets acquired Sep 2025, and 3.5M+ cumulative field operating hours by Oct 2026) at ~EUR 30,000/yr blended average yields EUR 9.0M-18.0M (EUR 13.5M = USD 15.2M at the 2025 average, 1 USD = 0.8867 EUR). German HGB filings via North Data censor revenue under small-corporation rules while disclosing official net losses (Jahresfehlbetrag) of EUR -1,521,031 (FY2022), EUR -4,352,223 (FY2023), and EUR -7,454,787 (FY2024)."
+      "notes": "Estimate. RobCo's price is EUR 2,000 to 4,000 a month per robot (February 2025); the middle, EUR 3,000, is EUR 36,000 a year. RobCo said it had hundreds of robots in production; 300 to 600 rented robots paying for the whole of 2025 is a guess. 300 x EUR 36,000 = EUR 10.8 million, 600 x EUR 36,000 = EUR 21.6 million. The dollar figure is the middle, EUR 16.2 million, at the 2025 average of USD 1.13 per euro. Robots sold outright would change the result.",
+      "low": 12204000,
+      "high": 24408000
     },
     {
-      "usd": 29500000,
-      "local": "EUR 19.8M-36.0M estimated (EUR 27.9M midpoint; company does not disclose revenue)",
+      "usd": 30934000,
+      "local": "EUR 18.0 to 36.0 million (estimate; the company does not publish its sales)",
       "year": 2026,
       "scope": "group",
       "of": "RobCo GmbH & RobCo Inc. (consolidated group run-rate)",
       "basis": "estimate",
       "url": "https://www.siliconrepublic.com/start-ups/germanys-robco-hits-unicorn-status-after-secondary-share-sale",
-      "notes": "Bottom-up 2026 estimate: Silicon Republic (Oct 5, 2026) reports RobCo has sold more than 1,000 robots cumulatively while expanding across Europe and 12-14+ US states. Assuming 550-1,000 active revenue-generating RaaS/system equivalents at Sequoia's EUR 3,000/month midpoint (EUR 36,000/yr) yields EUR 19.8M-36.0M (EUR 27.9M = USD 29.5M at 1 EUR = 1.057219 USD; ~USD 131k per employee across 225+ global staff). Startuprad.io (Oct 2026) confirms revenue and unit economics remain undisclosed."
+      "notes": "Estimate. RobCo said in October 2026 that it had sold more than 1,000 robots so far. That 500 to 1,000 of them paid rent for the whole of 2026 is a guess. At EUR 36,000 a year each (the middle of the published EUR 2,000 to 4,000 a month) this gives EUR 18.0 to 36.0 million. The dollar figure is the middle, EUR 27.0 million, at the 2026 average of USD 1.1457 per euro.",
+      "low": 20622667,
+      "high": 41245333
     }
   ],
   "actuator_revenue": [
     {
       "low_usd": 0,
-      "high_usd": 885000,
-      "year": 2026,
-      "covers": "Standalone rotary drive modules (S/D86, M/D116, L/D148, XL/D193) sold separately from complete robot arms or RaaS cells (hot-swap replacement/spare modules for existing customers and early Embedded Robotics co-development kits)",
+      "high_usd": 549180,
+      "year": 2025,
+      "covers": "Joint modules sent out on their own as replacements for robots already in use (the joints inside complete robots are left out)",
       "share_low": 0.0,
       "share_high": 0.03,
       "basis": "estimate",
-      "method": "RobCo does not sell S/M/L/XL drive modules as standalone catalog actuators to third-party OEMs (actuators library flag: sold_as_modular_robot_component). Individual modules ship primarily as mail-order spare/replacement units for fielded RobCo arms (DE-VAU-GE case study) or inside OEM Embedded Robotics co-developments (Groninger, Mosca, Koenig & Bauer with first K&B install planned Q1 2027), capping standalone module revenue at 0%-3% of group revenue.",
+      "method": "RobCo sells no single joints from a catalogue, but it posts replacement modules to customers. That these are between nothing and 3% of sales is a guess: 0% and 3% of the estimated sales of USD 18.3 million give USD 0 to 0.55 million.",
       "url": "https://www.rob.co/resources/references/success-story/de-vau-ge"
-    },
-    {
-      "low_usd": 4425000,
-      "high_usd": 8850000,
-      "year": 2026,
-      "covers": "Imputed hardware value of RobCo's proprietary rotary joint drive modules (BD base drive + D86/D116/D148/D193 joint modules; typically 5-7 rotary drive modules among 7-10 total modules in each 5-to-6-DOF arm) bundled inside RaaS robot-cell subscriptions and system sales",
-      "share_low": 0.15,
-      "share_high": 0.3,
-      "basis": "estimate",
-      "method": "Each 5-to-6-DOF modular RobCo arm contains 5-7 rotary drive/base-drive modules (e.g., R003 Dynamic Daniel: 1x BD148 + 1x D148 + 1x D116 + 2x D86 = 5 drives + 2 links + 1 end-effector adapter = 8 modules; R005 Light Leo: 1x BD116 + 1x D116 + 4x D86 = 6 drives + 2 links + 1 adapter = 9 modules). However, RobCo's EUR 2,000-4,000/month RaaS fee covers complete turnkey cells (control cabinet, grippers, safety scanners, cell engineering, CE sign-off, RobFlow/RobCo Studio/RobVision software, financing, and 24/7 maintenance), so imputed bare rotary-actuator hardware value is estimated at 15%-30% of consolidated group revenue.",
-      "url": "https://www.rob.co/solutions/robotics-as-a-service"
     }
   ],
   "units": [
     {
-      "n": 2000,
-      "year": 2024,
-      "what": "Modular robot modules deployed daily across customer sites ('several thousand modules daily' / 'thousands of robot modules')",
-      "kind": "sold",
-      "basis": "claim",
-      "url": "https://www.rob.co/resources/news/press/new-office-and-production-space",
-      "notes": "RobCo June 2024 and Nov 2024 press releases state customers operate 'several thousand modules daily'; 2,000 used as conservative floor (~250-300 modular arms at 7-8 modules each)."
-    },
-    {
       "n": 1000,
       "year": 2026,
-      "what": "Complete modular industrial robots sold/deployed cumulatively (company statement cited by Silicon Republic, Oct 5, 2026; corresponds to ~6,000-8,000+ installed joint/link modules across >3.5M field operating hours)",
+      "what": "complete industrial robot arms, over 1,000 sold so far",
       "kind": "sold",
       "basis": "press",
       "url": "https://www.siliconrepublic.com/start-ups/germanys-robco-hits-unicorn-status-after-secondary-share-sale"
@@ -74,21 +58,12 @@
   "customers": [
     {
       "name": "BMW Group",
-      "buys": "Modular 6-axis RobCo robot (1.55 m reach, 8 kg payload) mounted on a mobile AGV with Photoneo 3D scanner and PolyWorks/Duwe-3D software for automated crash-test vehicle scanning",
+      "buys": "6-axis robot arm (1.55 m reach, 8 kg payload) on a driverless cart, for scanning cars after crash tests",
       "year": 2026,
-      "value": "Named flagship automotive reference customer across RobCo Series C (Jan 2026) and Unicorn (Oct 2026) coverage",
+      "value": "RobCo also names BMW among the buyers of its more than 1,000 robots",
       "share": null,
       "certainty": "confirmed",
       "url": "https://www.rob.co/resources/references/success-story/bmw-group"
-    },
-    {
-      "name": "Koenig & Bauer AG",
-      "buys": "Embedded Robotics no-code platform and modular robotics integrated natively into printing and finishing machinery",
-      "year": 2026,
-      "value": "Strategic partnership signed June 9, 2026; first customer installation planned Q1 2027, targeting a three-digit number of deployed solutions over time",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://www.rob.co/resources/news/press/robco-koenig-bauer"
     },
     {
       "name": "Rosenberger Hochfrequenztechnik GmbH & Co. KG",
@@ -103,7 +78,7 @@
       "name": "Linamar Valvetrain GmbH (Thale, Germany)",
       "buys": "RaaS modular robotic automation cells for camshaft / internal-combustion-engine component machining lines",
       "year": 2025,
-      "value": "Reported 50% increase in process personnel efficiency; planning additional autonomous follow-on deployments",
+      "value": "Linamar reports 50% better use of staff in this process and plans a further project",
       "share": null,
       "certainty": "confirmed",
       "url": "https://www.rob.co/resources/references/success-story/linamar-valvetrain-gmbh"
@@ -130,7 +105,7 @@
       "name": "Dr. Willi Knoll GmbH & Co. KG (Krumbach)",
       "buys": "Compact leased (RaaS) modular robot cell for food packaging lines; second solution planned",
       "year": 2025,
-      "value": "Two packaging lines operated with same headcount (50% reduction in direct personnel cost)",
+      "value": "First robot cell in use, a second planned; two production lines run with the same number of staff as before",
       "share": null,
       "certainty": "confirmed",
       "url": "https://www.rob.co/resources/references/success-story/dr-willi-knoll-gmbh"
@@ -148,52 +123,97 @@
       "name": "Kaspar Lüther GmbH & Co. KG",
       "buys": "Modular robotic cell tending two legacy CNC lathes without interfaces (automated door opening, raw zinc die-cast loading, re-clamping, chip/coolant cleaning)",
       "year": 2025,
-      "value": "Scalable cell duplicated across production shifts",
+      "value": "Serves two existing CNC lathes that had no interface for a robot",
       "share": null,
       "certainty": "confirmed",
       "url": "https://www.rob.co/resources/references/success-story/kaspar-luther"
     },
     {
       "name": "Groninger & Co. GmbH",
-      "buys": "Co-developed cleanroom modular robot line under RobCo Embedded Robotics OEM program",
+      "buys": "Development of a cleanroom robot line built from RobCo modules",
       "year": 2026,
-      "value": "Industrialized compact cleanroom robot product family",
+      "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://www.rob.co/solutions/offerings/embedded-robotics"
     },
     {
       "name": "Mosca GmbH",
-      "buys": "Embedded Robotics modular hardware and software integration for high-variance automated packaging/strapping systems",
+      "buys": "Robot modules and software built into an automated machine for goods of many shapes",
       "year": 2026,
-      "value": "Integrated into commercial OEM machinery",
+      "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://www.rob.co/solutions/offerings/embedded-robotics"
     },
     {
-      "name": "Wildpack Beverage, DynaEnergetics, Fabricated Extrusion Company",
-      "buys": "US RaaS modular industrial robot deployments (co-packing, hazardous/explosive-sector manufacturing automation, plastics extrusion)",
+      "name": "Wildpack Beverage",
+      "buys": "Robots for packing drinks, a job done until then by a chain of ten workers",
       "year": 2025,
-      "value": "Named US enterprise/mid-market customers in Sep 2025 US launch and Jan 2026 Series C announcements (Wildpack co-packing project replaced manual chain of 10 workers)",
+      "value": "Still being installed in September 2025",
       "share": null,
       "certainty": "confirmed",
+      "url": "https://www.rob.co/resources/news/press/robco-launch-usa"
+    },
+    {
+      "name": "DynaEnergetics",
+      "buys": "Robots for its factories, which make products for the energy industry",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
       "url": "https://www.rob.co/resources/knowledge/blog/launch-in-san-francisco"
     },
     {
-      "name": "T-Systems, Gleason, Fraunhofer",
-      "buys": "Modular industrial robotics systems and digitalization deployments",
+      "name": "Fabricated Extrusion Company",
+      "buys": "Industrial robots, task not given",
       "year": 2026,
-      "value": "Named reference customers on rob.co company facts, US launch, and Series C announcements",
+      "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
+      "url": "https://www.rob.co/resources/news/press/robco-series-c"
+    },
+    {
+      "name": "T-Systems",
+      "buys": "Industrial robots, task not given",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
       "url": "https://www.rob.co/company/robco-gmbh"
     },
     {
-      "name": "de Crignis & Frank Präzisionsteile",
-      "buys": "Modular robot arms for sheet-metal cladding molding (de Crignis) and overnight aerospace/medical precision CNC tending (Frank Präzisionsteile)",
+      "name": "Gleason",
+      "buys": "Industrial robots, task not given",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://www.rob.co/company/robco-gmbh"
+    },
+    {
+      "name": "Fraunhofer",
+      "buys": "Industrial robots, task not given",
       "year": 2025,
-      "value": "Verified German Mittelstand customer examples in Sequoia Capital's RobCo Spotlight",
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://www.rob.co/resources/news/press/robco-launch-usa"
+    },
+    {
+      "name": "de Crignis",
+      "buys": "Robot arms that shape sheet metal into machine covers",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "press",
+      "url": "https://sequoiacap.com/article/robco-spotlight"
+    },
+    {
+      "name": "Frank Präzisionsteile",
+      "buys": "Robot arms for night shifts making aerospace and medical parts",
+      "year": 2025,
+      "value": "",
       "share": null,
       "certainty": "press",
       "url": "https://sequoiacap.com/article/robco-spotlight"
@@ -202,50 +222,17 @@
   "suppliers": [
     {
       "name": "Synapticon GmbH (Schönaich, Germany)",
-      "sells": "SOMANET integrated servo drives and embedded motion-control electronics integrated inside RobCo's modular robot joints",
+      "sells": "Servo drives (SOMANET) built into RobCo's robot joints",
       "year": 2026,
       "certainty": "confirmed",
-      "url": "https://www.synapticon.com/en/motion-control-success-stories/robco-success-story",
-      "notes": "Confirmed via Synapticon's official RobCo success story featuring RobCo's head of finance."
+      "url": "https://www.synapticon.com/en/motion-control-success-stories/robco-success-story"
     },
     {
       "name": "Xometry (Xometry Europe)",
-      "sells": "On-demand CNC-machined metal components for prototypes, zero-series, pre-series, and rapid customer-specific hardware modifications (<7-day express turnaround)",
+      "sells": "CNC-machined metal parts made to order for prototypes, first series and customer changes, in seven days or less when urgent",
       "year": 2026,
       "certainty": "confirmed",
-      "url": "https://automationnews.com/sponsored/how-robco-builds-modular-robots-faster-with-xometrys-on-demand-manufacturing/",
-      "notes": "Confirmed by RobCo Head of Supply Chain in Xometry Europe's published case study (AutomationNews Oct 5, 2026 & Xometry EMEA YouTube case study video n0pGINpPecM)."
-    },
-    {
-      "name": "Piab, SCHUNK GmbH & Co. KG, J. Schmalz GmbH, Gimatic Srl, Zimmer Group, Weiss Robotics GmbH & Co. KG",
-      "sells": "Mechanical, pneumatic, vacuum, and electric grippers / end-of-arm tooling integrated into RobCo's 'Roboter-Ökosystem'",
-      "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://info.rob.co/hubfs/Product%20Catalog/PC_Robco_DE.pdf",
-      "notes": "All six end-effector partner logos appear explicitly under 'Roboter-Ökosystem / Endeffektor' on p. 11 of PC_Robco_DE.pdf (inspected via rendered page PNG)."
-    },
-    {
-      "name": "SICK AG",
-      "sells": "Safety laser scanners, safety light curtains, and industrial safety switches for RobCo cells",
-      "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://info.rob.co/hubfs/Product%20Catalog/PC_Robco_DE.pdf",
-      "notes": "SICK logo and safety hardware photos appear explicitly under 'Sicherheit' on p. 11 of PC_Robco_DE.pdf."
-    },
-    {
-      "name": "Photoneo & Duwe-3D AG (PolyWorks)",
-      "sells": "High-resolution 3D scanner (Photoneo) and PolyWorks metrology/scan-synchronization software (Duwe-3D) for robotic inspection cells",
-      "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://www.rob.co/resources/references/success-story/bmw-group"
-    },
-    {
-      "name": "Unconfirmed motor/gearbox/component vendors within 2-hour local supplier radius",
-      "sells": "Regional German and US mechanical/electrical series components (local sourcing claimed within 2 hours of Munich/US assembly hubs)",
-      "year": 2026,
-      "certainty": "claim",
-      "url": "https://www.rob.co/technology/autonomy/physical-ai",
-      "notes": "RobCo states 'Modular, industry-grade hardware made in Germany and the U.S., suppliers within 2 hours'. Note: Kollmorgen (TBM2G frameless motors) was cited in an earlier library record, but kollmorgen.com returned HTTP 403 and could not be re-verified on a 200-accessible publisher; Harmonic Drive SE, TQ-RoboDrive, and Maxon have no verified public RobCo supplier confirmation."
+      "url": "https://automationnews.com/sponsored/how-robco-builds-modular-robots-faster-with-xometrys-on-demand-manufacturing/"
     }
   ],
   "factories": [
@@ -411,6 +398,16 @@
       "fact": "Patents & IP (North Data): Holds German/EP/PCT filings on modular robot coupling mechanisms and safe configuration, including DE102021121113 (Aug 2023), EP23754789 ('Safe configuration of a modular industrial robot', Aug 2023), and EP25155679 / WO2026162821A1 ('Coupling device for a modular robot', filed Feb 2025).",
       "year": 2026,
       "url": "https://www.northdata.com/RobCo+GmbH,+M%C3%BCnchen/HRB+259870"
+    },
+    {
+      "fact": "Partnership with the printing-machine maker Koenig & Bauer announced on 9 June 2026: RobCo robots are to be built into its machines. The first customer installation is planned for early 2027, with a three-digit number over time as the aim.",
+      "year": 2026,
+      "url": "https://www.rob.co/resources/news/press/robco-koenig-bauer"
+    },
+    {
+      "fact": "RobCo's 2025 catalogue shows grippers from Piab, SCHUNK, Schmalz, Gimatic, Zimmer and Weiss Robotics and safety devices from SICK as parts that work with its robots.",
+      "year": 2025,
+      "url": "https://info.rob.co/hubfs/Product%20Catalog/PC_Robco_DE.pdf"
     }
   ],
   "products": [
@@ -530,5 +527,5 @@
       "result": "refused (HTTP 403/429 or anti-bot challenge; left un-cited per domain-refusal rule and replaced with HTTP 200 primary/trade sources such as Synapticon, AutomationNews, Silicon Republic, RockingRobots, Sequoia Capital, TUM, North Data)"
     }
   ],
-  "notes": "FX reference rate: 1 EUR = 1.057219 USD (open.er-api.com spot rate, 2027-01-01 UTC). Key technical & data observations: (1) Drive module nomenclature shifted between Jan 2022 (M/D86 29.7 Nm nom, L/D116 55 Nm nom, XL/D148 120 Nm nom, 1-12 DOF, EtherCAT, polypropylene+Al) and 2025 (S/D86 51 Nm nom, M/D116 140 Nm nom, L/D148 281 Nm nom, XL/D193 638 Nm nom, 1-8 DOF, Al + PC/ABS); current datasheet omits gear type/ratio, though internal architecture integrates Synapticon SOMANET servo drives over EtherCAT. (2) R11/R14/R17 do not exist in RobCo's product range. (3) Series B was reported as EUR 39M in Germany and USD 42.5M in US press (Feb 2024); Series C was EUR 85M / USD 100M (Jan 2026); Oct 2026 >USD 1B unicorn valuation is company-announced via mixed primary/secondary liquidity rather than a traditional priced round. (4) Disambiguate RobCo GmbH (Munich, HRB 259870) and wholly-owned RobCo Inc. (Delaware/Austin, #10046317) from unrelated robco GmbH (Ostfildern, HRB 761356) and fictional Fallout RobCo Industries. Cross-links in libraries/actuators: Synapticon (drops/claude/synapticon.json, confirmed SOMANET servo drive supplier); Piab, SCHUNK, Schmalz, Gimatic, Zimmer Group, Weiss Robotics, and SICK confirmed ecosystem partners (PC_Robco_DE.pdf p. 11)."
+  "notes": "Euros are converted at the European Central Bank's yearly averages: USD 1.13 in 2025 and USD 1.1457 in 2026. Key technical & data observations: (1) Drive module nomenclature shifted between Jan 2022 (M/D86 29.7 Nm nom, L/D116 55 Nm nom, XL/D148 120 Nm nom, 1-12 DOF, EtherCAT, polypropylene+Al) and 2025 (S/D86 51 Nm nom, M/D116 140 Nm nom, L/D148 281 Nm nom, XL/D193 638 Nm nom, 1-8 DOF, Al + PC/ABS); current datasheet omits gear type/ratio, though internal architecture integrates Synapticon SOMANET servo drives over EtherCAT. (2) R11/R14/R17 do not exist in RobCo's product range. (3) Series B was reported as EUR 39M in Germany and USD 42.5M in US press (Feb 2024); Series C was EUR 85M / USD 100M (Jan 2026); Oct 2026 >USD 1B unicorn valuation is company-announced via mixed primary/secondary liquidity rather than a traditional priced round. (4) Disambiguate RobCo GmbH (Munich, HRB 259870) and wholly-owned RobCo Inc. (Delaware/Austin, #10046317) from unrelated robco GmbH (Ostfildern, HRB 761356) and fictional Fallout RobCo Industries. Cross-links in libraries/actuators: Synapticon (drops/claude/synapticon.json, confirmed SOMANET servo drive supplier); Piab, SCHUNK, Schmalz, Gimatic, Zimmer Group, Weiss Robotics, and SICK confirmed ecosystem partners (PC_Robco_DE.pdf p. 11)."
 }

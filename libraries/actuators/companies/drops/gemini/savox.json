@@ -16,7 +16,7 @@
       "share_low": null,
       "share_high": null,
       "basis": "estimate",
-      "method": "Bottom-up unit output x blended wholesale ASP. Savox China (savoxtech.com.cn/About/culture.html) states Savox manufactures 3,000 servo actuators/day and 800 brushless motors/day with 90% in-house parts. Multiplying 3,000 servos/day x 250 to 300 operating days/year (a guess, since operating days are undisclosed) gives 750,000 to 900,000 servos/year. Across the 114-SKU teamsavox.com catalog, US SRPs span USD 16.99 (B-02KG) to USD 189.99 (SB-3290SG/3292SG, SW-2290SG/2293SG/2294SG), with core digital coreless/brushless models retailing around USD 35–125. Applying a 40%–50% wholesale/ex-works realization factor (a guess) gives an estimated blended factory ASP of USD 20–40/unit (a guess, since SKU volume mix is unpublished). Exact arithmetic: 750,000 x USD 20 = USD 15,000,000 low bound; 900,000 x USD 40 = USD 36,000,000 high bound. Parent Tricore Corp is unlisted (MOPS confirms no public filings; revenue is empty), so share_low and share_high remain null.",
+      "method": "Output times a guessed factory price. The Chinese distributor says Savox makes 3,000 servos a day. At 250 to 300 working days a year (a guess) that is 750,000 to 900,000 servos. The 114 models on teamsavox.com list at USD 16.99 to 189.99, half of them between about USD 60 and 130. Guesses: cheaper models sell most, so the typical servo sold lists at USD 50 to 80, and the factory gets 40% to 50% of the list price, which is USD 20 to 40. Low: 750,000 x USD 20 = USD 15,000,000. High: 900,000 x USD 40 = USD 36,000,000. This takes the stated output as made and sold in full. The parent Tricore is not listed and publishes no sales, so there is no share of the whole.",
       "url": "https://savoxtech.com.cn/About/culture.html"
     }
   ],
@@ -40,7 +40,7 @@
     {
       "n": 750000,
       "year": 2026,
-      "what": "servo actuators a year, estimated lower bound assuming 250 working days at 3,000 a day (900,000 a year at 300 working days)",
+      "what": "servo actuators a year, estimated: 750,000 at 250 working days to 900,000 at 300 working days, from the stated 3,000 a day",
       "kind": "made",
       "basis": "estimate",
       "url": "https://savoxtech.com.cn/About/culture.html"
@@ -48,8 +48,8 @@
   ],
   "customers": [
     {
-      "name": "AMain Hobbies / AMain Distributing (Chico, CA)",
-      "buys": "Savox surface and air servo lineup; appointed exclusive wholesale distributor for North America (US, Canada, Mexico) replacing legacy direct Savox USA operations (June 2026 banner asset on teamsavox.com and listed as official US distributor)",
+      "name": "AMain Hobbies",
+      "buys": "Savox servos to resell in the United States, as official distributor",
       "year": 2026,
       "value": "",
       "share": null,
@@ -57,8 +57,8 @@
       "url": "https://teamsavox.com/distributors/"
     },
     {
-      "name": "JSP Group Intl BV (savox-servo.com, Olen, Belgium)",
-      "buys": "Full European Savox servo and spare parts catalog (95 servo SKUs listed on savox-servo.com); official European distributor operating dealer network and B2C webshop since 2004 per company info",
+      "name": "JSP Group Intl BV",
+      "buys": "Savox servos and spare parts to resell in Europe through dealers and its shop savox-servo.com, as official distributor",
       "year": 2026,
       "value": "",
       "share": null,
@@ -67,7 +67,7 @@
     },
     {
       "name": "Shenzhen Yishan Intelligent Technology Co., Ltd. (深圳市易闪智能科技有限公司 / 易閃環球)",
-      "buys": "Savox brushless, coreless, and DC servos plus OEM bulk customization across Mainland China, Hong Kong, and Macau; listed as official Mainland China distributor on teamsavox.com",
+      "buys": "Savox servos to resell in mainland China, Hong Kong and Macau, and custom batches",
       "year": 2026,
       "value": "",
       "share": null,
@@ -75,8 +75,8 @@
       "url": "https://savoxtech.com.cn/about.html"
     },
     {
-      "name": "CML Distribution (UK), Aerobertics (Belgium), Sekido (Japan), and 15+ regional distributors",
-      "buys": "Regional wholesale/retail distribution of Savox servos and replacement gears/cases across UK (CML lists 20+ flagship models and datasheets), EU (Aerobertics lists 47 SKUs), Japan (Sekido), Australia (Model Engines), New Zealand (H.O.T Ltd), Brazil (Audiotec), Israel (Intellitech), UAE (Hobby Centre), and Taiwan",
+      "name": "CML Distribution",
+      "buys": "Savox servos to resell in the United Kingdom",
       "year": 2026,
       "value": "",
       "share": null,
@@ -84,8 +84,71 @@
       "url": "https://www.cmldistribution.co.uk/brands/savox"
     },
     {
+      "name": "Aerobertics",
+      "buys": "Savox servos to resell in Belgium",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://aerobertics.be/en/catalog/by-brand/savox/all-servos"
+    },
+    {
+      "name": "Sekido",
+      "buys": "Savox servos to resell in Japan, as official distributor",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://teamsavox.com/distributors/"
+    },
+    {
+      "name": "Model Engines",
+      "buys": "Savox servos to resell in Australia, as official distributor",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://teamsavox.com/distributors/"
+    },
+    {
+      "name": "H.O.T Ltd",
+      "buys": "Savox servos to resell in New Zealand, as official distributor",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://teamsavox.com/distributors/"
+    },
+    {
+      "name": "Audiotec",
+      "buys": "Savox servos to resell in Brazil, as official distributor",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://teamsavox.com/distributors/"
+    },
+    {
+      "name": "Intellitech",
+      "buys": "Savox servos to resell in Israel, as official distributor",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://teamsavox.com/distributors/"
+    },
+    {
+      "name": "Hobby Centre",
+      "buys": "Savox servos to resell in the United Arab Emirates, as official distributor",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://teamsavox.com/distributors/"
+    },
+    {
       "name": "Case Western Reserve University (Dept. of Mechanical and Aerospace Engineering)",
-      "buys": "18x Savox SW2210SG IP67 waterproof brushless servos (3 DoF per leg, 7.4 V LiPo, Pololu Maestro 18-channel controller) for an encoder-free 18-DoF sand-walking hexapod robot",
+      "buys": "18 Savox SW2210SG servos for a six-legged walking robot",
       "year": 2026,
       "value": "",
       "share": null,
@@ -98,7 +161,7 @@
       "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://www.mdpi.com/2313-7673/10/3/136"
     },
     {
@@ -112,7 +175,7 @@
     },
     {
       "name": "Aarhus University (Arctic Research Centre)",
-      "buys": "Savox SH-0255MG servos integrated in the sensor gimbal bracket of an uncrewed aerial vehicle (UAV) onboard water-sampling winch system",
+      "buys": "Savox SH-0255MG servos for the sensor bracket of a drone that samples sea water",
       "year": 2024,
       "value": "",
       "share": null,
@@ -121,7 +184,7 @@
     },
     {
       "name": "North Carolina State University",
-      "buys": "Savox SH-0262MG (replaced by SH-0264MG at $35.99) micro metal-gear servos for open-source Arduino optical beam shutters",
+      "buys": "Savox SH-0262MG small servos for optical beam shutters in a laboratory",
       "year": 2024,
       "value": "",
       "share": null,
@@ -129,13 +192,22 @@
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11292492/fullTextXML"
     },
     {
-      "name": "Sabanci University and Istanbul Medipol University",
-      "buys": "Savox SV-1272SG (30 kg·cm @ 7.4 V) for tendon-driven flexible cystoscopy surgical probe steering (2025) and Savox SH-1357 digital mini servo for prosthetic grasp tactile stimulation (2026)",
-      "year": 2026,
+      "name": "Sabanci University",
+      "buys": "Savox 1272SG servo that steers a flexible bladder probe",
+      "year": 2025,
       "value": "",
       "share": null,
       "certainty": "confirmed",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11903950/fullTextXML"
+    },
+    {
+      "name": "Istanbul Medipol University",
+      "buys": "Savox SH-1357 servo for a touch-feedback device worn with an artificial hand",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13716736/fullTextXML"
     }
   ],
   "suppliers": [],
@@ -245,7 +317,7 @@
         "OHSAS 18001:2007"
       ],
       "utilisation": null,
-      "investment": "Taiwan MOEA Factory Registration 66003508 approved 2015-03-19 (status: 生產中 / in production); corporate operational HQ relocated from Changhua in 2016. Unverified search-summary references to a ~6,000 m2 footprint and Mainland China plants in Foshan (Chancheng/Sanshui) were excluded here because primary registry/news domains returned HTTP 403.",
+      "investment": "Taiwan MOEA Factory Registration 66003508 approved 2015-03-19 (status: 生產中 / in production); corporate operational HQ relocated from Changhua in 2016.",
       "basis": "reported",
       "url": "https://www.opengovtw.com/factory/66003508"
     },
@@ -505,5 +577,5 @@
       "result": "not found (only QA metrology equipment makers Hexagon and Osaka Seimitsu Kikai appear in Tricore's virtual factory tour)"
     }
   ],
-  "notes": "Entity & domain disambiguation: SAVÖX (Team Savox) is a division/brand of Tricore Corporation (泓記精密股份有限公司, TW Unified Business No. 22075285), unrelated to Savox Communications (Espoo, Finland, tactical communications/headsets). Spec-sheet revision note: Savox's June 2025 SB-3290SG PDF initially listed a 12.6 V (3S) 90 kg·cm rating alongside an apparent 1,800 mA stall-current typo, whereas the updated July 2026 SB-3290SG_SpecSheet_260701.pdf re-rates SB-3290SG strictly to 6.0–8.4 V (75 kg·cm @ 8.4 V, 12,000 mA stall, 32-bit PCB) while dedicated 12.6 V / 16.8 V operation resides on SB-3295SG, SW-2293SG, and SW-2294SG. Cross-links: (1) Hitec [gemini/elsewhere] — direct RC & UAV actuator competitor compared alongside Savox/KST/MKS on ArduPilot Discourse (t/125349), though Hitec publishes dedicated CAN/DroneCAN/RS-485 industrial actuators (SG/SR/MD/MDB) whereas Savox's 114-SKU public catalog uses PWM (50–360 Hz) and contact potentiometers; (2) Feetech [gemini/china] — shares standard 25T (Ø6 mm) spline output horn compatibility with Savox standard/low-profile servos (Servo-Output-Shaft.pdf) and similar ~1M/yr unit scale, but Feetech's robotics growth uses TTL/RS-485/UAVCAN smart servos with 12-bit contactless AS5600 magnetic encoders whereas Savox focuses on high-voltage brushless/coreless PWM servos with contact VR pots; (3) XYZrobot [wave2/elsewhere] — fellow Taiwan servo maker (New Kinpo/XYZprinting A1-16 serial bus robotics servo sold via Pololu) targeting daisy-chained UART robotics joints, contrasting with Savox's high-torque PWM hobby/UAV/custom-OEM focus. TWD capital converted at 2026 Yahoo annual average 31.9717 TWD/USD (twd_yahoo in fx_rates_ecb.json)."
+  "notes": "Entity & domain disambiguation: SAVÖX (Team Savox) is a division/brand of Tricore Corporation (泓記精密股份有限公司, TW Unified Business No. 22075285), unrelated to Savox Communications (Espoo, Finland, tactical communications/headsets). Spec-sheet revision note: Savox's June 2025 SB-3290SG PDF initially listed a 12.6 V (3S) 90 kg·cm rating alongside an apparent 1,800 mA stall-current typo, whereas the updated July 2026 SB-3290SG_SpecSheet_260701.pdf re-rates SB-3290SG strictly to 6.0–8.4 V (75 kg·cm @ 8.4 V, 12,000 mA stall, 32-bit PCB) while dedicated 12.6 V / 16.8 V operation resides on SB-3295SG, SW-2293SG, and SW-2294SG. Cross-links: (1) Hitec — direct RC & UAV actuator competitor compared alongside Savox/KST/MKS on ArduPilot Discourse (t/125349), though Hitec publishes dedicated CAN/DroneCAN/RS-485 industrial actuators (SG/SR/MD/MDB) whereas Savox's 114-SKU public catalog uses PWM (50–360 Hz) and contact potentiometers; (2) Feetech — shares standard 25T (Ø6 mm) spline output horn compatibility with Savox standard/low-profile servos (Servo-Output-Shaft.pdf) and similar ~1M/yr unit scale, but Feetech's robotics growth uses TTL/RS-485/UAVCAN smart servos with 12-bit contactless AS5600 magnetic encoders whereas Savox focuses on high-voltage brushless/coreless PWM servos with contact VR pots; (3) XYZrobot — fellow Taiwan servo maker (New Kinpo/XYZprinting A1-16 serial bus robotics servo sold via Pololu) targeting daisy-chained UART robotics joints, contrasting with Savox's high-torque PWM hobby/UAV/custom-OEM focus. TWD capital converted at 2026 Yahoo annual average 31.9717 TWD/USD."
 }

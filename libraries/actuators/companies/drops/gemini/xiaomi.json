@@ -3,9 +3,9 @@
   "local_name": "小米集团 (北京小米机器人技术有限公司 / 小米CyberGear)",
   "country": "CN",
   "side": "china",
-  "researched": "2026-12-31",
+  "researched": "2027-01-01",
   "by": "gemini",
-  "summary": "Beijing-based electronics, IoT, and EV maker (1810.HK; CNY 457.29 billion / USD 63.62 billion revenue in 2025) whose robotics unit built the CyberDog and CyberOne robots and launched the CNY 499 CyberGear joint actuator in August 2023. External robotic actuator sales are tiny (estimated under USD 1.1 million a year, separate from its EV traction motors) as the former CyberGear leads spun out RobStride in late 2023 and Xiaomi kept later humanoid joints in-house.",
+  "summary": "Xiaomi is a Beijing maker of phones, home electronics and electric cars, with sales of CNY 457 billion (USD 63.6 billion) in 2025. Its robot unit built the CyberDog and CyberOne robots and launched the CyberGear joint motor for CNY 499 in August 2023. It publishes no sales of joint motors; they are very small beside the whole company. Former CyberGear leads founded RobStride in late 2023.",
   "revenue": [
     {
       "usd": 63623380777,
@@ -50,25 +50,12 @@
   ],
   "actuator_revenue": [
     {
-      "low_usd": 69427,
-      "high_usd": 1041406,
-      "year": 2025,
-      "covers": "standalone CyberGear joint motors sold externally; captive robot joints and EV traction motors left out",
-      "share_low": 1.09e-06,
-      "share_high": 1.637e-05,
-      "basis": "estimate",
-      "method": "2025 Annual Report Note 5(b) states revenues from 'other new initiatives' outside Smart EV are immaterial, and Jiemian News (2026-08-20) confirms Xiaomi Robotics remains in internal factory testing with no independent commercial revenue. The unit count of 1,000 to 15,000 external CyberGear units in 2025 (retail CNY 499 with frequent domestic stockouts while overseas resellers sold tray batches) is a guess. Arithmetic at 2025 ECB average 7.1874 CNY/USD: 1,000 x CNY 499 = CNY 499,000 = USD 69,427; 15,000 x CNY 499 = CNY 7,485,000 = USD 1,041,406.",
-      "url": "https://www.jiemian.com/article/14953257.html"
-    },
-    {
-      "low_usd": 138696,
-      "high_usd": 1386959,
+      "low_usd": 0,
+      "high_usd": 6934793,
       "year": 2024,
-      "covers": "standalone CyberGear joint motors sold externally in 2024; captive robot joints and EV traction motors left out",
-      "share_low": null,
-      "share_high": null,
+      "covers": "CyberGear joint motors sold to others. The high end is a ceiling, not a likely figure; motors for its own robots and cars are left out",
       "basis": "estimate",
-      "method": "Former CyberGear engineers reported nearly 100,000 cumulative robotic joints made through late 2023 (mostly captive CyberDog 1/2 and early retail batches) before spinning out RobStride in Nov 2023-Jan 2024. Estimating 2,000 to 20,000 external CyberGear units in 2024 is a guess. Arithmetic at 2024 ECB average 7.1956 CNY/USD: 2,000 x CNY 499 = CNY 998,000 = USD 138,696; 20,000 x CNY 499 = CNY 9,980,000 = USD 1,386,959 (0.00027% to 0.00273% of FY2024 USD 50,851,402,246 revenue).",
+      "method": "Xiaomi publishes no figure. Ceiling: the former CyberGear team says it had taken nearly 100,000 joint modules through volume production by September 2024, all years together and robot dogs included. All of them sold at the CNY 499 list price in one year would be CNY 49.9 million, or USD 6.9 million at 7.1956 CNY per USD, the 2024 average. Floor of zero: the press reported in August 2026 that the robot business had no outside income of its own, and the 2025 annual report calls income from new ventures other than cars immaterial.",
       "url": "https://www.ithome.com/0/795/915.htm"
     }
   ],
@@ -76,7 +63,7 @@
     {
       "n": 100000,
       "year": 2024,
-      "what": "integrated robotic joint actuators made since 2021 across CyberDog and CyberGear batches ('nearly 100,000' cumulative)",
+      "what": "joint modules taken through volume production so far (nearly 100,000), as claimed in September 2024 by the former Xiaomi team behind CyberGear; the years are not given",
       "kind": "made",
       "basis": "claim",
       "url": "https://www.ithome.com/0/795/915.htm"
@@ -84,7 +71,7 @@
     {
       "n": 1000,
       "year": 2021,
-      "what": "robot dogs (CyberDog 1 Engineering Explorer Edition batch; 12 captive servos each)",
+      "what": "whole robots, not actuators: first batch of the CyberDog robot dog, 12 joint motors each",
       "kind": "made",
       "basis": "press",
       "url": "https://robot.ofweek.com/2021-08/ART-8321203-8110-30517570.html"
@@ -92,91 +79,121 @@
   ],
   "customers": [
     {
-      "name": "RobotDoo, Robotopian, Geekwills (overseas robotics resellers)",
-      "buys": "Standalone Xiaomi CyberGear micro-motors (including bulk/tray 'without independent packaging' stock resold globally at USD 129-255.60)",
+      "name": "RobotDoo",
+      "buys": "CyberGear joint motors, for resale",
       "year": 2026,
       "value": "",
       "share": null,
-      "certainty": "press",
+      "certainty": "claim",
       "url": "https://robotdoo.com/products/xiaomi-cybergear-motor.json"
     }
   ],
   "suppliers": [
     {
       "name": "GigaDevice (兆易创新)",
-      "sells": "GD32F303RET6 32-bit ARM Cortex-M4 MCU (120 MHz, 512 KB Flash, LQFP64; 1 pcs per CyberGear actuator)",
+      "sells": "Main controller chip of the CyberGear motor (GD32F303RET6)",
       "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://www.chongdiantou.com/archives/1749175053654.html"
+      "certainty": "press",
+      "url": "https://www.chongdiantou.com/archives/1749175053654.html",
+      "notes": "Found inside a CyberGear motor taken apart in June 2025."
     },
     {
       "name": "Infineon Technologies (英飞凌)",
-      "sells": "6EDL7141 5.5-60V three-phase smart BLDC gate driver IC (VQFN-48; 1 pcs per CyberGear actuator)",
+      "sells": "Motor driver chip of the CyberGear motor (6EDL7141)",
       "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://www.chongdiantou.com/archives/1749175053654.html"
+      "certainty": "press",
+      "url": "https://www.chongdiantou.com/archives/1749175053654.html",
+      "notes": "Found inside a CyberGear motor taken apart in June 2025."
     },
     {
       "name": "ams OSRAM (艾迈斯半导体)",
-      "sells": "AS5047P 14-bit SPI single-turn absolute magnetic encoder IC (TSSOP14; 1 pcs per CyberGear actuator)",
+      "sells": "Magnetic position sensor of the CyberGear motor (AS5047P)",
       "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://www.chongdiantou.com/archives/1749175053654.html"
+      "certainty": "press",
+      "url": "https://www.chongdiantou.com/archives/1749175053654.html",
+      "notes": "Found inside a CyberGear motor taken apart in June 2025."
     },
     {
       "name": "JieJie Microelectronics (捷捷微电)",
-      "sells": "JMGG031V06A 60V 2.3 mOhm NMOS power MOSFETs (PDFN5x6-8L; 6 pcs per CyberGear actuator)",
+      "sells": "Six power transistors in each CyberGear motor (JMGG031V06A)",
       "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://www.chongdiantou.com/archives/1749175053654.html"
+      "certainty": "press",
+      "url": "https://www.chongdiantou.com/archives/1749175053654.html",
+      "notes": "Found inside a CyberGear motor taken apart in June 2025."
     },
     {
       "name": "Novosense Microelectronics (纳芯微电子)",
-      "sells": "NCA1051 ISO11898-2 high-speed CAN transceiver (up to 5 Mbps, SOP8; 1 pcs per CyberGear actuator)",
+      "sells": "Data-bus chip of the CyberGear motor (NCA1051)",
       "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://www.chongdiantou.com/archives/1749175053654.html"
+      "certainty": "press",
+      "url": "https://www.chongdiantou.com/archives/1749175053654.html",
+      "notes": "Found inside a CyberGear motor taken apart in June 2025."
     },
     {
-      "name": "Murata Manufacturing (村田)",
-      "sells": "NXFT15XH103FEAB021 / NCP18XH103F03RB NTC thermistors (2 pcs per CyberGear actuator)",
+      "name": "Willsemi (豪威)",
+      "sells": "Voltage regulator of the CyberGear motor (WL2803E33-5)",
       "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://roboticscv.com/wp-content/uploads/pdf/CyberGear%E5%BE%AE%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf"
+      "certainty": "press",
+      "url": "https://www.chongdiantou.com/archives/1749175053654.html",
+      "notes": "Found inside a CyberGear motor taken apart in June 2025."
+    },
+    {
+      "name": "Diyi Electronics (迪一电子)",
+      "sells": "Protection diodes of the CyberGear motor (SMCJ30A, 1SMAF4733A)",
+      "year": 2025,
+      "certainty": "press",
+      "url": "https://www.chongdiantou.com/archives/1749175053654.html",
+      "notes": "Found inside a CyberGear motor taken apart in June 2025."
     },
     {
       "name": "AMASS (艾迈斯)",
-      "sells": "XT30PB(2+2)-M.G.B board-side / XT30(2+2)-F.G.B cable-side integrated 24V power + CAN connectors for CyberGear",
-      "year": 2024,
-      "certainty": "confirmed",
-      "url": "https://roboticscv.com/wp-content/uploads/pdf/CyberGear%E5%BE%AE%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf"
+      "sells": "Power and data connector of the CyberGear motor (XT30 2+2)",
+      "year": 2023,
+      "certainty": "claim",
+      "url": "https://wiki.openelab.io/robotics/xiaomi/cybergear-micromotor-instruction-manual",
+      "notes": "Maker and type are named in the motor's manual."
     },
     {
-      "name": "Willsemi (豪威/韦尔股份) & Diyi Electronics (迪一电子)",
-      "sells": "WL2803E33-5 3.3V LDO regulator (Willsemi) and SMCJ30A TVS + 1SMAF4733A Zener diodes (Diyi) in CyberGear PCBA",
+      "name": "Shenzhen Zhaowei Machinery & Electronics (兆威机电, 003021.SZ)",
+      "sells": "Small gear drives for consumer products",
       "year": 2025,
       "certainty": "confirmed",
-      "url": "https://www.chongdiantou.com/archives/1749175053654.html"
+      "url": "https://www.szzhaowei.net/pdf/%E5%85%86%E5%A8%81%E6%9C%BA%E7%94%B5%EF%BC%9A2025%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A.pdf",
+      "notes": "Zhaowei's 2025 annual report names Xiaomi as a customer. Its Hong Kong listing document describes an unnamed Beijing phone and smart-home group that bought CNY 93.4 million of consumer and medical products in January to September 2025; the description fits Xiaomi."
     },
     {
-      "name": "Shenzhen Zhaowei Machinery & Electronics (兆威机电, 003021.SZ) [cross-link: claude/china]",
-      "sells": "Micro-drive / precision gearmotor systems for Xiaomi consumer products (named customer in Zhaowei 2025 Annual Report; matches Customer C CNY 93.4M in 9M 2025 / 7.4% share in Zhaowei HKEX filing)",
-      "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0227/2026022700016_c.pdf"
-    },
-    {
-      "name": "Suzhou Inovance Automotive (汇川联合动力) [cross-link: claude/china] & UAES (联合汽车电子)",
-      "sells": "Co-developed EV traction motors for Xiaomi Smart EVs (Inovance co-developed HyperEngine V6s; UAES co-developed V6; neither makes Xiaomi robotic actuators or HyperEngine V8s)",
+      "name": "Inovance (汇川技术)",
+      "sells": "Electric-car drive systems; helped develop the HyperEngine V6s motor. Not robot joints",
       "year": 2024,
       "certainty": "confirmed",
       "url": "https://www.cls.cn/detail/1692005"
     },
     {
-      "name": "NVIDIA, Intel, Allwinner Technology (全志科技) & Dreame (追觅科技)",
-      "sells": "Jetson Xavier NX 21 TOPS compute module (NVIDIA), RealSense D430/D450 depth camera (Intel), and MR813 motion SoC / motion-driver module reuse (Allwinner / Dreame) in CyberDog 1/2",
-      "year": 2023,
+      "name": "UAES (联合汽车电子)",
+      "sells": "HyperEngine V6s Plus electric-car motors for the new SU7, alongside Inovance. Not robot joints",
+      "year": 2026,
       "certainty": "confirmed",
+      "url": "https://www.ithome.com/0/912/103.htm"
+    },
+    {
+      "name": "NVIDIA",
+      "sells": "Jetson Xavier NX computer in the first CyberDog robot dog",
+      "year": 2021,
+      "certainty": "press",
+      "url": "https://www.aw-ol.com/pages/11"
+    },
+    {
+      "name": "Intel",
+      "sells": "RealSense D450 depth camera in the first CyberDog robot dog",
+      "year": 2021,
+      "certainty": "press",
+      "url": "https://www.aw-ol.com/pages/11"
+    },
+    {
+      "name": "Allwinner Technology (全志科技)",
+      "sells": "MR813 motion-control chip in the first CyberDog robot dog",
+      "year": 2021,
+      "certainty": "press",
       "url": "https://www.aw-ol.com/pages/11"
     }
   ],
@@ -241,27 +258,14 @@
         },
         {
           "n": 300000,
-          "unit": "Smart EVs a year (combined Phase I + Phase II rated capacity after mid-2025 Phase II commissioning)",
+          "unit": "electric cars a year, rated, first and second phase together (reported shortly before the second phase opened in mid-2025)",
           "status": "installed",
           "year": 2025,
           "url": "https://mp.m.ofweek.com/park/a056714005537"
         }
       ],
       "dedicated_to": "Mass production of Xiaomi Smart EVs/NEVs (SU7, SU7 Ultra, YU7, SkyNomad) and in-house HyperEngine V8s automotive traction motors (NOT robotic actuators); also serves as the live testbed for Xiaomi Robotics humanoid factory deployment",
-      "made_a_year": [
-        {
-          "n": 136854,
-          "unit": "Smart EVs delivered (FY2024, Phase I)",
-          "year": 2024,
-          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800526.pdf"
-        },
-        {
-          "n": 411082,
-          "unit": "Smart EVs delivered (FY2025, Phase I + Phase II double-shift)",
-          "year": 2025,
-          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800526.pdf"
-        }
-      ],
+      "made_a_year": [],
       "makes": [
         "Xiaomi SU7 / SU7 Ultra / YU7 / SkyNomad vehicles",
         "HyperEngine V8s (27,200 rpm) EV traction motors (in-house)",
@@ -308,7 +312,7 @@
         "ISO 50001",
         "National Green Factory"
       ],
-      "utilisation": "Phase I double-shift exceeded 100% rated capacity in 2025 (411,082 vehicles across Phase I + mid-2025 Phase II); Phase III 485,100 m2 land acquired Jun 2025",
+      "utilisation": "Xiaomi delivered 411,082 cars in 2025 and 136,854 in 2024, against a rated 300,000 a year once both phases run",
       "investment": "CNY 610M Phase I land + CNY 842M Phase II land + CNY 635M Phase III land (excludes building & equipment CAPEX; EV/AI segment CAPEX RMB 12.02B in FY2025)",
       "basis": "reported",
       "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800526.pdf",
@@ -327,7 +331,7 @@
       "capacity": [
         {
           "n": 10000000,
-          "unit": "flagship smartphones a year (~30,000/day peak, 650 UPH per line)",
+          "unit": "flagship smartphones a year (up to about 30,000 a day)",
           "status": "installed",
           "year": 2024,
           "url": "https://www.ncsti.gov.cn/kjdt/scyq/wlkxc/wldt/202407/t20240709_170856.html"
@@ -383,7 +387,7 @@
       "capacity": [
         {
           "n": 1000000,
-          "unit": "flagship smartphones a year (pilot & pre-research capacity)",
+          "unit": "smartphones a year, design capacity of the first phase",
           "status": "installed",
           "year": 2020,
           "url": "https://news.qq.com/rain/a/20200814A0D79B00"

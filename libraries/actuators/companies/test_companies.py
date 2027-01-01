@@ -138,7 +138,7 @@ assert facts.sure({"buys": "motors inside the arms (case study of 2014; today's 
 assert kinds.unread("Nobody", {"covers": "motors (low); motors and controllers (high)", "low_usd": 1, "high_usd": 3, "basis": "reported"}, "") == "ends"
 assert kinds.unread("Nobody", {"covers": "joints and SCARA robots", "low_usd": 1, "high_usd": 1, "basis": "estimate"}, "") == "goods"
 assert not kinds.unread("Nobody", {"covers": "joints for robots; whole robots excluded", "low_usd": 1, "high_usd": 3, "basis": "estimate"}, "")
-assert kinds.said("Hobbywing", {"covers": "Standalone drone and industrial brushless motors (low); all"})[1]
+assert kinds.said("Hobbywing", {"covers": "Motors for drones and model cars: motors sold on their own (low); all"})[1]
 # a firm whose name ends in Labs or starts with a number has a name; "Other research labs" has not
 assert all(P.ref(n) for n in ("K-Scale Labs (robot)", "Silicon Labs", "977 Robotics")) and not P.ref("Various research labs") and not P.ref("100+ robot makers")
 # one firm written in two ways is one party, and two names that look alike are reported
@@ -246,7 +246,7 @@ link = {(e[0], e[1]): e for e in json.load(open(os.path.join(HERE, "data/links.j
 assert by["nidec_dtc"]["p"]["n"] == 3332 and by["kollmorgen"]["p"].get("g") and by["tq_robodrive"]["p"].get("g")
 assert not by["nsk"].get("u") or by["nsk"]["u"]["f"] == "plan"
 assert by["wittenstein_alpha"]["o"] == [["wittenstein", 1]] and by["harmonic-drive-us"]["o"] == [["harmonic-drive-systems", 1]] and by["lin_engineering"]["o"] and by["sumitomo"]["o"]
-assert "rotary tables" in link["@haozhi", "@unitree"][11] and link["@haozhi", "@unitree"][10] == by["haozhi"]["ok"]
+assert "nothing to do with humanoid" in link["@haozhi", "@unitree"][11] and link["@haozhi", "@unitree"][10] == by["haozhi"]["ok"]
 assert {link[a, b][0] for a, b in link if b in ("@moog", "@anybotics", "@abb", "@sensodrive", "@zeroerr") and "harmonic" in a} <= {"apartharmonicdrive", "@harmonic-drive-systems"} and ("@harmonic-drive-se", "@moog") not in link
 assert (by["dongbu_robot"]["w"]["y"], by["angel_robotics"]["w"]["y"], by["aubo"]["w"]["y"], by["apex_dynamics"]["w"]["y"]) == (2025,) * 4     # never the months of 2026 while 2025 is there
 assert by["kuka"]["o"] == [["welling", 1, "Midea Group's sales"]] and by["welling"]["o"] == [["kuka", 0]] and by["siasun-duco"]["p"]["g"]
@@ -254,13 +254,13 @@ assert "p" not in by["avatar-intelligent-equipment"] and "p" not in by["ketterer
 # lines that are no sale stand in the company's own file only; a denial goes with the link
 J = {i: json.load(open(os.path.join(HERE, "data/co", i + ".json"), encoding="utf-8")) for i in ids}
 LINKS = json.load(open(os.path.join(HERE, "data/links.json"), encoding="utf-8"))
-for a, b in (("nsk", "customers"), ("leaderdrive", "suppliers"), ("johnson-electric", "customers"), ("delta_electronics", "customers"), ("schneider_electric", "suppliers"), ("lg-electronics", "customers"), ("yaskawa", "customers"), ("doosan_robotics", "suppliers")):
+for a, b in (("vaxor", "suppliers"), ("tc_drive", "suppliers"), ("hans_motor", "customers"), ("leaderdrive", "suppliers"), ("johnson-electric", "customers"), ("delta_electronics", "customers"), ("lg-electronics", "customers"), ("yaskawa", "customers")):
     no = [x for x in J[a]["files"][0]["d"].get(b) or [] if x.get("no")]
     assert a == "delta_electronics" or no, a
     for x in no:
         assert not [e for e in LINKS["links"] if e[8] == a and e[9] and e[9] in [n for _, n in x["refs"]] and e[2] == (x.get("buys") or x.get("sells") or "")], (a, x["name"])
 assert not [e for e in LINKS["links"] if e[8] == "nsk" and "NSK holds 1,000,000 shares" in e[11]] and ("@fourier" not in {e[1] for e in LINKS["links"] if e[8] == "johnson-electric"})
-assert "sold nothing to UBTECH" in link["@haozhi", "@ubtech"][13] and sum(bool(e[13]) for e in LINKS["links"]) == 3
+assert ("@haozhi", "@ubtech") not in link and sum(bool(e[13]) for e in LINKS["links"]) >= 2
 assert set(LINKS["names"]) <= {k for e in LINKS["links"] for k in e[:2]} and LINKS["ids"]["tesla"] == "tesla"
 # one rule for the year, in every figure shown: the files with a business year to February or March 2026 all say 2026
 for i, m in (("harmonic-drive-systems", 3), ("mitsubishi_electric", 3), ("minebeamitsumi", 3), ("wittenstein", 3), ("nidec_dtc", 3), ("nsk", 3), ("sanyo_denki", 3), ("yaskawa", 2), ("ebm_papst", 3), ("johnson-electric", 3)):

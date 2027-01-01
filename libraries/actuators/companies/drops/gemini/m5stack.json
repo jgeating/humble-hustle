@@ -5,18 +5,8 @@
   "side": "china",
   "researched": "2027-01-01",
   "by": "gemini",
-  "summary": "M5Stack makes small stackable computer, display and sensor modules for electronics projects in Shenzhen. It was founded in 2017 and has been 57.1% owned by the chip maker Espressif since May 2024. It also sells small direct-drive motors with control (Roller485 and RollerCAN), a linear actuator and desktop servo robots. Sales were CNY 72 million (USD 10 million) in 2024; actuators and motor kits are guessed at 2 to 5.5%.",
+  "summary": "M5Stack makes small stackable computer, display and sensor modules for electronics projects in Shenzhen. It was founded in 2017 and has been 57.1% owned by the chip maker Espressif since May 2024. It also sells small direct-drive motors with control (Roller485 and RollerCAN), a linear actuator and desktop servo robots. Sales were CNY 72 million (USD 10 million) in 2024; actuators and motor kits are guessed at 1.5 to 4.5%.",
   "revenue": [
-    {
-      "usd": 12082077,
-      "local": "CNY ~86.84 million estimate (range CNY 80M-94M; ECB 2025 avg 7.1874 CNY/USD from fx_rates_ecb.json)",
-      "year": 2025,
-      "scope": "company",
-      "of": "深圳市明栈信息科技有限公司",
-      "basis": "estimate",
-      "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022455.PDF",
-      "notes": "Espressif does not split out standalone 2025 M5Stack revenue in its 2025 AR, but audited consolidated minority interest P&L (CNY 1,969,075.93 for 42.9044% NCI) implies CNY 4.589M post-PPA net profit (~CNY 7.81M pre-PPA). Applying the lower end (+20%) of Espressif's 2025-2029 goodwill impairment forecast growth band (20%-30%) to the CNY 72.3656M audited 2024 base gives CNY 86.84M (USD 12,082,077 at ECB 2025 avg 7.1874 CNY/USD)."
-    },
     {
       "usd": 10056924,
       "local": "CNY 72.3656 million (7,236.56万元 audited standalone full-year, +34.6% YoY)",
@@ -26,6 +16,18 @@
       "basis": "reported",
       "url": "https://static.cninfo.com.cn/finalpage/2025-07-03/1224069226.PDF",
       "notes": "Full-year 2024 audited standalone revenue in Espressif SSE Round 2 Audit Inquiry Reply (p. 104): pre-tax profit CNY 14.2076M, net profit CNY 8.8710M. Post-acquisition consolidated stub (2024-05-27 to 2024-12-31) in Espressif 2024 AR (p. 224) was CNY 42,228,239.91 (USD 5,868,620). Converted at ECB 2024 avg 7.1956 CNY/USD."
+    },
+    {
+      "usd": 12585600,
+      "local": "CNY 90.5 million estimate (range CNY 86.8 to 94.1 million; at the 2025 average of 7.1874 CNY per dollar)",
+      "year": 2025,
+      "scope": "company",
+      "of": "深圳市明栈信息科技有限公司",
+      "basis": "estimate",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-07-03/1224069226.PDF",
+      "notes": "Not published for 2025. Estimated from the audited 2024 sales of CNY 72.3656 million and the 20% to 30% yearly growth that the parent Espressif assumes for 2025 to 2029 in its goodwill test: 72.3656 x 1.20 = CNY 86.84 million (USD 12.08 million) and 72.3656 x 1.30 = CNY 94.08 million (USD 13.09 million). The figure shown is the middle.",
+      "low": 12077723,
+      "high": 13093477
     },
     {
       "usd": 7586074,
@@ -50,17 +52,6 @@
   ],
   "actuator_revenue": [
     {
-      "low_usd": 241642,
-      "high_usd": 664514,
-      "year": 2025,
-      "covers": "Compact brushless and stepper actuators, hobby servos, actuated robot kits and motor or servo driver boards",
-      "share_low": 0.02,
-      "share_high": 0.055,
-      "basis": "estimate",
-      "method": "No product-line revenue split is published; most revenue comes from ESP32 controllers, displays and sensor modules (523 active SKUs on shop.m5stack.com). 43 of 523 active SKUs (8.2% by SKU count) are motion/driver/robot items, and ~12 active SKUs (2.3% by SKU count) are actuators, servos or actuated kits. Using a guessed revenue share of 2.0% to 5.5% (shifted up slightly from 2024 for the first full year of USD 29.95-43.90 Unit Roller485/CAN sales; guess on revenue-per-SKU weighting) gives 0.02 x USD 12,082,077 = USD 241,642 to 0.055 x USD 12,082,077 = USD 664,514.",
-      "url": "https://shop.m5stack.com/products.json?limit=250&page=1"
-    },
-    {
       "low_usd": 150854,
       "high_usd": 452562,
       "year": 2024,
@@ -68,7 +59,7 @@
       "share_low": 0.015,
       "share_high": 0.045,
       "basis": "estimate",
-      "method": "SKU-count anchor on audited 2024 sales (CNY 72.37M = USD 10,056,924 at 7.1956 CNY/USD): 12 of 523 active SKUs (2.3%) are actuators/servos/actuated kits and 43 (8.2%) include driver boards, with Unit Roller485/CAN launched only mid/late 2024. Guessing 1.5% to 4.5% of 2024 revenue (guess on revenue-per-SKU weighting) gives 0.015 x USD 10,056,924 = USD 150,854 to 0.045 x USD 10,056,924 = USD 452,562.",
+      "method": "No split by product is published. In the shop's list 12 of 523 products (2.3%) are actuators, servos or robots with motors, and 43 (8.2%) when driver boards are counted too. The share of sales is a guess set around those counts, low because the Roller485 and RollerCAN motors only came out during 2024: 1.5% to 4.5% of the audited 2024 sales of USD 10,056,924 = USD 150,854 to USD 452,562.",
       "url": "https://shop.m5stack.com/products.json?limit=250&page=1"
     }
   ],
@@ -76,99 +67,200 @@
     {
       "n": 4000000,
       "year": 2026,
-      "what": "M5Stack products sold globally in total since 2017 (mostly ESP32 controllers and sensors rather than actuators)",
+      "what": "over 4 million M5Stack products of all kinds sold since 2017 (mostly small computers and sensors, few of them actuators)",
       "kind": "sold",
       "basis": "claim",
       "url": "https://m5stack.com/about-us"
+    },
+    {
+      "n": 3000000,
+      "what": "over 3 million M5Stack products of all kinds sold since 2017, by an earlier company presentation (mostly small computers and sensors)",
+      "kind": "sold",
+      "basis": "claim",
+      "url": "https://dl.espressif.com/public/10-00-Allen-Chao-M5Stack-Corporate-Overview.pdf"
     }
   ],
   "customers": [
     {
       "name": "Elephant Robotics (深圳市大象机器人科技有限公司)",
-      "buys": "M5Stack Basic and M5Stack Atom ESP32 controller cores integrated as the base controller and end-effector display/IO brain in myCobot 280 M5Stack ($599), myCobot 320 M5Stack ($2,399), mechArm 270 M5Stack ($799), and myPalletizer 260 M5Stack collaborative desktop arms",
+      "buys": "M5Stack controllers built into its desktop robot arms: myCobot 280, myCobot 320, mechArm 270 and myPalletizer 260 in their M5Stack versions",
+      "certainty": "press",
+      "url": "https://www.elephantrobotics.com/en/mycobot-280-m5-2023-en/",
       "year": 2025,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://www.elephantrobotics.com/en/mycobot-280-m5-2023-en/"
+      "note": "The ROS robot directory calls myCobot jointly produced by the two firms."
     },
     {
-      "name": "DigiKey & Mouser Electronics",
-      "buys": "Global authorized electronic component distribution across 500+ M5Stack SKUs including Roller485, RollerCAN, 6060-PUSH, and servo driver units",
-      "year": 2026,
-      "value": "",
-      "share": null,
+      "name": "DigiKey",
+      "buys": "M5Stack products for resale",
       "certainty": "confirmed",
-      "url": "https://m5stack.com/distributor"
+      "url": "https://dl.espressif.com/public/10-00-Allen-Chao-M5Stack-Corporate-Overview.pdf",
+      "note": "Named as a distributor among the milestones in M5Stack's own presentation."
     },
     {
-      "name": "Switch Science (スイッチサイエンス, Japan)",
-      "buys": "Authorized Japanese distributor (M5Stack's first international distributor signed 2018); retails Roller485 (JPY 8,008), RollerCAN (JPY 8,899), and full M5Stack catalog",
-      "year": 2026,
-      "value": "",
-      "share": null,
+      "name": "Switch Science (スイッチサイエンス)",
+      "buys": "M5Stack products for resale in Japan",
       "certainty": "confirmed",
-      "url": "https://www.switch-science.com/products/9924"
+      "url": "https://dl.espressif.com/public/10-00-Allen-Chao-M5Stack-Corporate-Overview.pdf",
+      "note": "M5Stack's own presentation calls it the first distributor it signed."
     },
     {
-      "name": "Adafruit, RobotShop, RS Components, The Pi Hut, OpenELAB, Conrad, Reichelt, Eckstein, Botland, Core Electronics",
-      "buys": "Authorized regional distributors in North America, Europe, UK, Australia, and Asia (minimum $5,000/month purchase commitment per M5Stack distributor program)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://m5stack.com/distributor"
+      "name": "Mouser Electronics",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "Adafruit",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "RobotShop",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "RS Components",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "The Pi Hut",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "OpenELAB",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "Conrad",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "Reichelt",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "Eckstein",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "Botland",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
+    },
+    {
+      "name": "Core Electronics",
+      "buys": "M5Stack products for resale",
+      "certainty": "claim",
+      "url": "https://m5stack.com/distributor",
+      "year": 2026
     }
   ],
   "suppliers": [
     {
       "name": "Espressif Systems (乐鑫信息科技（上海）股份有限公司, 688018.SH)",
-      "sells": "Majority parent (57.0956% stake) and primary Wi-Fi/BLE/RISC-V SoC supplier (ESP32, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-C61, ESP32-P4) across M5Stack Core, Stick, Atom, Stamp, Cardputer, StamPLC, and StackChan",
-      "year": 2026,
+      "sells": "ESP32 wireless controller chips, the heart of most M5Stack main modules; Espressif also owns 57.1% of M5Stack",
+      "year": 2025,
       "certainty": "confirmed",
       "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022455.PDF"
     },
     {
       "name": "Feetech (深圳市飞特模型有限公司)",
-      "sells": "SCS0009 6V 2.3 kg·cm 300° TTL serial bus servos with position feedback used as the pan/tilt head actuators in M5Stack StackChan (K151); M5Stack directly hosts Feetech's official SCS0009 specification PDF",
+      "sells": "SCS0009 small servos (6 V, 300 degrees, with position feedback) that turn and tilt the head of the StackChan robot",
       "year": 2026,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCS0009.pdf"
     },
     {
       "name": "STMicroelectronics (意法半导体)",
-      "sells": "STM32G431CBU6 170 MHz Cortex-M4 MCUs (Unit Roller485/RollerCAN FOC driver boards), STM32G031G8U6 (Unit 8Servos2), STM32G030F6P6 (Unit BLDC Driver), STM32F030F4P6/C8T6 (Unit 8Servos, Stepmotor 13.2, 4EncoderMotor, BALA2), and ST25R3916 NFC IC (StackChan)",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/776/sch_Unit-Roller485_V1.0.pdf"
+      "sells": "STM32G431 controller chip in the RollerCAN motor unit",
+      "certainty": "press",
+      "url": "https://linuxgizmos.com/rollercan-unit-bldc-motor-kit-with-speed-position-and-current-control-for-precise-adjustments/",
+      "year": 2024,
+      "note": "Other STM32 chips are reported in its servo, stepper and balance-car boards."
     },
     {
-      "name": "Texas Instruments (TI)",
-      "sells": "DRV8311HRRWR integrated 3-phase BLDC motor driver (Unit Roller485/RollerCAN), DRV8301DCA (BLDC Driver 13.2), DRV8825 (GRBL Module 13.2, ATOMIC Stepmotor Base), DRV11873PWPR (Unit BLDC Driver), DRV8837DSGR (Encoder Motor Units), INA199A1DCKR & INA226AIDGSR current monitors",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/sch_Unit-RollerCAN_V1.0.pdf"
+      "name": "Texas Instruments",
+      "sells": "DRV8311 motor driver chip in the RollerCAN motor unit",
+      "certainty": "press",
+      "url": "https://linuxgizmos.com/rollercan-unit-bldc-motor-kit-with-speed-position-and-current-control-for-precise-adjustments/",
+      "year": 2024,
+      "note": "Other TI motor drivers and current sensors are reported in its driver boards."
     },
     {
       "name": "Infineon Technologies (英飞凌)",
-      "sells": "TLI5012BE1000 GMR magnetic angle encoder IC used for closed-loop rotor position feedback in Unit Roller485, Roller485-Lite, RollerCAN, and RollerCAN-Lite",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/docs/products/unit/Unit-Roller485/TLI5012BE1000.pdf"
+      "sells": "TLI5012B angle sensor that tells the RollerCAN motor unit where its shaft stands",
+      "certainty": "press",
+      "url": "https://linuxgizmos.com/rollercan-unit-bldc-motor-kit-with-speed-position-and-current-control-for-precise-adjustments/",
+      "year": 2024,
+      "note": "The article gives the part number; the part is an Infineon one."
     },
     {
       "name": "Sitcores / Xinli Semiconductor (湖南芯力特电子科技有限公司)",
       "sells": "SIT3088EEUA RS-485 transceiver IC (Unit Roller485 schematic U8) and SIT1044QTK/3 CAN-FD transceiver IC (Unit RollerCAN schematic U8)",
       "year": 2026,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/779/sch_Unit-RollerCAN_V1.0.pdf"
     },
     {
-      "name": "NXP Semiconductors, Puya Semiconductor (普冉股份), Shanghai Belling (上海贝岭), Heroic (HR8825), Silergy (矽力杰)",
-      "sells": "PCA9685 16-ch PWM driver (SERVO2 Module 13.2), PY32L020 MCU (StackChan Body), BL5617 H-bridge (Module 4EncoderMotor v1.1), HR8825 stepper driver (Stepmotor Module v1.1), and SY8303AIC buck converter (Unit 8Servos2)",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://docs.m5stack.com/en/module/Module_4EncoderMotor_v1.1"
+      "name": "NXP Semiconductors",
+      "sells": "PCA9685 chip that steers 16 servos, in the SERVO2 module",
+      "certainty": "claim",
+      "url": "https://docs.m5stack.com/en/module/Module_4EncoderMotor_v1.1",
+      "year": 2026
+    },
+    {
+      "name": "Puya Semiconductor (普冉股份)",
+      "sells": "PY32L020 controller chip in the StackChan body",
+      "certainty": "claim",
+      "url": "https://docs.m5stack.com/en/module/Module_4EncoderMotor_v1.1",
+      "year": 2026
+    },
+    {
+      "name": "Shanghai Belling (上海贝岭)",
+      "sells": "BL5617 motor driver chip in the 4EncoderMotor module",
+      "certainty": "claim",
+      "url": "https://docs.m5stack.com/en/module/Module_4EncoderMotor_v1.1",
+      "year": 2026
+    },
+    {
+      "name": "Heroic",
+      "sells": "HR8825 stepper motor driver chip in the Stepmotor module",
+      "certainty": "claim",
+      "url": "https://docs.m5stack.com/en/module/Module_4EncoderMotor_v1.1",
+      "year": 2026
+    },
+    {
+      "name": "Silergy (矽力杰)",
+      "sells": "SY8303 power supply chip in the 8Servos2 unit",
+      "certainty": "claim",
+      "url": "https://docs.m5stack.com/en/module/Module_4EncoderMotor_v1.1",
+      "year": 2026
     }
   ],
   "factories": [
@@ -526,5 +618,5 @@
       "result": "login needed"
     }
   ],
-  "notes": "USD conversions use fx_rates_ecb.json ECB period averages: 2022=6.7347, 2023=7.0846, 2024=7.1956, 2025=7.1874 CNY/USD. Espressif's 2025 AR does not break out M5Stack standalone revenue, but the SSE Round 2 Audit Inquiry Reply (1224069226.PDF, p. 104) gives audited 2022-2024 standalone figures, and the minority interest equity roll-forward confirms M5Stack (42.9044% NCI) is the sole active minority profit contributor. Key ecosystem links: Feetech supplies SCS0009 serial bus servos for StackChan (K151); Elephant Robotics integrates M5Stack Basic/Atom cores in myCobot 280/320 M5Stack, mechArm 270 M5Stack, and myPalletizer 260 M5Stack. Other electronics suppliers from schematics: Sitcores (SIT3088EEUA / SIT1044QTK/3), Puya (PY32L020), Shanghai Belling (BL5617), Heroic (HR8825) and Silergy (SY8303AIC)."
+  "notes": "USD conversions use ECB period averages: 2022=6.7347, 2023=7.0846, 2024=7.1956, 2025=7.1874 CNY/USD. Espressif's 2025 AR does not break out M5Stack standalone revenue, but the SSE Round 2 Audit Inquiry Reply (1224069226.PDF, p. 104) gives audited 2022-2024 standalone figures, and the minority interest equity roll-forward confirms M5Stack (42.9044% NCI) is the sole active minority profit contributor. Key ecosystem links: Feetech supplies SCS0009 serial bus servos for StackChan (K151); Elephant Robotics integrates M5Stack Basic/Atom cores in myCobot 280/320 M5Stack, mechArm 270 M5Stack, and myPalletizer 260 M5Stack. Other electronics suppliers from schematics: Sitcores (SIT3088EEUA / SIT1044QTK/3), Puya (PY32L020), Shanghai Belling (BL5617), Heroic (HR8825) and Silergy (SY8303AIC)."
 }

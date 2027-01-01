@@ -3,13 +3,13 @@
   "local_name": "浙江捷昌线性驱动科技股份有限公司",
   "country": "CN",
   "side": "china",
-  "researched": "2026-12-31",
+  "researched": "2027-01-01",
   "by": "gemini",
-  "summary": "Chinese linear actuator and lifting-column manufacturer (SSE: 603583) supplying standing desks, hospital beds, cars and factory equipment, which also started a robotics drive unit in 2025. Consolidated sales were CNY 4,036.1 million (USD 561.55 million) in 2025 on 4.78 million sets sold, with standalone actuators, columns and motors estimated at 50% to 75% (USD 280.8 to 421.2 million).",
+  "summary": "Chinese linear actuator and lifting-column manufacturer (SSE: 603583) supplying standing desks, hospital beds, cars and factory equipment, which also started a robotics drive unit in 2025. Consolidated sales were CNY 4,036.1 million (USD 561.55 million) in 2025 on 4.78 million sets sold, with standalone actuators, columns and motors estimated at 45% to 68% (USD 250 to 381 million).",
   "revenue": [
     {
       "usd": 561554162,
-      "local": "CNY 4,036,114,385.29 (+10.52% YoY; ECB 2025 avg 7.1874 CNY/USD from fx_rates_ecb.json)",
+      "local": "CNY 4,036,114,385.29 (+10.52% YoY; ECB 2025 avg 7.1874 yuan per dollar)",
       "year": 2025,
       "scope": "group",
       "of": "Zhejiang Jiecang Linear Motion Technology Co., Ltd. consolidated (audited)",
@@ -181,14 +181,14 @@
   ],
   "actuator_revenue": [
     {
-      "low_usd": 280777081,
-      "high_usd": 421165622,
+      "low_usd": 249891602,
+      "high_usd": 381295276,
       "year": 2025,
       "covers": "Electric linear actuators, powered lifting columns, tubular motors, car actuators, micro motors and robot joint modules; leaves out steel desk crossbars, feet, tabletops, bed frames and separate control boxes",
-      "share_low": 0.5,
-      "share_high": 0.75,
+      "share_low": 0.445,
+      "share_high": 0.679,
       "basis": "estimate",
-      "method": "FY2025 audited filings report CNY 4,036.11 million consolidated revenue (USD 561,554,162 at ECB 2025 avg 7.1874 CNY/USD), with 99.65% (CNY 4,022.06M across 4,777,561 sets) under one 'linear drive products' line without separating motorized columns/actuators from desk steel frames and control boxes. Segment split from 2015-2019 filings and 2025 broker data puts smart office at ~70-80% of sales, Dreamotion adjustable beds at CNY 100.39M (~2.5%), and medical/industrial/Zhiyou automotive (CNY 99.39M)/Shiyou motors (CNY 57.78M) at ~17.5-27.5%. Applying guessed actuator/motor hardware content weights (guess: 40%-60% of desk kits given LOGICDATA's 3:1 control-box-to-drive history; guess: 45% of bed kits; guess: 75%-90% of medical/industrial/auto/motor lines) gives 0.80x0.40 + 0.025x0.45 + 0.175x0.75 = 46.2% low up to 0.70x0.60 + 0.025x0.45 + 0.275x0.90 = 67.9% high (widened to 50%-75% if office columns carry higher hardware share): 0.50 x USD 561,554,162 = USD 280,777,081 to 0.75 x USD 561,554,162 = USD 421,165,622.",
+      "method": "The 2025 accounts put CNY 4,022.06 million of the CNY 4,036.11 million of sales (USD 561,554,162 at the 2025 average of 7.1874 yuan per dollar) in one line, 'linear drive products', without separating actuators and columns from steel frames and control boxes. Step 1, the mix: desk systems were 86.59% of sales in 2019 and 89.85% in the first quarter of 2020, the last time the company split them; for 2025 a guess of 70% to 85%, as cars and other lines have grown. Adjustable beds were CNY 100.39 million (2.5%). The rest is medical, industrial, car and motor products, 12.5% to 27.5%. Step 2, the part of each that is actuators, columns and motors (all guesses): 40% to 60% of a desk system, 45% of a bed, 75% to 90% of the rest. Low: 0.85 x 0.40 + 0.025 x 0.45 + 0.125 x 0.75 = 44.5%. High: 0.70 x 0.60 + 0.025 x 0.45 + 0.275 x 0.90 = 67.9%. Times USD 561,554,162 gives USD 249.9 million to USD 381.3 million.",
       "url": "http://static.cninfo.com.cn/finalpage/2026-04-28/1225203744.PDF"
     },
     {
@@ -199,7 +199,7 @@
       "share_low": 0.0,
       "share_high": 0.01,
       "basis": "estimate",
-      "method": "Management stated in Q3 2026 earnings remarks that its robot actuator business remains in customer validation and early ramp-up, while 43% dexterous-hand JV Zhejiang Lingjie lost CNY 3.08 million in FY2025. No robotics sales figure is disclosed; taking zero to 1.0% (guess) of USD 561,554,162 gives USD 0 to USD 5,615,542.",
+      "method": "In its talk on the third quarter of 2026, management said the robot actuator business was still being approved by customers and raising output. No sales figure is given. Zero to 1.0% (a guess) of USD 561,554,162 gives USD 0 to USD 5,615,542.",
       "url": "https://www.stcn.com/article/detail/4362771.html"
     }
   ],
@@ -333,25 +333,9 @@
       "url": "http://static.cninfo.com.cn/finalpage/2019-04-23/1206072875.PDF"
     },
     {
-      "n": 3000000,
-      "year": 2023,
-      "what": "installed EIA-approved capacity for Ningbo Hiskay smart office desk drive systems (sets a year, Plants 1+2)",
-      "kind": "capacity",
-      "basis": "reported",
-      "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3462/site/attach/0/be44a25237e44196b8ddeda4738f19dc.pdf"
-    },
-    {
-      "n": 1000000,
-      "year": 2021,
-      "what": "installed EIA-approved capacity for Xinchang Laisheng Rd No.2 linear drive control accessories (sets a year)",
-      "kind": "capacity",
-      "basis": "reported",
-      "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2761/site/attach/0/c2f9239e6c794aa5ae3b47f8e45675f7.pdf"
-    },
-    {
       "n": 200000,
       "year": 2026,
-      "what": "Dreamotion (Zhejiang Juyou) smart adjustable bed base annual capacity (units a year)",
+      "what": "capacity for over 200,000 adjustable bed bases a year at the subsidiary Dreamotion, as the company states it",
       "kind": "capacity",
       "basis": "claim",
       "url": "https://www.jiecang.com/JIECANG-Subsidiary-DREAMOTION-Earns-Top-Provincial-Recognition-for-Smart-Adjustable-Bed-Innovation-id06275205.html"
@@ -359,26 +343,26 @@
   ],
   "customers": [
     {
-      "name": "Top 5 customers (aggregate, anonymized in FY2025 AR)",
-      "buys": "linear drive systems, lifting columns, linear actuators, controllers",
+      "name": "Top five customers together, not named",
+      "buys": "desk, medical and other drive systems: lifting columns, actuators and controls",
       "year": 2025,
-      "value": "CNY 963.24M (0% related party)",
+      "value": "CNY 963.24 million",
       "share": 0.2387,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2026-04-28/1225203744.PDF"
     },
     {
-      "name": "Top 5 customers (anonymized: #1 CNY 183.10M / 5.01%, #2 CNY 156.28M / 4.28%, #3 CNY 131.44M / 3.60%, #4 CNY 124.85M / 3.42%, #5 CNY 116.76M / 3.20%)",
-      "buys": "linear drive systems, lifting columns, controllers",
+      "name": "Top five customers together, not named, 2024",
+      "buys": "desk, medical and other drive systems: lifting columns, actuators and controls",
       "year": 2024,
-      "value": "CNY 712.43M (0% related party)",
+      "value": "CNY 712.43 million; the largest bought CNY 183.10 million (5.01% of sales)",
       "share": 0.1951,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2025-04-28/1223347044.PDF"
     },
     {
-      "name": "Steelcase (including AMQ Solutions LLC / Tricom Vision)",
-      "buys": "standing desk lifting columns, SLIMdrive actuators, COMPACT control boxes (2025 Steelcase Annual Excellent Supplier)",
+      "name": "Steelcase",
+      "buys": "drive systems for height-adjustable desks; it gave JIECANG its yearly quality supplier award",
       "year": 2025,
       "value": "",
       "share": null,
@@ -386,17 +370,17 @@
       "url": "http://static.cninfo.com.cn/finalpage/2026-04-28/1225203784.PDF"
     },
     {
-      "name": "Herman Miller / MillerKnoll (including Fully / Ergo Depot)",
-      "buys": "electric standing desk frames and lifting columns (Fully Jarvis OEM), LOGICDATA SLIMdrive/COMPACT systems",
-      "year": 2025,
-      "value": "",
-      "share": null,
+      "name": "AMQ Solutions",
+      "buys": "drive systems for height-adjustable desks; it had taken over an earlier buyer, Tricom Vision",
+      "year": 2018,
+      "value": "CNY 52.60 million in the first half of 2018",
+      "share": 0.1099,
       "certainty": "confirmed",
-      "url": "https://www.btod.com/blog/fully-jarvis-desk-review/"
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     },
     {
-      "name": "Haworth (海沃氏)",
-      "buys": "smart office standing desk drive systems and lifting columns (70% category share cited at IPO)",
+      "name": "Herman Miller",
+      "buys": "drive systems for height-adjustable desks",
       "year": 2020,
       "value": "",
       "share": null,
@@ -404,26 +388,62 @@
       "url": "http://static.cninfo.com.cn/finalpage/2020-07-15/1208031168.PDF"
     },
     {
+      "name": "Fully (formerly Ergo Depot)",
+      "buys": "frames and lifting columns for its Jarvis standing desk",
+      "year": 2018,
+      "value": "CNY 48.59 million in the first half of 2018",
+      "share": 0.1016,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "The Human Solution (UPLIFT Desk)",
+      "buys": "frames and lifting columns for standing desks",
+      "year": 2018,
+      "value": "CNY 44.31 million in the first half of 2018; CNY 97.71 million in 2017, when it was the largest customer",
+      "share": 0.0926,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "HAT Contract",
+      "buys": "drive systems for height-adjustable desks",
+      "year": 2018,
+      "value": "CNY 39.50 million in the first half of 2018; CNY 77.48 million in 2017",
+      "share": 0.0826,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
       "name": "HNI Corporation",
-      "buys": "US-assembled standing desk lifting columns and frames (orders triggered 2018 Michigan plant build)",
-      "year": 2020,
-      "value": "",
-      "share": null,
+      "buys": "drive systems for height-adjustable desks; its orders led JIECANG to open a plant in Michigan in 2018",
+      "year": 2018,
+      "value": "CNY 36.91 million in the first half of 2018",
+      "share": 0.0771,
       "certainty": "confirmed",
-      "url": "http://static.cninfo.com.cn/finalpage/2020-07-24/1208061210.PDF"
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     },
     {
-      "name": "The Human (UPLIFT Desk / The Human Solution)",
-      "buys": "ODM electric standing desk frames (Uplift v2) and JIECANG lifting columns/controllers",
-      "year": 2025,
-      "value": "",
-      "share": null,
+      "name": "Haworth",
+      "buys": "drive systems for height-adjustable desks",
+      "year": 2017,
+      "value": "CNY 33.03 million, all companies of the group",
+      "share": 0.0475,
       "certainty": "confirmed",
-      "url": "https://www.btod.com/blog/jarvis-desk-vs-uplift-desk-v2/"
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     },
     {
-      "name": "GeekDesk / EvoDesk",
-      "buys": "ODM standing desk lifting columns and frames (verified via teardown)",
+      "name": "Workrite Ergonomics Canada",
+      "buys": "drive systems for height-adjustable desks",
+      "year": 2017,
+      "value": "CNY 17.92 million",
+      "share": 0.0258,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "GeekDesk",
+      "buys": "lifting columns for standing desks",
       "year": 2025,
       "value": "",
       "share": null,
@@ -431,83 +451,137 @@
       "url": "https://www.btod.com/blog/jarvis-desk-vs-uplift-desk-v2/"
     },
     {
-      "name": "HAT Contract / Workrite",
-      "buys": "smart office standing desk drive systems",
-      "year": 2018,
+      "name": "Evodesk",
+      "buys": "lifting columns for standing desks",
+      "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
-      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+      "certainty": "press",
+      "url": "https://www.btod.com/blog/jarvis-desk-vs-uplift-desk-v2/"
     },
     {
-      "name": "ZEEKR (极氪汽车 — ZEEKR 9X)",
-      "buys": "intelligent electric retractable tow hitch system (supplied by 94%-owned Zhiyou Tech)",
+      "name": "ZEEKR",
+      "buys": "electric retractable tow hitches for the ZEEKR 9X car, developed by the subsidiary Zhiyou",
       "year": 2026,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://www.jiecang.com/ZHIYOU-Intelligent-Electric-Tow-Hitches-Moving-Beyond-Traditional-Mechanical-Components-id02011935.html"
     },
     {
-      "name": "Zhejiang DexRobot (浙江灵巧智能科技有限公司) via 43% JV Zhejiang Lingjie",
-      "buys": "coreless motor assemblies, micro joint modules, drivers for DexHand021 series dexterous hands (JIECANG also holds 2.1996% of DexRobot)",
-      "year": 2026,
-      "value": "JV equity pick-up CNY -1.32M in FY2025, CNY -0.95M in H1 2026",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://www.cls.cn/detail/2179749"
-    },
-    {
-      "name": "NOA Medical (US), Autochair (UK), Rotec (Canada), Apramed (Brazil), Hengzekang Medical (衡水恒泽康医疗器械)",
-      "buys": "medical hospital bed, care bed, and patient-lift linear actuators and lifting columns (IPO-era named OEMs)",
-      "year": 2018,
-      "value": "",
-      "share": null,
+      "name": "SAPEC",
+      "buys": "desk, home and medical drive systems, resold in South Korea",
+      "year": 2017,
+      "value": "CNY 26.63 million",
+      "share": 0.0383,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     },
     {
-      "name": "Cosin Solar / Supcon Solar (浙江中控太阳能技术有限公司), BIBUS (India), SAPEC (Korea), Ahti Vesalainen Oy (Finland)",
-      "buys": "solar tracker and industrial/regional linear drive systems (IPO-era named customers)",
+      "name": "Ahti Vesalainen Oy",
+      "buys": "drive systems for height-adjustable desks, resold in Finland",
       "year": 2018,
-      "value": "",
-      "share": null,
+      "value": "CNY 9.39 million in the first half of 2018",
+      "share": 0.0196,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Hengshui Hengzekang Medical (衡水恒泽康医疗器械有限公司)",
+      "buys": "drive systems for hospital and care beds",
+      "year": 2018,
+      "value": "CNY 8.49 million in the first half of 2018",
+      "share": 0.0177,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Cosin Solar (formerly Supcon Solar)",
+      "buys": "drive systems listed outside the desk, medical and home groups",
+      "year": 2018,
+      "value": "CNY 3.82 million in the first half of 2018",
+      "share": 0.008,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Autochair",
+      "buys": "medical drive systems",
+      "year": 2018,
+      "value": "CNY 1.65 million in the first half of 2018",
+      "share": 0.0035,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "NOA Medical",
+      "buys": "medical drive systems",
+      "year": 2018,
+      "value": "CNY 1.62 million in the first half of 2018",
+      "share": 0.0034,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "BIBUS Horizon Mechatronics & Automations",
+      "buys": "medical drive systems, resold in India",
+      "year": 2018,
+      "value": "CNY 1.54 million in the first half of 2018",
+      "share": 0.0032,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Rotec",
+      "buys": "medical drive systems",
+      "year": 2017,
+      "value": "CNY 2.71 million",
+      "share": 0.0039,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Apramed",
+      "buys": "home drive systems",
+      "year": 2018,
+      "value": "CNY 1.18 million in the first half of 2018",
+      "share": 0.0025,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     }
   ],
   "suppliers": [
     {
-      "name": "Ningbo Youdao Metal Products Co., Ltd. (宁波友道金属制品有限公司)",
-      "sells": "cold-rolled steel processing, chains, stamped metal parts (#1 supplier / related party controlled by Jiecang's chairman; CNY 133.25M goods + CNY 1.58M misc in 2025, 6.11% of purchases)",
+      "name": "Ningbo Youdao Metal Products (宁波友道金属制品有限公司)",
+      "sells": "metal parts and materials, CNY 133.25 million in 2025 (6.11% of purchases); it is controlled by the same owner as JIECANG",
       "year": 2025,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2026-04-28/1225203744.PDF"
     },
     {
-      "name": "Zhejiang Wendao Intelligent Equipment Co., Ltd. (浙江闻道智能装备有限公司, incl. WENDAO INTELLIGENT EQUIPMENT KFT.)",
-      "sells": "automated assembly lines, AGVs, AS/RS automated warehouses, industrial robotics automation equipment (related party; CNY 76.80M in 2025)",
+      "name": "Zhejiang Wendao Intelligent Equipment (浙江闻道智能装备有限公司)",
+      "sells": "production equipment, CNY 76.80 million in 2025; it is controlled by the same owner as JIECANG",
       "year": 2025,
       "certainty": "confirmed",
-      "url": "http://static.cninfo.com.cn/finalpage/2026-01-15/1224933924.PDF"
+      "url": "http://static.cninfo.com.cn/finalpage/2026-04-28/1225203744.PDF"
     },
     {
-      "name": "Baosteel (宝钢股份)",
-      "sells": "cold-rolled steel for lifting columns and desk frames",
+      "name": "Baosteel",
+      "sells": "cold-rolled steel",
       "year": 2026,
       "certainty": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723132321000893_20260723132321A481.pdf"
     },
     {
       "name": "AkzoNobel",
-      "sells": "powder coatings for metal columns and frames",
+      "sells": "powder paint",
       "year": 2026,
       "certainty": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723132321000893_20260723132321A481.pdf"
     },
     {
       "name": "DuPont",
-      "sells": "engineering plastics / polymer raw materials for gears, glides, and housings",
+      "sells": "plastic raw material",
       "year": 2026,
       "certainty": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723132321000893_20260723132321A481.pdf"
@@ -521,50 +595,78 @@
     },
     {
       "name": "NXP Semiconductors",
-      "sells": "microcontrollers (e.g., LPC11U6x main MCU for actuator control boxes)",
+      "sells": "main control chips",
       "year": 2026,
       "certainty": "claim",
       "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723132321000893_20260723132321A481.pdf"
     },
     {
-      "name": "Shenzhen Weizhen Motor Co., Ltd. (深圳市唯真电机有限公司)",
-      "sells": "DC drive motors (CNY 19.11M in 2017, CNY 7.73M in H1 2018; also verified inside Uplift v2 / Jarvis teardowns)",
-      "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://www.btod.com/blog/jarvis-desk-vs-uplift-desk-v2/"
-    },
-    {
-      "name": "Cixi Anhong Transmission Parts Co., Ltd. (慈溪安鸿传动部件有限公司)",
-      "sells": "lead screws (~93% share of purchased lead screws in 2018 IPO prospectus)",
+      "name": "Shenzhen Weizhen Motor (深圳市唯真电机有限公司)",
+      "sells": "complete motors, CNY 7.73 million in the first half of 2018 and CNY 19.11 million in 2017; its motors were also found inside JIECANG desk columns opened for a review published in 2025",
       "year": 2018,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     },
     {
-      "name": "Shanghai Shenrui Electric Co., Ltd. (上海申睿电气有限公司) & Zhejiang Yuyang Electronics Co., Ltd. (浙江榆阳电子有限公司)",
-      "sells": "power supply and control PCBs (N2 power boards)",
+      "name": "Xinchang Huaxiong Machinery (新昌县华雄机械有限公司)",
+      "sells": "sheet-metal parts, CNY 35.27 million in the first half of 2018 (12.30% of purchases, the largest supplier)",
       "year": 2018,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     },
     {
-      "name": "Kunshan Yuwei Steel Products (昆山昱纬钢铁制品有限公司) & Shanghai San'en Metal Products (上海三恩金属制品有限公司)",
-      "sells": "cold-rolled steel tubes and sheet steel",
+      "name": "Shanghai Shenrui Electric (上海申睿电气有限公司)",
+      "sells": "finished circuit boards, CNY 19.98 million in the first half of 2018",
       "year": 2018,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     },
     {
-      "name": "Ningbo Kenuo Aluminum (宁波科诺铝业股份有限公司), Xinchang Huaxiong Machinery (新昌县华雄机械有限公司), Dongguan Chuantuo Electronics (东莞市川拓电子有限公司)",
-      "sells": "aluminum profiles, sheet-metal stampings, and power cords/cables",
+      "name": "Cixi Anhong Transmission Parts (慈溪安鸿传动部件有限公司)",
+      "sells": "lead screws, CNY 18.48 million in the first half of 2018, 92.81% of all it bought",
       "year": 2018,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     },
     {
-      "name": "Wuhan Farley Laserlab Cutting & Welding System Engineering Co., Ltd. (武汉法利莱切焊系统工程有限公司)",
-      "sells": "CNC laser cutting machines (top-4 supplier in 2015 during factory automation upgrade)",
+      "name": "Kunshan Yuwei Steel Products (昆山昱纬钢铁制品有限公司)",
+      "sells": "steel, CNY 11.54 million in the first half of 2018",
       "year": 2018,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Dongguan Chuantuo Electronics (东莞市川拓电子有限公司)",
+      "sells": "power cords, CNY 11.10 million in the first half of 2018",
+      "year": 2018,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Zhejiang Yuyang Electronics (浙江榆阳电子有限公司)",
+      "sells": "power supply boards, CNY 7.93 million in the first half of 2018",
+      "year": 2018,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Shanghai San'en Metal Products (上海三恩金属制品有限公司)",
+      "sells": "steel, under a yearly supply agreement",
+      "year": 2018,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Ningbo Kenuo Aluminum (宁波科诺铝业股份有限公司)",
+      "sells": "aluminum, under a yearly supply agreement",
+      "year": 2018,
+      "certainty": "confirmed",
+      "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
+    },
+    {
+      "name": "Wuhan Farley Laserlab (武汉法利莱切焊系统工程有限公司)",
+      "sells": "laser pipe-cutting machines, CNY 9.96 million in 2015",
+      "year": 2015,
       "certainty": "confirmed",
       "url": "http://static.cninfo.com.cn/finalpage/2018-08-20/1205305893.PDF"
     }
@@ -583,14 +685,14 @@
       "capacity": [
         {
           "n": 1000000,
-          "unit": "linear drive control system accessories a year (approved EIA 新环建字〔2021〕50号 at Laisheng Rd No. 2)",
-          "status": "installed",
+          "unit": "sets of drive system parts a year, as approved by the environment office in November 2021 for No. 2 Laisheng Road",
+          "status": "planned",
           "year": 2021,
           "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2761/site/attach/0/c2f9239e6c794aa5ae3b47f8e45675f7.pdf"
         },
         {
           "n": 200000,
-          "unit": "medical/elderly care control systems a year (IPO Life Health Industrial Park)",
+          "unit": "medical and care drive systems a year, line ready for use in October 2021",
           "status": "installed",
           "year": 2021,
           "url": "http://static.cninfo.com.cn/finalpage/2021-10-28/1211401026.PDF"
@@ -751,17 +853,17 @@
       "capacity": [
         {
           "n": 200000,
-          "unit": "smart adjustable bed bases a year (Dreamotion / 居优, 97% components in-house)",
+          "unit": "adjustable bed bases a year at Dreamotion (over 200,000, as the company states it)",
           "status": "installed",
           "year": 2026,
           "url": "https://www.jiecang.com/JIECANG-Subsidiary-DREAMOTION-Earns-Top-Provincial-Recognition-for-Smart-Adjustable-Bed-Innovation-id06275205.html"
         },
         {
           "n": 950000,
-          "unit": "smart office drive systems a year (original 2020 EIA 新环建字[2020]37号 planned target; CNY 420M of proceeds reallocated to Hungary in 2023)",
+          "unit": "desk drive systems a year, planned in 2020 for full output in 2025; part of the money was moved to the plant in Hungary in 2023",
           "status": "planned",
-          "year": 2020,
-          "url": "http://static.cninfo.com.cn/finalpage/2023-07-01/1217180289.PDF"
+          "year": 2025,
+          "url": "http://static.cninfo.com.cn/finalpage/2020-07-24/1208061210.PDF"
         }
       ],
       "dedicated_to": "Smart home IoT drive systems, smart adjustable bed bases (Dreamotion), and smart office automated production (Phases 1-3 completed; Phase 4 under construction in 2026)",
@@ -858,8 +960,8 @@
       "capacity": [
         {
           "n": 3000000,
-          "unit": "smart office desk drive systems a year (EIA 慈环建〔2023〕17号 across Plants 1 & 2, replacing 2020 1.0M EIA)",
-          "status": "installed",
+          "unit": "desk drive systems a year across plants 1 and 2, as approved by the environment office in 2023",
+          "status": "planned",
           "year": 2023,
           "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3462/site/attach/0/be44a25237e44196b8ddeda4738f19dc.pdf"
         }
@@ -1048,10 +1150,10 @@
       "capacity": [
         {
           "n": 650000,
-          "unit": "lifting columns and standing desk frames a year (Phase 1 opened Jul 2025; full buildout completion extended to Dec 2027)",
+          "unit": "500,000 desk drive systems and 150,000 medical drive systems a year at full output; completion is set for December 2027",
           "status": "planned",
           "year": 2027,
-          "url": "https://www.jiecang.com/article/jiecang-opens-new-european-manufacturing-hub-in-hungary.html"
+          "url": "http://static.cninfo.com.cn/finalpage/2023-07-01/1217180289.PDF"
         }
       ],
       "dedicated_to": "European local-for-local production and intelligent warehousing for JIECANG and LOGICDATA lifting columns and standing desk frames (future medical/industrial/automotive expansion planned; target CNY 653.50M/yr at full ramp)",
@@ -1474,5 +1576,5 @@
       "result": "not found — only subsidiary revenue/profit (Zhiyou CNY 99.39M FY25 / CNY 119.90M H1 26) and equity-method carrying value (Lingjie CNY 2.76M YE25 / CNY 1.81M Q3 26) are published"
     }
   ],
-  "notes": "FX conversions use fx_rates_ecb.json ECB period averages: 2025=7.1874, 9M_2026=6.8212, H1_2026=6.8635, 2024=7.1956, 2023=7.0846, 2022=6.7347, 2021=6.4491, 2020=6.9003, 2019=6.9114, 2018=6.6187. Subsidiary revenues listed in revenue[] are pre-elimination statutory disclosures and must not be summed onto consolidated sales. Peers benchmarked or competing in coreless motors and polymer reducers include MOONS' Industries, Zhaowei Machinery, HCFA, VEICHI, maxon, FAULHABER, Harmonic Drive Systems, LINAK, DewertOkin, Loctek and Richmat."
+  "notes": "Yuan converted at European Central Bank period averages: 2025=7.1874, 9M_2026=6.8212, H1_2026=6.8635, 2024=7.1956, 2023=7.0846, 2022=6.7347, 2021=6.4491, 2020=6.9003, 2019=6.9114, 2018=6.6187. Subsidiary revenues listed in revenue[] are pre-elimination statutory disclosures and must not be summed onto consolidated sales. Peers benchmarked or competing in coreless motors and polymer reducers include MOONS' Industries, Zhaowei Machinery, HCFA, VEICHI, maxon, FAULHABER, Harmonic Drive Systems, LINAK, DewertOkin, Loctek and Richmat."
 }

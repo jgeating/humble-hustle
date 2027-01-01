@@ -9,25 +9,25 @@
   "revenue": [
     {
       "usd": 14738611,
-      "local": "CNY 100M+ forecast (全年营收预计过亿; monthly orders >CNY 10M projected for Jul 2026-Jul 2027)",
-      "year": 2026,
+      "local": "over CNY 100 million, a forecast for July 2026 to July 2027",
+      "year": 2027,
       "scope": "group",
       "of": "半醒具身（上海）智能科技有限公司 / 上海半醒科技有限公司 (Jul 2026-Jul 2027 guidance)",
       "basis": "claim",
       "url": "https://eu.36kr.com/zh/p/3899057634363266",
-      "notes": "Company projection reported by 36Kr / HardKr on 2026-07-17 for the 12 months from Jul 2026 to Jul 2027; historical 2024 and 2025 audited revenues are not publicly disclosed (first order received in 2024, order takeoff began Jan 2026 per Xinmin Evening News). Converted at 2026 ECB yearly average of 6.7849 CNY/USD (fx_rates_ecb.json)."
+      "notes": "Management forecast from July 2026; it also expects monthly orders to pass CNY 10 million. No past sales are published. The first order came in 2024 and orders took off in January 2026. Converted at the 2026 average, 1 USD = 6.7849 CNY."
     }
   ],
   "actuator_revenue": [
     {
       "low_usd": 1473861,
       "high_usd": 3684653,
-      "year": 2026,
+      "year": 2027,
       "covers": "Robot joint modules sold on their own (BXI5014-19, BXI5018-19, BXI7010-19, BXI8515-19), leaving out complete Elf 3 and OEM humanoid robots (July 2026 to July 2027 guidance)",
       "share_low": 0.1,
       "share_high": 0.25,
       "basis": "estimate",
-      "method": "A guess of 10% to 25% of the CNY 100 million (USD 14,738,611 at 2026 average 6.7849 CNY/USD) July 2026-July 2027 revenue forecast = USD 1,473,861 to 3,684,653. 36Kr (2026-07-17) and bxirobotics.com emphasize complete white-label humanoid ODM and Elf 3 platforms (~USD 40,000/unit per Armdevices; 300-350 robots at ~USD 40k alone = USD 12M-14M) as the main revenue driver, with standalone BXI-50/70/85 joint modules sold directly and through distributors Ludu Robotics and HumansX guessed at 10% to 25% standalone share.",
+      "method": "A guess of 10% to 25% of the forecast of CNY 100 million for July 2026 to July 2027, at the 2026 average of 6.7849 CNY per USD. The company presents whole robots built for other brands as its main business; at about $40,000 each, 300 to 350 robots alone would bring $12 to 14 million. It also sells its joint modules separately, but publishes no split.",
       "url": "https://eu.36kr.com/zh/p/3899057634363266"
     }
   ],
@@ -35,16 +35,16 @@
     {
       "n": 400,
       "year": 2026,
-      "what": "complete humanoid robots a year, current installed capacity estimate ('tens per month' as of July 2026, ~20-50/month = 240-600/yr midpoint)",
+      "what": "complete humanoid robots a year, not joints. The company says it can build 'several tens' a month; read as 20 to 50, a guess, that is 240 to 600 a year, and this is about the middle",
       "kind": "capacity",
-      "basis": "claim",
+      "basis": "estimate",
       "url": "https://eu.36kr.com/zh/p/3899057634363266"
     }
   ],
   "customers": [
     {
-      "name": "Harbin Institute of Technology, Shenzhen (哈尔滨工业大学（深圳）research team)",
-      "buys": "Biped/humanoid robot (BXI's first commercial order in 2024, initiated after watching BXI's Bilibili videos)",
+      "name": "Harbin Institute of Technology, Shenzhen (哈尔滨工业大学（深圳）)",
+      "buys": "The company's first order, in 2024, from a research team that had seen its walking-robot videos",
       "year": 2024,
       "value": "",
       "share": null,
@@ -53,7 +53,7 @@
     },
     {
       "name": "Leading US technology company (unnamed)",
-      "buys": "Humanoid robot ODM / hardware platform (named as an overseas client in 36Kr interview)",
+      "buys": "Humanoid robots; product and order size not stated",
       "year": 2026,
       "value": "",
       "share": null,
@@ -61,8 +61,8 @@
       "url": "https://eu.36kr.com/zh/p/3899057634363266"
     },
     {
-      "name": "Domestic internet/tech giants, mainstream Chinese automakers, embodied-AI 'brain' developers, and textile / solar-cleaning / automated car-wash integrators (unnamed)",
-      "buys": "White-label humanoid ODM platforms, joint actuator modules, motion-control & task-software customization",
+      "name": "Chinese technology firms, carmakers and robot makers, unnamed",
+      "buys": "Humanoid robots built to order; order sizes not stated. Also firms in textiles, solar-panel cleaning and car washing",
       "year": 2026,
       "value": "",
       "share": null,
@@ -70,94 +70,80 @@
       "url": "https://eu.36kr.com/zh/p/3899057634363266"
     },
     {
-      "name": "Shenzhen Ludu Robot Co., Ltd. (深圳市路都机器人有限公司 / Ludu Robotics)",
-      "buys": "White-label ODM distributor/reseller marketing Elf 3 as 'Ludu 3' (路都3号), BXI Joint Actuators (BXI-50/70/85, also branded LD系列 in Chinese), BXI Gripper, and Multi-Joint Control Unit",
+      "name": "Shenzhen Ludu Robot Co., Ltd. (Ludu Robotics)",
+      "buys": "BXI joint modules, which it offers under the BXI name, and the robot it sells as Ludu 3. It presents them as its own production and does not name its source",
       "year": 2026,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://roboticsodm.com/products/2.html"
     },
     {
-      "name": "HumansX Co., Ltd. (HumansX株式会社, Tokyo)",
-      "buys": "Japanese distributor/partner offering BXI Elf3 humanoid robot and BXI-50/70/85 joint actuator modules to Japanese universities and R&D buyers",
+      "name": "HumansX Co., Ltd. (Tokyo)",
+      "buys": "Elf 3 humanoid robots, which it offers to researchers and firms in Japan",
       "year": 2026,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://humansx.co.jp/products/bxi-elf3/"
     }
   ],
   "suppliers": [
     {
-      "name": "Shenzhen FRD Science & Technology Co., Ltd. (深圳市飞荣达科技股份有限公司, 300602.SZ)",
-      "sells": "Shenzhen and Changzhou manufacturing base support (36Kr), lightweight structural die-castings/composites, thermal management, and EMI shielding solutions",
+      "name": "Rockchip Electronics (瑞芯微电子)",
+      "sells": "Two RK3588 processors, listed as the computer of the current Elf 3 robot",
       "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://eu.36kr.com/zh/p/3899057634363266"
-    },
-    {
-      "name": "Rockchip Electronics Co., Ltd. (瑞芯微电子, 603893.SH)",
-      "sells": "Dual RK3588 Arm SoCs used as the current onboard compute unit in Elf 3",
-      "year": 2026,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://wiki.bxirobotics.com/elf3/overview/"
     },
     {
       "name": "Intel Corporation",
-      "sells": "Core i7-1370P NUC compute unit (previous Elf 3 version) and RealSense D435i RGB-D depth camera",
+      "sells": "RealSense D435i depth camera, and the Core i7-1370P computer of the earlier Elf 3, as listed in the robot's specification",
       "year": 2026,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://wiki.bxirobotics.com/elf3/overview/"
     },
     {
-      "name": "Orbbec Inc. (奥比中光科技集团股份有限公司, 688322.SH)",
-      "sells": "Orbbec Gemini 335 depth cameras supported natively in bxi_depth_camera",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://wiki.bxirobotics.com/elf3/developer/depth_camera/"
-    },
-    {
       "name": "Livox Technology (览沃科技)",
-      "sells": "Livox Mid-360s 3D LiDAR (optional navigation sensor for Elf 3)",
+      "sells": "Mid-360s laser scanner, an optional extra on Elf 3",
       "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://wiki.bxirobotics.com/software/navigation/"
+      "certainty": "claim",
+      "url": "https://wiki.bxirobotics.com/elf3/overview/"
     },
     {
-      "name": "HiPNUC (超核电子) & Yesense (元生创新)",
-      "sells": "9-axis / attitude IMUs auto-detected by bxi_imu driver (Yesense USB VID:PID 10c4:ea60 Silicon Labs CP210x; HiPNUC 5953:5543)",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://github.com/bxirobotics/bxi_controller_ros2/blob/main/script/README.md"
-    },
-    {
-      "name": "AMD (Xilinx)",
-      "sells": "Artix-7 XC7A50T FPGA inside the Multi-Joint Control Unit for deterministic 1 kHz real-time CANFD control (per Wiki FPGA spec & Ludu product datasheet)",
+      "name": "HiPNUC (超核电子)",
+      "sells": "Motion sensor in the joint control unit, as listed by the reseller Ludu",
       "year": 2026,
       "certainty": "claim",
       "url": "https://roboticsodm.com/products/6.html"
     },
     {
-      "name": "BrainCo (强脑科技, BrainCoTech)",
-      "sells": "Revo2 PRO / TOUCH 58V dexterous hands (official paid add-on integrated via CAN5/CAN6 and bc-stark-sdk)",
+      "name": "AMD (Xilinx)",
+      "sells": "Artix-7 programmable chip in the joint control unit, as listed by the reseller Ludu",
       "year": 2026,
-      "certainty": "confirmed",
+      "certainty": "claim",
+      "url": "https://roboticsodm.com/products/6.html"
+    },
+    {
+      "name": "BrainCo (强脑科技)",
+      "sells": "Revo2 robot hands: Elf 3 is offered with a hand as a paid extra, and the company's fitting guide is for this one",
+      "year": 2026,
+      "certainty": "claim",
       "url": "https://wiki.bxirobotics.com/elf3/developer/dexterous_hand/"
     },
     {
-      "name": "HAOKAI & Yuexin",
-      "sells": "HAOKAI 8-array omnidirectional microphone and Yuexin DC 5V active speaker on Elf 3",
+      "name": "HAOKAI",
+      "sells": "Microphone with eight pickups, listed in the Elf 3 specification",
       "year": 2026,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://wiki.bxirobotics.com/elf3/overview/"
     },
     {
-      "name": "WCH / Nanjing QinHeng Microelectronics (南京沁恒微电子)",
-      "sells": "USB CDC UART bridge IC (VID:PID 1a86:55d3) used for Elf 3 battery management system telemetry (/dev/ttyBAT)",
+      "name": "Yuexin",
+      "sells": "Loudspeaker, listed in the Elf 3 specification",
       "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://github.com/bxirobotics/bxi_controller_ros2/blob/main/script/udev/70-bxi-bat.rules"
+      "certainty": "claim",
+      "url": "https://wiki.bxirobotics.com/elf3/overview/"
     }
   ],
   "factories": [
@@ -254,21 +240,21 @@
       "capacity": [
         {
           "n": 400,
-          "unit": "complete humanoid robots a year (annualized midpoint of 'tens per month' / 月产能数十台 capacity as of Jul 2026)",
+          "unit": "complete humanoid robots a year: a guess, about the middle of 20 to 50 a month, for what the company calls 'several tens' a month",
           "status": "installed",
           "year": 2026,
           "url": "https://eu.36kr.com/zh/p/3899057634363266"
         },
         {
           "n": 1200,
-          "unit": "complete humanoid robots a year (>100 units/month short-term expandable target)",
+          "unit": "complete humanoid robots a year, over this many (over 100 a month, which the company says it can reach soon)",
           "status": "planned",
           "year": 2026,
           "url": "https://eu.36kr.com/zh/p/3899057634363266"
         },
         {
           "n": 1000,
-          "unit": "complete humanoid robots a year (500-1,000 units/yr 2026 ODM capacity disclosed on Ludu partner site)",
+          "unit": "complete humanoid robots a year, top of the 500 to 1,000 that the reseller Ludu says are being prepared",
           "status": "planned",
           "year": 2026,
           "url": "https://roboticsodm.com/manufacturing/12.html"
@@ -524,5 +510,5 @@
       "result": "not found"
     }
   ],
-  "notes": "FX reference rates (ECB period averages via fx_rates_ecb.json): 2025 = 7.1874 CNY/USD, 2026 = 6.7849 CNY/USD. Key observations & discrepancies: (1) Entity relationship: CNINFO filings (Feirongda 2025 AR/2026 H1, Suochen 2026 H1) and bxirobotics.com's ICP footer (沪ICP备2025153059号-3) identify 半醒具身（上海）智能科技有限公司 (Banxing Embodied (Shanghai) Intelligence Technology Co., Ltd.), while Shanghai press (Xinmin Evening News, 2026-04-20) names 上海半醒科技有限公司 (founded 2022); QCC/Tianyancha/Aiqicha blocked automated access so exact parent-subsidiary equity percentages could not be independently verified from official registries. (2) Actuator spec discrepancies across BXI's own channels: website lists 24-48 V, BXI7010-19 at 50 Nm peak, and peak phase currents of 30/30/60/90 A, whereas wiki.bxirobotics.com lists 24-58 V, BXI7010-19 at 48 Nm peak, and 17/22/40/125 Arms. (3) 2025 Beijing Humanoid Half-Marathon rank differs across press: 36Kr reports 6th place in 4h02m19s for Elf 2, whereas Xinmin Evening News reports 4th place. (4) Shenzhen Ludu Robot Co., Ltd. (roboticsodm.com / jiqirenodm.com) markets the exact 31-DOF Elf 3 platform as 'Ludu 3', sells 'BXI Joint Actuators' (branded 'LD-50/70/85' in Chinese) & 'BXI Gripper', and cites identical marathon/Shenzhen-Changzhou base claims — indicating a white-label ODM reseller/partner channel. (5) ARMdevices.net (2026-04-29) reports ~$40,000 USD for Elf 3 alongside an apparent typo '30,000 RMB' (vs ~CNY 270k-300k equivalent). Cross-links: BrainCo (强脑科技, dexterous hand supplier), Feirongda (飞荣达, 300602.SZ, shareholder, manufacturing base host & actuator catalog partner), Suochen (索辰科技, 688507.SH, 1% shareholder), Ludu Robotics (路都机器人, white-label ODM partner), and Shanghai Financing Weekly peers 舞肌科技 & 新奇机器人."
+  "notes": "Exchange rates, yearly averages: 2025 = 7.1874 CNY/USD, 2026 = 6.7849 CNY/USD. Key observations & discrepancies: (1) Entity relationship: CNINFO filings (Feirongda 2025 AR/2026 H1, Suochen 2026 H1) and bxirobotics.com's ICP footer (沪ICP备2025153059号-3) identify 半醒具身（上海）智能科技有限公司 (Banxing Embodied (Shanghai) Intelligence Technology Co., Ltd.), while Shanghai press (Xinmin Evening News, 2026-04-20) names 上海半醒科技有限公司 (founded 2022). (2) Actuator spec discrepancies across BXI's own channels: website lists 24-48 V, BXI7010-19 at 50 Nm peak, and peak phase currents of 30/30/60/90 A, whereas wiki.bxirobotics.com lists 24-58 V, BXI7010-19 at 48 Nm peak, and 17/22/40/125 Arms. (3) 2025 Beijing Humanoid Half-Marathon rank differs across press: 36Kr reports 6th place in 4h02m19s for Elf 2, whereas Xinmin Evening News reports 4th place. (4) Shenzhen Ludu Robot Co., Ltd. (roboticsodm.com / jiqirenodm.com) markets the exact 31-DOF Elf 3 platform as 'Ludu 3', sells 'BXI Joint Actuators' (branded 'LD-50/70/85' in Chinese) & 'BXI Gripper', and cites identical marathon/Shenzhen-Changzhou base claims — indicating a white-label ODM reseller/partner channel. (5) ARMdevices.net (2026-04-29) reports ~$40,000 USD for Elf 3 alongside an apparent typo '30,000 RMB' (vs ~CNY 270k-300k equivalent)."
 }

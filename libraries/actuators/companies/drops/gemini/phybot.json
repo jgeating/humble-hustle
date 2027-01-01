@@ -8,83 +8,22 @@
   "summary": "PHYBOT makes two-legged and four-legged robots, a robot hand and the PhyArc geared joint modules. Tsinghua University alumni founded it in June 2024. It has raised over CNY 200 million (about $28 million), develops in Beijing and opened a factory in Guangzhou in February 2026 that aims for over 400 robots and tens of thousands of joint modules a year. Its sales are not published.",
   "revenue": [],
   "actuator_revenue": [],
-  "units": [
-    {
-      "n": 20000,
-      "year": 2026,
-      "what": "PhyArc cycloidal joint modules annual production capacity at Guangzhou Haizhu Intelligent Manufacturing Center ('tens of thousands' / 数万台 claimed; conservative 20,000 lower bound)",
-      "kind": "capacity",
-      "basis": "press",
-      "url": "https://m.zhidx.com/p/533960.html"
-    },
-    {
-      "n": 400,
-      "year": 2026,
-      "what": "complete humanoid and quadruped robots annual production capacity at Guangzhou Haizhu Intelligent Manufacturing Center ('>400 units' / 超400台 claimed)",
-      "kind": "capacity",
-      "basis": "press",
-      "url": "https://m.zhidx.com/p/533960.html"
-    }
-  ],
-  "customers": [
-    {
-      "name": "Guangzhou Double Fish Sporting Goods Group Co., Ltd. (双鱼体育 / Double Fish Sports)",
-      "buys": "Strategic cooperation signed Oct 2026 ahead of the 140th Canton Fair to co-build a robot sports-interaction laboratory, deploy PHYBOT C-series interactive badminton/table-tennis humanoids at sports/public venues, and collaborate on tournament/educational commercialization",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://frontiersonline.com/article/i8hHnZ/"
-    },
-    {
-      "name": "140th China Import and Export Fair (Canton Fair Pazhou Complex)",
-      "buys": "Public-area continuous deployment of PHYBOT C-series humanoid robots for bilingual Chinese/English guided tours in the Canton Fair Development History Exhibition Hall plus live badminton, table-tennis, and boxing demonstrations through Nov 4, 2026",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://www.sohu.com/a/1089399460_122014422"
-    },
-    {
-      "name": "Unnamed overseas pilot customers (APAC / Europe / North America / Middle East)",
-      "buys": "Small-batch overseas robot shipments confirmed by Apr 2026 (139th Canton Fair), with APAC (Japan and South Korea) prioritized for initial export focus alongside buyer inquiries from Europe, North America, Southeast Asia, South America, and the Middle East",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://www.yicai.com/news/103135237.html"
-    },
-    {
-      "name": "Internal robot platform integration (PHYBOT M1, C1, C2, D1)",
-      "buys": "Primary internal consumption of PhyArc 47, 68, 78, 95, 102, and 150 cycloidal joint modules across PHYBOT's bipedal humanoids (25+ DoF on C1, 32+ DoF on M1) and quadruped platforms",
-      "year": 2025,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://arxiv.org/html/2511.11218v1"
-    }
-  ],
+  "units": [],
+  "customers": [],
   "suppliers": [
     {
-      "name": "Atarrobot / Avatar Intelligent Equipment Co., Ltd. (郑州亚特智能装备) [cross-link: chatgpt/china]",
-      "sells": "Verified shared platform (supplier/OEM direction unconfirmed): Atarrobot's Arc 47/68/78/95/102/150 cycloidal actuators mirror PHYBOT's July 2025 Gen-1 PhyArc dimensions, ratios (25/25/25/21/25/25), rated torques (3/28/40/75/60/180 Nm), no-load speeds (120/120/120/90/110/100 RPM), and verbatim English marketing claims (>530 Nm, 0.2 kg, <1 arcmin, Ethernet+CANFD 100M/1kHz, built-in crossed-roller bearing), though peak torques diverge and PHYBOT claims full-stack in-house R&D and Guangzhou manufacturing",
+      "name": "Intel",
+      "sells": "Core i7 processors for the on-board computers of the C1 and M1 humanoid robots",
       "year": 2025,
-      "certainty": "press",
-      "url": "https://www.atarrobot.com/cycloidal-robot/arc-serie/Arc-cycloidal-joint-actuators.html"
+      "certainty": "claim",
+      "url": "https://arxiv.org/html/2511.11218v1"
     },
     {
-      "name": "NVIDIA and Intel",
-      "sells": "Onboard compute processors used in PHYBOT M1 (NVIDIA Jetson Orin paired with Intel Core i7) and PHYBOT C1 (Intel Core i7 Allspark-2 x86 module)",
+      "name": "NVIDIA",
+      "sells": "Jetson Orin computing module for the M1 humanoid robot",
       "year": 2025,
       "certainty": "press",
       "url": "https://www.humanoidsdaily.com/news/phybot-m1-debuts-with-a-backflip-and-a-most-powerful-claim"
-    },
-    {
-      "name": "Pearl River Delta EV & robotics parts ecosystem (unnamed local vendors)",
-      "sells": "Local supply of precision fasteners, PCBs, bearings, magnets, motors/electronic components, and CNC hardware across Guangzhou and the Greater Bay Area (the GM notes ~40%-50% overlap with NEV supply chains; specific supplier names undisclosed)",
-      "year": 2026,
-      "certainty": "claim",
-      "url": "https://static.nfnews.com/content/202612/01/c13040751.html?colID=14&firstColID=41600&enterColumnId=14"
     }
   ],
   "factories": [
@@ -101,14 +40,14 @@
       "capacity": [
         {
           "n": 20000,
-          "unit": "PhyArc cycloidal joint modules a year ('tens of thousands' / 数万台 stated; conservative lower bound)",
+          "unit": "joint modules a year: the company says only \"tens of thousands\" for the full year, and 20,000 is the lowest reading of that",
           "status": "installed",
           "year": 2026,
           "url": "https://m.zhidx.com/p/533960.html"
         },
         {
           "n": 400,
-          "unit": "complete humanoid and quadruped robots a year ('>400 units' / 超400台 stated)",
+          "unit": "over 400 complete robots a year, as the company expects for the full year",
           "status": "installed",
           "year": 2026,
           "url": "https://m.zhidx.com/p/533960.html"
@@ -218,13 +157,23 @@
       "fact": "Headcount, IP, and recognition: Group R&D personnel >85%; Guangzhou team exceeded 80 employees (>80% technical) by Dec 2026. Holds 37 patents and 87 registered trademarks as of Nov 2026; named among '2025 Top 20 Most Investable Robotics Companies in China' at WRC 2025; open-sourced PhyCore 0.1 RL motion-control framework in Feb 2026.",
       "year": 2026,
       "url": "https://static.nfnews.com/content/202612/01/c13040751.html?colID=14&firstColID=41600&enterColumnId=14"
+    },
+    {
+      "fact": "Exports have begun: in April 2026 the company said it had shipped a small batch of products abroad, with inquiries from Europe, America, Japan, South Korea, Southeast Asia and South America. No buyer is named.",
+      "year": 2026,
+      "url": "https://www.yicai.com/news/103135237.html"
+    },
+    {
+      "fact": "Cooperation agreement with the sports goods maker Double Fish in October 2026: a joint laboratory for robots that play sports, links to tournaments and joint marketing. No purchase is reported.",
+      "year": 2026,
+      "url": "https://frontiersonline.com/article/i8hHnZ/"
     }
   ],
   "products": [
     {
       "family": "PhyArc Quasi-Direct-Drive Integrated Cycloidal Joint Modules",
       "models": "PhyArc 47 (Ø47x68mm, 0.343kg, 25:1, 3/12 Nm, 100/343.8 rpm, 3/12A, Kt 1.00 Nm/A, CANFD 4M, J_r 0.00719); PhyArc 68 (Ø68x75mm, 0.73kg, 25:1, 28/96 Nm, 100/181.5 rpm, 10/64A, Kt 2.80 Nm/A, CANFD 4M, J_r 0.0339); PhyArc 78 (Ø78x79mm, 0.98kg, 25:1, 40/136 Nm, 100/120 rpm, 10/64A, Kt 4.00 Nm/A, CANFD 4M, J_r 0.0634); PhyArc 95 (Ø95x85.3mm, 1.68kg, 21:1, 75/228 Nm, 80/124.2 rpm, 20/80A, Kt 3.75 Nm/A, Ethernet+CANFD 100M+4M); PhyArc 102 (Ø102x54.8mm, 1.0kg, 25:1, 60/244 Nm, 100/124.2 rpm, 15/80A, Kt 4.00 Nm/A, 244 Nm/kg peak, Ethernet+CANFD 100M+4M, J_r 0.1734); PhyArc 150 (Ø150x79mm, 3.5kg, 25:1, 180/590 Nm, 80/138.5 rpm, 30/200A, Kt 6.00 Nm/A, Ethernet+CANFD 100M+4M)",
-      "price": "RFQ via sales@phybot.cn; Humanoid.guide notes PhyArc 78 listed at USD 2,050 (third-party online stores returned HTTP 429)",
+      "price": "RFQ via sales@phybot.cn; Humanoid.guide notes PhyArc 78 listed at USD 2,050",
       "note": "4-in-1 hollow-shaft module integrating custom torque motor, cycloidal reducer with built-in crossed-roller bearing, FOC drive, and dual absolute encoders; 24-72V supply (72V rated), <1 arcmin backlash/repeatability, <1 Nm backdrive torque, >5x overload, phase-change cooling, and 5,000-10,000 h claimed lifetime. Iterated from Jul 2025 Gen-1 (A077.pdf) to Oct 2025 Gen-2 commercial launch and Feb 2026 Gen-3 production.",
       "url": "https://raw.githubusercontent.com/zj-motor/dynamic-robot-joint-actuators/main/datasheets/5_%E5%8A%A8%E6%98%93_PhyArc%E6%A8%A1%E7%BB%84.png"
     },
@@ -450,5 +399,5 @@
       "result": "login needed"
     }
   ],
-  "notes": "FX reference rate: 1 USD = 6.676298 CNY (open.er-api.com spot fetched 2027-01-01 00:02:31 UTC). Key clarifications and discrepancies: (1) Revenue & actuator share: Private company formed June 2024 with Guangzhou mass production starting Feb 2026; whole-company revenue is undisclosed. Reasoned product-mix note: Guangzhou capacity targets >400 robots/yr (which at ~25-32+ joints/robot consumes ~10,000-13,000 PhyArc joints internally) versus 'tens of thousands' of PhyArc joints/yr total capacity, indicating internal robot integration likely accounts for a large share of initial joint volume while standalone PhyArc sales (launched Oct 10, 2025) scale separately. (2) Founding team & university check: Two Tsinghua University Mechanical Engineering 2012 classmates started the company (including the CEO and an HKU MFin alum who later co-founded Kando AI in June 2026 per 36Kr); no USTC or alternative co-founder surname affiliation was found. (3) PhyArc generational changes: Jul 2025 WRC brochure (A077.pdf p.19) listed PhyArc 47/68/78/95/102/150 peak torques of 9/58/80/200/200/530 Nm and no-load speeds of 120/120/120/90/110/100 RPM; Oct 2025 commercial release upgraded these to 12/96/136/228/244/590 Nm and 343.8/181.5/120/124.2/124.2/138.5 RPM (Leaderobot Oct 12 2025 printed '434.8 RPM' as a digit-swap typo of 343.8 RPM = 120 x 2.865); Feb 2026 Zhidx reported Gen-3 automated assembly in Guangzhou. Similarly, M1 specs shifted from 172 cm / 60 kg / 530 Nm (Nov 2025) to 176 cm / <=67 kg / 830 Nm lab peak on phybot.tech, and C1 max torque from 200 Nm (A077.pdf) to 244 Nm (phybot.tech). (4) Cross-links: Atarrobot / Avatar Intelligent Equipment (chatgpt/china) markets Arc 47-150 with specs and English copy matching Jul 2025 Gen-1 PhyArc (shared_platform confirmed; OEM direction unverified). Other Chinese/global actuator & gearbox makers encountered in sources: Meta-Drive / 北京元动力科技有限公司 (Haidian Beijing, founded Aug 2026, QDD cycloidal joints), Guangdong SigGear / 广东星齿轮驱动智能科技有限公司 (Dongguan, CPB cycloidal reducers & CPM joint modules), Haoneng Co. / 豪能股份 (Chongqing/Chengdu, cycloidal/planetary reducers), Quanzhibo / Motorevo (claude/china), Eyou (gemini/china), Encos (chatgpt/china), Shuanghuan Driveline / Huandong (chatgpt/china), ZhiXing Robot / 知行机器人 (Suzhou, dexterous hands), and Bonsystems (KR, pinless cycloidal reducers)."
+  "notes": "Sales are not published. The factory is meant to make over 400 robots and tens of thousands of joint modules a year; each robot needs about 25 to 32 joints, so its own robots would use some 10,000 to 13,000 modules. The joint modules changed between July and October 2025: peak torques of the six sizes went from 9, 58, 80, 200, 200 and 530 N·m to 12, 96, 136, 228, 244 and 590 N·m."
 }

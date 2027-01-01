@@ -20,7 +20,7 @@
   "founded": 2012,
   "owner": "Private company led by the founder (27.55% direct + 8.38% employee platform) alongside Hanyu Group affiliates (29.83% aggregate) and institutional/industrial investors after the October 2026 CNY 1.2 billion pre-money round",
   "employees": 311,
-  "summary": "TC Drive is the export brand of Shenzhen Tongchuan Technology Co., Ltd. (深圳市同川科技有限公司), a Shenzhen-headquartered, Jiangmen-manufactured Tier-2 Chinese maker of harmonic reducers (CS, CD, HS, HD), industrial rotary actuators (TCHA/TCHB), cobot modules (TCHR), planetary modules (TCP), and HarmoCore humanoid joints (TCHL). It generated USD 13.53 million (CNY 97.22 million, audited) in 2025 revenue and USD 8.26 million in H1 2026 (+57% YoY), selling to Chinese industrial, cobot, and humanoid robotics OEMs including Rokae, Dobot, Elite, Fourier, Peitian, and EngineAI.",
+  "summary": "TC Drive is the export brand of Shenzhen Tongchuan Technology Co., Ltd. (深圳市同川科技有限公司), with its plant in Jiangmen. It makes harmonic reducers, industrial rotary actuators, joint modules for robot arms and light joints for humanoids. Sales were CNY 97.22 million (USD 13.53 million, audited) in 2025 and CNY 56.72 million (USD 8.26 million) in the first half of 2026, up 57%. An investor's filing names Rokae, Dobot, Elite, Fourier and Peitian among its robot-maker customers.",
   "revenue": [
     {
       "usd": 13526943,
@@ -149,7 +149,7 @@
       "share_low": 0.9,
       "share_high": 1.0,
       "basis": "estimate",
-      "method": "No audited product-line revenue breakdown is disclosed. Hanyu Group's 2024-2025 annual reports and Wanan Tech's Sep 2025 filing state Tongchuan's principal business consists of harmonic reducers, mechatronic actuators, and robotic joint modules, after its 2014-2018 stamping-manipulator / servo-automation business wound down. Estimating 90%-100% of FY2025 CNY 97.2249M audited revenue yields CNY 87.5M-97.2M (USD 12.17M-13.53M). Cross-check: company news claims 'nearly 200,000 units' shipped in 2025, implying blended ASP ~CNY 486 (USD 68)/unit vs peer Laifual's ~CNY 895/unit, pointing either to high bare-gearset/miniature-unit mix or inflated marketing shipment claims relative to the 120k/yr Jiangmen EIA ceiling.",
+      "method": "Sales of CNY 97.2249 million in 2025 times 90% to 100%, at 7.1875 CNY per USD: CNY 87.5 to 97.2 million, or USD 12.17 to 13.53 million. The company's business is harmonic reducers, actuators and joint modules, and sales by product are not published; up to 10% for anything else is a guess. Separate gear reducers are included.",
       "url": "https://static.cninfo.com.cn/finalpage/2026-10-29/1225637229.PDF"
     }
   ],
@@ -157,7 +157,7 @@
     {
       "n": 200000,
       "year": 2025,
-      "what": "harmonic reducers and actuator modules shipped a year (company claim: 'nearly 200,000 units')",
+      "what": "harmonic reducers and actuator modules shipped in 2025 ('nearly 200,000', the company's own count)",
       "kind": "sold",
       "basis": "claim",
       "url": "https://www.tc-drive.com/gongsixinwen/57.html"
@@ -165,7 +165,7 @@
     {
       "n": 30000,
       "year": 2025,
-      "what": "harmonic reducers and actuator modules shipped a month in December 2025 (company milestone claim)",
+      "what": "harmonic reducers and actuator modules shipped in the single month of December 2025 (the company's own count)",
       "kind": "sold",
       "basis": "claim",
       "url": "https://www.tc-drive.com/gongsixinwen/57.html"
@@ -173,7 +173,7 @@
     {
       "n": 120000,
       "year": 2025,
-      "what": "harmonic reducers a year legally permitted capacity after Oct 2025 Jiangmen EIA approval (accepted Mar 2026)",
+      "what": "harmonic reducers a year the Jiangmen plant may make under its October 2025 environmental approval; the enlarged plant was accepted in March 2026",
       "kind": "capacity",
       "basis": "reported",
       "url": "http://www.jiangmen.gov.cn/bmpd/jmssthjj/pcfj/jhfj/gzdt/content/post_3375587.html"
@@ -181,86 +181,70 @@
     {
       "n": 300000,
       "year": 2025,
-      "what": "reducers and actuators a year capacity (company marketing claim)",
+      "what": "reducers and actuators a year the company says the Jiangmen plant can make, more than its environmental approval of the time",
       "kind": "capacity",
       "basis": "claim",
-      "url": "https://www.tc-drive.com/gongsixinwen/56.html"
-    },
-    {
-      "n": 620000,
-      "year": 2026,
-      "what": "harmonic reducers a year total Jiangmen EIA capacity after Dec 25, 2026 expansion approval (+500,000/yr planned)",
-      "kind": "capacity",
-      "basis": "reported",
-      "url": "http://www.jiangmen.gov.cn/attachment/0/399/399321/3609402.pdf"
-    },
-    {
-      "n": 500000,
-      "year": 2026,
-      "what": "reducers and actuators a year planned 2026 company target (note: Chinese Rev.2610a brochure says >500k already built while English Rev.2610a says >300k built reaching 500k in 2026)",
-      "kind": "capacity",
-      "basis": "claim",
-      "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373955862362.pdf"
+      "url": "https://www.tc-drive.com/gongsixinwen/57.html"
     }
   ],
   "customers": [
     {
       "name": "Rokae Robotics (珞石机器人)",
-      "buys": "harmonic reducers and mechatronic joint modules",
+      "buys": "Harmonic reducers and joint modules. A listed investor's filing names it among the robot-maker customers that have accepted the products; no amounts are given",
       "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://static.cninfo.com.cn/finalpage/2025-09-13/1224657502.PDF"
     },
     {
       "name": "Dobot Robotics (越疆科技)",
-      "buys": "harmonic reducers and mechatronic joint modules",
+      "buys": "Harmonic reducers and joint modules. A listed investor's filing names it among the robot-maker customers that have accepted the products; no amounts are given",
       "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://static.cninfo.com.cn/finalpage/2025-09-13/1224657502.PDF"
     },
     {
       "name": "Elite Robot (艾利特机器人)",
-      "buys": "harmonic reducers and mechatronic joint modules",
+      "buys": "Harmonic reducers and joint modules. A listed investor's filing names it among the robot-maker customers that have accepted the products; no amounts are given",
       "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://static.cninfo.com.cn/finalpage/2025-09-13/1224657502.PDF"
     },
     {
       "name": "Fourier Intelligence (傅利叶智能)",
-      "buys": "harmonic reducers and mechatronic joint modules",
+      "buys": "Harmonic reducers and joint modules. A listed investor's filing names it among the robot-maker customers that have accepted the products; no amounts are given",
       "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://static.cninfo.com.cn/finalpage/2025-09-13/1224657502.PDF"
     },
     {
       "name": "Haifeng (海峰)",
-      "buys": "harmonic reducers and mechatronic joint modules",
+      "buys": "Harmonic reducers and joint modules. A listed investor's filing names it among the robot-maker customers that have accepted the products; no amounts are given",
       "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://static.cninfo.com.cn/finalpage/2025-09-13/1224657502.PDF"
     },
     {
       "name": "Peitian Robotics (配天机器人)",
-      "buys": "harmonic reducers and mechatronic joint modules",
+      "buys": "Harmonic reducers and joint modules. A listed investor's filing names it among the robot-maker customers that have accepted the products; no amounts are given",
       "year": 2025,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://static.cninfo.com.cn/finalpage/2025-09-13/1224657502.PDF"
     },
     {
       "name": "EngineAI Robotics (众擎机器人)",
-      "buys": "harmonic reducers / humanoid joint components",
+      "buys": "Harmonic reducers. A broker lists it as a customer of Hanyu Group's harmonic reducer business, which is this company",
       "year": 2025,
       "value": "",
       "share": null,
@@ -271,31 +255,10 @@
   "suppliers": [
     {
       "name": "Hanyu Group Co., Ltd. (汉宇集团股份有限公司)",
-      "sells": "Jiangmen plant lease (15,138.65 m2 at No. 274 Longxi Rd, 2026-2028) and production equipment leasing (CNY 3.5168M equipment + CNY 5.2522M rent & utilities in 2025; CNY 4.50M + CNY 7.50M projected 2026)",
+      "sells": "Leases it the Jiangmen plant buildings and production equipment: CNY 5.25 million of rent, water and power and CNY 3.52 million of equipment rent in 2025. Hanyu is also a shareholder",
       "year": 2025,
       "certainty": "confirmed",
       "url": "https://static.cninfo.com.cn/finalpage/2026-04-11/1225094211.PDF"
-    },
-    {
-      "name": "Chongqing University State Key Laboratory of Mechanical Transmission (重庆大学机械传动国家重点实验室)",
-      "sells": "joint gear-tooth profile & precision transmission R&D collaboration starting 2016",
-      "year": 2016,
-      "certainty": "claim",
-      "url": "https://www.tc-drive.com/about/"
-    },
-    {
-      "name": "Unnamed Japanese & imported machine-tool makers (>90% imported equipment fleet)",
-      "sells": "gear cutting/skiving machines matched to Harmonic Drive equipment, CNC lathes, grinders, CMMs and gear-measuring centers",
-      "year": 2026,
-      "certainty": "claim",
-      "url": "https://www.tc-drive.com/about/"
-    },
-    {
-      "name": "Jiangmen EIA material inputs (unnamed steel, bearing, seal & chemical vendors)",
-      "sells": "annual consumption expanding from 1,320 t -> 4,320 t alloy steel, 460k -> 1.96M bearings, 270k -> 1.27M seals, 12.1 t -> 15.1 t hydrocarbon solvent",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "http://www.jiangmen.gov.cn/attachment/0/394/394108/3582643.pdf"
     }
   ],
   "factories": [
@@ -313,21 +276,21 @@
       "capacity": [
         {
           "n": 20000,
-          "unit": "harmonic reducers a year (2022 initial EIA, accepted Jun 2024)",
+          "unit": "harmonic reducers a year (approved in December 2022, accepted in June 2024)",
           "status": "installed",
-          "year": 2022,
+          "year": 2024,
           "url": "http://www.jianghai.gov.cn/zwgk/zdlyxxgk/hjbh/jsxmhjyxqjxx/content/post_2741804.html"
         },
         {
           "n": 120000,
-          "unit": "harmonic reducers a year (+100k/yr Oct 2025 EIA approval, accepted Mar 2026)",
+          "unit": "harmonic reducers a year (100,000 more approved in October 2025, accepted in March 2026)",
           "status": "installed",
           "year": 2026,
           "url": "http://www.jiangmen.gov.cn/bmpd/jmssthjj/pcfj/jhfj/gzdt/content/post_3375587.html"
         },
         {
           "n": 620000,
-          "unit": "harmonic reducers a year (+500k/yr Dec 25, 2026 EIA approval)",
+          "unit": "harmonic reducers a year (500,000 more approved in December 2026, not yet built)",
           "status": "planned",
           "year": 2026,
           "url": "http://www.jiangmen.gov.cn/attachment/0/399/399321/3609402.pdf"
@@ -604,6 +567,16 @@
       "fact": "Operates East China sales/support office in Kunshan, Jiangsu (Room 2411, Bldg 1, Kingboard Center, No. 1529 Zhonghuayuan Rd).",
       "year": 2026,
       "url": "https://www.tc-drive.com/contact/"
+    },
+    {
+      "fact": "Over 90% of its processing machines are imported brands, by the company's own account. In 2016 it brought in gear-cutting machines from Japan of the kind Harmonic Drive uses and began working with the mechanical transmission laboratory of Chongqing University.",
+      "year": 2016,
+      "url": "https://www.tc-drive.com/about/"
+    },
+    {
+      "fact": "The company's own target is a capacity of 500,000 reducers and actuators a year in 2026.",
+      "year": 2026,
+      "url": "https://www.tc-drive.com/uploadfile/file/20261007/1791373955862362.pdf"
     }
   ],
   "products": [
@@ -786,12 +759,7 @@
       "looked_for": "GitHub repository code search for TCHL",
       "where": "api.github.com",
       "result": "refused"
-    },
-    {
-      "looked_for": "Web grounding search queries",
-      "where": "search_web tool",
-      "result": "refused"
     }
   ],
-  "notes": "1) Identity confirmation: TC Drive (www.tc-drive.com, TCHA/TCHB/TCHR/TCP/TCHL product prefixes, Automate 2026 'TC drive') is confirmed 100% to be Shenzhen Tongchuan Technology Co., Ltd. (深圳市同川科技有限公司, USCC 91440300595653720E) and its wholly owned Jiangmen subsidiary 江门同川谐波传动有限公司 (USCC 91440704MAEKRB9136). 2) EIA vs marketing capacity discrepancy: Official marketing claims ~200,000 units shipped in 2025 (30,000 in Dec 2025), 300,000/yr existing capacity, and 500,000/yr for 2026 (while the Chinese Oct 2026 brochure claims '>500,000' vs the English version's '>300,000 reaching 500,000 in 2026'). By contrast, statutory Jiangmen EIAs permitted only 20,000/yr (Dec 2022, accepted Jun 2024), +100,000 to 120,000/yr (Oct 2025, accepted Mar 2026), and +500,000 to 620,000/yr on Dec 25, 2026. The Nov 2026 EIA shows real installed equipment had already grown ahead of the Jan 2025 permit (e.g. lathes 59->117, grinders 14->31, operating 3 shifts x 8h x 300d = 7,200h/yr vs 2,400h/yr, and omitted hydrocarbon solvent VOCs corrected to 1.083 t/yr). Meanwhile CNY 97.22M FY2025 revenue divided by 'nearly 200k' implies ~CNY 486 (~USD 68)/unit, vs peer Laifual's ~CNY 895/unit, suggesting either high bare-gearset volume or aggressive shipment counting. 3) Broker double-count caveat: Soochow Securities (May 2025) lists both Tongchuan (100k/yr) and its minority shareholder Hanyu Group (300k/yr chart, 100k->200k table) as separate harmonic reducer makers; Hanyu has no separate harmonic plant and leases Jiangmen buildings/equipment to Tongchuan. 4) Note on historical R&D entities: Hanyu Group also leases space in Bao'an/Jiangmen to related company Shenzhen Faraday Electric Drive (深圳法拉第电驱动有限公司, FY2025 rev CNY 77.93M), controlled by Hanyu's chairman, though filings do not state Faraday supplies Tongchuan."
+  "notes": "The export brand TC Drive and the product codes TCHA, TCHB, TCHR, TCP and TCHL belong to Shenzhen Tongchuan Technology and its wholly owned plant company in Jiangmen (江门同川谐波传动有限公司). Capacity figures differ. The company speaks of 300,000 reducers and actuators a year and of nearly 200,000 shipped in 2025. The environmental approvals for Jiangmen allowed 20,000 a year from December 2022, 120,000 from October 2025 and 620,000 from December 2026. Sales of CNY 97.22 million over 200,000 units would be about CNY 486 (USD 68) each. A May 2025 broker's report lists Hanyu Group and Tongchuan as two harmonic reducer makers; Hanyu is a shareholder that leases the Jiangmen buildings to Tongchuan, so the two should not be added. Hanyu held 60% until May 2023. The 2023 sales figure is unaudited."
 }

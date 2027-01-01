@@ -7,105 +7,30 @@
   "by": "gemini",
   "summary": "Fashion Star, legally Shenzhen Huaxinjing Technology, makes servo actuators for small robots and sells open-source robot arms, gimbals and humanoid kits. It has also distributed motor-control chips since 2008. It is private and publishes neither sales nor units. Its international shop lists 113 products; the basic (UART) and waterproof servos and arm kits ship from stock, while the CAN and most RS-485 servos are built to order.",
   "revenue": [],
-  "actuator_revenue": [
-    {
-      "low_usd": 400000,
-      "high_usd": 4500000,
-      "year": 2026,
-      "covers": "UART/RS-485/CAN/PWM and waterproof servo actuators plus servo-built Star Arm, StarAI, PiPER Mate, pan-tilt, and humanoid kits; excludes PADAUK MCU and BLDC fan-chip distribution.",
-      "share_low": 0.25,
-      "share_high": 0.6,
-      "basis": "estimate",
-      "method": "No audited revenue or unit shipment count is published. Bounded from verified operational indicators: a single Guangming Science Park facility (fashionchip.com.cn/contact-us.html) running two businesses since 2007/2008 (PADAUK Tier-1 MCU agency claiming 500+ clients and Fashion Star bus servos/robot arms with >CNY 50M cumulative R&D and production investment claimed on fashionstar.com.hk/about-us/), modest overseas visibility (48 YouTube subscribers on @fashionstar5833, 0-16 GitHub stars on core SDK repos), and 113 direct store SKUs ($12.60-$379 servos; $159-$1,999 robot arms) where 10/10 CAN and 16/20 RS-485 servos are backordered. Implied whole-company scale of ~CNY 10M-50M (USD 1.5M-7.5M at 6.676298 CNY/USD) times a 25%-60% servo-and-robotics share gives USD 0.4M-4.5M.",
-      "url": "https://fashionstar.com.hk/about-us/"
-    }
-  ],
+  "actuator_revenue": [],
   "units": [],
   "customers": [
     {
-      "name": "Seeed Studio (矽递科技 / Shenzhen Seeed Technology)",
-      "buys": "Authorized global distributor carrying at least 16 Fashion Star SKUs (StarAI Viola/Violin/Cello arms, Atom-S/Atom-X, UC-01, HX8/RX8/RX18/RA8/HA8/RP6/HP6 servos per Seeed SKUs ss1000*/ss11409* on Pakronics) and teleoperation partner pairing Star Arm 102 (reBot Arm 102) with Seeed reBot B601-DM and B601-RS",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://wiki.seeedstudio.com/lerobot_starai_arm/"
-    },
-    {
-      "name": "Tsinghua University (Dushi College / 清华大学)",
-      "buys": "RA8-U35H-M and HA8-U35H-M UART bus servos (35 kg class) used by all participating teams in the 2nd Dushi Intelligent Manufacturing Mars Exploration Challenge; also listed under Partners in Catalog 2026 p. 2",
+      "name": "Seeed Studio (矽递科技)",
+      "buys": "Robot arms (StarAI) and servos, which it resells in its own shop and through other dealers",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
-      "url": "https://fashionstar.com.hk/blog/tsinghua-mars-rover-uart-bus-servos/"
-    },
-    {
-      "name": "Galaxea AI (星海图)",
-      "buys": "Ecosystem adaptation partner using Star Arm 102 leader arms paired with Galaxea A1Z follower arms for 10 finalist university teams at the September 2026 Huawei Cloud Embodied AI Competition in Shanghai",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "claim",
-      "url": "https://fashionstar.com.hk/blog/huawei-cloud-embodied-ai-competition-2026/"
-    },
-    {
-      "name": "Tangshan Polytechnic University (唐山工业职业技术大学)",
-      "buys": "15-DOF humanoid fighting robot powered by RP8-S41 serial bus servos (45 kg·cm), demonstrated at the university's WRC 2026 booth",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "claim",
-      "url": "https://fashionstar.com.hk/blog/humanoid-fighting-robot-wrc-2026/"
-    },
-    {
-      "name": "Guangzhou City University of Technology (GCUT, ST Electronics Studio)",
-      "buys": "Fashion Star robotic arm and 25 kg servos used in the 28th CRAIC national runner-up exploration robot 'Bian Gou Ling Xi'",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "claim",
-      "url": "https://fashionstar.com.hk/blog/fashionstar-robotic-arm-gcut-craic/"
-    },
-    {
-      "name": "AKworkz (Germany)",
-      "buys": "RX8 bus servo samples, controllers, and mounting hardware for hexapod robots VENOM and JUERGEN (disclosed sample sponsorship)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "claim",
-      "url": "https://fashionstar.com.hk/blog/community/akworkz-venom-juergen/"
-    },
-    {
-      "name": "Unitree (宇树), iFLYTEK (科大讯飞), Tonly (通力), Bowes Vision",
-      "buys": "Named only by logo under 'Partners' in Catalog 2026 p. 2 with no product or volume stated; unconfirmed by the named firms (Unitree builds its own joint actuators in-house)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "claim",
-      "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=2"
-    },
-    {
-      "name": "Zhejiang University, Sun Yat-sen University, HKUST, Fudan, SCUT, XJTU, NPU, CUMT, Shandong University, Shenzhen University, University of Jinan, HKPolyU, National Taiwan University",
-      "buys": "University research, teaching, and competition collaborations using bus servos, fighting robots, and open-source robot arms",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "claim",
-      "url": "https://fashionstar.com.hk/about-us/"
+      "url": "https://www.pakronics.com.au/search?q=fashion+star"
     }
   ],
   "suppliers": [
     {
-      "name": "PADAUK Technology Co., Ltd. (台湾应广科技股份有限公司, TPEx: 6716)",
-      "sells": "Multi-core MCUs and BLDC/DC-FAN motor control ICs (MF610, MF705, DF68, DF69, AIO series) distributed by Huaxinjing as Tier-1 agent since 2008; whether PADAUK MCUs are used inside Fashion Star bus servos is undisclosed",
+      "name": "PADAUK Technology Co., Ltd. (應廣科技)",
+      "sells": "Motor-control chips for fans and brushless motors, which Fashion Star resells as a first-level agent",
       "year": 2026,
       "certainty": "confirmed",
       "url": "http://www.fashionchip.com.cn/bldc.html"
     },
     {
       "name": "Seeed Studio (矽递科技)",
-      "sells": "Seeed Studio XIAO ESP32-S3 board and XIAO Expansion Board integrated as default controller in Atom-S 10-DOF humanoid robot and resold on Fashion Star store",
+      "sells": "Small controller board (XIAO ESP32-S3) and its expansion board, supplied with the Atom-S humanoid kit",
       "year": 2026,
       "certainty": "confirmed",
       "url": "https://fashionstar.com.hk/wiki/humanoid/atom-s/datasheet-atom-s/"
@@ -189,6 +114,26 @@
       "fact": "Star Arm 102 (upstream LeRobot name reBot Arm 102) was added to Hugging Face LeRobot official documentation alongside Seeed Studio's reBot B601-DM and B601-RS follower arms.",
       "year": 2026,
       "url": "https://raw.githubusercontent.com/huggingface/lerobot/main/docs/source/rebot_b601.mdx"
+    },
+    {
+      "fact": "Its servos were used by every team in a student Mars-rover contest at Tsinghua University (August 2026).",
+      "year": 2026,
+      "url": "https://fashionstar.com.hk/blog/tsinghua-mars-rover-uart-bus-servos/"
+    },
+    {
+      "fact": "A student team at Guangzhou City University of Technology used its robot arm and servos in an exploration robot that won second prize at a national contest in 2026.",
+      "year": 2026,
+      "url": "https://fashionstar.com.hk/blog/fashionstar-robotic-arm-gcut-craic/"
+    },
+    {
+      "fact": "Supplied robot arms for the finals of the 2026 Huawei Cloud robot contest as a partner of the robot maker Galaxea AI.",
+      "year": 2026,
+      "url": "https://fashionstar.com.hk/blog/huawei-cloud-embodied-ai-competition-2026/"
+    },
+    {
+      "fact": "Works with Zhejiang University, Sun Yat-sen University and the Hong Kong University of Science and Technology on research, teaching and contests.",
+      "year": 2026,
+      "url": "https://fashionstar.com.hk/about-us/"
     }
   ],
   "products": [
@@ -278,7 +223,7 @@
     {
       "site": "Seeed Studio Wiki",
       "name": "Seeed Studio StarAI Documentation Hub",
-      "facts": "Documents StarAI Viola, Violin, and Cello arms with full servo BOMs and LeRobot/ROS 2 setup; main Seeed storefront returned HTTP 403 to automated reader.",
+      "facts": "Documents StarAI Viola, Violin, and Cello arms with full servo BOMs and LeRobot/ROS 2 setup.",
       "url": "https://wiki.seeedstudio.com/lerobot_starai_arm/"
     },
     {
@@ -352,5 +297,5 @@
       "result": "not found"
     }
   ],
-  "notes": "FX reference: 1 USD = 6.676298 CNY (open.er-api.com spot rate, 2027-01-01 UTC). Dual-business corporate structure: Shenzhen Huaxinjing Technology Co., Ltd. (深圳市华馨京科技有限公司) operates both fashionchip.com.cn (Tier-1 PADAUK MCU/BLDC chip distributor since 2008, naming Huawei/HP/DELL/Inspur as end-brands for PADAUK DC-FAN cooling fan chips — NOT servo actuator customers) and fashionstar.com.cn / fashionstar.com.hk (smart bus servos, robot arms, humanoids). Unverified search-engine snippets from blocked corporate registries report USCC 91440300678571624D, est. 2008-09-08, reg. capital CNY 3.78M, 17 insured staff, former name Huaxinjing Trading / 华馨晶贸易（深圳）有限公司, and Hong Kong entity FASHION STAR TECHNOLOGY LIMITED (華馨達國際股份有限公司, CR 1100805, est. 2007-01-09, linked in Taiwan TWSE:8112 Supreme Electronics disclosures); these registry portals blocked automated reads and are excluded from verified citations. Cross-links: competes directly with Feetech (gemini), ROBOTIS (chatgpt), KPower (claude), Hiwonder, and GDW; Unitree (claude) appears as a partner logo in Catalog 2026 p. 2 (unconfirmed by Unitree); Seeed Studio, AgileX Robotics, Galaxea AI, Tonly, and PADAUK Technology are ecosystem/supply partners not yet in assignments.json or wave2.json."
+  "notes": "Dual-business corporate structure: Shenzhen Huaxinjing Technology Co., Ltd. (深圳市华馨京科技有限公司) operates both fashionchip.com.cn (Tier-1 PADAUK MCU/BLDC chip distributor since 2008, naming Huawei/HP/DELL/Inspur as end-brands for PADAUK DC-FAN cooling fan chips — NOT servo actuator customers) and fashionstar.com.cn / fashionstar.com.hk (smart bus servos, robot arms, humanoids). Cross-links: competes directly with Feetech (gemini), ROBOTIS (chatgpt), KPower (claude), Hiwonder, and GDW; Unitree (claude) appears as a partner logo in Catalog 2026 p. 2 (unconfirmed by Unitree); Seeed Studio, AgileX Robotics, Galaxea AI, Tonly, and PADAUK Technology are ecosystem/supply partners not yet in assignments.json or wave2.json."
 }

@@ -5,177 +5,193 @@
   "side": "elsewhere",
   "researched": "2027-01-01",
   "by": "gemini",
-  "summary": "mjbots makes open-source motor controllers (moteus) and geared robot actuators in Cambridge, Massachusetts. One engineer founded it in 2018, and its parts are used by robotics labs at many universities. Circuit boards are made outside; assembly, calibration and testing are done in-house. It publishes no accounts; yearly sales are estimated at $300,000 to 950,000, 15 to 35% of it actuators and motors.",
-  "revenue": [
-    {
-      "usd": 600000,
-      "year": 2025,
-      "scope": "company",
-      "basis": "estimate",
-      "url": "https://weeklyrobotics.com/publications/meetups/7/mjbots.pdf"
-    }
-  ],
-  "actuator_revenue": [
-    {
-      "low_usd": 90000,
-      "high_usd": 210000,
-      "covers": "qdd100 integrated QDD actuators and mj5208 brushless motors only (excludes standalone moteus driver PCBs, pi3hat, power_dist, and CAN-FD adapters)",
-      "basis": "estimate",
-      "year": 2025,
-      "share_low": 0.15,
-      "share_high": 0.35,
-      "url": "https://github.com/nathmo/actuatorReview/blob/main/research/qdd-western.md",
-      "method": "Private single-member Massachusetts LLC with no SEC or state public filings, so revenue is triangulated bottom-up from catalog mix, solo-operator capacity, MacroFab panelized PCBA workflow, and open-source adoption: (1) the solo founder writes >99% of firmware/client commits (2,341 commits in mjbots/moteus), manages Discord/GitHub support directly, and performs in-house final servo assembly and end-of-line calibration; (2) ecosystem traction spans 1,437 GitHub stars on mjbots/moteus, 29,879 Rust crate downloads (2,096 recent), 108 PyPI releases, 40+ academic papers, and customers on 5 continents; (3) plausible steady-state volume of ~2,500-7,000 standalone boards/yr across moteus ($69-$149), pi3hat ($149), power_dist ($149), and CAN adapters (~$100 blended ASP = ~$250k-$700k) plus ~100-350 qdd100 ($539->$879) and mj5208 ($74) units/yr (~$60k-$250k) yields ~$300k-$950k whole-company revenue (midpoint $600k). Under strict integrated-actuator + motor scope (qdd100 + mj5208), share is ~15%-35% ($90k-$210k) after qdd100 beta 3 moved to out-of-stock / 50-unit MOQ in Oct 2025; including standalone moteus brushless servo driver boards raises actuator-and-drive share to roughly 70%-88%."
-    }
-  ],
-  "units": [
-    {
-      "n": 50,
-      "what": "qdd100 beta 3 minimum order quantity (MOQ) batch size quoted when single-unit store stock ended in late 2025-2026",
-      "kind": "capacity",
-      "basis": "estimate",
-      "url": "https://github.com/nathmo/actuatorReview/blob/main/research/qdd-western.md"
-    },
-    {
-      "n": 2500,
-      "what": "estimated annual standalone moteus controller and peripheral board shipments (lower bound of ~2,500-7,000 boards/yr across MacroFab panelized batches)",
-      "kind": "sold",
-      "basis": "estimate",
-      "url": "https://hackaday.io/project/167845/log/175772-production-moteus-controllers"
-    }
-  ],
+  "summary": "mjbots makes open-source motor controllers (moteus) and geared robot actuators in Cambridge, Massachusetts. One engineer founded it in 2018, and its parts are in robots built at several universities. Circuit boards are made outside; assembly, calibration and testing are done in-house. It publishes no accounts and no sales figures.",
+  "revenue": [],
+  "actuator_revenue": [],
+  "units": [],
   "customers": [
     {
-      "name": "Upkie / Inria (academic team and open-source builders)",
-      "certainty": "confirmed",
-      "url": "https://upkie.github.io/upkie/bill-of-materials.html"
+      "name": "Upkie",
+      "buys": "For each wheeled robot of this open-source project: 4 qdd100 actuators, 2 moteus developer kits, a pi3hat and a power_dist board",
+      "certainty": "press",
+      "url": "https://upkie.github.io/upkie/bill-of-materials.html",
+      "note": "From the parts list of the project, which names mjbots as the place to buy them."
     },
     {
-      "name": "DFKI Robotics Innovation Center & University of Bremen (Underactuated Lab — AcroMonk & RealAIGym hopper)",
-      "certainty": "confirmed",
-      "url": "https://github.com/dfki-ric-underactuated-lab/mppc/blob/main/software/spine/motors/mjbots.py"
+      "name": "German Research Center for Artificial Intelligence (DFKI)",
+      "buys": "qdd100 actuator and pi3hat board in the AcroMonk swinging robot",
+      "certainty": "press",
+      "url": "https://arxiv.org/pdf/2305.08373",
+      "year": 2023,
+      "note": "The paper shows the parts in use; it does not describe the purchase."
     },
     {
-      "name": "Stanford University & Chalmers University of Technology (co-authors on DFKI AcroMonk / Hopper QDD100 platforms)",
-      "certainty": "confirmed",
-      "url": "https://arxiv.org/abs/2305.08373"
+      "name": "Massachusetts Institute of Technology",
+      "buys": "moteus-n1 motor controllers in the EyeSight robot hand",
+      "certainty": "press",
+      "url": "https://arxiv.org/pdf/2408.06265",
+      "year": 2024,
+      "note": "The paper shows the parts in use; it does not describe the purchase."
     },
     {
-      "name": "Massachusetts Institute of Technology (MIT CSAIL — EyeSight Hand, 7-DoF compliant tactile hand using moteus-n1)",
-      "certainty": "confirmed",
-      "url": "https://arxiv.org/pdf/2408.06265"
+      "name": "California Institute of Technology",
+      "buys": "qdd100 actuators at three joints of each leg of an open-source walking robot",
+      "certainty": "press",
+      "url": "https://arxiv.org/html/2612.35944v1",
+      "year": 2026,
+      "note": "Paper written with the NASA Jet Propulsion Laboratory. The paper shows the parts in use; it does not describe the purchase."
     },
     {
-      "name": "California Institute of Technology (Caltech) & NASA Jet Propulsion Laboratory (JPL) (compliant open-source biped using 6x qdd100)",
-      "certainty": "confirmed",
-      "url": "https://arxiv.org/html/2612.35944v1"
+      "name": "University of California, Los Angeles",
+      "buys": "pi3hat board and moteus controller with mj5208 motor in a one-joint test arm",
+      "certainty": "press",
+      "url": "https://arxiv.org/html/2603.07442v1",
+      "year": 2026,
+      "note": "The paper shows the parts in use; it does not describe the purchase."
     },
     {
-      "name": "University of California, Los Angeles (UCLA MAE — LITHE controller testbed using pi3hat, moteus, and mj5208)",
-      "certainty": "confirmed",
-      "url": "https://arxiv.org/html/2603.07442v1"
+      "name": "University of Michigan",
+      "buys": "moteus r4.5 and r4.8 motor controllers and a pi3hat board in the TROT four-legged robot",
+      "certainty": "press",
+      "url": "https://arxiv.org/pdf/2505.12649",
+      "year": 2025,
+      "note": "The paper shows the parts in use; it does not describe the purchase."
     },
     {
-      "name": "University of Pennsylvania (Kodlab — kodlab_mjbots_sdk real-time wrapper for pi3hat and moteus)",
-      "certainty": "confirmed",
-      "url": "https://github.com/KodlabPenn/kodlab_mjbots_sdk"
+      "name": "University of Pennsylvania (Kodlab)",
+      "buys": "moteus motor controllers and pi3hat boards for legged robots",
+      "certainty": "press",
+      "url": "https://github.com/KodlabPenn/kodlab_mjbots_sdk",
+      "note": "The group's public software shows the parts in use; it does not describe a purchase."
     },
     {
-      "name": "University of Pisa (Centro E. Piaggio — Mulinex wheeled-legged quadruped using pi3hat, moteus, and 2x power_dist)",
-      "certainty": "confirmed",
-      "url": "https://github.com/CentroEPiaggio/mulsbc_ws"
+      "name": "University of Pisa (Centro E. Piaggio)",
+      "buys": "moteus motor controllers and pi3hat board in the Mulinex robots",
+      "certainty": "press",
+      "url": "https://github.com/CentroEPiaggio/mulsbc_ws",
+      "note": "The group's public software shows the parts in use; it does not describe a purchase."
     },
     {
-      "name": "McGill University (IDMIL - Input Devices and Music Interaction Laboratory)",
-      "certainty": "confirmed",
-      "url": "https://github.com/IDMIL/Moteus"
+      "name": "Ylo-2",
+      "buys": "Brushless motors with controllers for an open-source four-legged robot",
+      "certainty": "press",
+      "url": "https://github.com/elpimous/ylo-2",
+      "note": "The project's own page says its motors come from mjbots."
     },
     {
-      "name": "Ylo-2 open-source 12-DOF quadruped (12x qdd100 beta 2, moteus r4.5, power_dist r4.3b)",
-      "certainty": "confirmed",
-      "url": "https://github.com/elpimous/ylo-2"
-    },
-    {
-      "name": "Stanley open-source capstan-drive quadruped build using moteus drivers",
-      "certainty": "confirmed",
-      "url": "https://hackaday.com/2021/08/07/capstan-drive-is-pulling-the-strings-on-this-dynamic-quadruped/"
+      "name": "Stanley",
+      "buys": "12 moteus r4.5 controllers, a power_dist board and a pi3hat board for an open-source four-legged robot driven by cables",
+      "certainty": "press",
+      "url": "https://hackaday.io/project/176726-stanley-the-capstan-based-quadruped",
+      "year": 2021,
+      "note": "From the project's own parts list."
     }
   ],
   "suppliers": [
     {
-      "name": "MacroFab (4-layer contract PCB fabrication, turnkey SMT assembly, and MF-series house passives/LEDs)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/controller/MF_4_mil_drill_4_Layer.dru"
+      "name": "MacroFab",
+      "sells": "Circuit boards made and fitted with parts, for moteus controllers",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/controller/MF_4_mil_drill_4_Layer.dru",
+      "note": "The published board files carry the design rules for boards to be made through MacroFab."
     },
     {
-      "name": "OSH Park (4-layer prototype PCB fabrication used in pi3hat development)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/pi3hat/blob/master/hw/oshpark-4layer.dru"
+      "name": "OSH Park",
+      "sells": "Bare circuit boards for the pi3hat",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/pi3hat/blob/master/hw/oshpark-4layer.dru",
+      "note": "The published board files carry the design rules of OSH Park."
     },
     {
-      "name": "STMicroelectronics (STM32G474CEU6 MCU, BAT41KFILM, STPS1H100A, USBLC6-2SC6, STLM20DD9F)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/r5/stm32g4.kicad_sch"
+      "name": "STMicroelectronics",
+      "sells": "STM32G474 controller chips for the moteus r5",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/r5/stm32g4.kicad_sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "Texas Instruments (DRV8353SRTAR/FSRTAR and DRV8323SRTAR gate drivers; TCAN1057AEVDRQ1, TCAN1042HGVDRBRQ1, and TCAN334GDCNT CAN-FD transceivers; SN65HVD35DR RS-422; TLV70233PDBVR, TPS629203DRLR, TPS2490DGSR)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/x1/rs422.kicad_sch"
+      "name": "Texas Instruments",
+      "sells": "SN65HVD35 data-line chips for the moteus-x1, and motor driver chips",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/x1/rs422.kicad_sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "ams OSRAM (AS5047P-ATSM 14-bit on-axis magnetic rotary encoder on moteus r4.11, c1, and n1)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/n1/r1.3/moteus_n1.sch"
+      "name": "ams OSRAM",
+      "sells": "AS5047P magnetic angle sensors for moteus controllers",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/n1/r1.3/moteus_n1.sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "Monolithic Power Systems (MPS — MA600GQE-0000 and MA730 magnetic rotary encoders on moteus r5 and x1)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/r5/aux1.kicad_sch"
+      "name": "Monolithic Power Systems",
+      "sells": "MA600 and MA730 magnetic angle sensors for the moteus r5",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/r5/aux1.kicad_sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "Toshiba (TPH2R506PL,L1Q, TPN19008QM, TPH1R204PL, TPH2R408QM,L1Q power MOSFETs; TLP3317/TLP3123 photorelays)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/r5/h_bridge.kicad_sch"
+      "name": "Toshiba",
+      "sells": "Power transistors for the moteus r5",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/r5/h_bridge.kicad_sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "onsemi (FDMT80080DC Dual-Cool power MOSFETs on moteus-x1; FXL6408UMX I2C GPIO expander on moteus-r5)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/x1/h_bridge.kicad_sch"
+      "name": "onsemi",
+      "sells": "FDMT80080DC power transistors for the moteus-x1",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/x1/h_bridge.kicad_sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "Analog Devices / Maxim Integrated (MAX15062BATA+T, MAX17760ATC+, MAX17504ATP+T DC/DC bucks; ADP5301ACBZ-4-R7; LTC2875; LT1787HVIMS8)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/power_dist/blob/main/hw/power_dist/r4.5b/power_dist.sch"
+      "name": "Analog Devices",
+      "sells": "MAX15062 power supply and LT1787 current sensing chips for the power_dist board",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/power_dist/blob/main/hw/power_dist/r4.5b/power_dist.sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "Nexperia (PSMN3R7-100BSEJ and PSMN4R8-100BSEJ 100V power MOSFETs on mjpower-ss and power_dist)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/power_dist/blob/main/hw/mjpower-ss/mjpower_ss.kicad_sch"
+      "name": "Nexperia",
+      "sells": "PSMN3R7 power transistors for the power switch boards",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/power_dist/blob/main/hw/mjpower-ss/mjpower_ss.kicad_sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "Bosch Sensortec & TDK InvenSense (BMI088 and ICM-42688-P 6-axis IMUs on pi3hat r4.5)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/pi3hat/blob/master/hw/r4.5/pi3_hat.sch"
+      "name": "Bosch Sensortec",
+      "sells": "BMI088 motion sensors for the pi3hat",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/pi3hat/blob/master/hw/r4.5/pi3_hat.sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "FTDI (FT231XQ-T USB-to-UART bridge on mjuart)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/mjuart/ft231x.kicad_sch"
+      "name": "TDK InvenSense",
+      "sells": "ICM-42688-P motion sensors for the pi3hat",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/pi3hat/blob/master/hw/r4.5/pi3_hat.sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "Amass & JST (XT30PW-M, XT30UPB-F, XT90PW-M power connectors; S3B-PH-SM4-TB, SM06B/SM07B/SM08B-GHS-TB, S6B-ZR-SM4A-TF signal headers)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/c1/h_bridge.kicad_sch"
+      "name": "FTDI",
+      "sells": "FT231XQ USB chips for the mjuart adapter",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/mjuart/ft231x.kicad_sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "TDK, Murata, Samsung Electro-Mechanics, Kyocera AVX, Vishay, Yageo, Stackpole, Bourns, Würth Elektronik, Panasonic, and GCT (passive MLCCs, soft-term caps CGA5L1X7R1H106K160AE, WSLF2512L5000FEA / HCS1206FTL500 shunts, inductors 74404042470, USB4110-GF-A USB-C)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/hw/r5/h_bridge.kicad_sch"
+      "name": "Amass",
+      "sells": "XT30 and XT90 power connectors for the power_dist board",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/power_dist/blob/main/hw/power_dist/r4.5b/power_dist.sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     },
     {
-      "name": "K&J Magnetics, McMaster-Carr, and Prusa Research (recommended diametrically magnetized rotor sense magnets, metric hardware/heat-set inserts, and Prusament PETG filament for 3D-printed mechanisms and test jigs)",
-      "certainty": "confirmed",
-      "url": "https://github.com/mjbots/moteus/blob/main/docs/troubleshooting/calibration.md"
+      "name": "Stackpole Electronics",
+      "sells": "HCS1206 current sensing resistors for the moteus r5",
+      "certainty": "claim",
+      "url": "https://github.com/mjbots/moteus/blob/main/hw/r5/h_bridge.kicad_sch",
+      "note": "The part is named in the published circuit drawings; no purchase is described."
     }
   ],
   "factories": [
@@ -306,7 +322,7 @@
       "url": "https://hackaday.com/2022/07/04/moteus-open-source-bldc-controller-gets-major-upgrade/"
     },
     {
-      "says": "DIY wheeled-biped comment thread on Hacker News (Nov 2024) noted $500+ per QDD100 puts a 4-actuator robot's motor BOM alone above $2,000, making qdd100 expensive for budget hobbyist builds compared with Chinese alternatives (Unitree, CubeMars, RobStride [cross-link: gemini/china], MAB Robotics [cross-link: gemini/elsewhere]).",
+      "says": "DIY wheeled-biped comment thread on Hacker News (Nov 2024) noted $500+ per QDD100 puts a 4-actuator robot's motor BOM alone above $2,000, making qdd100 expensive for budget hobbyist builds compared with Chinese alternatives (Unitree, CubeMars, RobStride, MAB Robotics).",
       "url": "https://news.ycombinator.com/item?id=42039674"
     },
     {
@@ -422,5 +438,5 @@
       "result": "found"
     }
   ],
-  "notes": "mjbots Robotic Systems, LLC is a solo-engineered hardware business in Cambridge, MA (founded 2018). Because mjbots.com returned HTTP 429/403 rate-limit blocks on Shopify endpoints, all claims, specs, suppliers, and historical pricing here are sourced strictly from 200-OK third-party mirrors/audits (actuatorReview, actuatorlist, holocraft.dev, Upkie, AcroMonk, Hackaday) and mjbots' own public GitHub repositories, GitHub Pages docs, PyPI, crates.io, and Weekly Robotics meetup deck. Key competitive context: moteus boards remain the benchmark Apache-2.0 CAN-FD robotics controller alongside ODrive, while the 507g 16 Nm qdd100 beta 3 moved out of stock for single buyers in Oct 2025-2026 ($879, MOQ 50), leaving lower-cost Chinese QDDs (Unitree, CubeMars, RobStride [cross-link: gemini/china]) and European drives (MAB Robotics [cross-link: gemini/elsewhere]) dominant in off-the-shelf small-batch actuator supply."
+  "notes": "mjbots Robotic Systems, LLC is a one-engineer hardware business in Cambridge, Massachusetts, founded in 2018. The 507 g, 16 N·m qdd100 beta 3 actuator has been out of stock for single buyers since October 2025 (USD 879, 50 at least), so motor controllers and boards are what it mainly sells. Rivals in small ready-made actuators include Unitree, CubeMars, RobStride and MAB Robotics."
 }

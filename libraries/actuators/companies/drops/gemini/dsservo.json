@@ -5,119 +5,26 @@
   "side": "china",
   "researched": "2027-01-01",
   "by": "gemini",
-  "summary": "DSSERVO is a small private maker of low-cost, high-torque digital servos in Dongguan, founded in 2016. The range runs from standard 20 kg*cm servos for hobby robots to 185 kg*cm giant servos and brushless waterproof types. Yearly sales are estimated at USD 0.8 to 4.5 million. It is not the same company as DSpower (Guangdong Desheng), with which it is often confused.",
+  "summary": "DSSERVO is a small private maker of low-cost, high-torque digital servos in Dongguan, founded in 2016. The range runs from standard 20 kg*cm servos for hobby robots to 185 kg*cm giant servos and brushless waterproof types. It publishes no sales figures. It is not the same company as DSpower (Guangdong Desheng), with which it is often confused.",
   "revenue": [],
-  "actuator_revenue": [
-    {
-      "low_usd": 800000,
-      "high_usd": 4500000,
-      "year": 2026,
-      "covers": "All DSSERVO PWM standard/high-torque servos (DS series), dual-axis robot servos (RDS series), coreless/brushless waterproof servos (CLS/BLS series), industrial magnetic-encoder servos (DES series), and bundled servo brackets/horns (est. 92-98% actuator share).",
-      "share_low": 0.92,
-      "share_high": 0.98,
-      "basis": "estimate",
-      "method": "Bottom-up triangulation using observed prices converted at 1 USD = 6.676298 CNY and 1 USD = 93.627083 INR (open.er-api.com, 2027-01-01). Retail/distributor benchmarks span CNY 38-72/unit (mean CNY 51.97 = USD 7.78 with U-bracket) in the 2023 SPC patent judgment, INR 780.85-10,400.00 ex-tax (USD 8.34-111.08) across 44 SKUs at Indian distributor Evelta (standard DS3218/DS3225/RDS3115 at USD 10.73-11.44; DS5160/DS5180 at USD 20.25; DS51150 at USD 22.63; BLS51180 at USD 60.77; DES110 at USD 111.08), and USD 12.65-51.09 delivered retail on AliExpress where individual listings show 299 to 1,000+ units sold. Implied blended ex-works ASP is USD 5.50-8.50/unit (~75-85% high-volume DS3218/3225/RDS3115 at USD 4-7 ex-works, ~15-25% higher-torque DS3235/5160/5180/51150/BLS/CLS/DES at USD 10-35 ex-works), plus a verified CNY 4/unit (USD 0.60) exclusive-license patent royalty on dual-axis U-bracket assemblies. Low bound (USD 0.8M): ~130,000 units/yr x ~USD 6.15 blended ASP, consistent with 0 insured staff (2025 SAIC report) and a lean Changping core operation using subcontracted assembly. High bound (USD 4.5M): ~560,000 units/yr x ~USD 8.00 blended ASP reflecting global OEM/private-label (e.g. DIYmall, Annimos, Stemedu) and marketplace penetration across RC crawlers, 1/5 Baja steering, and open-source robotics.",
-      "url": "https://www.gasgoo.com/robot/data/4645-%E4%B8%9C%E8%8E%9E%E5%B8%82%E8%BE%BE%E7%9B%9B%E8%88%B5%E6%9C%BA%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/"
-    }
-  ],
+  "actuator_revenue": [],
   "units": [],
   "customers": [
     {
-      "name": "Evelta Electronics (India)",
-      "buys": "Stocks 44 DSSERVO SKUs under explicit DSSERVO brand (DS3218, DS3218 PRO, DS3225, DS3230, DS3235 PRO, DS3240, DS3245, DS4125, DS5160, DS5180, DS51150-12V/24V, BLS3225/3235/3325/3335/3355/3375/4355/51180, CLS3325/3335/3355, DES110, RDS3115/3120/3225, brackets, and horns) and hosts official DSSERVO datasheet PDFs.",
+      "name": "Evelta Electronics",
+      "buys": "DSSERVO servos and brackets, for resale in India; 44 listed products",
       "year": 2026,
       "value": "",
       "share": null,
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://evelta.com/dsservo/"
-    },
-    {
-      "name": "DIYmall (GitHub / Marketplace Integrator)",
-      "buys": "Publishes Arduino IDE and ESP32 user guides and distributes DS51150-12V (180 deg and 270 deg) and DS3218 servos.",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://raw.githubusercontent.com/Jane-DIYmall/DS51150-12V/main/UserGuide/Arduino_IDE_UserGuide.md"
-    },
-    {
-      "name": "SpotMicroESP32 (Open-Source Quadruped)",
-      "buys": "BOM recommends 4-12x DS3218MG (20 kg*cm) at EUR 15-20 each as primary upgrade over MG996R for lower leg and upper leg joints.",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://raw.githubusercontent.com/michaelkubina/SpotMicroESP32/master/README.md"
-    },
-    {
-      "name": "Aquabot (Open-Source Quadruped & 4-DOF Arm)",
-      "buys": "BOM uses 14x DS3218MG servos (12 across four 3-DOF legs plus shoulder and elbow on the 4-DOF arm) with fork-and-625-bearing supports.",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://raw.githubusercontent.com/jitendraphand/aquabot/main/README.md"
-    },
-    {
-      "name": "Capstone-RECLAIM (6-DOF Mobile Manipulator)",
-      "buys": "6-DOF waste-collection arm built with mixed DS3218 (270 deg, 21.5 kg*cm) and DS3235 (270 deg, 32 kg*cm) servos on a 6.8 V rail.",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://raw.githubusercontent.com/Shadysiam/Capstone-RECLAIM/main/README.md"
-    },
-    {
-      "name": "KOU Formula Student Gear System (gearsystem repository)",
-      "buys": "Formula Student gear-shifting actuator subsystem pairing STM32F407VGT6 PWM control with DS5160 60 kg*cm servo.",
-      "year": 2023,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://github.com/superdyre/gearsystem"
-    },
-    {
-      "name": "DS51150-Manipulator-MATLAB-IK & DS51150-12V_Servo",
-      "buys": "6-axis Arduino manipulator inverse-kinematics testbed and Raspberry Pi 5 GPIO control builds using DS51150-12V.",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://raw.githubusercontent.com/kimsh039/DS51150-Manipulator-MATLAB-IK/main/README.md"
-    },
-    {
-      "name": "Arctos Claw (BE-PH-5 / ZOTBotics), 3DOF-ROBOT-ARM, Quadrupedal-Robot, & ServoProject",
-      "buys": "Open-source robotics builds specifying DS3225 (Arctos claw, ServoProject closed-loop PCB retrofit), DS3218 + RDS3218 (3DOF-ROBOT-ARM), and 6x DS3218 (quadruped).",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://raw.githubusercontent.com/ToolKnox/hawkridge-servoproject-closed-loop-hobby-servo/main/README.md"
-    },
-    {
-      "name": "Naylamp Mechatronics (Peru)",
-      "buys": "Robotics retailer/educator publishing Arduino test firmware for DSSERVO RDS3115 (833-2167 us) and RDS3135 (500-2500 us) dual-axis servos.",
-      "year": 2018,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://gist.github.com/Naylamp-Mechatronics/39624e174504f792ef77a192592ccf71"
-    },
-    {
-      "name": "AliExpress Cross-Border Resellers (incl. VoiFly)",
-      "buys": "Retails DS3218, DS3225, DS3235, DS5160, DS5180, and DS51150 globally with single-listing cumulative volumes of 299 to 1,000+ units.",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://www.aliexpress.com/w/wholesale-dsservo-ds3218.html"
     }
   ],
   "suppliers": [
     {
-      "name": "A private patent holder, also a company supervisor (not named here)",
-      "sells": "Exclusive PRC license (2017-10-30 to 2034-08-21) to invention patent ZL201410419511.7 ('A Servo Assembly' dual-axis U-bracket mounting architecture), priced at CNY 30,000 upfront plus CNY 4/unit quarterly sales royalty.",
-      "year": 2023,
+      "name": "Individual patent licensor",
+      "sells": "Sole licence in China to a patent for servos with a U-shaped bracket on both ends of the shaft (October 2017 to August 2034), for CNY 30,000 plus CNY 4 for each unit sold",
+      "year": 2017,
       "certainty": "confirmed",
       "url": "https://zh.wikisource.org/wiki/%E4%B8%9C%E8%8E%9E%E5%B8%82%E8%BE%BE%E7%9B%9B%E8%88%B5%E6%9C%BA%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E3%80%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%A4%A9%E7%A9%BA%E4%B9%8B%E6%98%9F%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E7%AD%89%E4%BE%B5%E5%AE%B3%E5%8F%91%E6%98%8E%E4%B8%93%E5%88%A9%E6%9D%83%E7%BA%A0%E7%BA%B7%E6%B0%91%E4%BA%8B%E4%BA%8C%E5%AE%A1%E6%B0%91%E4%BA%8B%E5%88%A4%E5%86%B3%E4%B9%A6"
     }
@@ -472,5 +379,5 @@
       "result": "refused (HTTP 403/429/503 or 404; used StackExchange API 2.3 and GitHub/YouTube/Pololu instead)"
     }
   ],
-  "notes": "Entity disambiguation: DSSERVO (东莞市达盛舵机科技有限公司, USCC 91441900MA4UT5BL5B, Changping Town, Dongguan, dsservo.com) is legally distinct from DSpower / Desheng (广东德晟智能科技有限公司, formerly 东莞市德晟智能科技有限公司, USCC 91441900MA532JG54H, Tangxia Dongguan / Foshan / Hunan, dspower.net / dspowerservo.com; a separate company). Online developers sometimes conflate the two (e.g., github.com/OpenFacebot/DSServo_IDF uses 'DSServo' for DSpower serial servos). Staff figures conflict: 2025 SAIC annual report via Gasgoo lists 0 insured employees (size XS, CNY 1.00M reg capital), whereas blocked directory/job search snippets cite 11-50 (Alibaba) or 100-499 (BOSS Zhipin). Cross-model links: DS51150 AliExpress listings market drop-in Savox [cross-link: gemini/elsewhere] SV-0236MG replacement for 1/5 HPI Baja 5B RC cars; dsservo.com datasheets cite compatibility with Futaba [cross-link: chatgpt/elsewhere], Hitec [cross-link: gemini/elsewhere], JR, and SANWA systems; DSSERVO competes in the budget hobby/robot servo segment alongside Feetech [cross-link: gemini/china], KPower [cross-link: claude/china], Hiwonder [cross-link: chatgpt/china], and Abass Motion [cross-link: gemini/china]. FX spot rates (open.er-api.com, 2027-01-01): 1 USD = 6.676298 CNY = 93.627083 INR = 0.945885 EUR."
+  "notes": "DSSERVO (东莞市达盛舵机科技有限公司, Changping, Dongguan, dsservo.com) and DSpower (广东德晟智能科技有限公司, Tangxia and Foshan, dspower.net) are separate companies that are sometimes confused. DSSERVO's 2025 annual report lists no insured staff and registered capital of CNY 1 million. Its servos are sold for the same uses as those of Savox, Futaba, Hitec, JR and Sanwa in model cars, and of Feetech, KPower and Hiwonder in hobby robots."
 }

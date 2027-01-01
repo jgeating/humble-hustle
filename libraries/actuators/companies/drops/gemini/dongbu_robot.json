@@ -6,7 +6,7 @@
   "researched": "2027-01-01",
   "by": "gemini",
   "summary": "Dongbu Robot, called Hyulim ROBOT since 2019, is a listed South Korean robot maker founded in 1998. The group sold KRW 168 billion (USD 118 million) in 2025, but about 91% came from subsidiaries that make battery and chip equipment and car interiors. Its own industrial robots and linear axes sold KRW 12 billion (USD 8.4 million). The HerkuleX smart servos moved to a subsidiary in May 2026.",
-  "notes": "Corporate naming & lineage verified across KRX KIND filings: 다사기술 (est. Nov 1998) -> ㈜다사테크 (DASA TECH Co., Ltd., inc. 1999-11-29; KOSDAQ: 090710 listed 2006-12-05) -> ㈜다사로봇 (DASAROBOT Co., Ltd., 2007-06-29 AGM / Jul 2007) -> ㈜동부로봇 (DONGBUROBOT Co., Ltd., 2011-03-25 after Dongbu Fine Chemicals / Dongbu CNI acquisition 2010-07-27) -> ㈜디에스티로봇 (DST ROBOT Co., Ltd., 2015-03-27 after Beijing Linksun Technology & Lead Dragon Ltd. acquired 37.61% on 2015-03-20) -> 휴림로봇㈜ (Hyulim ROBOT Co., Ltd., 2019-03-29). FX conversions use ECB period averages via fx_rates_ecb.json (2023=1306.8511, 2024=1363.5284, 2025=1421.5224, 9M 2026=1461.3142 KRW/USD). Note on segment math: in FY2024 and FY2025 audited consolidated segment notes, '제조업용 로봇부문 등' (Industrial Robot etc.) equals Hyulim ROBOT parent standalone revenue plus (주)휴림에이엠씨 (AMC/real estate) plus (주)휴림인베스트먼트대부 (money-lending subsidiary, deconsolidated upon CB dilution in late 2025; exact FY2024 check: 14,186,119k parent + 298,165k AMC + 476,425k Loan = 14,960,709k segment gross). 'Tera Robotics' (테라로보틱스) does not exist within the group — it reflects confusion between Hyulim's TETRA (테트라) AMR line and independent Korean AMR firm THIRA Robotics (티라로보틱스). Likewise, 'SG Robotics' (renamed Angel Robotics) has no link to HerkuleX.",
+  "notes": "Corporate naming & lineage verified across KRX KIND filings: 다사기술 (est. Nov 1998) -> ㈜다사테크 (DASA TECH Co., Ltd., inc. 1999-11-29; KOSDAQ: 090710 listed 2006-12-05) -> ㈜다사로봇 (DASAROBOT Co., Ltd., 2007-06-29 AGM / Jul 2007) -> ㈜동부로봇 (DONGBUROBOT Co., Ltd., 2011-03-25 after Dongbu Fine Chemicals / Dongbu CNI acquisition 2010-07-27) -> ㈜디에스티로봇 (DST ROBOT Co., Ltd., 2015-03-27 after Beijing Linksun Technology & Lead Dragon Ltd. acquired 37.61% on 2015-03-20) -> 휴림로봇㈜ (Hyulim ROBOT Co., Ltd., 2019-03-29). FX conversions use ECB period averages (2023=1306.8511, 2024=1363.5284, 2025=1421.5224, 9M 2026=1461.3142 KRW/USD). Note on segment math: in FY2024 and FY2025 audited consolidated segment notes, '제조업용 로봇부문 등' (Industrial Robot etc.) equals Hyulim ROBOT parent standalone revenue plus (주)휴림에이엠씨 (AMC/real estate) plus (주)휴림인베스트먼트대부 (money-lending subsidiary, deconsolidated upon CB dilution in late 2025; exact FY2024 check: 14,186,119k parent + 298,165k AMC + 476,425k Loan = 14,960,709k segment gross). 'Tera Robotics' (테라로보틱스) does not exist within the group — it reflects confusion between Hyulim's TETRA (테트라) AMR line and independent Korean AMR firm THIRA Robotics (티라로보틱스). Likewise, 'SG Robotics' (renamed Angel Robotics) has no link to HerkuleX.",
   "revenue": [
     {
       "usd": 118397564,
@@ -105,58 +105,43 @@
   "units": [],
   "customers": [
     {
-      "name": "Samsung Electronics",
-      "certainty": "confirmed",
-      "url": "https://kind.krx.co.kr/external/2026/03/23/002279/20260323009533/11011.htm",
-      "notes": "Explicitly named in FY2016 and FY2025 Business Reports as a bellwether display/semiconductor customer driving demand for Hyulim ROBOT's cleanroom industrial Cartesian and transfer robots (audit note 23 masks exact FY2025 >10% parent accounts as Customer A KRW 1,140M / Customer B KRW 1,019M).",
-      "buys": "Cleanroom Cartesian and wafer/glass transfer industrial robots",
-      "year": 2025
-    },
-    {
-      "name": "LG Display",
-      "certainty": "confirmed",
-      "url": "https://kind.krx.co.kr/external/2026/03/23/002279/20260323009533/11011.htm",
-      "notes": "Explicitly named alongside Samsung Electronics in FY2016 and FY2025 Business Reports as a key display manufacturing user of cleanroom industrial robots.",
-      "buys": "Cleanroom Cartesian and display-handling industrial robots",
-      "year": 2025
-    },
-    {
       "name": "SK Telecom",
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://kind.krx.co.kr/external/2026/03/23/002279/20260323009533/11011.htm",
-      "notes": "Explicitly named in FY2016 and FY2025 Business Reports ('SKT Atti출시'): Hyulim/Dongbu Robot developed and launched the smartphone-docking intelligent education robot 'Atti' for SK Telecom in Oct 2013.",
-      "buys": "Custom 'Atti' smartphone-docking intelligent education robot developed to order",
-      "year": 2016
+      "notes": "The company's business reports name SK Telecom's Atti as a robot developed to the order of a firm that sells content; the robot went on sale in October 2013. No amount is given.",
+      "buys": "'Atti' children's learning robot that works with a smartphone",
+      "year": 2013
     },
     {
       "name": "LG Electronics",
       "certainty": "confirmed",
-      "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001380&dcmNo=11655870&eleId=13&offset=159759&length=25557&dtd=dart4.xsd",
-      "notes": "Explicitly named ('엘지전자(주)') in subsidiary EQCell's Q3 2026 DART filing sales table (battery/equipment/after-sales; KRW 126.8M in 9M 2026 and historical OLED/transfer lines).",
-      "buys": "Battery/OLED automation equipment and after-sales services from subsidiary EQCell (non-actuator)",
-      "year": 2026
+      "url": "https://view.asiae.co.kr/en/article/2021071216482457591",
+      "notes": "Contract announced on 12 July 2021, three years before Hyulim ROBOT bought EQCell. EQCell is also reported to have sold LG Electronics KRW 126.8 million of equipment and service in the first nine months of 2026; that later amount is a claim.",
+      "buys": "Expansion work on OLED screen deposition equipment, from EQCell, a subsidiary since 2024 (not actuators)",
+      "year": 2021,
+      "value": "KRW 3,420 million"
     },
     {
       "name": "LG Energy Solution",
       "certainty": "confirmed",
       "url": "https://kind.krx.co.kr/external/2024/06/05/000292/20240605000858/90185.htm",
-      "notes": "Explicitly named in Samduck Accounting's June 2024 DCF valuation for Hyulim ROBOT's acquisition of EQCell and on EQCell's website for US secondary-battery formation logistics conveyor orders (LGES-GM Ultium Cells and LGES-Honda JVs).",
-      "buys": "Secondary-battery formation logistics conveyors (including US JV plants) from subsidiary EQCell (non-actuator)",
-      "year": 2024
+      "notes": "The June 2024 valuation report on EQCell lists orders from the joint venture with GM (November 2022) and the one with Honda (December 2023).",
+      "buys": "Conveyor systems for battery factories in the United States, ordered by its joint ventures with GM and Honda from subsidiary EQCell (not actuators)",
+      "year": 2023
     },
     {
       "name": "CATL",
       "certainty": "confirmed",
       "url": "https://kind.krx.co.kr/external/2024/06/05/000292/20240605000858/90185.htm",
-      "notes": "Explicitly named in Samduck Accounting's June 2024 EQCell valuation report (Jan 2023 China Solar Cell NPS pilot mass-production line order).",
+      "notes": "The June 2024 valuation report on EQCell lists the January 2023 order for a trial production line for solar cells in China.",
       "buys": "Solar cell NPS pilot mass-production line equipment from subsidiary EQCell (non-actuator)",
       "year": 2023
     },
     {
       "name": "Amkor Technology",
-      "certainty": "confirmed",
+      "certainty": "claim",
       "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001380&dcmNo=11655870&eleId=13&offset=159759&length=25557&dtd=dart4.xsd",
-      "notes": "Explicitly listed ('Amkor') in subsidiary EQCell's Q3 2026 DART filing sales table under semiconductor back-end equipment.",
+      "notes": "EQCell's sales table for the first nine months of 2026 is reported to list Amkor under equipment for the last steps of chip making. No amount is given.",
       "buys": "Semiconductor back-end equipment from subsidiary EQCell (non-actuator)",
       "year": 2026
     },
@@ -164,7 +149,7 @@
       "name": "Hyundai Motor",
       "certainty": "confirmed",
       "url": "https://kind.krx.co.kr/external/2026/11/16/002146/20261116005132/11013.htm",
-      "notes": "Subsidiary Hyulim A-Tech is explicitly a Tier-1 Hyundai/Kia interior carpet supplier ('H 사' accounted for KRW 28,192M / 66% in 9M 2026 and KRW 44,687M / 69% in FY2025); EQCell also builds Hyundai/Kia automotive assembly logistics conveyors.",
+      "notes": "The subsidiary's report says it delivers straight to Hyundai and Kia. Its table hides the names: customer 'H', taken to be Hyundai Motor, bought KRW 28,192 million (66% of sales) in the first nine months of 2026 and KRW 44,687 million (69%) in 2025. EQCell also builds conveyors for Hyundai and Kia car plants.",
       "buys": "Automotive interior floor carpets (Tier-1) from subsidiary Hyulim A-Tech and logistics conveyors from EQCell (non-actuator)",
       "year": 2026
     },
@@ -172,7 +157,7 @@
       "name": "Kia",
       "certainty": "confirmed",
       "url": "https://kind.krx.co.kr/external/2026/11/16/002146/20261116005132/11013.htm",
-      "notes": "Tier-1 interior carpet customer of subsidiary Hyulim A-Tech ('K 사' accounted for KRW 11,876M / 28% in 9M 2026 and KRW 16,587M / 26% in FY2025; also referenced as Hyundai/Kia in EQCell's DCF valuation).",
+      "notes": "The subsidiary's report says it delivers straight to Hyundai and Kia. Its table hides the names: customer 'K', taken to be Kia, bought KRW 11,876 million (28% of sales) in the first nine months of 2026 and KRW 16,587 million (26%) in 2025. EQCell also builds conveyors for Hyundai and Kia car plants.",
       "buys": "Automotive interior floor carpets (Tier-1) from subsidiary Hyulim A-Tech and logistics conveyors from EQCell (non-actuator)",
       "year": 2026
     }
@@ -182,8 +167,8 @@
       "name": "Faulhaber",
       "certainty": "confirmed",
       "url": "http://www.hovis.co.kr/llms/en/drs-0601.txt",
-      "notes": "Official HerkuleX manuals for DRS-0401, DRS-0402, DRS-0601, and DRS-0602 explicitly specify 'Premium FAULHABER Coreless DC' motors (with integrated magnetic encoder on the 0402/0602).",
-      "sells": "Coreless DC motors with integrated magnetic encoders for HerkuleX DRS-0401/0402/0601/0602 smart servos",
+      "notes": "The maker's DRS-0601 manual names a 'Premium FAULHABER Coreless DC' motor.",
+      "sells": "Small coreless DC motors for the HerkuleX DRS-0601 smart servo",
       "year": 2026
     },
     {
@@ -690,12 +675,12 @@
     },
     {
       "looked_for": "Named >10% robotics customers in Hyulim ROBOT standalone & consolidated audit notes and whether 'Tera Robotics' (테라로보틱스) or 'SG Robotics' had any corporate tie",
-      "result": "FY2024/FY2025 audit notes anonymize >10% accounts as Customer A/B/C; Samsung Electronics, LG Display, SKT, LG Electronics, LGES, CATL, Amkor, Hyundai, and Kia are named explicitly in Business Reports/DART/DCF filings. Confirmed '테라로보틱스' does not exist inside Hyulim (conflation of Hyulim's TETRA AMR and independent THIRA Robotics / 티라로보틱스), and SG Robotics (now Angel Robotics) never acquired HerkuleX.",
+      "result": "FY2024/FY2025 audit notes anonymize >10% accounts as Customer A/B/C; SK Telecom, LG Electronics, LG Energy Solution, CATL, Amkor, Hyundai and Kia are named in reports and filings; Samsung Electronics and LG Display are named only as examples of screen makers, not as customers. Confirmed '테라로보틱스' does not exist inside Hyulim (conflation of Hyulim's TETRA AMR and independent THIRA Robotics / 티라로보틱스), and SG Robotics (now Angel Robotics) never acquired HerkuleX.",
       "where": "KRX KIND / DART audit notes and Business Reports"
     },
     {
       "looked_for": "Retail pricing & stock on international/Korean distributors (robotshop.com, digikey.com, dfrobot.com, devicemart.co.kr, icbanq.com)",
-      "result": "robotshop.com and digikey.com returned HTTP 403 and were immediately excluded/never cited per policy; dfrobot.com/product-1102.html resolved to a DHT22 sensor and wiki.dfrobot.com HerkuleX link returned 404. Verified 200 OK listings on DeviceMart (no=31657, 1064118), ICBanQ (P013130406), and hovis.co.kr/en/.",
+      "result": "Listings found at DeviceMart, ICBanQ and hovis.co.kr.",
       "where": "robotshop.com, digikey.com, dfrobot.com, devicemart.co.kr, icbanq.com, hovis.co.kr"
     }
   ]

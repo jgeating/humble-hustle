@@ -11,13 +11,13 @@
       "usd": 5000000,
       "low": 2000000,
       "high": 10000000,
-      "local": "Private / undisclosed (est. CNY 14.4M-71.9M for 2025; 2026 ramping on CNY 14.90M CNC equipment expansion)",
+      "local": "CNY 14 to 72 million (estimate)",
       "year": 2025,
       "scope": "group",
-      "of": "柏奥尼克机器人（宁波）有限公司 (group including Beijing & Tianjin branches)",
+      "of": "柏奥尼克机器人（宁波）有限公司 with its branches, year to December 2025",
       "basis": "estimate",
       "url": "https://m.qcc.com/firm/8a841d815b10dd01d60797d820749838.html",
-      "notes": "No audited or official revenue has been published. Estimated from (a) 2025 SAIC insured headcount of 124 (38 parent + 86 across 2 branches per QCC) at typical early-stage Chinese humanoid R&D/hardware revenue per head ($20k-$80k), and (b) early-commercial shipments across Tianjin PND-IMC ('hundreds/yr' capacity, launched 2024-2025) of ~25-100 robot equivalents at blended ASPs ($45,000 Adam-U to CNY 960,000 / $133,567 Adam SP confirmed HIT Suzhou tender). Converted at the 2025 average, 1 USD = 7.1874 CNY."
+      "notes": "No sales figure is published. 124 insured staff in 2025, at a guessed $20,000 to $80,000 of sales each, gives $2.5 to 9.9 million, rounded to $2 to 10 million. The main figure of $5 million is near the middle on a ratio scale and is a guess. As a check, a guessed 25 to 100 robots, priced between $45,000 (shop price of the half-body Adam-U) and $133,567 (paid by a Harbin institute for an Adam SP), would bring $1.1 to 13.4 million. Converted at 7.1874 yuan per dollar, the 2025 average."
     }
   ],
   "actuator_revenue": [
@@ -25,11 +25,11 @@
       "low_usd": 0,
       "high_usd": 500000,
       "year": 2025,
-      "covers": "Standalone PSA integrated joint actuators (PND-20 through PND-130A), RCU controllers, and PNDEncoder modules sold externally, excluding captive actuators embedded inside Adam and Adam-U humanoids",
+      "covers": "Joint modules, controllers and encoders sold on their own. The joints inside its own robots are left out.",
       "share_low": 0.0,
       "share_high": 0.05,
       "basis": "estimate",
-      "method": "PNDbotics lists PSA actuators via quote-only inquiry on pndbotics.com and B2B platform lyamitrade.com with no public retail storefront, Taobao/1688 shop, or disclosed external actuator customer orders; almost all output is consumed internally by Adam (25-31 PSA modules/robot) and Adam-U (19 PSA modules/robot). Allowing 0%-5% of estimated USD 2M-10M 2025 group sales for sample kits, academic spares, and RCU/encoder add-ons yields USD 0-500k. For internal scale, 25-100 robot equivalents imply ~600-3,000 captive PSA actuators in 2025 (and ~12,500-15,500/yr at Ningbo's planned 500-humanoid capacity).",
+      "method": "No figure is published. 0% to 5% is a guess: the joint modules are offered only on request, no outside buyer is named, and its robots use about 20 to 30 of them each. 5% of the estimated $10 million gives $0.5 million at most.",
       "url": "https://lyamitrade.com/en/products/psa-integrated-actuators/"
     }
   ],
@@ -37,7 +37,7 @@
     {
       "n": 1,
       "year": 2025,
-      "what": "40-DoF Adam SP full-size humanoid robot sold via public tender to HIT Suzhou Research Institute (CNY 960,000 / USD 133,567)",
+      "what": "full-size humanoid robot (Adam SP) won in a tender by the Harbin Institute of Technology institute in Suzhou, CNY 960,000",
       "kind": "sold",
       "basis": "reported",
       "url": "https://sri.hit.edu.cn/2025/0514/c17773a369893/page.htm"
@@ -45,169 +45,133 @@
     {
       "n": 500,
       "year": 2026,
-      "what": "Adam full-size humanoid robots annual planned design capacity at Ningbo High-Tech Zone Lingzhi Industrial Park plant (16,700 m2, 3 lines)",
+      "what": "full-size humanoid robots a year planned for the Ningbo plant (project filing of 2025)",
       "kind": "capacity",
       "basis": "press",
       "url": "https://www.coopaa.com/project-894587.html"
     },
     {
       "n": 200,
-      "year": 2025,
-      "what": "Conservative lower bound of 'hundreds of humanoid robots per year' (年产数百台级) reported installed capacity at Tianjin Smart Manufacturing Center",
-      "kind": "capacity",
-      "basis": "estimate",
-      "url": "http://jjckb.xinhuanet.com/20260423/a3bc169b1c6f4c71ab24e9711eb6e70f/c.html"
-    },
-    {
-      "n": 2000,
-      "year": 2027,
-      "what": "Conservative lower bound of 'several thousand humanoid robots per year' (目标2027年实现年产数千台) post-CITIC expansion delivery target",
+      "year": 2026,
+      "what": "humanoid robots a year at the Tianjin plant; the company says only 'hundreds', and 200 is the lowest reading",
       "kind": "capacity",
       "basis": "claim",
-      "url": "https://cn.chinadaily.com.cn/a/202604/14/WS69ddac9fa310942cc49a7740.html"
+      "url": "https://autonews.gasgoo.com/articles/news/seeds-pndbotics-raises-hundreds-of-millions-of-yuan-2027982216695410689"
     }
   ],
   "customers": [
     {
-      "name": "Harbin Institute of Technology Suzhou Research Institute (哈尔滨工业大学苏州研究院)",
-      "buys": "1 set of 40-DoF full-size humanoid robot (PNDbotics Adam SP, tender HITSRIKYKS-20250006, score 95)",
+      "name": "Harbin Institute of Technology, Suzhou Research Institute (哈尔滨工业大学苏州研究院)",
+      "buys": "One full-size humanoid robot (Adam SP), won in a public tender",
       "year": 2025,
-      "value": "CNY 960,000 (~USD 133,567)",
+      "value": "CNY 960,000",
       "share": null,
       "certainty": "confirmed",
       "url": "https://sri.hit.edu.cn/2025/0514/c17773a369893/page.htm"
     },
     {
-      "name": "Shanghai Tianyong Intelligent Equipment Co., Ltd. (上海天永智能装备股份有限公司, 603895.SH) / Besky Tech (百思凯科技)",
-      "buys": "Adam humanoid robots for automotive assembly, material handling, inspection, and hazardous-task factory integration (two-way strategic partnership where Tianyong also builds PNDbotics production lines)",
-      "year": 2025,
-      "value": "",
-      "share": null,
-      "certainty": "confirmed",
-      "url": "https://www.stcn.com/article/detail/3341424.html"
-    },
-    {
       "name": "Skild AI",
-      "buys": "Adam full-size humanoid robots selected as standard integrated hardware platform for embodied foundation-model training",
+      "buys": "Adam humanoid robots, its standard machine for training robot software",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
-      "url": "https://cn.chinadaily.com.cn/a/202604/14/WS69ddac9fa310942cc49a7740.html"
+      "url": "https://cn.chinadaily.com.cn/a/202604/14/WS69ddac9fa310942cc49a7740.html",
+      "note": "From a promotional article; no number or amount."
     },
     {
-      "name": "Flexion Robotics (Switzerland)",
-      "buys": "Adam full-size humanoid robots for training data collection and model iteration",
+      "name": "Flexion Robotics",
+      "buys": "Adam humanoid robots, for collecting training data",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
-      "url": "https://cn.chinadaily.com.cn/a/202604/14/WS69ddac9fa310942cc49a7740.html"
+      "url": "https://cn.chinadaily.com.cn/a/202604/14/WS69ddac9fa310942cc49a7740.html",
+      "note": "From a promotional article; no number or amount."
     },
     {
       "name": "RoboForce",
-      "buys": "Adam humanoid robot systems (named US enterprise customer)",
+      "buys": "Adam humanoid robots",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
-      "url": "https://zhidx.com/p/536829.html"
+      "url": "https://zhidx.com/p/536829.html",
+      "note": "Named by the company as a customer; no number or amount."
     },
     {
       "name": "Applied Intuition",
-      "buys": "Adam humanoid robot systems (named US simulation/autonomy enterprise customer)",
+      "buys": "Adam humanoid robots",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
-      "url": "https://zhidx.com/p/536829.html"
+      "url": "https://zhidx.com/p/536829.html",
+      "note": "Named by the company as a customer; no number or amount."
     },
     {
-      "name": "ETH Zurich (苏黎世联邦理工学院)",
-      "buys": "Adam humanoid robot systems (named overseas research university customer)",
+      "name": "ETH Zurich",
+      "buys": "Adam humanoid robots",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
-      "url": "https://zhidx.com/p/536829.html"
+      "url": "https://zhidx.com/p/536829.html",
+      "note": "Named by the company as a customer; no number or amount."
     },
     {
-      "name": "German Aerospace Center / DLR (德国航天局)",
-      "buys": "Adam humanoid robot systems (named European research institution customer)",
+      "name": "German Aerospace Center (DLR)",
+      "buys": "Adam humanoid robots",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
-      "url": "https://zhidx.com/p/536829.html"
+      "url": "https://zhidx.com/p/536829.html",
+      "note": "Named by the company as a customer; no number or amount."
     },
     {
-      "name": "NEXX (Hong Kong logistics AI firm, partnered with Reitar Logtech Group NASDAQ: RITR)",
-      "buys": "Adam humanoid robots for smart warehouse logistics deployment in Hong Kong",
+      "name": "NEXX",
+      "buys": "Adam humanoid robots",
       "year": 2026,
       "value": "",
       "share": null,
       "certainty": "claim",
-      "url": "https://pandaily.com/after-spring-festival-gala-appearance-ningbo-based-humanoid-robot-company-pn-dbotics-secures-tens-of-millions-of-dollars-in-funding"
-    },
-    {
-      "name": "Keje Machine Tool / Guangdong Keje Technology (科杰机床) & Taiyu Machine Tool (台钰机床)",
-      "buys": "Joint CCMT 2026 industrial deployment (3x Adam-U performing CNC machine tending & parts transfer at Keje booth; 1x full-size Adam at Taiyu booth; note Keje Technology is simultaneously a major CNC equipment supplier to PNDbotics)",
-      "year": 2026,
-      "value": "",
-      "share": null,
-      "certainty": "press",
-      "url": "https://cn.chinadaily.com.cn/a/202605/06/WS69fafbc5a310942cc49aad65.html"
+      "url": "https://zhidx.com/p/536829.html",
+      "note": "Named by the company as a customer; no number or amount."
     }
   ],
   "suppliers": [
     {
-      "name": "Guangdong Keje Technology Co., Ltd. (广东科杰技术股份有限公司)",
-      "sells": "High-speed CNC engraving/milling machines, vertical machining centers, and 5-axis CNC machining centers (PNDbotics was Keje's #5 top customer overall in H1 2026 at CNY 14,902,400 / 2.33% of Keje's H1 revenue; Keje prospectus average unit prices: CNY 178.8k engraving/milling, CNY 180.0k VMC, CNY 361.5k 5-axis CNC)",
+      "name": "Guangdong Keje Technology (广东科杰技术)",
+      "sells": "Computer-controlled machine tools; the models are not given",
       "year": 2026,
       "certainty": "confirmed",
-      "url": "http://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-09-28/fc2e7828f743e9ac6d6cd6cfe39ca8f4.pdf"
+      "url": "http://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-09-28/fc2e7828f743e9ac6d6cd6cfe39ca8f4.pdf",
+      "note": "CNY 14.90 million in January to June 2026, which made PNDbotics Keje's fifth largest customer (2.33% of its sales)."
     },
     {
-      "name": "Shanghai Tianyong Intelligent Equipment Co., Ltd. (上海天永智能装备股份有限公司, 603895.SH) / Besky Tech (百思凯科技)",
-      "sells": "Design, manufacturing, and delivery of humanoid robot automated production lines and factory build-out support in China, plus RMS lifecycle maintenance services",
+      "name": "Intel",
+      "sells": "Small computers (NUC12) that control the motion of the Adam robots, and RealSense D455 depth cameras",
       "year": 2025,
       "certainty": "confirmed",
-      "url": "https://www.gasgoo.com/robot/news/70433601-%E5%A4%A9%E6%B0%B8%E6%99%BA%E8%83%BD%E4%B8%8E%E6%9F%8F%E5%A5%A5%E5%B0%BC%E5%85%8B%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BE%BE%E6%88%90%E5%90%88%E4%BD%9C/"
+      "url": "https://wiki.pndbotics.com/en/robot/humanoid_robot/",
+      "note": "Named in the robot handbook; it may be bought through a distributor."
     },
     {
-      "name": "Intel Corporation",
-      "sells": "Intel NUC12WSKi7 (12th Gen Core i7-1260P) central motion-control computer ('cerebellum') and Intel RealSense D455 depth camera (Adam Standard / SP)",
+      "name": "NVIDIA",
+      "sells": "Computer modules (Jetson Orin NX) for the Adam robots",
       "year": 2025,
       "certainty": "confirmed",
-      "url": "https://wiki.pndbotics.com/en/robot/humanoid_robot/"
-    },
-    {
-      "name": "NVIDIA Corporation",
-      "sells": "NVIDIA Jetson Orin NX 16GB (100 TOPS) embedded AI perception/decision computer ('brain') on Adam Standard / SP / Pro / Adam-U",
-      "year": 2025,
-      "certainty": "confirmed",
-      "url": "https://wiki.pndbotics.com/en/robot/humanoid_robot/"
+      "url": "https://wiki.pndbotics.com/en/robot/humanoid_robot/",
+      "note": "Named in the robot handbook; it may be bought through a distributor."
     },
     {
       "name": "Stereolabs",
-      "sells": "ZED Mini stereo depth camera integrated on Adam Pro and Adam-U",
+      "sells": "ZED Mini depth cameras for the Adam Pro and Adam-U",
       "year": 2026,
       "certainty": "confirmed",
-      "url": "https://wiki.pndbotics.com/en/robot/adam_u/"
-    },
-    {
-      "name": "INSPIRE-ROBOTS (因时机器人) / OYMotion (傲意科技) / ROBOTERA (星动纪元) [cross-link: gemini/china] / DH-Robotics (大寰机器人) / AgiBot (智元机器人) [cross-link: chatgpt/china]",
-      "sells": "Supported third-party dexterous hands and grippers (Inspire, OYMotion ROH-A002, ROBOTERA X-Hand 1, DH-Robotics PGC, AgiBot X1 OmniPicker) officially documented on PNDbotics wiki alongside PND's own 6-DoF dexterous hand",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://wiki.pndbotics.com/en/dexterous_hands/XHand1/"
-    },
-    {
-      "name": "Noitom (诺亦腾) / Meta (Quest 3/3S) / PICO (PICO 4 Ultra Enterprise)",
-      "sells": "Motion-capture suits (PN Link) and VR headsets officially integrated in PNDbotics teleoperation hardware stack",
-      "year": 2026,
-      "certainty": "confirmed",
-      "url": "https://wiki.pndbotics.com/en/whats_new/"
+      "url": "https://wiki.pndbotics.com/en/robot/adam_u/",
+      "note": "Named in the robot handbook; it may be bought through a distributor."
     }
   ],
   "factories": [
@@ -224,17 +188,10 @@
       "capacity": [
         {
           "n": 500,
-          "unit": "Adam full-size humanoid robots a year (planned design capacity across 3 initial lines)",
+          "unit": "full-size humanoid robots a year, on three lines at first (project filing of 2025)",
           "status": "planned",
           "year": 2026,
           "url": "https://www.coopaa.com/project-894587.html"
-        },
-        {
-          "n": 2000,
-          "unit": "humanoid robots a year ('several thousand' 2027 group target funded by CITIC Goldstone expansion of Ningbo center)",
-          "status": "planned",
-          "year": 2027,
-          "url": "https://cn.chinadaily.com.cn/a/202604/14/WS69ddac9fa310942cc49a7740.html"
         }
       ],
       "dedicated_to": "Corporate HQ and mass-production smart factory for Adam humanoid robot assembly, motor production, precision stamping/hot-pressing, and CNC machining of joint actuator housings",
@@ -294,7 +251,7 @@
       "capacity": [
         {
           "n": 200,
-          "unit": "humanoid robots a year (conservative lower bound for 'annual capacity of hundreds of humanoid robots' / 年产数百台级)",
+          "unit": "humanoid robots a year; the company says only 'hundreds', and 200 is the lowest reading",
           "status": "installed",
           "year": 2026,
           "url": "https://autonews.gasgoo.com/articles/news/seeds-pndbotics-raises-hundreds-of-millions-of-yuan-2027982216695410689"
@@ -432,6 +389,16 @@
       "fact": "IP & legal record: QCC tracks ~80 patents (incl. dual single-turn encoder absolute output calculation CN119526482B, external wire-clip actuator housing eliminating slip rings CN222807105U, rotor-disk coupling CN222494340U, PND-50-52-P design CN309574866S, V-hip WO2025171825A1, neck CN224323121U), 107 trademarks (incl. XBOTICS), and 1 minor civil service-contract defendant filing ((2026)沪0116民初24067号, Shanghai Jinshan Court, plaintiff 上海岱美企业管理咨询有限公司).",
       "year": 2026,
       "url": "https://patents.google.com/patent/CN119526482B/zh"
+    },
+    {
+      "fact": "Tianyong Intelligent Equipment (上海天永智能), through its subsidiary Besky Tech, agreed in September 2025 to design, build and deliver production lines for PNDbotics and to use Adam robots in car-assembly lines. No order or amount was published.",
+      "year": 2025,
+      "url": "https://www.stcn.com/article/detail/3341424.html"
+    },
+    {
+      "fact": "The company aims to deliver several thousand humanoid robots a year by 2027. It is a target.",
+      "year": 2026,
+      "url": "https://cn.chinadaily.com.cn/a/202604/14/WS69ddac9fa310942cc49a7740.html"
     }
   ],
   "products": [
@@ -614,5 +581,5 @@
       "result": "not found"
     }
   ],
-  "notes": "Yuan amounts of 2025 are converted at the average rate of that year (7.1874); for 2026, 1 USD = 6.7849 CNY, the 2026 average. Key points & cross-links: (1) Legal entity renamed from 伽南科技（北京）有限公司 to 柏奥尼克机器人（宁波）有限公司 on 2025-04-11 while retaining Beijing Haidian USCC 91110108MACUPKLJ6C. Prior to June 26, 2025, Qichacha listed two initial individual holders (27.41% and 22.42%, also inventors on 2024-2025 PNDbotics patents) before the two ex-INNFOS co-founders (25.30% direct / 28.38% beneficial and 20.70% direct / 23.22% beneficial) entered direct equity. (2) Wiki pages migrated from /products/ to /en/actuator/ with several renumbered models (PND-130-92-7-P -> PND-130-7F-P; PND-50-52-30-P -> PND-50-6F5S-30-P); /en/actuator/PND-50-14A-S/ is blank in English while /products/PND-50-14A-S/ and /actuator/PND-50-14A-S/ retain full specs. (3) Cross-links in assignments.json / wave2.json: INNFOS (wave2: founders' prior SCA actuator firm with CloudMinds XR-1), ROBOTERA (wave2: X-Hand 1 documented on PND wiki), AgiBot (chatgpt/china: X1 OmniPicker documented on PND wiki), and Inspire (wave2: dexterous hands documented on PND wiki). Additional Chinese actuator/motion/machine-tool makers met along the way (not yet in wave2/assignments): CloudMinds (达闼机器人), Peter David Robotics (彼得大卫机器人（北京）有限公司, 91110108MACJ156DX8, 53.35% held by PNDbotics founder / 3% PNDbotics), DH-Robotics (大寰机器人), OYMotion (傲意科技), Jiangsu Xingchen High-Speed Motor (江苏星晨高速电机有限公司), Googol Technology (固高科技, 301510.SZ), and Guangdong Keje Technology (广东科杰技术股份有限公司, CNC machine-tool supplier)."
+  "notes": "Amounts for 2025 are converted at 7.1874 yuan per dollar, the average of that year, and for 2026 at 6.7849. The company was called 伽南科技（北京）有限公司 until April 2025. Some joint modules have been renumbered: PND-130-92-7-P is now PND-130-7F-P, and PND-50-52-30-P is now PND-50-6F5S-30-P."
 }
