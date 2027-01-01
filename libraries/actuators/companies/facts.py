@@ -86,7 +86,9 @@ def old(u):
 
 def over(u):
     """True when the words say that the count itself is only known to be more than this: "over 1.12 million", not "over 30 models"."""
-    if re.search(r"lower threshold|(?:exceeded|above) this threshold|threshold exceeded|^at least\b", u.get("what") or "", re.I):
+    if re.search(r"lower threshold|(?:exceeded|above) this threshold|threshold exceeded|^at least\b|, more than this\b|, lower bound\b|\bas over this many\b|\bmore than a million\b", u.get("what") or "", re.I):
+        return True
+    if any(abs(num(m[1]) - u["n"]) < 0.005 * u["n"] for m in re.finditer(r"(?<![\d.,])(\d[\d,]*)\+", u.get("what") or "")):       # "8000+ shipped"
         return True
     return any(abs(num(m[1]) * {"million": 1e6, "m": 1e6, "thousand": 1e3, "k": 1e3}.get((m[2] or "").strip().lower(), 1) - u["n"]) < 0.005 * u["n"] for m in MORE.finditer(f"{u.get('what') or ''} {u.get('note') or ''}"))
 
