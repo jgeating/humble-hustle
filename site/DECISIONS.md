@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2027-01-01 **Actuators and Actuator companies open on what suits dexterous robots** (owner, in chat): planetary joints of one or two stages in a compact body, harmonic joints with load sensing (built in or as an option), cycloids that are efficient or sense load, and products marketed for such robots. "Show what is hidden" brings the rest back, sorted by why it is left out. Replaces the 2026-12-22 line below for the opening view; every size and torque is still there.
 - 2027-01-01 **Submenus live only in flyouts** (where there is a pointer): the sidebar lists the sections and nothing else, on every page. Hovering a section, the current one too, flies its pages out; picking one closes the flyout. Subsections in a flyout are clearly separate blocks, side by side when the list is long, so nothing has to be scrolled. Replaces the open current section of 2026-12-19; phones keep the tap-to-open list.
 - 2026-12-31 **Every tool on the Onshape page has its own tutorial, and it is kept up to date** (owner). The build stops when a tool changed after its tutorial (`cad/onshape/tutorial_shots.py --check`).
 - 2026-12-31 **Workflows also holds "Onshape tools",** a list of custom features and add-ons that grows (owner: "begin a new list of onshape custom features etc. and put it under workflows on humblehustle").

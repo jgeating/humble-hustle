@@ -57,3 +57,4 @@ Open the page cold: every value has a source on hover, no dead link in the night
 ## Known limits
 
 - Photo and link quality decay; they need the nightly review, not a one-off pass.
+- **A filter that is on when the page opens says so and can be undone in one click.** It sits first in the pane, counts what it hides, sorts the hidden ones by reason, and each record says why it is in or out. A link to a hidden record shows it, and a shared code made before the filter existed still shows everything.
