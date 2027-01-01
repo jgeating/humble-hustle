@@ -129,12 +129,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
       side.addEventListener('focusin', (e) => e.target.matches(':focus-visible') && peek(true, 0));
       side.addEventListener('focusout', (e) => !side.contains(e.relatedTarget) && !side.matches(':hover') && peek(false, 0));
       side.addEventListener('click', (e) => {
-        if (root.hasAttribute('data-peek') && !e.target.closest('.sec.fly > .kids')) try { sessionStorage.setItem('hb-peek', '1'); } catch {} // still open on the next page, unless the page was picked in a flyout
+        if (root.hasAttribute('data-peek')) try { e.target.closest('.sec.fly > .kids') ? sessionStorage.removeItem('hb-peek') : sessionStorage.setItem('hb-peek', '1'); } catch {} // still open on the next page, unless the page was picked in a flyout
       }, true);
       const drawer = (open) => { root.toggleAttribute('data-drawer', open); if (open) document.querySelector('.sb-nav a')?.focus(); };
       document.querySelector('[data-drawer-open]').addEventListener('click', () => drawer(true));
       document.querySelector('[data-drawer-close]').addEventListener('click', () => drawer(false));
-      document.addEventListener('keydown', (e) => e.key === 'Escape' && (shut(), drawer(false)));
+      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const f = document.activeElement?.closest('.sec.fly'); if (f) f.querySelector('[data-sec-toggle]')?.focus(); shut(); drawer(false); });
       // keep the active tab in view on narrow screens
       document.querySelector('.tabs a.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
       // ```mermaid blocks become diagrams, loaded only on pages that have them
