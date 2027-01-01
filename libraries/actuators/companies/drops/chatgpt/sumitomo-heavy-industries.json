@@ -2,13 +2,13 @@
   "company": "Sumitomo Heavy Industries",
   "country": "JP",
   "side": "elsewhere",
-  "researched": "2026-12-31",
+  "researched": "2027-01-01",
   "by": "chatgpt",
   "summary": "The Japanese group makes machinery for factories, construction and energy. Its drive business sold JPY 206.8 billion in 2025, of which the company assigns about one tenth to precision equipment.",
   "revenue": [
     {
       "usd": 7133054665,
-      "local": "JPY 1066881 million at 149.5686 JPY/USD annual average",
+      "local": "JPY 1066881 million",
       "year": 2025,
       "scope": "group",
       "of": "Sumitomo Heavy Industries consolidated, year to December 2025",
@@ -17,10 +17,10 @@
     },
     {
       "usd": 1382643148,
-      "local": "JPY 206800 million at 149.5686 JPY/USD annual average",
+      "local": "JPY 206800 million",
       "year": 2025,
       "scope": "group",
-      "of": "Drive Technologies, inside the group",
+      "of": "Drive Technologies, inside the group, year to December 2025",
       "url": "https://www.shi.co.jp/english/ir/library/presentation/pdf/2025financial_briefing_fy.pdf",
       "basis": "reported"
     }
@@ -33,12 +33,21 @@
       "share_low": 0.009691802553424422,
       "share_high": 0.029075407660273264,
       "covers": "Precision drives including reduction gears for robot joints and other precision equipment",
-      "method": "The 2025 briefing gives the drive business sales mix in approximate ten percentage point increments. Precision equipment is shown as 10%. Guessing the chart rounds to the nearest 10 percentage points gives 5% to 15% × JPY 206,800 million = JPY 10,340 to 31,020 million. Divide by JPY 1,066,881 million for group shares. This is a rounding range, not a measured split between gears and complete actuators.",
+      "method": "The 2025 briefing gives the drive business sales mix in approximate ten percentage point increments. Precision equipment is shown as 10%. Guessing the chart rounds to the nearest 10 percentage points gives 5% to 15% × JPY 206,800 million = JPY 10,340 to 31,020 million. Divide by JPY 1,066,881 million for group shares. This is a rounding range, not a measured split between gears and complete actuators. Divide by 149.5686 JPY per USD, the 2025 annual average.",
       "url": "https://www.shi.co.jp/english/ir/library/presentation/pdf/2025financial_briefing_fy.pdf",
       "basis": "estimate"
     }
   ],
-  "units": [],
+  "units": [
+    {
+      "url": "https://cyclo.shi.co.jp/80th/",
+      "year": 2019,
+      "n": 18000000,
+      "kind": "made",
+      "basis": "claim",
+      "what": "Historical count over three years old. Approximately 18 million Cyclo reducers made in Japan cumulatively through March 2019 across sites"
+    }
+  ],
   "customers": [],
   "suppliers": [],
   "factories": [
@@ -65,16 +74,24 @@
       "capacity": [],
       "made_a_year": [],
       "url": "https://ssl4.eir-parts.net/doc/6302/yuho_pdf/S100XT1R/00.pdf"
+    },
+    {
+      "url": "https://cyclo.shi.co.jp/operation/factory/",
+      "country": "JP",
+      "city": "Kaizuka",
+      "name": "Sumitomo Heavy Industries Gearbox",
+      "dedicated_to": "Special reducers, SKK gearmotors, couplings and gears",
+      "basis": "claim"
     }
   ],
   "business": [
     {
-      "fact": "Federal Reserve G.5A annual average for 2025 was 149.5686 Japanese yen per US dollar.",
-      "url": "https://www.federalreserve.gov/releases/g5a/current/"
-    },
-    {
       "fact": "In 2025 no external customer accounted for at least 10% of consolidated sales, according to the annual filing.",
       "url": "https://ssl4.eir-parts.net/doc/6302/yuho_pdf/S100XT1R/00.pdf"
+    },
+    {
+      "url": "https://cyclo.shi.co.jp/operation/factory/",
+      "fact": "The Nagoya works makes standard Cyclo and precision control reducers. Group company Sumitomo Heavy Industries Gearbox makes special reducers, SKK gearmotors and couplings at Kaizuka."
     }
   ],
   "products": [
@@ -121,6 +138,16 @@
       "looked_for": "Precision drive customers, supplier orders and factory production volume",
       "where": "Japanese securities report, financial results and technical catalogues",
       "result": "No transaction or plant-level output identified in the checked tables."
+    },
+    {
+      "where": "Japanese factory directory, anniversary history and delivery announcements",
+      "looked_for": "Named equipment purchases and cumulative output",
+      "result": "Boiler delivery documented. No indication that the same company bought precision drives."
+    },
+    {
+      "where": "https://www.federalreserve.gov/releases/g5a/current/",
+      "looked_for": "Calendar 2025 average exchange rate",
+      "result": "149.5686 JPY per USD."
     }
   ],
   "notes": "The same drive business is also covered under Sumitomo Drive Technologies. Do not add the two figures.",

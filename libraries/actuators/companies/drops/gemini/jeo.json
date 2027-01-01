@@ -14,7 +14,7 @@
       "scope": "company",
       "of": "东莞银驱动力有限公司 (Dongguan Silver Driving Force Co., Ltd. standalone full-year 2026 estimate; excludes standalone upstream sales of parent 广东银磁科学技术有限公司)",
       "basis": "estimate",
-      "method": "No audited revenue is published (Gasgoo lists revenue as null and company size as XS micro). Because 东莞银驱动力有限公司 was incorporated on 2025-12-12, 2026 is its first full calendar year of operation, and Gasgoo records 85 insured employees under its USCC (matching jeo.cn and jeomotor.com claims of 80+ team members) with CNY 1.00M registered and CNY 1.25M paid-in capital. Arithmetic (converted at 2026 ECB period-average 1 USD = 6.7849 CNY per fx_rates_ecb.json): Low bound = 85 insured staff x CNY 150,000 revenue per employee (guess for an early-ramp component and actuator subsidiary whose joint lines remained in exhibition sample evaluation during 2026) = CNY 12,750,000 (12,750,000 / 6.7849 = USD 1,879,173). High bound = 85 insured staff x CNY 450,000 revenue per employee (guess assuming active shipments across transferred rotor magnet rings, custom frameless motors, and initial joint batches) = CNY 38,250,000 (38,250,000 / 6.7849 = USD 5,637,519). Midpoint = (12,750,000 + 38,250,000) / 2 = CNY 25,500,000 = 25,500,000 / 6.7849 = USD 3,758,346.",
+      "method": "No audited revenue is published. Because 东莞银驱动力有限公司 was incorporated on 2025-12-12, 2026 is its first full calendar year of operation, and Gasgoo records 85 insured employees under its USCC (matching jeo.cn and jeomotor.com claims of 80+ team members) with CNY 1.00M registered and CNY 1.25M paid-in capital. Arithmetic: Low bound = 85 insured staff x CNY 150,000 revenue per employee (guess for an early-ramp component and actuator subsidiary whose joint lines remained in exhibition sample evaluation during 2026) = CNY 12,750,000 (12,750,000 / 6.7849 = USD 1,879,173). High bound = 85 insured staff x CNY 450,000 revenue per employee (guess assuming active shipments across transferred rotor magnet rings, custom frameless motors, and initial joint batches) = CNY 38,250,000 (38,250,000 / 6.7849 = USD 5,637,519). Midpoint = (12,750,000 + 38,250,000) / 2 = CNY 25,500,000 = 25,500,000 / 6.7849 = USD 3,758,346.",
       "url": "https://www.gasgoo.com/robot/data/342-%E4%B8%9C%E8%8E%9E%E9%93%B6%E9%A9%B1%E5%8A%A8%E5%8A%9B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/"
     }
   ],
@@ -218,7 +218,7 @@
   "products": [
     {
       "family": "Integrated Planetary Joint Modules (JEO43, JEO50, JEO70, JEO75, JEO115, JEO150)",
-      "models": "JEO43 (light arms/cobots, 29.html); JEO50 (humanoid joints, 30.html); JEO70 (quadruped dynamic walking, 31.html); JEO75 (humanoid hips/knees, 28.html); JEO115 (heavy quadrupeds, 25.html); JEO150 (large humanoid hips/knees, 24.html — absent from actuators.json)",
+      "models": "JEO43 (light arms/cobots, 29.html); JEO50 (humanoid joints, 30.html); JEO70 (quadruped dynamic walking, 31.html); JEO75 (humanoid hips/knees, 28.html); JEO115 (heavy quadrupeds, 25.html); JEO150 (large humanoid hips/knees, 24.html)",
       "price": "RFQ only (placeholder 122 USD / 128 USD shown on uncleaned jeomotor.com product template is non-binding boilerplate)",
       "note": "Integrates precision planetary reducer, frameless torque motor, servo drive module, and multi-turn absolute encoder; claims ±0.01 deg positioning accuracy on cobot solution page, adhesive-bonded low-eddy-current stator, and non-welded cooling housing. Gear ratios, outer diameters, masses, rated/peak torques, and winding constants are unpublished (jeomotor.com EN pages mistakenly paste unrelated 'FLS8526' / 'Leheng' driver copy and generic YCM download labels).",
       "url": "https://www.jeo.cn/products_4.html"
@@ -227,7 +227,7 @@
       "family": "Frameless Torque Motors (JEO-*H* / YCM Series)",
       "models": "JEO-25H08 (YCM25X08_14), JEO-38H12 (YCM38X12_14), JEO-50H14 (YCM50X14_20), JEO-70H18 (YCM70X18), JEO-85H13 (YCM85X26), JEO-115H25 (YCM115X25)",
       "price": "RFQ only (no public unit price)",
-      "note": "6 models listed on jeo.cn/products_list/1.html and products_4/p-10-5.html; ITES Shenzhen profile states 7 core frameless models spanning 25-150 mm, 12-48 V, 0.08-8.4 Nm rated torque, 1,400-10,000 rpm rated speed, and weight down to 0.25 kg. Download Center links PDF, DWG, and STEP CAD files named YCM25/YCM38/YCM50 (hosted on omo-oss-file110.thefastfile.com, which returned HTTP 403).",
+      "note": "6 models listed on jeo.cn/products_list/1.html and products_4/p-10-5.html; ITES Shenzhen profile states 7 core frameless models spanning 25-150 mm, 12-48 V, 0.08-8.4 Nm rated torque, 1,400-10,000 rpm rated speed, and weight down to 0.25 kg. Download Center links PDF, DWG, and STEP CAD files named YCM25/YCM38/YCM50 (hosted on omo-oss-file110.thefastfile.com, which returned .",
       "url": "https://www.jeo.cn/products_list/1.html"
     },
     {
@@ -303,7 +303,7 @@
       "read": true
     },
     {
-      "title": "Gasgoo Embodied AI Profile #342: Dongguan Silver Driving Force Co., Ltd. (USCC 91441900MAK42LX3XE, 85 insured staff)",
+      "title": "Gasgoo Embodied AI Profile: Dongguan Silver Driving Force Co., Ltd. (USCC 91441900MAK42LX3XE, 85 insured staff)",
       "url": "https://www.gasgoo.com/robot/data/342-%E4%B8%9C%E8%8E%9E%E9%93%B6%E9%A9%B1%E5%8A%A8%E5%8A%9B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/",
       "read": true
     },
@@ -345,5 +345,5 @@
       "result": "not found"
     }
   ],
-  "notes": "FX rate from fx_rates_ecb.json: 2026 ECB full-year period-average 1 USD = 6.7849 CNY (2025 full-year average 7.1874 CNY/USD noted for reference only; spot rate not used). ENTITY & ALIASES: Legal entity behind JEO is 东莞银驱动力有限公司 (Dongguan Silver Driving Force Co., Ltd., USCC 91441900MAK42LX3XE, est. 2025-12-12, CNY 1.00M registered / CNY 1.25M paid-in capital, 85 insured staff). It operates as the robotics actuator unit of 广东银磁科学技术有限公司 (Guangdong Yinci Technology Co., Ltd. / Guangdong Yinmag / Guangdong Silver Magnetic Technology, founded 2011). DATA HYGIENE & DISCREPANCIES: (1) Gasgoo #342 lists unrelated company email domains alongside valid SAIC/USCC registration fields, so those directory emails are excluded. (2) jeo.cn partner logos (Unitree, XPeng, EngineAI, maxon, Kollmorgen) and jeomotor.com template logos (ABB, KUKA, GEELY, NVIDIA, Panasonic, etc.) lack any contract or buyer verification and are excluded from customers[]. (3) jeomotor.com product pages (16.html..21.html) contain uncleaned template text ('Broadya', 'iSolfan Technology Industry', 'FLS8526' / 'Leheng' driver copy, USD 122-128 placeholder prices, and YCM filenames), while JEO43-JEO150 mechanical/electrical ratings remain unpublished. (4) Library gap: actuators.json currently lists JEO43, JEO50, JEO70, JEO75, and JEO115 with zero specs/prices, but omits JEO150 (jeo.cn/products_detail/24.html) and frameless motors JEO-25H08 through JEO-115H25 (jeo.cn/products_list/1.html)."
+  "notes": "FX rate: 2026 ECB full-year period-average 1 USD = 6.7849 CNY (2025 full-year average 7.1874 CNY/USD noted for reference only; spot rate not used). ENTITY & ALIASES: Legal entity behind JEO is 东莞银驱动力有限公司 (Dongguan Silver Driving Force Co., Ltd., USCC 91441900MAK42LX3XE, est. 2025-12-12, CNY 1.00M registered / CNY 1.25M paid-in capital, 85 insured staff). It operates as the robotics actuator unit of 广东银磁科学技术有限公司 (Guangdong Yinci Technology Co., Ltd. / Guangdong Yinmag / Guangdong Silver Magnetic Technology, founded 2011). DATA HYGIENE & DISCREPANCIES: (1) Gasgoo lists unrelated company email domains alongside valid SAIC/USCC registration fields, so those directory emails are excluded. (2) jeo.cn partner logos (Unitree, XPeng, EngineAI, maxon, Kollmorgen) and jeomotor.com template logos (ABB, KUKA, GEELY, NVIDIA, Panasonic, etc.) lack any contract or buyer verification and are excluded from customers[]. (3) jeomotor.com product pages (16.html..21.html) contain uncleaned template text ('Broadya', 'iSolfan Technology Industry', 'FLS8526' / 'Leheng' driver copy, USD 122-128 placeholder prices, and YCM filenames), while JEO43-JEO150 mechanical/electrical ratings remain unpublished."
 }

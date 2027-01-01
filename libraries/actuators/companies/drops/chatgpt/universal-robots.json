@@ -2,27 +2,35 @@
   "company": "Universal Robots",
   "country": "DK",
   "side": "elsewhere",
-  "researched": "2026-12-31",
+  "researched": "2027-01-01",
   "by": "chatgpt",
-  "summary": "Teradyne sells collaborative arms under Universal Robots and mobile robots under MiR. Together the robotics segment recorded USD 308.3 million in 2025.",
+  "summary": "Universal Robots A/S reported DKK 1.983 billion of sales in the year to December 2025, down 19.1%. Its parent also sells mobile robots under MiR.",
   "searched": [
-    {
-      "where": "Teradyne annual filing, Danish entity data and manufacturer coverage",
-      "looked_for": "Standalone 2025 arm business accounts after group reporting changes, joint shipments and validated group plant split",
-      "result": "not found"
-    },
     {
       "where": "https://www.universal-robots.com/media/1828242/07_2023_ur_media_kit.pdf",
       "looked_for": "Corporate media kit download",
       "result": "refused"
+    },
+    {
+      "looked_for": "Danish accounts, CVR 29138060, and separate joint invoicing",
+      "result": "The registry shows company sales in thousands of kroner. Federal Reserve G.5A annual average for 2025 was DKK 6.6137 per USD. Separate joint turnover remains undisclosed."
     }
   ],
   "revenue": [
     {
       "year": 2025,
+      "local": "DKK 1,983,421,000",
+      "usd": 299895822,
+      "scope": "company",
+      "of": "Universal Robots A/S, year to December 2025",
+      "basis": "reported",
+      "url": "https://www.proff.dk/regnskab/universal-robots-as/odense-s%C3%B8/producenter/H1E0BNI016D"
+    },
+    {
+      "year": 2025,
       "local": "USD 3,190 million",
       "usd": 3190000000,
-      "of": "Teradyne Inc., parent including test equipment",
+      "of": "Teradyne Inc., parent including test equipment, year to December 2025",
       "scope": "group",
       "basis": "reported",
       "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526059002/ter-20251231.htm"
@@ -39,6 +47,15 @@
       "method": "Parent revenue includes semiconductor and product testing. Model zero separately marketed joints because the segment reports complete arms and mobile robots with no external joint line. Service parts could be present.",
       "basis": "estimate",
       "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526059002/ter-20251231.htm"
+    },
+    {
+      "year": 2025,
+      "low_usd": 308300000,
+      "high_usd": 308300000,
+      "covers": "Whole robots and related services across Teradyne Robotics, including MiR mobile robots and Universal Robots arms",
+      "basis": "reported",
+      "method": "Teradyne reports this segment in US dollars. It includes the arm business and overlaps the Danish accounts. Standalone joint sales are undisclosed.",
+      "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526059002/ter-20251231.htm"
     }
   ],
   "business": [
@@ -46,6 +63,10 @@
       "fact": "Teradyne bought Universal Robots in 2015 and MiR in 2018. Combined robotics revenue fell USD 56.5 million or 15.5% versus USD 364.8 million in 2024, driven primarily by weaker collaborative arm sales.",
       "year": 2025,
       "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526059002/ter-20251231.htm"
+    },
+    {
+      "url": "https://www.proff.dk/regnskab/universal-robots-as/odense-s%C3%B8/producenter/H1E0BNI016D",
+      "fact": "The Danish company recorded DKK 2,451,842,000 in the year to December 2024. Its revenue fell by DKK 468,421,000 the following year."
     }
   ],
   "products": [
@@ -54,6 +75,14 @@
       "models": "",
       "note": "The parent distinguishes these from MiR mobile platforms. A complete arm price includes links, software, controls and drives.",
       "url": "https://www.sec.gov/Archives/edgar/data/97210/000119312526059002/ter-20251231.htm"
+    }
+  ],
+  "customers": [
+    {
+      "url": "https://www.engineering.com/integrating-industrial-automation-what-you-need-to-know/",
+      "name": "Dynamic Group",
+      "buys": "UR10 purchased through Braas following a demonstration",
+      "certainty": "confirmed"
     }
   ]
 }

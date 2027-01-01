@@ -17,7 +17,7 @@ await Promise.all([
     for (const id of ['wittenstein', 'wittenstein_alpha', 'moons-industries', 'harmonic-drive-systems']) check(`${id}: overlap on the row`, /do not add/.test(await row(id)), await row(id));
     check('kuka: inside Midea', /counted inside Midea Group's sales, shown for Welling/.test(await row('kuka')), await row('kuka')); for (const id of ['dongbu_robot', 'angel_robotics', 'aubo']) check(`${id}: a full year`, /2025/.test(await row(id)) && !/a part of a year/.test(await row(id)), await row(id));
     check('tesla: none found', /none found/.test(await row('tesla')) && !/estimated|0%/.test(await row('tesla')), await row('tesla'));
-    check('universal robots: whose sales', /Teradyne/.test(await row('universal-robots')), await row('universal-robots'));
+    check('universal robots: its own sales, not its parent\'s', /\$300M/.test(await row('universal-robots')), await row('universal-robots'));
     check('no actuator figure above its whole', !/more than the whole/.test(await p.innerText('.tw')));
     check('juxie, zeroerr: a forecast says so', /a target or forecast/.test(await row('juxie')) && /\$7\.5M to \$23M[^]*a target or forecast/.test(await row('zeroerr')), await row('zeroerr')); check('eyou, aac: over', /over \$13\.2M/.test(await row('eyou')) && /over \$14M/.test(await row('aac-technologies')), await row('eyou'));
     for (const id of ['nidec_dtc', 'mitsubishi_electric', 'nsk']) check(`${id}: year to March 2026`, ((await row(id)).match(/2026, year to March/g) || []).length === 2, await row(id)); check('the rule for the year stands on the page', /April 2025 to March 2026 is 2026/.test(await p.innerText('#pane')));

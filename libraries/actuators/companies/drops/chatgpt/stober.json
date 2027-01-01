@@ -2,7 +2,7 @@
   "company": "STOBER",
   "country": "DE",
   "by": "chatgpt",
-  "researched": "2026-12-31",
+  "researched": "2027-01-01",
   "side": "elsewhere",
   "summary": "STOBER supplies geared motors, servo drives and gearheads. A German register aggregator reports 863 employees in 2024.",
   "notes": "STOBER / Stöber Antriebstechnik.",
@@ -12,12 +12,17 @@
       "url": "https://www.stober.com/"
     },
     {
-      "fact": "2024 conversion uses EUR 0.924 per US dollar.",
-      "url": "https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates"
-    },
-    {
       "fact": "The register aggregator lists 863 workers in 2024.",
       "url": "https://handelsregister.ai/de/organizations/pforzheim/herstellung-von-lagern-getrieben-zahnraedern-und-antriebselementen/stober-antriebstechnik-gmbh-co-kg-bfb0d835548a88e5259f5eaff3268844"
+    },
+    {
+      "url": "https://www.stoeber.de/news/servo-antriebstechnik-fuer-den-alltag/",
+      "fact": "The 2026 delivery account distinguishes positioning axes from hoists and conveyors. The latter use a KLM geared motor coupling the motor directly to a bevel gear unit."
+    },
+    {
+      "fact": "The German company register summary dates the annual accounts to 31 December 2024.",
+      "year": 2024,
+      "url": "https://www.validatis.de/unternehmen/stoeber-antriebstechnik-gmbh-und-co-kg-807e8209-f41f-4cd9-8c74-50915294b637/"
     }
   ],
   "products": [
@@ -50,7 +55,7 @@
       "url": "https://handelsregister.ai/de/organizations/pforzheim/herstellung-von-lagern-getrieben-zahnraedern-und-antriebselementen/stober-antriebstechnik-gmbh-co-kg-bfb0d835548a88e5259f5eaff3268844",
       "year": 2024,
       "scope": "company",
-      "of": "STOBER"
+      "of": "STOBER, year to December 2024"
     }
   ],
   "actuator_revenue": [
@@ -58,10 +63,12 @@
       "low_usd": 52777778,
       "high_usd": 105555555,
       "year": 2024,
-      "covers": "Motor and related drive products",
+      "covers": "Gear units and motors including geared motors, excluding standalone control electronics",
       "basis": "estimate",
-      "method": "Sensitivity only, unknown sales weights. Weight gear units, motors and drive electronics equally. Count motors alone through motors plus gearing.",
-      "url": "https://handelsregister.ai/de/organizations/pforzheim/herstellung-von-lagern-getrieben-zahnraedern-und-antriebselementen/stober-antriebstechnik-gmbh-co-kg-bfb0d835548a88e5259f5eaff3268844"
+      "method": "Guess only. Group the offerings into mechanical drives and standalone drive electronics. If mechanical sales are half to twice electronics sales, mechanical revenue is 1/3 to 2/3 of USD 158,333,333. No segment split was published. Divide by 0.924 EUR per USD, the 2024 annual average.",
+      "url": "https://handelsregister.ai/de/organizations/pforzheim/herstellung-von-lagern-getrieben-zahnraedern-und-antriebselementen/stober-antriebstechnik-gmbh-co-kg-bfb0d835548a88e5259f5eaff3268844",
+      "share_low": 0.333333,
+      "share_high": 0.666667
     }
   ],
   "factories": [
@@ -99,6 +106,16 @@
       "looked_for": "Actual joint shipments, line utilization and verified buyer amounts",
       "where": "German manufacturer works directory, business register and Kentucky assembly history",
       "result": "not found"
+    },
+    {
+      "where": "German mechanical engineering trade coverage and manufacturer delivery report",
+      "looked_for": "Customer and products delivered",
+      "result": "Tiepner identified. No order value or division turnover found."
+    },
+    {
+      "where": "https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates",
+      "looked_for": "Calendar 2024 average exchange rate",
+      "result": "0.924 EUR per USD."
     }
   ],
   "documents": [
@@ -106,6 +123,15 @@
       "title": "Indexed product reference for P331-3",
       "url": "https://stoeber.px.media/gobackend/mediaserver?src=original%2Fmo%2FMOOYwEnLOzuwduh56F__1781808206_zycPuIF.pdf&ds=g",
       "read": false
+    }
+  ],
+  "customers": [
+    {
+      "url": "https://www.stoeber.de/news/servo-antriebstechnik-fuer-den-alltag/",
+      "name": "Tiepner",
+      "buys": "SI6 drive controllers, EZ synchronous servo motors and gearing for equipment that makes identification cards",
+      "year": 2026,
+      "certainty": "confirmed"
     }
   ]
 }

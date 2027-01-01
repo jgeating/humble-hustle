@@ -3,13 +3,23 @@
   "country": "IT",
   "by": "chatgpt",
   "side": "elsewhere",
-  "researched": "2026-12-31",
+  "researched": "2027-01-01",
   "summary": "Rossi produces industrial gearboxes, geared motors and electric motors. The Italian company recorded about EUR 135 million of sales in 2025.",
   "searched": [
     {
-      "looked_for": "Standalone sales, actuator split, annual output, staff, named customers and component suppliers beyond those documented",
+      "looked_for": "Actuator split, annual output and component purchase terms",
       "where": "Italian business directory matched by tax number, machinery supplier article and site directory",
       "result": "not found"
+    },
+    {
+      "where": "Italian machining article and US customs index",
+      "looked_for": "Customers and gearbox shipment sizes",
+      "result": "The bill identifies a US importer. Its package count does not establish the number of reducers or purchase amount."
+    },
+    {
+      "where": "https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates",
+      "looked_for": "Calendar 2025 average exchange rate",
+      "result": "0.886 EUR per USD."
     }
   ],
   "local_name": "Rossi S.p.A.",
@@ -19,21 +29,24 @@
       "year": 2025,
       "usd": 152245246,
       "local": "EUR 134,889,288",
-      "of": "Rossi S.p.A., Modena",
+      "of": "Rossi S.p.A., Modena, year to December 2025 (month assumed from the calendar-year listing)",
       "scope": "company",
       "basis": "press"
     }
   ],
   "business": [
     {
-      "url": "https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates",
-      "year": 2025,
-      "fact": "Annual average conversion at 0.886 EUR per USD, approximate for non-calendar fiscal years."
-    },
-    {
       "url": "https://www.grobgroup.com/it/news-media/detail/article/grob-e-rossi-spa-tecnologie-avanzate-e-sinergie-operative-come-motore-della-competitivita-manifatturiera/",
       "year": 1953,
       "fact": "Founded in Modena. GROB now describes the company as part of Movimenta, with over 1,000 people and 5,000 customers across its wider operation."
+    },
+    {
+      "url": "https://www.grobgroup.com/it/news-media/detail/article/grob-e-rossi-spa-tecnologie-avanzate-e-sinergie-operative-come-motore-della-competitivita-manifatturiera/",
+      "fact": "GROB describes machining work with Rossi on gear cutting. Commercial purchase terms are not specified."
+    },
+    {
+      "url": "https://www.importgenius.com/suppliers/rossi-spa",
+      "fact": "The September 2026 shipment to Detroit Hoist weighed 5,617 kg gross. Separate Italian-origin shipments to Rossi North America were intra-group movements."
     }
   ],
   "actuator_revenue": [
@@ -46,15 +59,7 @@
       "share_high": 1,
       "basis": "estimate",
       "covers": "Gearboxes, geared motors and electric motors",
-      "method": "Count three of four equally weighted product groups described by GROB. Upper scenario assumes motion controls are bundled with those products. This is a product mix proxy, not reported divisional revenue."
-    }
-  ],
-  "suppliers": [
-    {
-      "url": "https://www.grobgroup.com/it/news-media/detail/article/grob-e-rossi-spa-tecnologie-avanzate-e-sinergie-operative-come-motore-della-competitivita-manifatturiera/",
-      "name": "GROB",
-      "sells": "Machining technology collaboration covering power skiving and gear hobbing",
-      "certainty": "claim"
+      "method": "Count three of four equally weighted product groups described by GROB. Upper scenario assumes motion controls are bundled with those products. This is a product mix proxy, not reported divisional revenue. Divide by 0.886 EUR per USD, the 2025 annual average."
     }
   ],
   "factories": [
@@ -94,6 +99,15 @@
       "url": "https://www.rossi.com/en/Segments/Metal",
       "family": "Industrial gearmotors",
       "note": "Supplied for steel industry installations."
+    }
+  ],
+  "customers": [
+    {
+      "url": "https://www.importgenius.com/suppliers/rossi-spa",
+      "name": "Detroit Hoist & Crane Co.",
+      "buys": "Gear reducers shipped under bill SSLL202613440801. The customs index identifies Rossi SpA as supplier and gives Spain as origin, so this does not establish production in Italy.",
+      "year": 2026,
+      "certainty": "press"
     }
   ]
 }
