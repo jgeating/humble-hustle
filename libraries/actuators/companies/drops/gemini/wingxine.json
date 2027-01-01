@@ -1,0 +1,413 @@
+{
+  "company": "Wingxine",
+  "local_name": "阿里风斯",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-01",
+  "by": "gemini",
+  "summary": "Wingxine (also sold in China as Alifengsi / 阿里风斯 and ALFS) supplies high-torque 12 to 24 V geared robot servos, worm-gear self-locking servos, RS-485 and CAN bus servos, and standalone servo and motor driver boards. Operating online stores since December 2012 with listed locations in Beijing and Tianjin, its actuators are widely used in robotics builds, animatronics, and autonomous mowers. It is private and discloses no corporate name, factory floor area, unit volume, or annual revenue.",
+  "revenue": [],
+  "actuator_revenue": [],
+  "units": [],
+  "customers": [
+    {
+      "name": "OxChief",
+      "buys": "Wingxine ASMG-MT and ASMG-MTA 350 kg*cm high-torque servos integrated into bolt-on steering kits for Bad Boy zero-turn mowers",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://shop.oxchief.com/products/oxchief-alpha-bolt-on-servo-assembly",
+      "note": "OxChief Alpha bolt-on servo assembly (USD 899 kit) pre-installs and calibrates two Wingxine servos; its standalone linkage kit (USD 699) specifies customer-supplied Wingxine ASMG-MT 350 kg*cm servos. Spin-out of Deep South Robotics."
+    },
+    {
+      "name": "Deep South Robotics",
+      "buys": "Wingxine ASMC-03A high-torque servos and servo plates for an autonomous Scag Turf Tiger mower prototype",
+      "year": 2019,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://deepsouthrobotics.com/2019/08/23/anatomy-of-a-huge-self-driving-mower/",
+      "note": "Installed two ASMC-03A servos on the mower control arms with about a dozen spares kept in the shop; a 2019 Hackster feature describes the setup as ASMC-04. This effort grew into OxChief."
+    },
+    {
+      "name": "Input-Inc. (OpenSAINT)",
+      "buys": "Wingxine ASME-03B and ASME-04B 380 kg*cm servos specified in the OpenSAINT 1:1 Johnny Five replica BOM and endorsed for builder kits",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://raw.githubusercontent.com/input-inc/OpenSaint/main/BOM/BOM_Flat.csv",
+      "note": "OpenSAINT flat BOM models WINGXINE ASME-03B and ASME-04B shoulder actuators; a companion builder video documents Wingxine supplying free replacement gears after an ASME-04B gear failure."
+    },
+    {
+      "name": "Peking University",
+      "buys": "Alifengsi ASME-SQ magnetic-encoder worm-gear servos for a 2-DOF self-leveling UAV launch-and-recovery platform",
+      "year": 2026,
+      "value": "",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://www.mdpi.com/1424-8220/26/9/2862",
+      "note": "May 2026 MDPI Sensors paper (led by Peking University School of Electronics with Shandong University and Suzhou Xinxinlian Intelligent Technology) explicitly states the ASME-SQ units were sourced from Alifengsi in Tianjin, China."
+    },
+    {
+      "name": "Colex Forge (Short Circuit J-4.2)",
+      "buys": "Wingxine ASME-04B shoulder, elbow, and forearm servos plus four ASME-MDB RS-485 bus servos (about USD 250) for a full-scale robot build",
+      "year": 2026,
+      "value": "~USD 250 for four ASME-MDB units",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://shortcircuit.bot/phases/week-10"
+    }
+  ],
+  "suppliers": [
+    {
+      "name": "STMicroelectronics",
+      "sells": "STM8S003F3 8-bit microcontrollers on the ASME-03 servo control PCB (and ST-marked MCUs visible on ASMZ-01 boards)",
+      "year": 2016,
+      "certainty": "press",
+      "url": "https://hackaday.io/project/19082-wingxine-asme-03-alternative-firmware",
+      "note": "Identified in a third-party reverse-engineered ASME-03 schematic; direct distributor or supply terms are undisclosed."
+    },
+    {
+      "name": "Infineon Technologies",
+      "sells": "IR2104 half-bridge MOSFET gate driver ICs on the ASME-03 servo control PCB",
+      "year": 2016,
+      "certainty": "press",
+      "url": "https://cdn.hackaday.io/files/19082816404288/stm8_servo.sch",
+      "note": "Identified in the third-party reverse-engineered ASME-03 Eagle schematic netlist; direct distributor or supply terms are undisclosed."
+    },
+    {
+      "name": "Bourns",
+      "sells": "3590S-2-103L 10-turn precision potentiometers mounted on ASME-MXA and ASME-MXB 3600-degree servos",
+      "year": 2026,
+      "certainty": "press",
+      "url": "https://www.thanksbuyer.com/products/asme-mxa-high-torque-servo-3600-degree-robot-servo-260kg-cm-12-24v-for-medium-sized-large-robots",
+      "note": "Component marking (MEXICO BOURNS 3590S-2-103L) is visible on ASME-MXA and ASME-MXB product photographs; direct distributor or supply terms are undisclosed."
+    },
+    {
+      "name": "Allegro MicroSystems",
+      "sells": "A4950T full-bridge DMOS motor driver IC on the ASMZ-01 servo controller PCB",
+      "year": 2026,
+      "certainty": "press",
+      "url": "https://www.thanksbuyer.com/products/asmz-01-servo-controller-board-self-made-low-power-servo-circuit-board-5v-to-24v-current-limit-2-5a",
+      "note": "Package marking (A4950T) is visible on the ASMZ-01 board product photograph; direct distributor or supply terms are undisclosed."
+    },
+    {
+      "name": "Murata Manufacturing",
+      "sells": "Potentiometer modeled inside the WINGXINE ASME-04B assembly in the OpenSAINT CAD BOM",
+      "year": 2026,
+      "certainty": "press",
+      "url": "https://raw.githubusercontent.com/input-inc/OpenSaint/main/BOM/BOM_Flat.csv",
+      "note": "Named in OpenSAINT's reverse-modeled ASME-04B CAD parts list; direct distributor or supply terms are undisclosed."
+    }
+  ],
+  "factories": [
+    {
+      "name": "AliExpress Storefront Location (Store No. 325585)",
+      "city": "Beijing",
+      "country": "CN",
+      "address": "Beijing, China (street address and physical plant location undisclosed)",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2012,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Listed location of Wingxine's AliExpress Store No. 325585 (opened December 20, 2012); physical manufacturing facility, floor area, and staff count are undisclosed",
+      "made_a_year": [],
+      "makes": [
+        "ASME-02/03/04/05 and ASMC-03/04/05 high-torque potentiometer digital servos",
+        "ASME-MXA/MXB 3600-degree multi-turn high-torque servos",
+        "ASME-MR/MRA/MRB/MTA and ASMG-MT/MTB 360-degree magnetic-encoder servos",
+        "ASME-MD/MDv1/ND/MDB and ASMG-MDA/MDB RS-485, Modbus, and CAN bus servos",
+        "ASME-SQ/SQB/SDA/SDB/QDB and ASMC-LQB self-locking worm-gear servos",
+        "ASMB-03/04, ASMZ-01, ASMT-01A, ASME-QD, DBH-1, and APO-L4 controller and motor driver boards"
+      ],
+      "in_house": [
+        "Servo control PCB layout and firmware",
+        "Final motor, gearbox, sensor, and PCB integration (contract vs in-house split undisclosed)"
+      ],
+      "bought_in": [
+        "555-frame brushed DC motors (RS-555 class) and cast-aluminum gearboxes with alloy-steel spur or worm gears",
+        "8-bit STM8S003F3 and 32-bit ARM microcontrollers",
+        "IR2104 gate drivers and A4950T motor drivers",
+        "12-bit and 15-bit magnetic encoders and Bourns/Murata potentiometers"
+      ],
+      "machines": [],
+      "test_equipment": [],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "",
+      "basis": "claim",
+      "url": "https://www.youtube.com/watch?v=AkPfTedHHd0",
+      "note": "Storefront No. 325585 opened Dec 20, 2012 listing Beijing, China; actual factory floor area, machining equipment, and headcount are not disclosed."
+    },
+    {
+      "name": "Alifengsi Sourcing Location (Tianjin)",
+      "city": "Tianjin",
+      "country": "CN",
+      "address": "Tianjin, China (street address undisclosed)",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": null,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Sourcing city reported for Alifengsi (阿里风斯) ASME-SQ worm-gear servos in a May 2026 MDPI Sensors paper; relationship between Beijing storefront registration and Tianjin dispatch/assembly is undisclosed",
+      "made_a_year": [],
+      "makes": [
+        "ASME-SQ magnetic-encoder worm-gear servos"
+      ],
+      "in_house": [],
+      "bought_in": [],
+      "machines": [],
+      "test_equipment": [],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "",
+      "basis": "press",
+      "url": "https://www.mdpi.com/1424-8220/26/9/2862"
+    }
+  ],
+  "business": [
+    {
+      "fact": "Operates under the English brand WINGXINE, the abbreviation ALFS, and the Chinese shop name 阿里风斯 (Alifengsi). The ASME-02 manual carries both WINGXINE and ALFS branding alongside AliExpress Store No. 325585 and eBay seller ID wingxine. No PRC registered corporate entity name or unified social credit code is disclosed.",
+      "year": 2026,
+      "url": "https://www.scribd.com/document/806207273/FCAQIQIIQA4XCJY"
+    },
+    {
+      "fact": "Active online since late 2012: AliExpress Store No. 325585 opened on 20 December 2012 listing Beijing, China, and the wingxine eBay account dates from 16 February 2013.",
+      "year": 2013,
+      "url": "https://www.youtube.com/watch?v=AkPfTedHHd0"
+    },
+    {
+      "fact": "Domestic Chinese sales run through Taobao store 阿里风斯 (store ID 35514471), supplying high-torque digital and bus servos, worm-gear actuators, H-bridge motor drivers (DBH-1 series), and magnetic angle sensors (AFB series) to university robotics teams and DIY builders.",
+      "year": 2026,
+      "url": "https://www.taobao.com/list/dianpu/35514471.htm"
+    },
+    {
+      "fact": "Architecture is built around pairing standard 555-frame brushed DC gear motors and cast-aluminum spur or worm gearboxes with custom open-frame controller PCBs (marked WINGXINE and 6-digit board codes such as 628637A_P8-210903 on ASMB-04). No corporate filings, funding rounds, or employee counts are disclosed.",
+      "year": 2026,
+      "url": "https://www.thanksbuyer.com/products/wingxine-asmb-04-single-channel-1000nm-servo-controller-board-to-diy-high-torque-servo-8v-48v-20a"
+    },
+    {
+      "fact": "ASME-02 manual and OxChief integration instructions warn that the 3-pin signal header's center (+) pin is an internal 5 V regulator output rather than a power input; wiring it to an external 5 V bus back-feeds the controller rail, and reversing the main 12-24 V power input immediately destroys the board.",
+      "year": 2026,
+      "url": "https://raw.githubusercontent.com/oxchief/oxchief-client/main/docs/SERVO_LINKAGE_MOUNT_SETUP.md"
+    }
+  ],
+  "products": [
+    {
+      "family": "ASME-02 / 03 / 04 / 05 & ASMC-03 / 04 / 05 Digital Servos (Potentiometer Feedback)",
+      "models": "ASME-02A/02B (260/380 kg*cm start, 220/340 kg*cm hold, 0.12/0.5s/60 deg at 24 V, 0-270 deg, 95x60x110 mm, 550 g); ASME-03A/03B, ASME-04A/04B, ASME-05A/05B (0-300 deg, 260/380 kg*cm, 5 A limit); ASMC-03A, ASMC-04A/04B, ASMC-05A/05B (110/180 kg*cm at 24 V, 90 kg*cm at 12 V, 0.12/0.5s/60 deg, 530 g, 95.5x60.5x102.6 mm)",
+      "price": "USD 41.77 (ASMC-05B) to USD 54.66 (ASME-05A) via Thanksbuyer; USD 65-70 reported directly on eBay/AliExpress for 110-260 kg*cm units",
+      "note": "12-24 V DC rated (7-30 V max), steel spur gear train in cast-aluminum gearbox, PWM (1-2 ms or 0.5-2.5 ms at 50-333 Hz) and 0-5 V analog control, >1,000,000 full-load cycles claimed. Earlier units use an STM8S003F3 MCU.",
+      "url": "https://www.thanksbuyer.com/products/asme-05a-260kg-cm-digital-servo-high-torque-servo-robot-servo-for-large-robot-robotic-arm-gimbal"
+    },
+    {
+      "family": "ASME-MXA / ASME-MXB Multi-Turn (3600-Degree) Servos",
+      "models": "ASME-MXA (260 kg*cm at 24 V / 130 kg*cm at 12 V, 0.12s/60 deg at 24 V); ASME-MXB (380 kg*cm at 24 V / 190 kg*cm at 12 V, 0.5s/60 deg at 24 V)",
+      "price": "USD 71.30 (ASME-MXA) to USD 72.87 (ASME-MXB) via Thanksbuyer",
+      "note": "0-3600 deg (10-turn) electronic stroke using a Bourns 3590S-2-103L multi-turn potentiometer on brass standoffs, 0.87 deg control accuracy, 530 g, 95.5x60.5x102.6 mm, 12-24 V DC, PWM and 0-5 V analog.",
+      "url": "https://www.thanksbuyer.com/products/asme-mxa-high-torque-servo-3600-degree-robot-servo-260kg-cm-12-24v-for-medium-sized-large-robots"
+    },
+    {
+      "family": "ASME-MR / ASME-MTA / ASMG-MT / ASMG-MTB 360-Degree Magnetic-Encoder Servos",
+      "models": "ASME-MR / MRA / MRB (110-400 kg*cm; MRA 260/220 kg*cm 0.12s/60 deg, MRB 380/340 kg*cm 0.5s/60 deg, 12-bit 4096-count encoder, 32-bit ARM MCU, 550 g); ASME-MTA (260/220 kg*cm, 15-bit 32768-count, 0-3.3 V analog or PWM); ASMG-MT / MTB (350 kg*cm at 0.12s/60 deg and 500 kg*cm at 0.5s/60 deg, 15-bit, 10 A limit, 550 g, 95x60x110 mm)",
+      "price": "USD 47.47-61.26 (ASME-MR), USD 85.56 (ASME-MRA 260 kg*cm), USD 87.57 (ASME-MTA), USD 76.32 (ASMG-MT), USD 87.48-95.90 (ASMG-MTB) via Thanksbuyer",
+      "note": "360-degree non-contact magnetic encoder with pushbutton/potentiometer zero-origin memory saved to flash; OxChief uses ASMG-MT / ASMG-MTA 350 kg*cm variants.",
+      "url": "https://www.thanksbuyer.com/products/asmg-mtb-500kg-high-torque-servo-magnetic-encoder-0-5s-60-degree-steering-servo-for-robots-rc-pulse-analog-voltage-control"
+    },
+    {
+      "family": "ASME-MD / MDv1 / ND / MDB & ASMG-MDA / MDB Bus Servos (RS-485 / Modbus / CAN)",
+      "models": "ASME-MD / ND / MDv1A / MDv1B / MDB (260 or 380 kg*cm, 8-24 V rated / 7-30 V max, 12-bit or 15-bit magnetic encoder, 32-bit ARM MCU, 5 V RS-485 bus plus PWM/analog options, 550 g, 95x60x110 mm); ASMG-MDA (350 kg*cm, 0.12s/60 deg) and ASMG-MDB (500 kg*cm, 0.5s/60 deg, 10 A limit, 900 g, RS-485 ZDY, Modbus, CAN ZDY)",
+      "price": "USD 65.20-75.58 (ASME-MD/MDB series), USD 87.64-92.99 (ASMG-MDA/MDB) via Thanksbuyer; ~USD 250 for 4x ASME-MDB reported on AliExpress/eBay",
+      "note": "Daisy-chain 4-pin bus connectors with termination jumper (TRES) and customizable RS-485/Modbus/CAN protocols.",
+      "url": "https://www.thanksbuyer.com/products/wingxine-350kg-cm-0-12s-60-bus-servo-high-torque-servo-asmg-mda-with-rs485-zdy-communication-control-ports"
+    },
+    {
+      "family": "ASME-SQ / SQB / SDA / SDB / QDB & ASMC-LQB Self-Locking Worm-Gear Servos",
+      "models": "ASMC-LQB (60 kg*cm, 0.5s/60 deg, 8-12 V, 160-170 g, 42x40x82 mm); ASME-SDA / SDB (70 / 120 kg*cm, 7-24 V, 1 A limit, 12-bit RS-485/PWM/analog, 400 g, 95x60x110 mm); ASME-SQ / SQB (180 kg*cm start / 120 kg*cm hold, 0.5s/60 deg, 12-bit, 400 g); ASME-QDB (300 kg*cm start and hold, 0.5s/60 deg, 8-24 V, 5 A limit, 15-bit RS-485, 1,100 g, 108x58x140-148 mm)",
+      "price": "USD 28.03 (ASMC-LQB), USD 42.32-43.04 (ASME-SQB), USD 47.87 (ASME-SDA/SDB), USD 75.66 (ASME-QDB) via Thanksbuyer",
+      "note": "Power-off self-locking worm reduction for valves, UAV launch platforms, and robot joints.",
+      "url": "https://www.thanksbuyer.com/products/wingxine-asme-qdb-300kg-cm-self-locking-worm-servo-rs485-bus-servo-supporting-pwm-amp-voltage-control"
+    },
+    {
+      "family": "Standalone Servo Controller Boards & DC Motor Drivers (ASMB / ASMZ / ASMT / ASME-QD / DBH-1 / APO-L4)",
+      "models": "ASMZ-01 (5-24 V, 2.5 A, 4 g, 33x24x6 mm); ASMC-05 board (12-24 V, 30 g); ASME-QD RS-485 bus board; ASMT-01A linear push-rod servo controller (12-24 V, up to 3,000 N motor, 12-bit, 150 g); ASMB-03 & ASMB-04 single-channel high-power servo boards (8-48 V DC, 20 A constant limit, 12-bit, up to 1,000 N*m DIY servo, 165 g, 96x57x49 mm); DBH-1 dual H-bridge DC driver (30 A class) and APO-L4 RS-485/Modbus driver",
+      "price": "USD 16.56 (ASMZ-01), USD 17.27 (ASMC-05 board), USD 29.47 (ASME-QD board), USD 43.91 (ASMT-01A), USD 44.21 (ASMB-04), USD 49.81 (ASMB-03) via Thanksbuyer",
+      "note": "Sold standalone for custom motor-gearbox servo conversions and DC traction drives.",
+      "url": "https://www.thanksbuyer.com/products/wingxine-asmb-04-single-channel-1000nm-servo-controller-board-to-diy-high-torque-servo-8v-48v-20a"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Motion-simulator G-seat bench tests found Wingxine 110 kg*cm and 260 kg*cm ASME-03A servos delivered roughly 50% of rated stall torque (50-65 kg*cm on the 110 kg*cm unit; 130 kg*cm stall and ~100 kg*cm reliable operating torque on the 260 kg*cm unit), while praising the open heatsink, swappable driver board, and sturdy steel horn.",
+      "where": "XSimulator.net (Wingxine products thread)",
+      "url": "https://www.xsimulator.net/community/threads/wingxine-products.11046/"
+    },
+    {
+      "says": "Another G-seat builder documented an ASME-4a motor commutator failure under sustained load, characterizing the internal 555 motor as a ~USD 3 generic DC unit, and emailed Wingxine for replacement motors.",
+      "where": "XSimulator.net (G-Seat thread)",
+      "url": "https://www.xsimulator.net/community/threads/g-seat-where-to-start.12770/page-2"
+    },
+    {
+      "says": "OpenSAINT builder torture-testing a 380 kg*cm ASME-04B reported catastrophic gear failure at 20 ft-lbs (276.5 kg*cm), followed by a second video confirming Wingxine supplied free replacement gears and endorsing Wingxine over knockoffs.",
+      "where": "YouTube (OpenSAINT builder channel)",
+      "url": "https://www.youtube.com/watch?v=s8V512OS3J0"
+    },
+    {
+      "says": "Peer-reviewed May 2026 UAV launch-platform study using Alifengsi ASME-SQ worm-gear servos measured up to 3 degrees of magnetic encoder angle error, finding it too coarse for direct position-command balancing and switching to velocity-command PID control instead.",
+      "where": "MDPI Sensors (2026, 26(9), 2862)",
+      "url": "https://www.mdpi.com/1424-8220/26/9/2862"
+    },
+    {
+      "says": "OxChief and Deep South Robotics mower integration guides report reliable field actuation on Bad Boy and Scag steering linkages with easy manual override when unpowered, but warn that gearbox case screws vibrate loose unless threadlocked and that centering requires an active PWM signal on the wire.",
+      "where": "GitHub (oxchief/oxchief-client)",
+      "url": "https://raw.githubusercontent.com/oxchief/oxchief-client/main/docs/SERVO_LINKAGE_MOUNT_SETUP.md"
+    },
+    {
+      "says": "Robotics builder on Reddit reported jerky motion when powering an ASMC-04 servo at 24 V through a DC-DC boost converter, whereas direct 12 V or 24 V battery power operated smoothly.",
+      "where": "Reddit (r/robotics)",
+      "url": "https://www.reddit.com/r/robotics/comments/uoqqw4/wingxine_asmc04_servo_jerky_through_step_up/"
+    },
+    {
+      "says": "Reverse-engineering project on Hackaday found the ASME-03 STM8S003F3 MCU was not read-protected, enabling full firmware extraction, schematic capture, and custom fixed-speed control firmware.",
+      "where": "Hackaday.io (ASME-03 alternative firmware)",
+      "url": "https://hackaday.io/project/19082-wingxine-asme-03-alternative-firmware"
+    }
+  ],
+  "shops": [
+    {
+      "site": "Taobao",
+      "name": "阿里风斯 (Shop ID 35514471)",
+      "facts": "Direct domestic Chinese storefront selling ASME/ASMC/ASMG servos, H-bridge motor drivers, and AFB magnetic angle sensors.",
+      "url": "https://www.taobao.com/list/dianpu/35514471.htm"
+    },
+    {
+      "site": "AliExpress",
+      "name": "WINGXINE Store (Store No. 325585)",
+      "facts": "Direct international storefront opened December 20, 2012, listing Beijing, China; cited directly on the ASME-02 manual.",
+      "url": "https://www.aliexpress.com/store/325585"
+    },
+    {
+      "site": "eBay",
+      "name": "wingxine",
+      "facts": "Direct international eBay seller account active since February 16, 2013; cited directly on the ASME-02 manual.",
+      "url": "https://www.ebay.com/usr/wingxine"
+    },
+    {
+      "site": "Thanksbuyer",
+      "name": "Hong Kong Geek Innovation Technology Co., Limited",
+      "facts": "Independent online reseller carrying 28 Wingxine-series servos and controller boards priced from USD 16.56 to USD 95.90.",
+      "url": "https://www.thanksbuyer.com/collections/vendors?q=WINGXINE"
+    },
+    {
+      "site": "iNsightFPV",
+      "name": "iNsightFPV",
+      "facts": "Drone and robotics reseller listing Wingxine ASMG-MT and ASMG-MTB 350-500 kg*cm servos.",
+      "url": "https://insightfpv.com/products/asmg-mt-500kg-high-torque-servo-magnetic-encoder-360-degree-high-torque-steering-servo-for-robots"
+    }
+  ],
+  "documents": [
+    {
+      "title": "WINGXINE / ALFS ASME-02 Series High Torque Servo Manual (3 pp.)",
+      "url": "https://www.scribd.com/document/806207273/FCAQIQIIQA4XCJY",
+      "read": true
+    },
+    {
+      "title": "Thanksbuyer WINGXINE Vendor Catalog (28 servos and controller boards)",
+      "url": "https://www.thanksbuyer.com/collections/vendors?q=WINGXINE",
+      "read": true
+    },
+    {
+      "title": "OxChief Servo Linkage Mount & Centering Setup Guide (oxchief/oxchief-client)",
+      "url": "https://raw.githubusercontent.com/oxchief/oxchief-client/main/docs/SERVO_LINKAGE_MOUNT_SETUP.md",
+      "read": true
+    },
+    {
+      "title": "OxChief Alpha Bolt-On Servo Kit Product Page",
+      "url": "https://shop.oxchief.com/products/oxchief-alpha-bolt-on-servo-assembly",
+      "read": true
+    },
+    {
+      "title": "Deep South Robotics — Anatomy of a Huge Self-Driving Mower (ASMC-03A / ASMC-04 setup)",
+      "url": "https://deepsouthrobotics.com/2019/08/23/anatomy-of-a-huge-self-driving-mower/",
+      "read": true
+    },
+    {
+      "title": "An Ultralight Launch-and-Recovery System for Tethered Micro UAVs (MDPI Sensors 2026, 26(9), 2862; ASME-SQ from Alifengsi, Tianjin)",
+      "url": "https://www.mdpi.com/1424-8220/26/9/2862",
+      "read": true
+    },
+    {
+      "title": "Input-Inc. OpenSAINT Flat BOM (models WINGXINE ASME-03B and ASME-04B)",
+      "url": "https://raw.githubusercontent.com/input-inc/OpenSaint/main/BOM/BOM_Flat.csv",
+      "read": true
+    },
+    {
+      "title": "Hackaday.io — WingXine ASME-03 Alternative Firmware & Reverse-Engineered Schematic (stm8_servo.sch)",
+      "url": "https://hackaday.io/project/19082-wingxine-asme-03-alternative-firmware",
+      "read": true
+    },
+    {
+      "title": "XSimulator.net — Wingxine Products Torque & G-Seat Bench Tests",
+      "url": "https://www.xsimulator.net/community/threads/wingxine-products.11046/",
+      "read": true
+    },
+    {
+      "title": "XSimulator.net — G-Seat Thread (ASME-4a motor failure & spare parts)",
+      "url": "https://www.xsimulator.net/community/threads/g-seat-where-to-start.12770/page-2",
+      "read": true
+    },
+    {
+      "title": "Short Circuit J-4.2 Build Log — Week 10 (ASME-04B and ASME-MDB upgrade)",
+      "url": "https://shortcircuit.bot/phases/week-10",
+      "read": true
+    },
+    {
+      "title": "DBH-1 Dual Motor Driver Arduino Code (thevolget/DBH1-Controller)",
+      "url": "https://raw.githubusercontent.com/thevolget/DBH1-Controller/master/README.md",
+      "read": true
+    },
+    {
+      "title": "YouTube — Input-Inc Endorsement & Store 325585 / eBay Registration Details",
+      "url": "https://www.youtube.com/watch?v=AkPfTedHHd0",
+      "read": true
+    },
+    {
+      "title": "YouTube — Wingxine ASME-04B 380 kg*cm Gear Failure Test",
+      "url": "https://www.youtube.com/watch?v=s8V512OS3J0",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "PRC corporate registration, USCC, legal entity name, registered capital, and insured headcount for Wingxine / 阿里风斯 / ALFS",
+      "where": "Qichacha, Tianyancha, Aiqicha, NECIPS, web search",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Annual revenue, unit sales volume, gross margin, factory floor area, and machine tool lists",
+      "where": "Wingxine datasheets, Taobao, 1688, AliExpress, web search",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Official standalone website (wingxine.com / alfs-tech.com) and CNIPA patents or registered trademarks",
+      "where": "DNS/web lookup, USPTO, Justia, CNIPA web search",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Taobao shop 35514471, 1688 offer listings, and Alibaba vendor profile details",
+      "where": "world.taobao.com, detail.1688.com, chinese.alibaba.com",
+      "result": "login needed"
+    },
+    {
+      "looked_for": "eBay seller storefront, Reddit r/robotics post body, and Manuals.plus ASMC-04A manual",
+      "where": "ebay.com, reddit.com, manuals.plus",
+      "result": "not open"
+    }
+  ],
+  "notes": "Wingxine (also branded ALFS and 阿里风斯 / Alifengsi on Taobao shop 35514471) is an unincorporated or undisclosed Chinese actuator/driver vendor operating online stores since Dec 2012 (AliExpress Store 325585 listing Beijing; eBay ID wingxine) while cited as sourced from Tianjin in a May 2026 academic paper. Product prices are retail/reseller USD prices from Thanksbuyer (28 listings, USD 16.56 to USD 95.90) and community reports; wholesale factory pricing and annual sales are undisclosed. Takanawa 555 motors cited by integrators refer to generic Chinese RS-555 brushed gear-motor frames rather than the Japanese AC motor maker Takanawa Mfg. Co., Ltd."
+}

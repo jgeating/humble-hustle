@@ -1,0 +1,328 @@
+{
+  "company": "MAKIINA",
+  "local_name": "AQL Robotics Oy",
+  "country": "FI",
+  "side": "elsewhere",
+  "researched": "2027-01-01",
+  "by": "gemini",
+  "summary": "MAKIINA (registered in Finland as AQL Robotics Oy, Tampere) designs and machines cycloidal robotic actuators, 6-axis research arms, and dual-arm VR teleoperation systems in-house. Statutory filings show nil turnover through 2025 (operating loss EUR 514,000 with 6 staff) while developing hardware. Online sales opened in August-September 2026 for its USD 90 22 Nm actuator, USD 699 single arm, and USD 1,899 dual-arm system, with no 2026 sales figures published yet.",
+  "revenue": [
+    {
+      "usd": 0,
+      "local": "EUR 0 (nil turnover reported as '-' in statutory accounts for 2025; operating loss EUR 514,000, or USD -579,677 at 2025 ECB average 0.8867 EUR/USD)",
+      "year": 2025,
+      "scope": "company",
+      "of": "AQL Robotics Oy (full year ended December 31, 2025)",
+      "basis": "reported",
+      "url": "https://www.asiakastieto.fi/yritykset/fi/aql-robotics-oy/3435880-1/taloustiedot",
+      "note": "Suomen Asiakastieto reports nil 2025 turnover ('-'), operating loss EUR 514,000 (-149.0% operating margin), equity ratio -15% (treating capital loans as debt), and 6 staff. Finder lists 2025 turnover '-', operating loss EUR 488,000, net loss EUR 515,000, and 6 staff. PRH open financial register lists annual filings without public XBRL figures."
+    },
+    {
+      "usd": 0,
+      "local": "EUR 0 (nil turnover reported as '-' in statutory accounts for March 19 to December 31, 2024; operating loss EUR 84,000, or USD -90,899 at 2024 ECB average 0.9241 EUR/USD)",
+      "year": 2024,
+      "scope": "company",
+      "of": "AQL Robotics Oy (initial period March 19 to December 31, 2024)",
+      "basis": "reported",
+      "url": "https://www.asiakastieto.fi/yritykset/fi/aql-robotics-oy/3435880-1/taloustiedot",
+      "note": "Initial statutory period from incorporation on March 19, 2024 to December 31, 2024: nil turnover ('-'), operating loss EUR 84,000 on Asiakastieto (Finder lists operating loss EUR 83,000 and net loss EUR 84,000), and 2 staff."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 0,
+      "high_usd": 0,
+      "year": 2025,
+      "covers": "Standalone 22 Nm cycloidal robotic joint actuators sold separately (complete single-arm and dual-arm systems excluded)",
+      "share_low": 0.0,
+      "share_high": 0.0,
+      "basis": "reported",
+      "method": "Statutory FY2025 filings report nil company turnover ('-') prior to the August-September 2026 online store launch of the MAKIINA 22 Nm actuator and robot arms, so standalone actuator revenue in 2025 was zero. FY2026 financial accounts are not yet filed and no 2026 sales volume or revenue figure has been published.",
+      "url": "https://www.asiakastieto.fi/yritykset/fi/aql-robotics-oy/3435880-1/taloustiedot"
+    }
+  ],
+  "units": [],
+  "customers": [],
+  "suppliers": [
+    {
+      "name": "STMicroelectronics",
+      "sells": "STM32G4 microcontrollers integrated onto every actuator drive board (14 kHz FOC loop, 40 A MOSFET peak phase current)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://makiina.com/actuator"
+    },
+    {
+      "name": "Raspberry Pi",
+      "sells": "Raspberry Pi 5 single-board computers (two per dual-arm system: Head Pi for arm/head control and stereo camera streaming, plus Gripper Pi for gripper camera streaming)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://cloud.makiina.com/downloads/index.json"
+    },
+    {
+      "name": "Sony",
+      "sells": "IMX708 CMOS image sensors (two in the stereo rotating head and two in the gripper cameras on the dual-arm system; camera module integrator not named)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://makiina.com/docs/assets/guides/bring-up/guide.pdf"
+    },
+    {
+      "name": "Molex",
+      "sells": "Micro-Fit 4-pin power and CAN connector housings (43020-0400 male plug and 43025-0400 female receptacle) used on actuators, arms, head, CAN box, and PSU pigtails",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://makiina.com/docs/assets/guides/bring-up/guide.pdf"
+    }
+  ],
+  "factories": [
+    {
+      "name": "AQL Robotics / MAKIINA Engineering, Machining & Assembly Facility (Tampere)",
+      "city": "Tampere",
+      "country": "FI",
+      "address": "Huppionmäenkatu 7 A 4, 33720 Tampere, Finland",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2024,
+      "staff": 6,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Corporate headquarters, robotics R&D lab, in-house CNC machining of cycloidal reducers and aluminum arm bodies, motor/electronics assembly, calibration, and direct shipping from Tampere",
+      "made_a_year": [],
+      "makes": [
+        "MAKIINA Medium Actuator (22 Nm peak, 38:1 cycloidal reducer) and Small Actuator (39:1 cycloidal reducer)",
+        "MAKIINA Single Arm (6-DoF plus parallel gripper, 720 mm reach, 2.4 kg)",
+        "MAKIINA Dual Arm System (two 6-DoF arms, 360-degree stereo camera head, CAN box, and dual Raspberry Pi 5 compute box)"
+      ],
+      "in_house": [
+        "Cycloidal gear reducer design and CNC machining",
+        "CNC machining of aluminum actuator housings, arm links, and parallel grippers",
+        "Brushless motor, integrated STM32G4 FOC drive board, and dual 16-bit encoder assembly",
+        "Firmware flashing, factory joint calibration, and worldwide direct fulfillment (4-5 week lead time)"
+      ],
+      "bought_in": [
+        "STMicroelectronics STM32G4 microcontrollers",
+        "Raspberry Pi 5 single-board computers",
+        "Sony IMX708 camera modules/sensors",
+        "Molex Micro-Fit 43020-0400 / 43025-0400 power and CAN connectors",
+        "candleLight-compatible USB CAN adapters (USB vendor ID 1d50)"
+      ],
+      "machines": [
+        {
+          "what": "In-house CNC machining equipment for cycloidal gearboxes and aluminum arm structures",
+          "maker": "",
+          "model": "",
+          "count": null,
+          "url": "https://makiina.com/dual-arm-system"
+        }
+      ],
+      "test_equipment": [
+        "Motor and cycloidal actuator lab test benches (preliminary torque-speed characterization and factory arm calibration)"
+      ],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "EUR 1,093,717 in verified Business Finland R&D state aid awards (EUR 401,744 in November 2024 and EUR 691,973 in May 2026), < EUR 500,000 Business Finland Venture Capital Oy state aid (July 2024), and ~EUR 0.74M (~USD 0.8M) announced pre-seed VC backing",
+      "basis": "reported",
+      "url": "https://makiina.com/actuator",
+      "note": "Registered address Huppionmäenkatu 7 A 4 in Hervanta, Tampere (PRH address updated September 2024; mapped in OpenStreetMap as an industrial/garage hall building). Floor area is not disclosed."
+    }
+  ],
+  "business": [
+    {
+      "fact": "Incorporated in Finland on March 19, 2024 as AQL Robotics Oy (Business ID 3435880-1, EUID FIFPRO.3435880-1, VAT FI34358801; Trade Register entry March 31, 2024) under industry code 26400 (Manufacture of consumer electronics), domiciled in Tampere. Initially used aqlrobotics.ai before adopting the commercial brand MAKIINA (makiina.com); no separate Finnish entity named Makiina Oy is registered.",
+      "year": 2024,
+      "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3435880-1"
+    },
+    {
+      "fact": "6 staff in 2025 (up from 2 staff in 2024) with statutory accounts reporting zero turnover. Operating loss in 2025 was EUR 514,000 (USD -579,677 at 2025 ECB avg 0.8867), with equity ratio -15% (treating capital loans as debt).",
+      "year": 2025,
+      "url": "https://www.asiakastieto.fi/yritykset/fi/aql-robotics-oy/3435880-1/taloustiedot"
+    },
+    {
+      "fact": "Pre-seed equity financing led by FOV Ventures (~EUR 0.74M / ~USD 0.8M announced per Deeptech Finland), with byFounders (initial investment September 2024; portfolio lists entry stage Pre-seed and current stage Series A) and Tiny VC (TSIC) backing AQL Robotics in 2024, and Kvanted plus 10x Founders later listed alongside FOV Ventures as MAKIINA backers.",
+      "year": 2024,
+      "url": "https://byfounders.vc/portfolio"
+    },
+    {
+      "fact": "Awarded EUR 401,744 (USD 434,741 at 2024 ECB avg 0.9241) in Business Finland R&D project state aid on November 5, 2024 (EU State Aid award 11035987), following < EUR 500,000 in Business Finland Venture Capital Oy state aid on July 12, 2024 (award 11297191).",
+      "year": 2024,
+      "url": "https://www.northdata.com/AQL%20Robotics%20Oy,%20Tampere/PRH%203435880-1"
+    },
+    {
+      "fact": "Wordmark 'MAKIINA' recorded at EUIPO on October 29, 2025 (trademark ID 019267894).",
+      "year": 2025,
+      "url": "https://www.northdata.com/AQL%20Robotics%20Oy,%20Tampere/PRH%203435880-1"
+    },
+    {
+      "fact": "Awarded EUR 691,973 (USD 792,184 at 2026 ECB avg 0.8735) in Business Finland R&D project state aid on May 28, 2026 (EU State Aid award 13110619), bringing total disclosed Business Finland R&D awards to EUR 1,093,717 (USD 1,226,925).",
+      "year": 2026,
+      "url": "https://www.northdata.com/AQL%20Robotics%20Oy,%20Tampere/PRH%203435880-1"
+    },
+    {
+      "fact": "Opened direct online sales via Shopify store shop.makiina.com in August-September 2026 (Single Arm and Dual Arm System published August 25, 2026; 22 Nm Actuator published September 11, 2026), shipping worldwide from Tampere with a 4-5 week lead time and a 6-month limited warranty for business and university customers.",
+      "year": 2026,
+      "url": "https://shop.makiina.com/policies/terms-of-service"
+    }
+  ],
+  "products": [
+    {
+      "family": "MAKIINA Medium Actuator (M / MAK-ACT-22)",
+      "models": "Medium Actuator (50.1 x 50.1 x 48 mm, 240 g; dual-disc 38:1 cycloidal gearbox, 10.0 Nm rated up to 75 rpm, 22.0 Nm peak up to 57 rpm, 117 rpm max)",
+      "price": "USD 90 (EUR 85.95 on Shopify store, excl. tax/shipping)",
+      "note": "All-in-one module built in Finland with aluminum/steel housing, plastic PCB cover, two output bearings (238 N axial / 950 N radial max each), dual 16-bit encoders, STM32G4 14 kHz FOC driver (40 A peak MOSFET current, 24 V, 2-3 W idle), cogging/ripple compensation, and FDCAN / Classic CAN up to 4-5 kHz. SDK docs note older M units also used 39:1.",
+      "url": "https://makiina.com/actuator"
+    },
+    {
+      "family": "MAKIINA Small Actuator (S)",
+      "models": "Small Actuator (39:1 cycloidal reducer; integrated on wrist joints J4-J6 and parallel gripper)",
+      "price": "Integrated in Single Arm and Dual Arm kits; not sold as a standalone store SKU",
+      "note": "Uses 39:1 cycloidal reduction with integrated 14 kHz FOC drive and 5 A default session limit on wrist joints (3 A on grippers).",
+      "url": "https://makiina.com/docs/reference/hardware"
+    },
+    {
+      "family": "MAKIINA Single Arm Kit",
+      "models": "Single Arm (6-DoF + parallel gripper, 720 mm reach, 2.4 kg, 1.5 kg peak payload excluding gripper, CNC-machined aluminum body)",
+      "price": "USD 699 (EUR 662.95 on Shopify store, excl. 24 V PSU, tax, and shipping)",
+      "note": "Uses 3x Medium (38:1) actuators at J1-J3 and 4x Small (39:1) drives at J4-J6 and gripper; includes candleLight USB-CAN adapter (1 Mbit/s), Python API (Hugging Face LeRobot compatible), and browser Robot Console. Requires user-supplied 24 V DC >= 250 W PSU (500 W recommended).",
+      "url": "https://makiina.com/dual-arm-system"
+    },
+    {
+      "family": "MAKIINA Dual Arm System",
+      "models": "Dual Arm System (two 6-DoF arms + grippers, 5.2 kg core weight, 360-degree stereo rotating head, CAN distribution box, dual Raspberry Pi 5 compute box)",
+      "price": "USD 1,899 (EUR 1,800.95 on Shopify store, excl. 24 V 500 W PSU, VR headset, tax, and shipping)",
+      "note": "Integrates 4x IMX708 cameras (two head stereo cameras streaming 2304x1296 at 56/60 Hz or foveated 1152x648 + 640x640/320x320 via on-robot H.264 encoder, plus two 224x224 gripper cameras), MAKIINA Cloud / P2P / relay teleoperation, and Windows OpenXR VR app (Quest, Index, Vive, PSVR2, Pico, Beyond).",
+      "url": "https://makiina.com/dual-arm-system"
+    },
+    {
+      "family": "MAKIINA SDK, Consoles & Robot Software",
+      "models": "MAKIINA SDK (Windows x64, Linux x64, Linux ARM64), Robot Console & Actuator Console (localhost:8726), Robot firmware v2.10.1 / bundle 2026.12.9.1528, VR App v0.1",
+      "price": "Provided to hardware buyers via MAKIINA Cloud account",
+      "note": "Includes makiina.robot and makiina.actuator Python APIs, live PID/cogging/ripple tuning, inverse kinematics, demonstration recording, and signed Raspberry Pi 5 robot software updates.",
+      "url": "https://cloud.makiina.com/downloads/index.json"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Official documentation notes several operational caveats: no separate hardware emergency-stop button is included (users must keep the external 24 V 500 W supply switch within reach), disabling motor torque in software lets arms drop under gravity, sessions start with reduced current limits (8 A for J1-J3, 5 A for J4-J6, 4 A head, 3 A gripper), macOS is unsupported by the official SDK kit, and calibration wizard text ('stretched straight out') conflicts with the actual folded zero pose in the 3D twin.",
+      "where": "MAKIINA SDK Hardware Reference, Bring-Up Guide & Calibration Docs",
+      "url": "https://makiina.com/docs/reference/maintenance"
+    },
+    {
+      "says": "Store terms classify MAKIINA actuators and arms strictly as research and development platforms rather than finished industrial machinery, limit business/university defect warranty to 6 months, and exclude collision, overload, wrong-PSU, water/dust, and modification damage.",
+      "where": "MAKIINA Store Terms of Service & Refund Policy",
+      "url": "https://shop.makiina.com/policies/refund-policy"
+    },
+    {
+      "says": "An independent open-source bench-testing web app for MAKIINA actuators notes the lack of an official macOS SDK kit (requiring a manual Python 3.13 setup from the Linux kit), that the drive accepts up to 12 A commands above the 8 A default limit which heats the motor rapidly, and that the built-in 85 deg C thermal guard ramps current to zero when tripped, dropping any held load.",
+      "where": "GitHub (makiina-motor-app README)",
+      "url": "https://github.com/Forrest404/makiina-motor-app"
+    },
+    {
+      "says": "Lead pre-seed investor FOV Ventures highlights MAKIINA as compressing the cost curve on robotic manipulation via modular shared actuation and demonstration-based learning while noting the startup operated in stealth prior to its late-2026 release.",
+      "where": "FOV Ventures (Viewpoints)",
+      "url": "https://viewpoints.fov.ventures/p/the-biggest-robotics-bet-isn-t-only-the-robot"
+    }
+  ],
+  "shops": [
+    {
+      "site": "Shopify (Official Store)",
+      "name": "MAKIINA Store (shop.makiina.com)",
+      "facts": "Lists 3 SKUs published Aug-Sep 2026: MAKIINA 22 Nm Actuator (MAK-ACT-22, EUR 85.95 / USD 90, 240 g), MAKIINA Single Arm (EUR 662.95 / USD 699, 2.4 kg), and MAKIINA Dual Arm System (EUR 1,800.95 / USD 1,899, 5.2 kg). Ships from Tampere in ~4-5 weeks (EUR 7 Finland / EUR 100 international for arms; USD 20-95 international tiered shipping for actuators).",
+      "url": "https://shop.makiina.com/products.json"
+    },
+    {
+      "site": "MAKIINA Cloud Downloads",
+      "name": "cloud.makiina.com/downloads",
+      "facts": "Hosts signed robot software bundles (v2026.12.9.1528 with drive firmware 2.10.1), Windows/Linux x64/Linux ARM64 SDK kits (v2026.12.9.1528), and Windows OpenXR VR app (v0.1).",
+      "url": "https://cloud.makiina.com/downloads/index.json"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Finnish PRH / YTJ Open Data Company Extract (AQL Robotics Oy, Business ID 3435880-1)",
+      "url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3435880-1",
+      "read": true
+    },
+    {
+      "title": "Suomen Asiakastieto Financial Summary (AQL Robotics Oy, FY2024-FY2025)",
+      "url": "https://www.asiakastieto.fi/yritykset/fi/aql-robotics-oy/3435880-1/taloustiedot",
+      "read": true
+    },
+    {
+      "title": "Finder Company & Financial Profile (AQL Robotics Oy, 3435880-1)",
+      "url": "https://www.finder.fi/Viihde-elektroniikka/AQL+Robotics+Oy/Tampere/yhteystiedot/4094967",
+      "read": true
+    },
+    {
+      "title": "North Data Company Record & Business Finland State Aid / EUIPO Events (AQL Robotics Oy)",
+      "url": "https://www.northdata.com/AQL%20Robotics%20Oy,%20Tampere/PRH%203435880-1",
+      "read": true
+    },
+    {
+      "title": "MAKIINA Medium Actuator Product & Specification Page",
+      "url": "https://makiina.com/actuator",
+      "read": true
+    },
+    {
+      "title": "MAKIINA Dual Arm System & Single Arm Kit Product Page",
+      "url": "https://makiina.com/dual-arm-system",
+      "read": true
+    },
+    {
+      "title": "MAKIINA SDK Hardware Reference",
+      "url": "https://makiina.com/docs/reference/hardware",
+      "read": true
+    },
+    {
+      "title": "MAKIINA Single Arm Bring-Up Guide v1.0 (13 pp., 2026-11-11)",
+      "url": "https://makiina.com/docs/assets/guides/single-arm/guide.pdf",
+      "read": true
+    },
+    {
+      "title": "MAKIINA Dual Arm Bring-Up Guide v1.0 (25 pp., 2026-11-11)",
+      "url": "https://makiina.com/docs/assets/guides/bring-up/guide.pdf",
+      "read": true
+    },
+    {
+      "title": "MAKIINA Software & Firmware Release Manifest",
+      "url": "https://cloud.makiina.com/downloads/index.json",
+      "read": true
+    },
+    {
+      "title": "Deeptech Finland Company Profile (Makiina, 3435880-1)",
+      "url": "https://deeptechfinland.fi/c/makiina",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Full statutory income statement, balance sheet, and FY2026 financial accounts",
+      "where": "PRH open data, Suomen Asiakastieto, Finder, Kauppalehti",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Annual unit production, unit shipments, and plant capacity figures",
+      "where": "makiina.com, shop.makiina.com, Deeptech Finland, Nordic Hardtech, North Data",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Named commercial customers, university buyers, and supply contracts",
+      "where": "makiina.com, FOV Ventures, byFounders, Kvanted, ArcticStartup, EU-Startups, IEEE Spectrum",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Tampere facility floor area (m2), CNC machine models, and bearing, magnet, or PCB supplier names",
+      "where": "makiina.com, MAKIINA SDK documentation, bring-up guides, PRH open data",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Standalone Small Actuator (39:1) price, weight, and torque specs, plus undisclosed equity round amounts beyond the ~EUR 0.74M pre-seed",
+      "where": "makiina.com, shop.makiina.com, Deeptech Finland, byFounders, FOV Ventures, Kvanted",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Peer-reviewed academic papers or granted patents by AQL Robotics Oy or MAKIINA",
+      "where": "arXiv, Crossref, OpenAlex, PRH patent search",
+      "result": "not found"
+    }
+  ],
+  "notes": "Corporate identity & branding: Legal entity is AQL Robotics Oy (Finnish Business ID 3435880-1, VAT FI34358801), incorporated March 19, 2024 in Tampere; no separate Finnish company named Makiina Oy exists in PRH. The company initially used aqlrobotics.ai (now retired) before adopting the MAKIINA trade brand (EUIPO wordmark 019267894, makiina.com). '10X' on the 2025 splash page refers to VC backer 10x Founders alongside FOV Ventures and Kvanted (whereas the 2024 AQL Robotics splash page and The Hub list FOV Ventures, byFounders, Tiny VC, and Business Finland). Financial reporting note: Suomen Asiakastieto reports FY2024 and FY2025 turnover as '-' (nil/below EUR 1,000), operating loss EUR 84,000 (2024) and EUR 514,000 (2025), and 2 rising to 6 staff; Finder lists 2024/2025 operating loss EUR 83,000 / EUR 488,000 and net loss EUR 84,000 / EUR 515,000. EUR/USD conversions use ECB period-average rates (2024: 0.9241; 2025: 0.8867; 2026: 0.8735 EUR/USD). Commercial online store sales launched in August-September 2026 (USD 90 / EUR 85.95 actuator; USD 699 / EUR 662.95 single arm; USD 1,899 / EUR 1,800.95 dual arm)."
+}
