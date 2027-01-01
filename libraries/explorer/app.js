@@ -125,7 +125,7 @@ const TRI = { yes: true, no: false, unk: null };
 const ROWS = new Map();
 function rows(skip) {
   const v = V[S.tab], { xk, yk } = axes(), h = HIDE[S.tab];
-  const key = [S.tab, FIND ? `${+FIND.free}${FIND.only ? FIND.sig : ""}` : "", skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.fw, v.risk, v.hol, v.enc, v.cad, S.useEst, xk, yk, JSON.stringify(v.rng), JSON.stringify(v.lim),
+  const key = [S.tab, FIND ? `${+FIND.free}${FIND.only ? FIND.sig : ""}` : "", skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, [...v.fit].join("|"), v.hasKm, v.drv, v.fw, v.risk, v.hol, v.enc, v.cad, S.useEst, xk, yk, JSON.stringify(v.rng), JSON.stringify(v.lim),
     Object.entries(h).map(([k, s]) => k + ":" + [...s].join("|")).join("/"), T().data().length].join("¦");
   let out = ROWS.get(key);
   if (!out) { if (ROWS.size > 40) ROWS.clear(); ROWS.set(key, (out = rowsNow(skip))); }
@@ -137,7 +137,7 @@ function rowsNow(skip) {
   const free = FIND && FIND.free; // search mode hides nothing: it lights up what matches
   return t.data().filter((r) => { const d = r.derived, ty = t.type.key(r); if (FIND && !FIND.pass(r)) return false; if (free) return true;
     return !hiddenOut(r, skip) && ranged(r) && (!LIM || LIM.pass(v.lim, r, (o, k) => F[k][2](o), (o, k) => CATF[k][1](o))) && (!q || `${r.vendor} ${r.name} ${r.vendor_local || ""} ${r.series || ""}`.toLowerCase().includes(q))
-      && (v.types.has(ty) || !t.type.all.includes(ty)) && d.sourceability >= v.minSrc && (!v.focus || d.in_focus)
+      && (v.types.has(ty) || !t.type.all.includes(ty)) && d.sourceability >= v.minSrc && (!v.focus || d.in_focus) && (skip === "fit" || !fitOn() || v.fit.has(fitOf(r)))
       && (!v.hasKm || F[t.kmKey][2](r) != null)
       && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.fw === "any" || !isAct(r) || (v.fw === "unk" ? d.driver === true && d.fw == null : TRI[v.fw] === (d.fw ?? null))) && (v.risk === "any" || !isAct(r) || (riskOf(r) || [])[0] === v.risk || (v.risk === "lowmed" && d.risk != null && riskOf(r)[0] !== "high")) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null)) && (v.cad === "any" || (v.cad === "file" ? d.cad === "open" || d.cad === "ask" : v.cad === "some" ? !!d.cad : d.cad === v.cad))
       && (!isAct(r) || v.enc === "any" || TRI[v.enc] === (d.enc2 ?? null)); });
@@ -196,7 +196,7 @@ const shared = {
     const v = V[S.tab], d = vDefault(S.tab), a = axes(), h = HIDE[S.tab], hid = Object.fromEntries(Object.entries(h).filter(([, s]) => s.size).map(([k, s]) => [k, sorted(s)]));
     Object.assign(o, { p: v.p, x: a.xk, y: a.yk, l: +a.lx + 2 * +a.ly }); if (v.color !== d.color) o.c = v.color; if (v.lc != null) o.cl = +v.lc; if (v.q) o.q = v.q;
     if (v.minSrc) o.b = v.minSrc; const tri = {}; TRIS.forEach((k) => { if (v[k] !== d[k]) tri[k] = v[k]; }); if (Object.keys(tri).length) o.f = tri; const sw = {}; SWS.forEach((k) => { if (!!v[k] !== !!d[k]) sw[k] = +!!v[k]; }); if (Object.keys(sw).length) o.s = sw;
-    const off = T().type.all.filter((k) => !v.types.has(k)); if (off.length) o.g = off.sort(); if (Object.keys(v.rng).length) o.r2 = v.rng; if (v.lim.length && LIM && LIM.on(v.lim)) o.n = v.lim; if (Object.keys(hid).length) o.h = hid; if (v.all) o.e = 1; if (!S.useEst) o.ne = 1;
+    const off = T().type.all.filter((k) => !v.types.has(k)); if (off.length) o.g = off.sort(); if (fitOn() && [...v.fit].sort().join() !== "yes") o.ft = [...v.fit].sort(); if (Object.keys(v.rng).length) o.r2 = v.rng; if (v.lim.length && LIM && LIM.on(v.lim)) o.n = v.lim; if (Object.keys(hid).length) o.h = hid; if (v.all) o.e = 1; if (!S.useEst) o.ne = 1;
     if (SB[S.tab] !== "vendor") o.v = SB[S.tab]; if (S.sort) o.k = S.sort; if (S.thr.held && S.thr.thr != null) o.m = SHARE.r5(S.thr.thr); if (S.zoom && S.zoom.k === [S.tab, a.xk, a.yk, +a.lx, +a.ly].join("|")) o.z = [S.zoom.x.map(SHARE.r5), S.zoom.y.map(SHARE.r5)];
     if (!o.z && picking() && (S.view || "plot") === "plot" && S.picks && S.picks.ids) o.u = SHARE.picks.put(S.picks.ids);
     return o;
@@ -210,7 +210,7 @@ const shared = {
       Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); if (fk(o.x)) v.xk = o.x; if (fk(o.y)) v.yk = o.y; const l = num(o.l); if (l != null) { v.lx = !!(l & 1); v.ly = !!(l & 2); }
       v.p = fk(o.x) && fk(o.y) ? T().presets.findIndex((q) => q[1] === o.x && q[2] === o.y) : o.p === -1 ? -1 : pick(T().presets, o.p); // a code names its axes: the order of the ready-made views may have changed since
       const c = str(o.c); if (T().cats.some(([k]) => k === c) || (c.startsWith("n:") && fk(c.slice(2)))) v.color = c; if (num(o.cl) != null) v.lc = !!o.cl; v.q = str(o.q); if ([1, 2, 3].includes(o.b)) v.minSrc = o.b;
-      TRIS.forEach((k) => { if (typeof f[k] === "string" && /^[a-z]{2,8}$/.test(f[k])) v[k] = f[k]; }); SWS.forEach((k) => { if (k in sw) v[k] = !!sw[k]; }); const off = new Set(list(o.g)); v.types = new Set(T().type.all.filter((k) => !off.has(k)));
+      TRIS.forEach((k) => { if (typeof f[k] === "string" && /^[a-z]{2,8}$/.test(f[k])) v[k] = f[k]; }); SWS.forEach((k) => { if (k in sw) v[k] = !!sw[k]; }); const off = new Set(list(o.g)); v.types = new Set(T().type.all.filter((k) => !off.has(k))); if (Array.isArray(o.ft)) v.fit = new Set(list(o.ft).filter((k) => fitAll().includes(k)));
       Object.entries(ob(o.r2)).forEach(([k, r]) => { if (fk(k) && Array.isArray(r)) v.rng[k] = [num(r[0]), num(r[1])]; }); v.lim = lims(o.n, fk, (k) => typeof k === "string" && typeof CATF !== "undefined" && Object.hasOwn(CATF, k));
       Object.entries(ob(o.h)).forEach(([k, s]) => { if (k === "ids" || GROUPS[tab].some((g) => g[0] === k)) h[k] = new Set(list(s)); }); v.all = !!o.e; S.useEst = !o.ne;
       const a = axes(), zx = o.z && pair(o.z[0], a.lx), zy = o.z && pair(o.z[1], a.ly); if (zx && zy) S.zoom = { k: [tab, a.xk, a.yk, +a.lx, +a.ly].join("|"), x: zx, y: zy };
@@ -464,6 +464,7 @@ function showTested(r) {
   if (!window.TESTED || !TESTED.of(r.id) || !isAct(r) || S.tab !== "actuators") return; const { xk, yk } = axes(), F = FT(), can = (x, y) => F[x][2](r) > 0 && F[y][2](r) > 0; if (can(xk, yk)) return;
   const i = T().presets.findIndex((p) => can(p[1], p[2])); if (i < 0) return; const v = V[S.tab]; v.p = i; ["xk", "yk", "lx", "ly"].forEach((k) => delete v[k]); render(true);
 }
-function select(r) { if (r && r !== S.sel) $("side").scrollTop = 0; S.sel = r; panes(); detail(r); draw(); }
+function select(r) { if (r && r !== S.sel) $("side").scrollTop = 0; S.sel = r; if (r && isAct(r) && fitOn() && !V.actuators.fit.has(fitOf(r)) && !(FIND && FIND.free)) { V.actuators.fit.add(fitOf(r)); S.railKey = null; render(true); } // opened by a link: its group comes along
+  panes(); detail(r); draw(); }
 // open a record that lives on the other tab (a reflected actuator, a related motor)
 function openOther(r) { if (!r) return; const t = tabOf(r); if (t !== S.tab) { history.replaceState(null, "", location.pathname + location.search + "#" + t); route(); } select(r); }

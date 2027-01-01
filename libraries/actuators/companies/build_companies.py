@@ -368,7 +368,13 @@ def build(write=True):
               "forecast_not_read": read["forecast"], "sale_not_read": read["sale"], "marks_without_a_line": read["unused"], "years_moved_to_the_rule": years,
               "files_naming_people": named,
               "minor_problems": [{"file": f["file"], "problems": f["soft"]} for f in files if f["soft"]]}
-    meta = {"built": dt.date.today().isoformat(), "n": len(index), "checked": sum(r["ok"] for r in index), "kinds": kinds.SET["kinds"], "countries": {c: cn.get(c, c) for c in sorted(x for x in {r["c"] for r in index} | {s.get("cc", "") for s in sites} if len(x) == 2)}}
+    mk = load(os.path.join(HERE, "markets.json"))                # does it make anything for dexterous robots: read by a person or agent, the filter the page opens with (owner 2027-01-01)
+    for r in index:
+        if r["id"] in mk["companies"]:
+            r["mk"] = mk["companies"][r["id"]]["m"]
+            details[r["id"]]["market"] = mk["companies"][r["id"]]
+    report["market_not_read"] = [r["id"] for r in index if "mk" not in r]
+    meta = {"markets": mk["groups"], "built": dt.date.today().isoformat(), "n": len(index), "checked": sum(r["ok"] for r in index), "kinds": kinds.SET["kinds"], "countries": {c: cn.get(c, c) for c in sorted(x for x in {r["c"] for r in index} | {s.get("cc", "") for s in sites} if len(x) == 2)}}
     if write:
         save(index, meta, E, P, sites, details, report, actuator_page(groups, known))
     print(f"{len(files)} files, {len(index)} companies, {meta['checked']} checked, {len(E)} sales links, {len(sites)} factory sites")

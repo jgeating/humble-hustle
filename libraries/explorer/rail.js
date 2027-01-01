@@ -11,7 +11,7 @@
 const UIK = "explorer2-ui-" + SHOWN[0], UI = (() => { try { return JSON.parse(localStorage.getItem(UIK)) || {}; } catch (e) { return {}; } })();
 if (UI.noside == null) UI.noside = false; // owner 2026-12-16: the detail pane is useful, so it starts open
 const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (e) { /* private mode */ } };
-const OPEN = UI.open || (UI.open = { view: 1, type: 1, buy: 1 }); OPEN.lim ??= 1; OPEN.risk ??= 1; OPEN.axes ??= 1;
+const OPEN = UI.open || (UI.open = { view: 1, type: 1, buy: 1 }); OPEN.lim ??= 1; OPEN.risk ??= 1; OPEN.axes ??= 1; OPEN.fit ??= 1;
 const ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
 
 // ---------- static counts per tab (whole data set, like the scatter pages) ----------
@@ -22,7 +22,7 @@ function counts() {
   if (!TYPES[S.tab]) { const n = new Map(); D.forEach((r) => { const k = t.type.key(r); n.set(k, (n.get(k) || 0) + 1); });
     TYPES[S.tab] = [...new Set([...t.type.all, ...n.keys()])].filter((k) => n.has(k)).map((k) => [k, n.get(k)]); }
   if (!CNT[S.tab]) { const tri = (f) => { const c = { any: D.length, yes: 0, no: 0, unk: 0 }; D.forEach((r) => c[f(r) == null ? "unk" : f(r) ? "yes" : "no"]++); return c; };
-    CNT[S.tab] = { s: [0, 1, 2, 3].map((s) => D.filter((r) => r.derived.sourceability >= s).length), drv: tri((r) => r.derived.driver), fw: { any: D.length, yes: D.filter((r) => r.derived.fw === true).length, no: D.filter((r) => r.derived.fw === false).length, unk: D.filter((r) => r.derived.driver === true && r.derived.fw == null).length }, hol: tri((r) => r.derived.hollow), enc: tri((r) => r.derived.enc2), risk: D.reduce((a, r) => { const x = r.derived.risk != null && riskOf(r); if (x) { a[x[0]]++; a.any++; } return a; }, { any: 0, low: 0, med: 0, high: 0 }),
+    CNT[S.tab] = { fit: D.reduce((a, r) => { const k = fitOf(r); a[k] = (a[k] || 0) + 1; return a; }, {}), s: [0, 1, 2, 3].map((s) => D.filter((r) => r.derived.sourceability >= s).length), drv: tri((r) => r.derived.driver), fw: { any: D.length, yes: D.filter((r) => r.derived.fw === true).length, no: D.filter((r) => r.derived.fw === false).length, unk: D.filter((r) => r.derived.driver === true && r.derived.fw == null).length }, hol: tri((r) => r.derived.hollow), enc: tri((r) => r.derived.enc2), risk: D.reduce((a, r) => { const x = r.derived.risk != null && riskOf(r); if (x) { a[x[0]]++; a.any++; } return a; }, { any: 0, low: 0, med: 0, high: 0 }),
       cad: { any: D.length, open: D.filter((r) => r.derived.cad === "open").length, file: D.filter((r) => /^(open|ask)$/.test(r.derived.cad)).length, some: D.filter((r) => r.derived.cad).length } }; }
   return CNT[S.tab];
 }
@@ -40,9 +40,15 @@ function filtersHTML() {
   return `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${ICON}</button>${FIND ? FIND.tabs() : ""}</div>
   ${window.TESTED && S.tab === "actuators" ? TESTED.line() : ""}
   ${find ? FIND.pane() : `<input type="search" id="q" placeholder="Filter by name" aria-label="Show only makers and models with this in the name" value="${esc(v.q)}">`}
-  ${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0]), null, `${F[p[2]][0]} up, ${F[p[1]][0]} across`])))}
+  ${find ? "" : fitHTML(v, c)}${sec("view", "View", pre("p", t.presets.map((p, i) => [i, esc(p[0]), null, `${F[p[2]][0]} up, ${F[p[1]][0]} across`])))}
   ${sec("axes", "Axes", `<div class="ax">Y<select id="yk">${opt(yk)}</select>${logBtn("ly")}</div>${find ? "" : rngHTML(yk, F)}<div class="ax">X<select id="xk">${opt(xk)}</select>${logBtn("lx")}</div>${find ? "" : rngHTML(xk, F)}`)}
   ${find ? sec("colour", "Colour", colorSel(t.cats, F, v)) + `<label class="ck"><input type="checkbox" id="useEst"><span>◌ Estimates</span><span></span></label>` : filterSecs(v, t, F, ty, c, opt)}`;
+}
+// "Fits dexterous robots" and the groups it leaves out, each with what it holds; one switch brings them all back
+function fitHTML(v, c) {
+  if (!fitOn()) return ""; const K = fitAll(), on = K.every((k) => v.fit.has(k));
+  return sec("fit", "For dexterous robots", `<label class="ck" title="Everything the robot filter leaves out comes back"><input type="checkbox" id="fitall"${on ? " checked" : ""}><span><b>Show what is hidden</b></span><span>${K.filter((k) => k !== "yes").reduce((a, k) => a + (c.fit[k] || 0), 0).toLocaleString("en-US")}</span></label>
+    <div class="cks">${K.filter((k) => c.fit[k]).map((k) => `<label class="ck" title="${esc(S.meta.fits[k][1])}"><input type="checkbox" data-fit="${k}"${v.fit.has(k) ? " checked" : ""}><span>${esc(S.meta.fits[k][0])}</span><span>${c.fit[k].toLocaleString("en-US")}</span></label>`).join("")}</div>`);
 }
 function filterSecs(v, t, F, ty, c, opt) {
   return `${LIM ? sec("lim", "Filters", LIM.html(v.lim, { ...limOpt(), opts: opt(null) })) : ""}
@@ -92,7 +98,7 @@ const DEF = (t) => vDefault(t);
 function activeFilters() { // per section: how many filters are on (badges, "Clear filters")
   const v = V[S.tab], d = DEF(S.tab), all = TYPES[S.tab] || [], h = HIDE[S.tab];
   const offT = all.filter(([k]) => !v.types.has(k)).length;
-  return { type: offT ? `${all.length - offT} of ${all.length}` : "", buy: v.minSrc ? "1" : "", drv: v.drv !== "any" ? "1" : "", fw: v.fw !== "any" ? "1" : "", risk: v.risk !== "any" ? "1" : "", lim: v.lim.length ? String(LIM && LIM.on(v.lim) || "·") : "", hol: v.hol !== "any" ? "1" : "",
+  return { fit: fitOn() && [...v.fit].sort().join() !== "yes" ? `${v.fit.size} of ${fitAll().length}` : "", type: offT ? `${all.length - offT} of ${all.length}` : "", buy: v.minSrc ? "1" : "", drv: v.drv !== "any" ? "1" : "", fw: v.fw !== "any" ? "1" : "", risk: v.risk !== "any" ? "1" : "", lim: v.lim.length ? String(LIM && LIM.on(v.lim) || "·") : "", hol: v.hol !== "any" ? "1" : "",
     enc: v.enc !== "any" ? "1" : "", cad: v.cad !== "any" ? "1" : "", axes: Object.keys(v.rng).length ? String(Object.keys(v.rng).length) : "",
     show: String(["focus", "hasKm"].filter((k) => v[k] !== d[k]).length || ""), q: v.q ? "1" : "", hid: Object.values(h).some((s) => s.size) ? "1" : "" };
 }
@@ -103,6 +109,7 @@ function syncRail() { // patch the rail to the state without rebuilding it
   R.querySelectorAll("[data-s]").forEach((b) => on(b, +b.dataset.s === v.minSrc));
   ["drv", "fw", "risk", "hol", "enc", "cad"].forEach((k) => R.querySelectorAll(`[data-${k}]`).forEach((b) => on(b, b.dataset[k] === v[k])));
   R.querySelectorAll("[data-ty]").forEach((b) => (b.checked = v.types.has(b.dataset.ty)));
+  R.querySelectorAll("[data-fit]").forEach((b) => (b.checked = v.fit.has(b.dataset.fit))); if ($("fitall")) { $("fitall").checked = fitAll().every((k) => v.fit.has(k)); $("fitall").parentNode.lastElementChild.textContent = (rows("fit").length - rows().length).toLocaleString("en-US"); } // how many products the other filters would show
   ["focus", "hasKm", "refd", "reflect"].forEach((k) => $(k) && ($(k).checked = !!v[k])); if ($("useEst")) $("useEst").checked = S.useEst;
   on($("lx"), a.lx); on($("ly"), a.ly);
   if (S.railRows !== rows()) { // field counts in the axis / colour lists follow the other filters
@@ -144,9 +151,11 @@ function bindFilters() {
   each("[data-s]", (b) => (v.minSrc = +b.dataset.s));
   R.querySelectorAll("[data-tyall]").forEach((b) => (b.onclick = () => { TYPES[S.tab].forEach(([k]) => (b.dataset.tyall === "1" ? v.types.add(k) : v.types.delete(k))); again(); }));
   R.querySelectorAll("[data-ty]").forEach((b) => (b.onchange = () => { const c = b.dataset.ty; b.checked ? v.types.add(c) : v.types.delete(c); again(); }));
+  R.querySelectorAll("[data-fit]").forEach((b) => (b.onchange = () => { b.checked ? v.fit.add(b.dataset.fit) : v.fit.delete(b.dataset.fit); again(); }));
+  on("fitall", "change", (e) => { v.fit = new Set(e.target.checked ? fitAll() : ["yes"]); again(); });
   on("useEst", "change", (e) => { S.useEst = e.target.checked; again(); });
   ["focus", "refd", "hasKm", "reflect"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.checked; again(); }));
-  on("reset", "click", () => { S.zoom = null; const d = DEF(S.tab); ["q", "minSrc", "drv", "fw", "risk", "hol", "enc", "cad", "focus", "hasKm", "types", "rng", "lim"].forEach((k) => (v[k] = d[k]));
+  on("reset", "click", () => { S.zoom = null; const d = DEF(S.tab); ["q", "minSrc", "drv", "fw", "risk", "hol", "enc", "cad", "focus", "fit", "hasKm", "types", "rng", "lim"].forEach((k) => (v[k] = d[k]));
     const h = HIDE[S.tab]; Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); if ($("q")) $("q").value = ""; S.railKey = null; again(); }); // the pane is rebuilt: its handlers hold the lists just replaced
 }
 
