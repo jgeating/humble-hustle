@@ -308,4 +308,6 @@ mute = [(i, m[0]) for i, j in J.items() if not by[i].get("w") and i not in LATER
 assert not mute, mute[:9]     # "does not publish its sales" beside the sales
 hid = [i for i in ids if by[i].get("h") is None and len(by[i].get("a") or []) == 1 and by[i]["a"][0]["hi"] > 0 and by[i]["a"][0].get("f") == "cap"]
 assert not hid, hid           # its only figure is an upper limit, so the list must show it
+lean = [(i, x["covers"][:80]) for i, j in J.items() for x in j["files"][0]["d"].get("actuator_revenue") or [] if re.search(r"\b(?:first|second|other|same) (?:estimate|goods)|\b(?:as|figure|total|included|estimate) above\b|\bsee (?:above|below)\b", x["covers"], re.I)]
+assert not lean, lean[:6]     # the page orders the figures its own way, so each says itself what it counts
 print("ok", len(ids), "companies")
