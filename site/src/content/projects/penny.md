@@ -30,11 +30,11 @@ Penny is an electric platform you stand on and steer by shifting your weight. Al
 
 ## How v4 goes together
 
-<video controls playsinline preload="none" poster="/projects/vid/penny-v4-build-poster.jpg" aria-label="Animation: one wheel module of Penny v4 is built part by part, four of them drop into the frame, the battery, power board and control board open up, the foot pads go on, a cut shows the spring under a pad, and the wheels are seen driving from below" width="1280" height="720">
+<video controls playsinline preload="none" poster="/projects/vid/penny-v4-build-poster.jpg" aria-label="Animation: one wheel module of Penny v4 is built part by part, with one cut showing cooling air flowing through the hollow axle and another showing power crossing the slip ring, then four modules drop into the frame, the battery, power board and control board open up, the foot pads go on, a cut shows the spring under a pad, and the wheels are seen driving from below" width="1280" height="720">
   <source src="/projects/vid/penny-v4-build.mp4" type="video/mp4" />
 </video>
 
-*One corner built part by part, then the whole robot, in three minutes. Rendered from the CAD, no sound. It includes parts still to be fitted: a new fan and side covers, the new power board and a lower emergency stop.*
+*One corner built part by part and cut open to show the cooling air and the slip ring, then the whole robot, in three minutes. Rendered from the CAD, with simulated airflow, no sound. It includes parts still to be fitted: a new fan and side covers, the new power board and a lower emergency stop.*
 
 <div class="pn-split">
 <div>
