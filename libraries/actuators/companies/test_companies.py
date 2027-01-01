@@ -306,4 +306,6 @@ SAID = re.compile(r"(?:\b(?:20\d\d|March|December)\b[^.]{0,60}\b(?:sales|revenue
 LATER = {"axflux", "akribis-systems", "plettenberg", "faradyi", "stm", "aros"}   # the words speak of another firm, a forecast or no currency
 mute = [(i, m[0]) for i, j in J.items() if not by[i].get("w") and i not in LATER for m in [SAID.search(" ".join([j["files"][0]["d"].get("summary") or "", *(b["fact"] for b in j["files"][0]["d"].get("business") or [])]))] if m]
 assert not mute, mute[:9]     # "does not publish its sales" beside the sales
+hid = [i for i in ids if by[i].get("h") is None and len(by[i].get("a") or []) == 1 and by[i]["a"][0]["hi"] > 0 and by[i]["a"][0].get("f") == "cap"]
+assert not hid, hid           # its only figure is an upper limit, so the list must show it
 print("ok", len(ids), "companies")
