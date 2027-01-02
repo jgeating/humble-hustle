@@ -5,7 +5,7 @@
 const PAGE = (() => {
   const $ = (s) => document.querySelector(s), E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), N = (n) => Number(n).toLocaleString("en-US");
   const FIND = window.SEL || null, VIEWS = {}, ROBOT = ["core", "some", "own", "parts"], F0 = () => ({ q: "", side: "", kinds: [], cc: "", sure: "", mk: [...ROBOT], sort: "act" }); // opens on companies with something for dexterous robots (owner 2027-01-01; markets.json)
-  let D = null, V = [], BY = {}, F = F0(), S = { view: "table", id: "", who: "" }, shown = 250, sheet = true, bareOpen = false;
+  let D = null, V = [], BY = {}, F = F0(), S = { view: "table", id: "", who: "" }, shown = 500, sheet = true, bareOpen = false;
   // ---------- money ----------
   const r3 = (x) => (x >= 100 ? Math.round(x) : +x.toPrecision(2)), one = (v) => (v >= 999.5e6 ? `$${v >= 1e10 ? r3(v / 1e9) : +(v / 1e9).toFixed(1)}B` : v >= 999.5e3 ? `$${r3(v / 1e6)}M` : v >= 1e3 ? `$${r3(v / 1e3)}k` : `$${Math.round(v)}`);
   const FLAG = { plan: "a target or forecast", part: "part of a year, or part of a larger figure", wide: "counts more than actuators", own: "mostly sales inside its own group" }, COUNT = { sum: "total so far, not a year", part: "part of a year, or one order", base: "machines in use, not sales", plan: "a target or forecast", wide: "other goods, or not said what" };
@@ -115,7 +115,7 @@ const PAGE = (() => {
     facts: [["Actuator sales", (r) => { const a = fig(r); return a && (none(a) ? "none found" : `${money(a)}, ${when(a.y, a.to)}, ${BASIS[a.b] || a.b}${a.f === "plan" ? `, ${FLAG.plan}` : ""}${a.say ? ` (${a.say})` : ""}`); }], ["Do not add", (r) => r.o && over(r)], ["That figure covers", (r) => { const a = fig(r); return a && `${kind(a.k)[0]}: ${a.cov}`; }], ["Whole-company sales", (r) => r.w && `${wv(r.w)}, ${when(r.w.y, r.w.to, r.w.nd)}${r.w.pl ? `, ${FLAG.plan}` : ""}${r.w.s === "group" ? ", whole group" : ""}`], ["Units", (r) => r.u && `${count(r.u)}${r.u.f ? ` (${COUNT[r.u.f]})` : ""}${r.u.old ? " (old count)" : ""}: ${[r.u.y, r.u.what].filter(Boolean).join(", ")}`], ["Country", (r) => cc(r.c)], ["Checked", (r) => (r.ok ? "by a second reader" : "not yet")], ["About", (r) => r.t]],
     filters: () => { const a = F0(); return Object.keys(a).filter((k) => k !== "sort" && JSON.stringify(F[k]) !== JSON.stringify(a[k])).length; }, cur: () => BY[S.id] || null, side: () => (innerWidth > 760 ? $("#right") : null), before: () => $("#pane"), open: (r) => open(r.id),
     changed(what) { if (what === "mode") findUI(); else if (what === "pick") { FIND.refill(); fold("noside", "#rtog", false); } table.top = what !== "pick"; render(false); } };
-  function set(o) { Object.assign(F, o); shown = 250; table.top = true; if (FIND && FIND.free) FIND.mode("filter"); render(false); }
+  function set(o) { Object.assign(F, o); shown = 500; table.top = true; if (FIND && FIND.free) FIND.mode("filter"); render(false); }
   function wire() {
     $("#q").oninput = (e) => set({ q: e.target.value });
     $("#filt").addEventListener("click", (e) => { const b = e.target.closest("[data-side]"); if (b) set({ side: b.dataset.side, cc: "" }); else if (e.target.id === "clear") set({ ...F0(), sort: F.sort }); });

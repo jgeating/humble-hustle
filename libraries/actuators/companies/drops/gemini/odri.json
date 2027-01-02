@@ -1,0 +1,258 @@
+{
+  "company": "ODRI",
+  "local_name": "Open Dynamic Robot Initiative",
+  "country": "DE",
+  "side": "elsewhere",
+  "researched": "2027-01-02",
+  "by": "gemini",
+  "summary": "Open-source robotics hardware consortium started by the Max Planck Institute for Intelligent Systems in Germany, New York University, and LAAS-CNRS. It publishes BSD-licensed blueprints, motor electronics, and software for 9:1 dual-stage timing-belt brushless actuator modules, Solo quadrupeds, the Bolt biped, and TriFinger manipulators. ODRI has no commercial factory sales; third parties including PAL Robotics, PWB Encoders, and Beta Layout have sold kits, encoder assemblies, or boards independently.",
+  "revenue": [],
+  "actuator_revenue": [],
+  "units": [],
+  "customers": [],
+  "suppliers": [],
+  "factories": [],
+  "business": [
+    {
+      "fact": "Multi-institution open-source robotics collaboration across the Motion Generation and Control Group, Dynamic Locomotion Group, and Robotics Central Scientific Facility at the Max Planck Institute for Intelligent Systems (Tübingen and Stuttgart, Germany), the Machines in Motion Laboratory at New York University Tandon School of Engineering (Brooklyn, United States), and the Gepetto Team at LAAS-CNRS (Toulouse, France), releasing hardware blueprints and software under the BSD 3-Clause license (BSD 2-Clause for Master Board and Power Board).",
+      "year": 2020,
+      "url": "https://open-dynamic-robot-initiative.github.io/"
+    },
+    {
+      "fact": "Foundational architecture paper published in IEEE Robotics and Automation Letters (DOI 10.1109/LRA.2020.2976639, arXiv:1910.00093, February 2020) documented the 9:1 dual-stage belt actuator module, optical foot contact switch, 2-DOF leg, and 8-DOF Solo quadruped, supported by New York University, Max Planck Institute for Intelligent Systems Grassroots projects, European Union Horizon 2020 grants 780684 and 637935, the US National Science Foundation (CMMI-1825993), a Google Faculty Research Award, and an Independent Max Planck Researcher Grant.",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/1910.00093"
+    },
+    {
+      "fact": "Public GitHub organization hosts 41 projects led by open_robot_actuator_hardware (1,578 stars, 268 forks), open-dynamic-robot-initiative.github.io (164 stars, 30 forks), master-board (140 stars, 53 forks, active through June 2026), open-motor-driver-initiative (126 stars, 21 forks, active through September 2025), robot_fingers (49 stars, active through November 2026), solo (46 stars), robot_properties_solo (45 stars), trifinger_simulation (43 stars), blmc_drivers (36 stars), bolt (26 stars), odri_control_interface (16 stars), power-board (14 stars), and udriver_firmware (9 stars).",
+      "year": 2026,
+      "url": "https://github.com/open-dynamic-robot-initiative"
+    },
+    {
+      "fact": "Open-source Actuator Module Core v1 bill of materials lists third-party commercial off-the-shelf components rather than consortium procurement contracts: T-Motor Antigravity 4004 300 kV outrunner motors (Globeflight or T-Motor), Broadcom AEDT-9810-Z00 optical encoders or AEDM-5810-Z12 kits (Mouser, DigiKey), custom 625 CPR codewheels from PWB Encoders GmbH (#104768), Conti Synchroflex AT3 GEN III steel-cord polyurethane belts (Reiff, Beltingonline), miniature EZO stainless steel bearings (SBN, EZO USA, Emiliana Cuscinetti, Doppiaemme) or SKF 623-2Z bearings (RS), Kabeltronik LifY flexible wires, Hirose DF13 connectors, Conrad polyamide screws, and Online Schrauben stainless fasteners.",
+      "year": 2021,
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/actuator_module_v1/README.md"
+    },
+    {
+      "fact": "Prototyping at MPI-IS Tübingen uses Stratasys Fortus 360mc FDM printers (PC-ABS black with SR20 soluble support) for actuator shells and body frames and a 3D Systems Projet 3500 HD Max Multijet printer (VisiJet M3X) for precision timing pulleys, while external builders are directed to 3D Systems On-Demand Manufacturing for SLS Duraform HST shells and SLA Accura Extreme Grey pulleys with positive-Z print orientation.",
+      "year": 2021,
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/actuator_module_v1/details/details_3d_printed_parts.md"
+    },
+    {
+      "fact": "Custom electronics documentation publishes Eagle CAD and production Gerber files allowing research teams to order pre-assembled PCBs directly from Beta Layout (replication order numbers AU-201909/38760 for MicroDriver v2 at around EUR 50 per board in component cost and AN5eea24ae72697 for Master Board v2 at around EUR 35 per board in component cost) or MacroFab, with end users soldering 7 mOhm phase shunt resistors (Bourns CRE2512-FZ-R007E-3), Hirose DF13 headers, HanRun HR911105A Ethernet jacks (CSD Electronics), and NeoPixel LEDs.",
+      "year": 2021,
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/electronics/micro_driver_electronics/README.md"
+    },
+    {
+      "fact": "Reported self-build material costs are around EUR 4,000 for an 8-DOF Solo 8 quadruped (IEEE RA-L 2020), around EUR 6,000 in July 2020 to around EUR 6,300 plus tax excluding the Lord Microstrain 3DM-CX5-25 IMU in October 2022 for a 12-DOF Solo 12 quadruped, and around USD 5,000 for a 9-DOF TriFingerEdu manipulator (arXiv:2008.03596).",
+      "year": 2022,
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/issues/50"
+    },
+    {
+      "fact": "Actuator Module Core v1.1 partnered with PWB Encoders GmbH (Eisenach and Krauthausen, Germany) to offer an off-the-shelf Plug & Play ODRI Encoder Kit v1.0 (Order No. 109381, 11 g) containing the machined 4 mm stainless motor shaft with pre-aligned 625 CPR codewheel and 10-tooth aluminum motor pinion, 10-tooth aluminum 7075 center pulley, and chamfered Broadcom AEDT-9810-Z00 encoder head, removing machine-shop work and manual codewheel gluing.",
+      "year": 2021,
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/actuator_module_v1/actuator_module_v1.1.md"
+    },
+    {
+      "fact": "Barcelona robotics company PAL Robotics collaborated with ODRI from July 2021 to manufacture and sell assembled Solo 12 robots and Solo 12 DIY kits (in single units plus 3-pack and 5-pack educational bundles, also listed in Japan via Tegara Corporation's Unipos procurement service in the under JPY 3,000,000 tier); PAL Robotics subsequently discontinued Solo 12 sales, took down its dedicated product portal, and separately contributed to the Open Motor Driver Initiative (MC21R01).",
+      "year": 2025,
+      "url": "https://pal-robotics.com/blog/advanced-quadruped-platform-solo-12-available/"
+    },
+    {
+      "fact": "Peer-reviewed robotics studies confirm independent hardware deployments and controller validation on Solo 12 across LAAS-CNRS and ANITI Toulouse, NAVER LABS Europe (Meylan, France), Istituto Italiano di Tecnologia (IIT, Genoa), University of Trento, and New York University, including deep reinforcement learning locomotion (arXiv:2309.16683), acyclic multi-contact planning (arXiv:2209.15566), and visual parkour control (arXiv:2409.13678).",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2409.13678"
+    },
+    {
+      "fact": "Hardware family expanded from Solo 8 (8-DOF, 2.2 kg) and Solo 12 (12-DOF, 2.5 kg tethered or 2.8 kg untethered v1.1) into 9-DOF TriFinger manipulators (TriFingerEdu and TriFingerPro clusters used in MPI-IS Real Robot Challenge competitions), the 3-DOF NYU Finger, the 6-DOF Bolt point-foot biped (1.34 kg with 200 mm extended legs), and LAAS-CNRS uOmodri (udriver v3) TMS320F28388D boards supporting RS-485, CAN-FD, and EtherCAT extension.",
+      "year": 2024,
+      "url": "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative"
+    }
+  ],
+  "products": [
+    {
+      "family": "Brushless Actuator Module Core (v1 and v1.1)",
+      "models": "Actuator Module Core v1, Actuator Module Core v1.1 (no v2 actuator folder exists in open_robot_actuator_hardware; v2 designates 2-DOF legs, Solo 8 v2, MicroDriver v2, and Master Board v2)",
+      "specs": "Proprioceptive torque-controlled joint module built around a T-Motor Antigravity 4004 300 kV outrunner motor (24 magnets, 12 pole pairs, 18 slots, WYE configuration, 45 mm rotor, 53 g mass, torque constant 0.025 N·m/A), dual-stage 9:1 Conti Synchroflex AT3 GEN III steel-cord polyurethane timing-belt transmission (two 3:1 stages: 50-tooth 150 mm x 4 mm primary belt and 67-tooth 201 mm x 6 mm secondary belt, custom modified AT3 anti-backlash 10-tooth aluminum 7075 motor and center pulleys, 30-tooth SLA/MultiJet pulleys), Broadcom AEDT-9810-Z00 or AEDM-5810-Z12 optical encoder (5,000 PPR / 20,000 quadrature CPR with ABZ index pulse on 25.56 mm codewheel, 5 g), and EZO stainless steel bearings (61705 2RS VA output, MR84 VA motor/center, 683 2Z VA tensioner). Module weighs 150 g (95 g internal core without printed shell; 148-160 g across Solo 12 shell variants) at 160 mm segment length (extended to 200 mm in Bolt upper leg) and outputs 2.5 N·m in hardware documentation (2.7 N·m theoretical peak in IEEE RA-L 2020 from 0.225 N·m/A x 12 A). Version 1.1 adopts PWB Encoders' pre-assembled ODRI Encoder Kit v1.0 (#109381, 11 g).",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/actuator_module_v1/README.md"
+    },
+    {
+      "family": "BLMC MicroDriver v2 and TI Evaluation Motor Driver Electronics",
+      "models": "MicroDriver v2 (udriver), TI LAUNCHXL-F28069M + dual BOOSTXL-DRV8305EVM evaluation stack",
+      "price": "Open BOM component cost around EUR 50 per MicroDriver v2 board via Beta Layout (excluding user-soldered shunt resistors and connectors); not sold directly by ODRI",
+      "specs": "Dual-axis brushless FOC torque-control electronics using a Texas Instruments TMS320F28069M microcontroller and two DRV8305 gate drivers executing 10 kHz FOC per motor (20 kHz PWM dual-motor; 15 kHz FOC / 45 kHz PWM single-motor) and 1 kHz host updates. Reference TI evaluation stack weighs 85 g (up to 45 V, 15 A continuous / 20 A peak per motor, CAN or USB). Miniaturized MicroDriver v2 measures 51 x 50 mm on a 6-layer 35 um copper FR4 PCB weighing 13 g (6x lighter and 10x smaller), operates from 5-32 V (run at 24 V; 40 V rated), and exchanges 272-bit bidirectional state/command frames over 8 MHz SPI in under 35 us (or CAN bus).",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/electronics/micro_driver_electronics/README.md"
+    },
+    {
+      "family": "Master Board v2 and Power Management Board",
+      "models": "Master Board v2, Power Board",
+      "price": "Open BOM component cost around EUR 35 per Master Board v2 via Beta Layout (excluding RJ45 jack and NeoPixels); not sold directly by ODRI",
+      "specs": "Master Board v2 is a 65 x 35 mm, 19 g, 2-layer FR4 central bus controller built around an ESP32 dual-core 240 MHz Xtensa LX6 SoC (5-30 V supply). It addresses up to 8 MicroDriver SPI slaves (up to 16 brushless motors) via up to 80 MHz DMA SPI, polls a UART IMU (Lord Microstrain 3DM-CX5-25) at 1 kHz, and links to a real-time PC via 100 Mbit/s raw Ethernet (0.2 ms round-trip) or Wi-Fi ESP-NOW multicast (1.2 ms round-trip, about 4% packet loss). Companion Power Board (65 x 35 mm, 16 g) provides 40 A / 32 V DC load switching, inrush current limiting, SPI voltage/current/energy telemetry, E-stop cutoff, and 8x XT30 outputs.",
+      "url": "https://github.com/open-dynamic-robot-initiative/master-board"
+    },
+    {
+      "family": "Open Motor Driver Initiative (uOmodri / uDriver v3)",
+      "models": "uOmodri dual-axis (udriver3), uOmodri_sa single-axis (udriver3_sa / udriver3_sa_v2), EcatExBrd EtherCAT extension, PAL Robotics MC21R01",
+      "specs": "Next-generation open-source FOC driver family designed at LAAS-CNRS around a Texas Instruments TMS320F28388D 3-core MCU, DRV8353S gate driver, CSD88599Q5DC MOSFETs, Bosch BMI088 IMU, TCAN3414 CAN-FD transceiver, and THVD2450 RS-485 transceiver. Dual-axis uOmodri remains backward-compatible with MicroDriver v2 while adding RS-485, CAN-FD, FSI, USB, and an optional EtherCAT extension board (EcatExBrd).",
+      "url": "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative"
+    },
+    {
+      "family": "Solo 8 and Solo 12 Open-Source Quadrupeds",
+      "models": "Quadruped 8-DOF v1/v2 (Solo 8), Quadruped 12-DOF v1 (Solo 12 tethered), Quadruped 12-DOF v1.1 (Solo 12 Autonomy)",
+      "price": "DIY BOM around EUR 4,000 (Solo 8) and around EUR 6,000-6,300 excluding IMU (Solo 12); commercial PAL Robotics Solo 12 discontinued (listed under JPY 3,000,000 assembled in Japan in 2021)",
+      "specs": "Lightweight open-source quadrupeds built from 8 or 12 identical 9:1 actuator modules and 3D-printed shells. Solo 8 v1/v2 weighs 2.2 kg (1.7-1.9 kg in v2 with MicroDrivers), stands 0.24 m (0.34 m max), folds to 5 cm height, jumps 0.65 m, and achieves 266 N/m measured leg stiffness (dimensionless stiffness 10.8). Solo 12 v1 weighs 2.5 kg (45 x 30 x 6 cm folded, 485 g per 3-DOF leg, 215-325 deg hip AA range, multi-turn hip FE/knee, 6x MicroDriver v2, Master Board v2, Lord Microstrain 3DM-CX5-25 IMU, and 10 g 3 N optical foot contact sensors); v1.1 adds the Power Board and two 3S 850 mAh LiPo batteries (2.8 kg total).",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/quadruped_robot_12dof_v1/README.md"
+    },
+    {
+      "family": "Bolt Biped and TriFinger / NYU Finger Platforms",
+      "models": "Biped 6-DOF v1 (Bolt), TriFingerEdu v1, FingerEdu v1, NYU Finger v1",
+      "price": "DIY BOM around USD 5,000 for TriFinger; open designs not sold directly by ODRI",
+      "specs": "Bolt is a 1.34 kg, 6-DOF point-foot bipedal robot combining mirrored left/right hip actuator modules (second-stage belt rotated 145 deg, 153-155 g) with extended 200 mm carbon-fiber-reinforced upper/lower legs, passive line-contact feet, 3x MicroDriver v2, and Master Board v2. TriFingerEdu is a 9-DOF three-finger manipulator (three 930 g fingers, 9 actuator modules, TI evaluation electronics, Basler acA720-520uc camera, Item frame) alongside the 3-DOF NYU Finger tabletop platform.",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/biped_6dof_v1/README.md"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Project maintainers explicitly advise against using Actuator Module Core v1 for a 6-DOF robotic arm because it has no output-side joint encoder (transmission belt elasticity causes end-effector position errors) and continuous static payload holding overheats the small 53 g brushless motor, which was sized for brief dynamic legged impacts.",
+      "where": "GitHub open_robot_actuator_hardware issue #9 (May 2020)",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/issues/9"
+    },
+    {
+      "says": "During commercial Solo 12 assembly, PAL Robotics engineers reported cramped hip shoulder cable routing where consecutive 90-degree wire bends twisted and stripped insulation and made harness replacement tedious, prompting a revised Hip AA Support shell that widened the internal cable slot from 4 mm to 7 mm.",
+      "where": "GitHub open_robot_actuator_hardware issues #36 and #38 (May 2021)",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/issues/36"
+    },
+    {
+      "says": "The IEEE RA-L 2020 paper notes that using low-cost drone outrunner motors introduces torque ripple at very low speeds (requiring active compensation for slow precision tasks), while motor-current impedance control diverges above 150 N/m desired leg stiffness (measuring 266 N/m at 360 N/m command without active damping) due to friction, belt compliance, and lack of joint-side position sensing.",
+      "where": "IEEE RA-L 2020 / arXiv:1910.00093 (February 2020)",
+      "url": "https://arxiv.org/abs/1910.00093"
+    },
+    {
+      "says": "Community builders documented production and tolerance rough edges: 3D-printed bearing seats vary across printers and fail to retain bearings if oversized, unreinforced FDM lower legs flex laterally into gait oscillations (issue #48), the MicroDriver v2 Eagle file showed 2200 pF where the BOM listed 0.047 uF (issue #60), Master Board v2 manufacturing files had 0402/0603 and RJ45 footprint mismatches (issue #93), and the motor shaft drawing omitted flat width (issue #58).",
+      "where": "GitHub open_robot_actuator_hardware and master-board issues (2020-2024)",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/issues/60"
+    },
+    {
+      "says": "Prospective Solo 12 builders reported in 2026 that the project's Discourse forum (odri.discourse.group) went offline permanently, making community troubleshooting harder, while cost-conscious builders noted that the Lord Microstrain IMU (around USD 1,500) and custom machined/codewheel sourcing keep total Solo 12 build costs relatively high for hobbyists.",
+      "where": "GitHub open_robot_actuator_hardware issues #50 and #62 (2022-2026)",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/issues/62"
+    }
+  ],
+  "shops": [
+    {
+      "site": "PAL Robotics (Discontinued Solo 12 Seller)",
+      "name": "PAL Robotics S.L. (Solo 12)",
+      "facts": "Manufactured and sold assembled Solo 12 quadrupeds and DIY Solo 12 kits (including 3-pack and 5-pack educational bundles with calibration jig, programmers, and Microstrain IMU) by quote starting July 2021; PAL Robotics subsequently discontinued Solo 12 sales, retired solo.pal-robotics.com, and lists the robot as no longer available for sale.",
+      "url": "https://pal-robotics.com/blog/advanced-quadruped-platform-solo-12-available/"
+    },
+    {
+      "site": "Tegara Unipos (Discontinued Japan Procurement)",
+      "name": "Unipos / TEGAKARI (Solo 12)",
+      "facts": "Japanese academic overseas-procurement dealer listed PAL Robotics' Solo 12 KIT and Solo 12 Assembled configurations from August 2021 and placed Solo 12 Assembled in its under JPY 3,000,000 budget tier in October 2021; the dedicated Unipos product page is no longer active following PAL Robotics' discontinuation.",
+      "url": "https://www.tegakari.net/2021/10/recommends_budget_2021/"
+    },
+    {
+      "site": "PWB Encoders GmbH",
+      "name": "ODRI Encoder Kit v1.0 (#109381) and 625 CPR Codewheel (#104768)",
+      "facts": "German encoder specialist selling worldwide on quote two subassemblies built for ODRI actuator modules: the standalone 625 CPR codewheel (#104768, 7 mm ID, 25.56 mm OD) and the Plug & Play ODRI Encoder Kit v1.0 (#109381, 11 g) comprising the pre-assembled motor shaft with codewheel, aluminum 7075 center pulley, and chamfered Broadcom AEDT-9810-Z00 encoder head.",
+      "url": "https://www.pwb-encoders.com/en/robotics"
+    },
+    {
+      "site": "Beta Layout (PCB Pool Replication)",
+      "name": "MicroDriver v2 (AU-201909/38760) & Master Board v2 (AN5eea24ae72697)",
+      "facts": "German PCB manufacturer authorized by ODRI to replicate MicroDriver v2 and Master Board v2 placed boards worldwide on quote; documented component cost averaged around EUR 50 per MicroDriver v2 and EUR 35 per Master Board v2 (excluding user-soldered shunt resistors, Hirose DF13 headers, RJ45 jack, and NeoPixel LEDs).",
+      "url": "https://us.beta-layout.com/pcb/"
+    },
+    {
+      "site": "3D Systems On-Demand Manufacturing",
+      "name": "ODRI Shells (SLS Duraform HST) and Pulleys (SLA Accura Extreme Grey)",
+      "facts": "Commercial rapid-prototyping service documented for ordering ODRI actuator shells and precision timing pulleys via engineering quote to lock positive-Z build orientation.",
+      "url": "https://www.3dsystems.com/on-demand-manufacturing"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Open Robot Actuator Hardware Overview (Electronics, Mechanics, Solo, Bolt, TriFinger)",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware",
+      "read": true
+    },
+    {
+      "title": "Brushless Actuator Module Core v1 Documentation and BOM",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/actuator_module_v1/README.md",
+      "read": true
+    },
+    {
+      "title": "Brushless Actuator Module Core v1.1 Documentation (ODRI Encoder Kit)",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/actuator_module_v1/actuator_module_v1.1.md",
+      "read": true
+    },
+    {
+      "title": "PWB Encoders Plug & Play ODRI Encoder KIT 1.0 Flyer (20210407_ODRI-KIT-new.pdf)",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/raw/master/mechanics/general/details/20210407_ODRI-KIT-new.pdf",
+      "read": true
+    },
+    {
+      "title": "Micro Driver Electronics Documentation and Beta Layout Ordering Guide",
+      "url": "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/electronics/micro_driver_electronics/README.md",
+      "read": true
+    },
+    {
+      "title": "Master Board Hardware, SPI Protocol, and Ordering Guide",
+      "url": "https://github.com/open-dynamic-robot-initiative/master-board",
+      "read": true
+    },
+    {
+      "title": "Open Motor Driver Initiative (uOmodri / TMS320F28388D) Hardware & Firmware",
+      "url": "https://github.com/open-dynamic-robot-initiative/open-motor-driver-initiative",
+      "read": true
+    },
+    {
+      "title": "arXiv:1910.00093 / IEEE RA-L 2020: An Open Torque-Controlled Modular Robot Architecture for Legged Locomotion Research",
+      "url": "https://arxiv.org/abs/1910.00093",
+      "read": true
+    },
+    {
+      "title": "arXiv:2008.03596: TriFinger: An Open-Source Robot for Learning Dexterity",
+      "url": "https://arxiv.org/abs/2008.03596",
+      "read": true
+    },
+    {
+      "title": "PAL Robotics Solo 12 Availability and Discontinuation Notice",
+      "url": "https://pal-robotics.com/blog/advanced-quadruped-platform-solo-12-available/",
+      "read": true
+    },
+    {
+      "title": "TEGAKARI / Unipos Solo 12 Article and October 2021 Budget Guide",
+      "url": "https://www.tegakari.net/2021/08/solo12/",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Corporate registration, annual revenue, actuator sales, unit shipment counts, commercial factory facilities, and paid B2B buyer or supplier contracts for ODRI as a legal entity",
+      "where": "Open Dynamic Robot Initiative website, 41 GitHub projects, IEEE RA-L 2020 paper, and PAL Robotics notices",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Actuator Module v2 design folder or revised actuator core beyond v1 and v1.1",
+      "where": "open_robot_actuator_hardware tree and open-motor-driver-initiative",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Active commercial list prices or live store pages for assembled Solo 8, Solo 12, or standalone ODRI actuator kits across PAL Robotics, Unipos, Generation Robots, MAB Robotics, and PWB Encoders",
+      "where": "pal-robotics.com, unipos.net, tegakari.net, generationrobots.com, mabrobotics.pl, and pwb-encoders.com",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Max Planck Institute for Intelligent Systems press release on Solo quadruped robotics",
+      "where": "is.mpg.de",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Real Robot Challenge TriFingerPro hardware cluster documentation",
+      "where": "real-robot-challenge.com",
+      "result": "not found"
+    }
+  ],
+  "notes": "ODRI (Open Dynamic Robot Initiative) is an open-source research consortium initiated by the Max Planck Institute for Intelligent Systems, New York University, and LAAS-CNRS rather than a commercial factory manufacturer. Whole-company sales, actuator sales, unit counts, commercial buyers, suppliers, and factory sites remain empty because ODRI does not manufacture or sell hardware as a legal commercial entity, and open-source BOM parts (T-Motor Antigravity 4004 motors, Broadcom encoders, Conti Synchroflex belts, EZO bearings, and Texas Instruments microcontrollers) are documented under business and product specifications. Third-party commercial sellers and fabrication partners (PAL Robotics' discontinued Solo 12 kits, Unipos academic procurement, PWB Encoders' #109381 encoder subassembly, Beta Layout PCB replication, and 3D Systems printing) operate independently."
+}
