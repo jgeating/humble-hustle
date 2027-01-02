@@ -29,6 +29,9 @@ await Promise.all([
   round('/explorer/', { x: 'mass_g', y: 'Km_out', r2: { Km_out: [0.5, 500] }, n: [{ k: 'mass_g', op: 'le', a: 5000, b: null }], ft: ['sensor', 'yes'] }, 'vendor'),
   round('/motors/explorer/', { x: 'mass_g', y: 'Km', r2: { Km: [0.001, 5] }, n: [{ k: 'mass_g', op: 'le', a: 5000, b: null }] }, 'vendor'),
   (async () => { const p = await open('/explorer/'); const all = await p.evaluate(() => { shared.set({}); return rows().length === S.A.length; }); check('a code older than the robot filter shows everything', all);
+    const pics = async (o) => { await p.evaluate((o) => shared.set(o), o); await p.waitForTimeout(600); return p.$$eval('#center .pk', (L) => L.length); };
+    await p.waitForFunction(() => S.img && Object.keys(S.img.by_id || {}).length > 99, null, { timeout: 20000 });
+    for (const [name, o] of [['the robot filter on', { ft: ['yes'] }], ['an older code', {}], ['one hidden group', { ft: ['sensor'] }]]) { const n = await pics(o); check(`pictures on the chart with ${name}`, n >= 4, n); }
     await p.evaluate(() => { shared.set({ ft: ['yes'] }); }); check('no note while products show', await p.isHidden('#fitnil'));
     await p.fill('#q', 'Harmonic Drive'); await p.waitForFunction(() => !document.querySelector('#fitnil').hidden, null, { timeout: 5000 }).catch(() => {}); const t = await p.innerText('#fitnil'); check('the empty chart says what hides the products', /\d+ products that match are hidden by the robot filter/.test(t), t);
     const sum = await p.$$eval('#filters [data-fit]', (L) => L.reduce((a, b) => a + +b.parentNode.lastElementChild.textContent.replace(/,/g, ''), 0)), n = +t.match(/[\d,]+/)[0].replace(/,/g, ''); check('the groups add up to the hidden ones', sum === n, [sum, n]);

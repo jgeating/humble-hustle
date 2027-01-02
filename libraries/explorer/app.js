@@ -222,7 +222,8 @@ const shared = {
   },
 };
 const TRIS = ["drv", "fw", "risk", "hol", "enc", "cad"], SWS = ["focus", "hasKm", "refd", "reflect"];
-const picking = () => !(FIND && FIND.busy) && !V[S.tab].all && !Object.values(activeFilters()).some(Boolean) && !V[S.tab].color.startsWith("n:");
+// pictures on the plot until a filter narrows it; the robot filter only sets which products they are chosen from
+const picking = () => !(FIND && FIND.busy) && !V[S.tab].all && !Object.entries(activeFilters()).some(([k, x]) => x && k !== "fit") && !V[S.tab].color.startsWith("n:");
 const shortName = (v) => v.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), "");
 const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26); // photo size follows the chart's width
 // a name is drawn under its photo: half its width, and the box photo + name takes
@@ -288,7 +289,7 @@ function draw() {
   const sx = (a) => L + pw * (lx ? Math.log(a / x0) / Math.log(x1 / x0) : (a - x0) / (x1 - x0));
   const sy = (a) => Tp + ph * (1 - (ly ? Math.log(a / y0) / Math.log(y1 / y0) : (a - y0) / (y1 - y0)));
   if (pk) { // chosen once per chart, so opening a record narrows the chart and may drop a few, never swaps them
-    const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length, GRP.key].join();
+    const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length, GRP.key, fitOn() ? [...v.fit].sort().join("|") : ""].join();
     if (S.want && S.want.k === [S.tab, xk, yk, lx, ly].join() && !(S.picks && S.picks.k === k)) S.picks = { k, photos: gr || pts.filter((p) => imgOf(p.r)).length >= PICKS, ids: S.want.ids }; // a shared view brings its own picks (share.js)
     const had = S.picks && S.picks.k === k && S.picks.ids;
     const photos = had ? S.picks.photos : gr || pts.filter((p) => imgOf(p.r)).length >= PICKS; // families and companies: only those with a picture get a big mark, so none overlap
