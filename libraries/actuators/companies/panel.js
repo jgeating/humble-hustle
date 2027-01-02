@@ -18,7 +18,7 @@ const PANEL = (() => {
   function share(a) { if (a.share_low == null || a.share_high == null) return ""; return a.share_low <= 0 && a.share_high > 0 ? `at most ${pct(a.share_high)}`.replace("at most less", "less") : a.share_high - a.share_low < 0.005 ? pct(a.share_high) : `${pct(a.share_low)} to ${pct(a.share_high)}`; }
   function of(a, m, d, w) { // a share is only worth reading beside the total it is a share of
     const t = share(a), r = (d.revenue || [])[m.sb]; if (!t || !(a.high_usd > 0)) return "";
-    if (!r) return `<p>${t} of ${w ? "another total than the one beside it" : "a total that is not published"}: see how it was ${a.basis === "estimate" ? "estimated" : "worked out"}</p>`;
+    if (!r) return `<p>${t} of the total it was worked out from: see how it was ${a.basis === "estimate" ? "estimated" : "worked out"}</p>`;
     return w && w.i === m.sb ? `<p>${t} of the whole-company sales ${w.p ? "shown, which are only a part" : "shown"}</p>` : `<p>${t} of ${total(r)}${r.plan ? `, ${FLAG.plan}` : ""}: ${E(r.of)}, ${when(r.year, r.to, r.undated)}</p>`;
   }
   const said = (a, m) => (m.say ? `<p><b>${m.ends ? "The two ends count different things:" : "Mind:"}</b> ${E(m.say)}</p>` : "") + (a.note ? `<p>${E(a.note)}</p>` : "");
