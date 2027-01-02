@@ -344,6 +344,8 @@ def build(write=True):
         c = renown.find(known, d["company"])
         A = actuator(d, look)
         h = next((i for f in (None, "plan") for i, a in enumerate(A) if a.get("f") == f and a["hi"] > 0), None)   # the first the researcher gave that is a full year, else a forecast
+        if h is None and any(a["hi"] <= 0 and not a.get("f") for a in A):   # nothing published for the actuators alone, but a limit from above is: lead with it
+            h = next((i for i, a in enumerate(A) if a.get("f") == "cap" and a["hi"] > 0), None)
         ex = lambda side: sum(1 for e in E if e[0 if side == "c" else 1] == "@" + cid)   # noqa: E731
         names = sorted({n for x in (d.get("customers") or []) + (d.get("suppliers") or []) for r, n in x.get("refs", []) if r})
         row = {"id": cid, "n": d["company"], "ln": d.get("local_name") or "", "c": d["country"], "cn": int(d["side"] == "china"), "t": d["summary"], "a": A, "h": h, "w": whole(d), "u": facts.units(d), "p": staff(d, c, hand["group_staff"], listed), "o": over.get(cid),

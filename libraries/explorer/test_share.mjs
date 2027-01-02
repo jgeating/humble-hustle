@@ -32,6 +32,7 @@ await Promise.all([
     const pics = async (o) => { await p.evaluate((o) => shared.set(o), o); await p.waitForTimeout(600); return p.$$eval('#center .pk', (L) => L.length); };
     await p.waitForFunction(() => S.img && Object.keys(S.img.by_id || {}).length > 99, null, { timeout: 20000 });
     for (const [name, o] of [['the robot filter on', { ft: ['yes'] }], ['an older code', {}], ['one hidden group', { ft: ['sensor'] }]]) { const n = await pics(o); check(`pictures on the chart with ${name}`, n >= 4, n); }
+    await p.evaluate(() => shared.set({ q: 'maxon' })); await p.waitForTimeout(400); await p.click('button[data-a="0"]'); await p.waitForTimeout(600); check('Picks keeps the hidden groups on show', await p.evaluate(() => rows().length === S.A.length));
     await p.evaluate(() => { shared.set({ ft: ['yes'] }); }); check('no note while products show', await p.isHidden('#fitnil'));
     await p.fill('#q', 'Harmonic Drive'); await p.waitForFunction(() => !document.querySelector('#fitnil').hidden, null, { timeout: 5000 }).catch(() => {}); const t = await p.innerText('#fitnil'); check('the empty chart says what hides the products', /\d+ products that match are hidden by the robot filter/.test(t), t);
     const sum = await p.$$eval('#filters [data-fit]', (L) => L.reduce((a, b) => a + +b.parentNode.lastElementChild.textContent.replace(/,/g, ''), 0)), n = +t.match(/[\d,]+/)[0].replace(/,/g, ''); check('the groups add up to the hidden ones', sum === n, [sum, n]);

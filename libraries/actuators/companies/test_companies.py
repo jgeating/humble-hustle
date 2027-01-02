@@ -224,7 +224,7 @@ for r in D["companies"]:
     assert len(r.get("a") or []) == n, r["id"]                                # every actuator figure keeps its kind beside it
     assert all(a["lo"] == 0 for a in r.get("a") or [] if a.get("f") == "cap"), r["id"]  # an upper limit is never shown as a figure
     lead = r["a"][r["h"]].get("f") if r.get("h") is not None else None
-    assert lead in (None, "plan"), r["id"]                                    # the leading one is a full year, not a slice
+    assert lead in (None, "plan") or lead == "cap" and all(x["hi"] <= 0 or x.get("f") for x in r["a"]), r["id"]                                    # the leading one is a full year, not a slice
     assert lead != "plan" or not [a for a in r["a"] if a["hi"] > 0 and not a.get("f")], r["id"]       # a forecast never stands in front of real sales
     assert not (r.get("w") or {}).get("pl") or all(x.get("plan") or facts.part_year(x) for x in j["files"][0]["d"]["revenue"] if x.get("usd")), r["id"]     # only a part of a year may stand behind a forecast
     assert all(a["k"] != "new" for x in [j["a"], *[y.get("a", []) for y in j["files"][1:]]] for a in x), r["id"]   # every figure has been read and given a kind, in a second file too

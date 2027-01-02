@@ -244,7 +244,8 @@ function pickPts(pts, sx, sy, W, H, Tp, B, keep) { // keep: only re-space picks 
 function syncPicks() {
   let b = $("picks"); const on = picking();
   if (!b) { b = document.createElement("div"); b.id = "picks"; b.className = "picks"; $("chart").append(b);
-    b.onclick = (e) => { const x = e.target.closest("button"); if (!x) return; V[S.tab].all = x.dataset.a === "1"; if (x.dataset.a === "0" && FIND && FIND.busy) { FIND.quiet(); S.railKey = null; } if (x.dataset.a === "0" && !picking()) $("reset").click(); else render(true); }; }
+    b.onclick = (e) => { const x = e.target.closest("button"); if (!x) return; V[S.tab].all = x.dataset.a === "1"; if (x.dataset.a === "0" && FIND && FIND.busy) { FIND.quiet(); S.railKey = null; } if (x.dataset.a === "0" && !picking()) { const fit = fitOn() && V[S.tab].fit; $("reset").click(); if (fit) { V[S.tab].fit = fit; render(true); } } // the groups the reader chose to see stay
+      else render(true); }; }
   b.innerHTML = `<button data-a="0" class="${on ? "on" : ""}" aria-pressed="${on}">Picks</button><button data-a="1" class="${on ? "" : "on"}" aria-pressed="${!on}">All</button>`;
 }
 
