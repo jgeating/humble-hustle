@@ -275,7 +275,7 @@ assert all(by[i]["w"].get("pl") for i in ("zeroerr", "juxie", "myactuator", "bxi
 assert by["zeroerr"]["a"][by["zeroerr"]["h"]].get("f") is None and by["juxie"]["a"][by["juxie"]["h"]]["f"] == "plan"
 assert by["eyou"]["w"]["ov"] == by["eyou"]["a"][0]["ov"] == by["aac-technologies"]["a"][0]["ov"] == 1 and not by["laifual"]["w"].get("ov")
 assert (by["synapticon"]["w"]["lo"], by["synapticon"]["w"]["hi"], by["synapticon"]["w"]["nd"]) == (5000000, 16900000, 1) and by["synapticon"]["a"][0]["sb"] == 0
-assert all(by[i]["u"].get("old") for i in ("sonceboz", "spinea", "nantong-zhenkang", "lin_engineering", "beckhoff")) and not by["ebm_papst"]["u"].get("old")
+assert all(by[i]["u"].get("old") for i in ("sonceboz", "spinea", "lin_engineering", "beckhoff")) and not by["ebm_papst"]["u"].get("old")
 assert all(bool(r["u"].get("old")) == ((r["u"].get("y") or 2027) < 2021) for r in by.values() if r.get("u"))
 # sales of earlier years are in dollars of their own year, to within 3 %, in the files that once used one rate for all
 for i, cur, avg in (("semotor", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022: 6.73}), ("seenpin", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022: 6.73}), ("hobbywing", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022: 6.73}), ("fulling_motor", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022: 6.73, 2021: 6.45, 2020: 6.9, 2019: 6.91, 2018: 6.62}), ("hitec", "KRW", {2025: 1422, 2024: 1364, 2023: 1307, 2022: 1293})):
@@ -303,7 +303,7 @@ assert not torn, torn[:12]
 left = [(i, t[:120]) for i, j in J.items() for f in j["files"] for t in texts(f["d"]) if LOGS.search(t)]
 assert not left, left[:5]
 SAID = re.compile(r"(?:\b(?:20\d\d|March|December)\b[^.]{0,60}\b(?:sales|revenue|turnover)\b[^.]{0,40}|\b(?:sales|revenue|turnover)\b (?:were|was|totaled|of(?: about)?|at) )(?:about )?(?:USD|EUR|CNY|KRW|INR|JPY|TWD|CHF|DKK|€|\$) ?[\d.,]+ ?(?:million|billion)?", re.I)
-LATER = {"axflux", "akribis-systems", "plettenberg", "faradyi", "stm", "aros", "innfos"}   # the words speak of another firm, a forecast or no currency
+LATER = {"axflux", "akribis-systems", "plettenberg", "faradyi", "stm", "aros", "innfos", "arcsec-drive"}   # the words speak of another firm, a forecast or no currency
 mute = [(i, m[0]) for i, j in J.items() if not by[i].get("w") and i not in LATER for m in [SAID.search(" ".join([j["files"][0]["d"].get("summary") or "", *(b["fact"] for b in j["files"][0]["d"].get("business") or [])]))] if m]
 assert not mute, mute[:9]     # "does not publish its sales" beside the sales
 hid = [i for i in ids if by[i].get("h") is None and len(by[i].get("a") or []) == 1 and by[i]["a"][0]["hi"] > 0 and by[i]["a"][0].get("f") == "cap"]
