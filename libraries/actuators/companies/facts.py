@@ -25,7 +25,7 @@ def part_year(r):
 
 
 MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
-TOTAL = re.compile(rf"\bsince\b|\bto date\b|\bso far\b|\bin all\b|\bin total\b|cumulativ|milestone|\bsales total\b|\bfrom 20\d\d through\b|\bup to {MONTH}|\b(?:as of|by) (?:the end of )?(?:\d+ )?(?:{MONTH} )?20\d\d", re.I)
+TOTAL = re.compile(rf"\bsince\b|\bto date\b|\bso far\b|\bin all\b(?! (?:its |the |\d+ )?(?:plants?|factor|sites?|countr|markets?|sizes?|types?))|\bin total\b|cumulativ|milestone|\bsales total\b|\bfrom 20\d\d through\b|\bup to {MONTH}|\b(?:as of|by) (?:the end of )?(?:\d+ )?(?:{MONTH} )?20\d\d", re.I)
 SHORT = re.compile(PARTYEAR.pattern + rf"|past few months|\bJanuary(?: to|–|-)|\b{MONTH} only\b|\bYTD\b|order batch|\bordered\b|single[- ]order|in one (?:order|site)|single-site|\b(?:adopted|bought|taken) by\b.*\b(?:test|testing|trial|R&D)\b|\bpilot batch\b", re.I)
 BASE = re.compile(r"\bin operation\b|installed (?:customer )?base|\bin use\b|\bdeployed\b|\boperating inside\b|\bruns in its own\b", re.I)
 PLAN = re.compile(r"\btarget(?:s|ed)?\b|\bforecast\b|\bexpected to\b|\bplanned\b|\bguidance\b", re.I)

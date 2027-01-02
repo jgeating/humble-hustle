@@ -30,7 +30,7 @@ await Promise.all([
     check('synapticon: an estimate without a year', /\$17M[^]*year not given/.test(await row('synapticon')), await row('synapticon')); check('hobbywing: ends differ', /ends count different things/.test(await row('hobbywing')) && !/reported/.test(await row('hobbywing')), await row('hobbywing'));
     await p.selectOption('#sure', 'pub'); check('hobbywing is not among published figures', !(await p.$('tr[data-id="hobbywing"]')));
     await p.selectOption('#sure', ''); await p.selectOption('#sort', 'units'); const g = await p.$$eval('tr.grp', (L) => L.map((x) => x.innerText)); await shot(p, 'r6_units');
-    check('sonceboz: an old count', /Old counts/.test(await p.$eval('tr[data-id="sonceboz"]', (r) => { while (r && !r.classList.contains('grp')) r = r.previousElementSibling; return r.innerText; })));
+    check('spinea: an old count', /Old counts/.test(await p.$eval('tr[data-id="spinea"]', (r) => { while (r && !r.classList.contains('grp')) r = r.previousElementSibling; return r.innerText; })));
     for (const w of ['Sold or made', 'Running totals', 'Machines in use', 'Targets', 'Other goods', 'Old counts']) check(`units group ${w}`, g.some((x) => x.includes(w)), g.join(' / '));
     await p.selectOption('#sort', 'people'); const first = await p.$$eval('tr.row', (L) => L.slice(0, 40).map((x) => x.dataset.id)); check('a group count does not rank', !first.includes('kollmorgen')); })(),
   (async () => { const [p, t] = await pane('#id=haozhi', 'rotary tables'); check('haozhi: the note on Unitree shows', /rotary tables/.test(t)); await p.close(); })(),

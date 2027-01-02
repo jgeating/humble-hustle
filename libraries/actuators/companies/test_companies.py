@@ -269,6 +269,7 @@ for r in by.values():                                                          #
         L = far.get(("@" + r["id"], k), [])
         assert (r.get(k) or 0) == len({x for x in L if x}) + L.count(""), (r["id"], k)
 assert by["direct-drive-tech"]["ns"] == 16
+assert by["sonceboz"]["u"]["n"] == 50000000 and not by["sonceboz"]["u"].get("f")   # "in all plants" is no running total
 assert ("@haozhi", "@ubtech") not in link and sum(bool(e[13]) for e in LINKS["links"]) >= 2
 assert set(LINKS["names"]) <= {k for e in LINKS["links"] for k in e[:2]} and LINKS["ids"]["tesla"] == "tesla"
 # one rule for the year, in every figure shown: the files with a business year to February or March 2026 all say 2026
@@ -284,7 +285,7 @@ assert all(by[i]["w"].get("pl") for i in ("zeroerr", "juxie", "myactuator", "bxi
 assert by["zeroerr"]["a"][by["zeroerr"]["h"]].get("f") is None and by["juxie"]["a"][by["juxie"]["h"]]["f"] == "plan"
 assert by["eyou"]["w"]["ov"] == by["eyou"]["a"][0]["ov"] == by["aac-technologies"]["a"][0]["ov"] == 1 and not by["laifual"]["w"].get("ov")
 assert (by["synapticon"]["w"]["v"], by["synapticon"]["w"]["nd"], by["synapticon"]["a"][0]["lo"]) == (16900000, 1, 357000)   # a data broker's figure without a year; the accounts give only a lower limit
-assert all(by[i]["u"].get("old") for i in ("sonceboz", "spinea", "lin_engineering", "beckhoff")) and not by["ebm_papst"]["u"].get("old")
+assert all(by[i]["u"].get("old") for i in ("spinea", "lin_engineering", "beckhoff")) and not by["ebm_papst"]["u"].get("old")
 assert all(bool(r["u"].get("old")) == ((r["u"].get("y") or 2027) < 2021) for r in by.values() if r.get("u"))
 # sales of earlier years are in dollars of their own year, to within 3 %, in the files that once used one rate for all
 for i, cur, avg in (("semotor", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022: 6.73}), ("seenpin", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022: 6.73}), ("hobbywing", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022: 6.73}), ("fulling_motor", "CNY", {2025: 7.19, 2024: 7.2, 2023: 7.08, 2022: 6.73, 2021: 6.45, 2020: 6.9, 2019: 6.91, 2018: 6.62}), ("hitec", "KRW", {2025: 1422, 2024: 1364, 2023: 1307, 2022: 1293})):
