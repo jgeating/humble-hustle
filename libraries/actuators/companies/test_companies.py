@@ -260,6 +260,15 @@ for a, b in (("vaxor", "suppliers"), ("tc_drive", "suppliers"), ("hans_motor", "
     for x in no:
         assert not [e for e in LINKS["links"] if e[8] == a and e[9] and e[9] in [n for _, n in x["refs"]] and e[2] == (x.get("buys") or x.get("sells") or "")], (a, x["name"])
 assert not [e for e in LINKS["links"] if e[8] == "nsk" and "NSK holds 1,000,000 shares" in e[11]] and ("@fourier" not in {e[1] for e in LINKS["links"] if e[8] == "johnson-electric"})
+far = {}
+for e in LINKS["links"]:
+    for me, x, k in ((e[0], e[1], "nc"), (e[1], e[0], "ns")):
+        far.setdefault((me, k), []).append(x)
+for r in by.values():                                                          # Compare and the picture of who sells to whom count the same firms: a named one once, unnamed ones one by one
+    for k in ("nc", "ns"):
+        L = far.get(("@" + r["id"], k), [])
+        assert (r.get(k) or 0) == len({x for x in L if x}) + L.count(""), (r["id"], k)
+assert by["direct-drive-tech"]["ns"] == 16
 assert ("@haozhi", "@ubtech") not in link and sum(bool(e[13]) for e in LINKS["links"]) >= 2
 assert set(LINKS["names"]) <= {k for e in LINKS["links"] for k in e[:2]} and LINKS["ids"]["tesla"] == "tesla"
 # one rule for the year, in every figure shown: the files with a business year to February or March 2026 all say 2026

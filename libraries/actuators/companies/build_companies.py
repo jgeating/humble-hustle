@@ -281,6 +281,12 @@ def edges(groups, P):
     return out
 
 
+def parties(E, me, sells):
+    """How many firms stand on one side of `me`, as the picture of who sells to whom counts them (links.js side()): a named firm once, each line with an unnamed one by itself."""
+    far = [e[1 if sells else 0] for e in E if e[0 if sells else 1] == me]
+    return len({x for x in far if x}) + sum(not x for x in far)
+
+
 def actuator_page(groups, known):
     """{maker as the actuator and motor pages write it: id here}, for the link in their company panel."""
     want, by, exact = {}, {}, {f["d"]["company"]: g[0]["id"] for g in groups for f in g}
@@ -357,7 +363,7 @@ def build(write=True):
         h = next((i for f in (None, "plan") for i, a in enumerate(A) if a.get("f") == f and a["hi"] > 0), None)   # the first the researcher gave that is a full year, else a forecast
         if h is None and any(a["hi"] <= 0 and not a.get("f") for a in A):   # nothing published for the actuators alone, but a limit from above is: lead with it
             h = next((i for i, a in enumerate(A) if a.get("f") == "cap" and a["hi"] > 0), None)
-        ex = lambda side: len({e[1 if side == "c" else 0] for e in E if e[0 if side == "c" else 1] == "@" + cid})   # noqa: E731
+        ex = lambda side: parties(E, "@" + cid, side == "c")   # noqa: E731
         names = sorted({n for x in (d.get("customers") or []) + (d.get("suppliers") or []) for r, n in x.get("refs", []) if r})
         row = {"id": cid, "n": d["company"], "ln": d.get("local_name") or "", "c": d["country"], "cn": int(d["side"] == "china"), "t": d["summary"], "a": A, "h": h, "z": next((a["z"] for a in A if a["hi"] <= 0 and not a.get("f")), None) if h is None else None, "w": whole(d), "u": facts.units(d), "p": staff(d, c, hand["group_staff"], listed), "o": over.get(cid),
                "nc": ex("c"), "ns": ex("s"), "nf": len(d.get("factories") or []), "ok": int(f["checked"]), "q": "; ".join(names), "s": renown.score(c, "actuators") if c else 0,
