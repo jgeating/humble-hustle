@@ -182,7 +182,7 @@ function render(keep) {
   const c = $("center");
   if (chartTab) {
     c.style.display = "";
-    if (!$("svg")) c.innerHTML = `<div class="lvl" id="lvl"></div><div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div><div class="card" id="agal"></div>`;
+    if (!$("svg")) c.innerHTML = `<div class="lvl" id="lvl"></div><div class="fitnil" id="fitnil" role="status" hidden></div><div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div><div class="card" id="agal"></div>`;
     c.dataset.view = S.view || "plot"; // which of the three views fills the centre (route() sets S.view)
     rail(); detail(keep ? S.sel : null); draw();
     return;

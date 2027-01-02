@@ -50,6 +50,12 @@ function fitHTML(v, c) {
   return sec("fit", "For dexterous robots", `<label class="ck" title="Everything the robot filter leaves out comes back"><input type="checkbox" id="fitall"${on ? " checked" : ""}><span><b>Show what is hidden</b></span><span>${K.filter((k) => k !== "yes").reduce((a, k) => a + (c.fit[k] || 0), 0).toLocaleString("en-US")}</span></label>
     <div class="cks">${K.filter((k) => c.fit[k]).map((k) => `<label class="ck" title="${esc(S.meta.fits[k][1])}"><input type="checkbox" data-fit="${k}"${v.fit.has(k) ? " checked" : ""}><span>${esc(S.meta.fits[k][0])}</span><span>${c.fit[k].toLocaleString("en-US")}</span></label>`).join("")}</div>`);
 }
+// nothing left to show, but the robot filter hides products that match: say so where the reader looks, with the way out
+function fitNil(n) {
+  const e = $("fitnil"); if (!e) return; e.hidden = !n; if (!n) return;
+  e.innerHTML = `<span>${n === 1 ? "The one product that matches is" : `All ${n.toLocaleString("en-US")} products that match are`} hidden by the robot filter.</span> <button class="tg">Show ${n === 1 ? "it" : "them"}</button>`;
+  e.querySelector("button").onclick = () => $("fitall").click();
+}
 function filterSecs(v, t, F, ty, c, opt) {
   return `${LIM ? sec("lim", "Filters", LIM.html(v.lim, { ...limOpt(), opts: opt(null) })) : ""}
   ${S.tab === "actuators" && c.risk.any ? sec("risk", "Supply chain risk", pre("risk", [["any", "Any", D0().length], ["low", "Low", c.risk.low, S.meta.risk && S.meta.risk.what], ["lowmed", "Low or medium", c.risk.low + c.risk.med], ["high", "High", c.risk.high]])) : ""}
@@ -109,7 +115,9 @@ function syncRail() { // patch the rail to the state without rebuilding it
   R.querySelectorAll("[data-s]").forEach((b) => on(b, +b.dataset.s === v.minSrc));
   ["drv", "fw", "risk", "hol", "enc", "cad"].forEach((k) => R.querySelectorAll(`[data-${k}]`).forEach((b) => on(b, b.dataset[k] === v[k])));
   R.querySelectorAll("[data-ty]").forEach((b) => (b.checked = v.types.has(b.dataset.ty)));
-  R.querySelectorAll("[data-fit]").forEach((b) => (b.checked = v.fit.has(b.dataset.fit))); if ($("fitall")) { $("fitall").checked = fitAll().every((k) => v.fit.has(k)); $("fitall").parentNode.lastElementChild.textContent = (rows("fit").length - rows().length).toLocaleString("en-US"); } // how many products the other filters would show
+  R.querySelectorAll("[data-fit]").forEach((b) => (b.checked = v.fit.has(b.dataset.fit))); if ($("fitall")) { $("fitall").checked = fitAll().every((k) => v.fit.has(k)); const all = rows("fit"), n = all.length - rows().length, by = {}; all.forEach((r) => { by[fitOf(r)] = (by[fitOf(r)] || 0) + 1; });
+    $("fitall").parentNode.lastElementChild.textContent = n.toLocaleString("en-US"); R.querySelectorAll("[data-fit]").forEach((b) => (b.parentNode.lastElementChild.textContent = (by[b.dataset.fit] || 0).toLocaleString("en-US")));
+    fitNil(!rows().length && n); } else fitNil(0); // how many products the other filters would show
   ["focus", "hasKm", "refd", "reflect"].forEach((k) => $(k) && ($(k).checked = !!v[k])); if ($("useEst")) $("useEst").checked = S.useEst;
   on($("lx"), a.lx); on($("ly"), a.ly);
   if (S.railRows !== rows()) { // field counts in the axis / colour lists follow the other filters

@@ -262,6 +262,56 @@
    "title": "Narrow it down",
    "lessons": [
     {
+     "id": "robot-filter",
+     "title": "Start from joints that suit robots",
+     "text": [
+      "The actuator page opens on joints that suit dexterous robots: arms, hands, humanoids, legged robots. They are compact planetary joints, strain wave joints with load sensing, efficient cycloids, and joints sold for such robots.",
+      "<b>Show what is hidden</b> brings back the rest. Or tick one group, such as small servos. Open a product to read why it is in its group. The <a href=\"/libraries/actuator-companies/\">company page</a> has the same switch."
+     ],
+     "page": "actuators",
+     "state": {
+      "ft": [
+       "yes"
+      ]
+     },
+     "expect": [
+      "Show what is hidden",
+      "Fits dexterous robots"
+     ],
+     "alt": "The robot filter on the left: a switch that shows what is hidden, and the groups of products it leaves out, beside the chart",
+     "shot": {
+      "size": [
+       1420,
+       760
+      ],
+      "of": [
+       "#filters",
+       "#center"
+      ],
+      "max": [
+       880,
+       600
+      ],
+      "mark": [
+       [
+        "#filters details[data-k=fit]",
+        "",
+        4
+       ]
+      ]
+     },
+     "phone": {
+      "of": [
+       "#filters details[data-k=fit]"
+      ],
+      "max": [
+       290,
+       420
+      ],
+      "mark": []
+     }
+    },
+    {
      "id": "limits",
      "title": "Set a limit on any number",
      "text": [
