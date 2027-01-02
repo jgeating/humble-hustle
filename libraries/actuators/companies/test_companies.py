@@ -274,7 +274,7 @@ for i, j in J.items():
 assert all(by[i]["w"].get("pl") for i in ("zeroerr", "juxie", "myactuator", "bxi_robotics", "cgi-motion")) and not by["magiclab"]["w"].get("pl") and by["mabuchi_motor"]["w"]["y"] == 2025
 assert by["zeroerr"]["a"][by["zeroerr"]["h"]].get("f") is None and by["juxie"]["a"][by["juxie"]["h"]]["f"] == "plan"
 assert by["eyou"]["w"]["ov"] == by["eyou"]["a"][0]["ov"] == by["aac-technologies"]["a"][0]["ov"] == 1 and not by["laifual"]["w"].get("ov")
-assert (by["synapticon"]["w"]["lo"], by["synapticon"]["w"]["hi"], by["synapticon"]["w"]["nd"]) == (5000000, 16900000, 1) and by["synapticon"]["a"][0]["sb"] == 0
+assert (by["synapticon"]["w"]["v"], by["synapticon"]["w"]["nd"], by["synapticon"]["a"][0]["lo"]) == (16900000, 1, 357000)   # a data broker's figure without a year; the accounts give only a lower limit
 assert all(by[i]["u"].get("old") for i in ("sonceboz", "spinea", "lin_engineering", "beckhoff")) and not by["ebm_papst"]["u"].get("old")
 assert all(bool(r["u"].get("old")) == ((r["u"].get("y") or 2027) < 2021) for r in by.values() if r.get("u"))
 # sales of earlier years are in dollars of their own year, to within 3 %, in the files that once used one rate for all
