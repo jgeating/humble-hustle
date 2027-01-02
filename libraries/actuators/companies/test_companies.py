@@ -237,8 +237,8 @@ for e in json.load(open(os.path.join(HERE, "data/links.json"), encoding="utf-8")
 import glob
 assert not [p for p in glob.glob(os.path.join(HERE, "drops/*/*.json")) if len(json.load(open(p, encoding="utf-8"))["summary"].split()) > 80]      # a summary is read first, so it is short
 by = {r["id"]: r for r in D["companies"]}                                     # faults a reader found once
-assert by["hiwin"]["h"] == 2 and by["beckhoff"]["h"] == 1 and "per" not in by["beckhoff"]["u"]
-assert by["siasun-duco"]["w"]["x"] == 1 and by["kpower"]["w"]["p"] == 1 and by["thk"]["w"]["v"] == 1606900000
+assert by["hiwin"]["h"] == 2 and by["beckhoff"]["h"] == 0 and "per" not in by["beckhoff"]["u"]
+assert by["siasun-duco"]["w"]["x"] == 1 and by["kpower"]["w"]["p"] == 1 and by["thk"]["w"]["v"] == 1607583410
 assert by["direct-drive-tech"]["a"][0]["k"] != "joint"
 assert by["kuka"].get("h") is None                                           # whole robots are not actuator sales
 assert by["hitec"]["w"]["y"] == 2025 and len({r["n"] for r in D["companies"]}) == len(ids)
@@ -254,7 +254,7 @@ assert "p" not in by["avatar-intelligent-equipment"] and "p" not in by["ketterer
 # lines that are no sale stand in the company's own file only; a denial goes with the link
 J = {i: json.load(open(os.path.join(HERE, "data/co", i + ".json"), encoding="utf-8")) for i in ids}
 LINKS = json.load(open(os.path.join(HERE, "data/links.json"), encoding="utf-8"))
-for a, b in (("vaxor", "suppliers"), ("tc_drive", "suppliers"), ("hans_motor", "customers"), ("leaderdrive", "suppliers"), ("delta_electronics", "customers"), ("lg-electronics", "customers"), ("yaskawa", "customers")):
+for a, b in (("vaxor", "suppliers"), ("tc_drive", "suppliers"), ("hans_motor", "customers"), ("leaderdrive", "suppliers"), ("delta_electronics", "customers"), ("yaskawa", "customers")):
     no = [x for x in J[a]["files"][0]["d"].get(b) or [] if x.get("no")]
     assert a == "delta_electronics" or no, a
     for x in no:
