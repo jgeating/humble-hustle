@@ -1,0 +1,359 @@
+{
+ "company": "SENSODRIVE",
+ "local_name": "Sensodrive GmbH",
+ "country": "DE",
+ "side": "elsewhere",
+ "researched": "2027-01-02",
+ "by": "gemini",
+ "summary": "Sensodrive is a family-owned German maker of torque-controlled robot joints, torque sensors, and force-feedback simulator drives near Munich, spun out of the German Aerospace Center in 2003. Under small-company rules it publishes balance sheets without sales; Bavaria's trade directory lists yearly turnover of EUR 5 million to under EUR 10 million with 41 to 45 staff. Complete robot joints add to older torque-sensor and simulator actuator lines.",
+ "revenue": [
+  {
+   "usd": 7975000,
+   "low": 5640000,
+   "high": 11280000,
+   "local": "EUR 5m - <10m (Bavarian business directory band, no stated year)",
+   "year": 2025,
+   "scope": "company",
+   "of": "Sensodrive GmbH, Bavarian directory turnover band with no stated year",
+   "basis": "estimate",
+   "url": "https://www.keytobavaria.com/company-details/sensodrive-gmbh-31093",
+   "note": "Official Bavarian directory lists turnover of EUR 5 million to under EUR 10 million with 45 site staff and no stated fiscal year. Under German small-company accounting rules, statutory balance sheet filings omit turnover and profit. Converted at the 2025 annual average rate of USD 1.1278 per EUR (0.8867 EUR per USD): EUR 5 million is USD 5.64 million, EUR 10 million is USD 11.28 million, and the geometric midpoint (EUR 7.07 million) is USD 7.975 million. That matches roughly EUR 115,000 to EUR 230,000 per employee for 41 to 45 staff in German precision mechatronics."
+  }
+ ],
+ "actuator_revenue": [
+  {
+   "low_usd": 564000,
+   "high_usd": 4512000,
+   "year": 2025,
+   "covers": "Complete torque-controlled robot joints (SensoJoint, SensoJoint Safe, and custom robot-joint actuators); standalone torque sensors, SensoUnits gear-sensor subassemblies, driving simulator peripherals, software, and engineering contracts excluded",
+   "share_low": 0.1,
+   "share_high": 0.4,
+   "basis": "estimate",
+   "method": "10% of the USD 5.64 million low-end turnover band to 40% of the USD 11.28 million high-end band. Product-line revenue split is not published. Legacy lines - standalone OEM torque sensors shipped in the tens of thousands a year and SensoWheel simulator steering units installed in over 1,000 simulators - still represent most sales, while SensoJoint drives launched in 2021-2022 and received SIL3/PLe certification only in March 2025. Low confidence.",
+   "url": "https://www.medica.de/vis-content/event-medica2025/exh-medica2025.3049039/MEDICA-2025-Sensodrive-GmbH-Paper-medica2025.3049039-6kl7ivfjQxCQpKtiJfJK6g.pdf"
+  }
+ ],
+ "units": [
+  {
+   "n": 100000,
+   "year": 2023,
+   "what": "torque sensors installed worldwide, total since 2003 (not complete actuators)",
+   "kind": "sold",
+   "basis": "claim",
+   "url": "https://www.sensomotive.de/aktuell/20-jahre-sensodrive-247",
+   "note": "Company 20th-anniversary release (September 2023) reports more than 100,000 patented Sensodrive torque sensors built into cobots, medical robots, and other systems worldwide since 2003. Cumulative standalone sensor count across 20 years, not annual shipments or complete robot joints."
+  },
+  {
+   "n": 1000,
+   "year": 2024,
+   "what": "SensoWheel force-feedback steering actuators implemented in simulators, total to date",
+   "kind": "sold",
+   "basis": "claim",
+   "url": "https://www.sensomotive.de/referenzprojekte/cosin.php",
+   "note": "Sensomotive reference case states SensoWheel direct-drive servo steering actuators have been implemented in over 1,000 simulators worldwide (cumulative installed base, not annual volume or SensoJoint robot drives)."
+  }
+ ],
+ "customers": [
+  {
+   "name": "Wälischmiller Engineering",
+   "buys": "SensoJoint complete torque-controlled drives integrated into the two 6-axis haptic input arms of the TELBOT nuclear remote-handling robot",
+   "year": null,
+   "value": "",
+   "share": null,
+   "certainty": "claim",
+   "url": "https://www.sensomotive.de/referenzprojekte/referenzprojekte.php",
+   "note": "Sensodrive lists Wälischmiller Engineering among its customer reference projects: TELBOT pairs Wälischmiller controls with SensoJoint drives in two 6-axis haptic master arms for nuclear environments. Contract value and joint quantities are not published."
+  },
+  {
+   "name": "Fernride",
+   "buys": "SensoWheel force-feedback steering actuators and SensoPedals built into remote-control operator cockpits for autonomous port trucks",
+   "year": null,
+   "value": "",
+   "share": null,
+   "certainty": "claim",
+   "url": "https://www.sensomotive.de/referenzprojekte/fernride.php",
+   "note": "Sensodrive reference project states Munich logistics automation company Fernride selected and integrated SensoWheel and SensoPedals into teleoperation stations supervising deployed autonomous electric yard trucks. Quantities and revenue are not disclosed."
+  },
+  {
+   "name": "FORUM8",
+   "buys": "force-feedback steering and pedal simulator hardware integrated into FORUM8 driving simulation systems",
+   "year": 2010,
+   "value": "",
+   "share": null,
+   "certainty": "claim",
+   "url": "https://www.sensomotive.de/unsere-partner.php",
+   "note": "Sensodrive states its force-feedback hardware has been a component of Japanese engineering simulator maker FORUM8's systems since 2010. Annual unit counts and value are not disclosed."
+  },
+  {
+   "name": "Alted",
+   "buys": "14 SensoJoint actuators (3010, 4010, 5016, and 7016 series) integrated into the TRX7 dual-arm robot built for LIRMM",
+   "year": null,
+   "value": "",
+   "share": null,
+   "certainty": "claim",
+   "url": "https://rpc.lirmm.net/rpc-framework/packages/trx7-driver/pages/use.html",
+   "note": "French robotics engineering firm Alted physically engineered and built the dual-arm TRX7 platform under France's Equipex+ TIRREX program using 14 SensoJoint drives across four sizes; LIRMM operates the robot and maintains the open-source EtherCAT driver. Exact commercial price paid is undisclosed."
+  }
+ ],
+ "suppliers": [
+  {
+   "name": "TQ-RoboDrive",
+   "sells": "ILM series frameless brushless stator and rotor motor kits integrated inside SensoJoint complete robot drives",
+   "year": null,
+   "certainty": "confirmed",
+   "url": "https://www.tq-group.com/en/products/tq-robodrive/servo-motors-for-medical-industrial-robotics/",
+   "note": "Independently confirmed on TQ-Group's robotics success-story page: Sensodrive integrates TQ-RoboDrive ILM frameless motors into compact torque-controlled SensoJoint drives for medical and industrial robots."
+  },
+  {
+   "name": "Synapticon",
+   "sells": "SOMANET Circulo integrated servo drive electronics inside SensoJoint complete robot joints",
+   "year": null,
+   "certainty": "confirmed",
+   "url": "https://www.synapticon.com/en/motion-control-success-stories/sensodrive-success-story",
+   "note": "Independently confirmed on Synapticon's customer success story: Sensodrive integrates compact SOMANET Circulo drives into SensoJoint cobot and medical actuators."
+  },
+  {
+   "name": "Harmonic Drive (brand)",
+   "sells": "Harmonic Drive strain-wave gearboxes integrated inside SensoJoint 3000 through 7000 complete robot drives",
+   "year": null,
+   "certainty": "claim",
+   "url": "https://www.medica.de/vis-content/event-medica2025/exh-medica2025.3049039/MEDICA-2025-Sensodrive-GmbH-Paper-medica2025.3049039-6kl7ivfjQxCQpKtiJfJK6g.pdf",
+   "note": "Sensodrive's SensoJoint product brochure specifies Harmonic Drive gearboxes across all five joint series (3000 to 7000). Which supplying group entity delivers the gearsets is not publicly stated."
+  }
+ ],
+ "factories": [
+  {
+   "name": "Weßling headquarters and production facility",
+   "city": "Weßling",
+   "country": "DE",
+   "address": "Argelsrieder Feld 20 (TE04), 82234 Weßling, Germany",
+   "floor_m2": null,
+   "land_m2": null,
+   "opened": null,
+   "staff": 45,
+   "owned": null,
+   "capacity": [],
+   "dedicated_to": "Engineering, patented strain-gauge torque sensor integration and calibration, final assembly, end-of-line functional testing, and sales of SensoJoint drives, torque sensors, and Sensomotive force-feedback systems",
+   "made_a_year": [],
+   "makes": [
+    "SensoJoint and SensoJoint Safe torque-controlled robot drives (3000 to 7000 series)",
+    "SensoUnits gear-and-torque-sensor subassemblies",
+    "Patented radially elastic strain-gauge torque sensors",
+    "SensoWheel, SensoPedals, SensoPedals Pro, SensoStick, and SensoShifter simulator hardware"
+   ],
+   "in_house": [
+    "Mechatronic and safety engineering",
+    "Patented strain-gauge torque sensor integration and calibration",
+    "Final electromechanical assembly and commissioning",
+    "End-of-line functional, torque, and safety testing",
+    "Control firmware and force-feedback software development"
+   ],
+   "bought_in": [
+    "TQ-RoboDrive ILM frameless brushless servo motors",
+    "Synapticon SOMANET Circulo integrated servo drives",
+    "Harmonic Drive strain-wave gearboxes",
+    "Cross-roller output bearings",
+    "19-bit and 20-bit single-turn plus 18-bit multi-turn absolute encoders",
+    "Electromagnetic holding brakes",
+    "Machined housings and strain gauges"
+   ],
+   "machines": [],
+   "test_equipment": [
+    "End-of-line torque, functional, and safety test benches (specific bench makers not disclosed)"
+   ],
+   "certificates": [
+    "DIN EN ISO 9001:2015 (ALL-CERT Reg. No. 301174, first certified December 2010, valid March 2026 to March 2029)",
+    "TÜV Süd SIL3 / PLe functional safety certification (IEC 61508, EN 61800-5-2, ISO 13849) for SensoJoint Safe drives (March 2025)"
+   ],
+   "utilisation": null,
+   "investment": "Seven-figure euro investment prior to 2022 launch to develop, scale reproducible assembly, and certify the SensoJoint drive family",
+   "basis": "claim",
+   "url": "https://www.medica.de/vis-content/event-medica2025/exh-medica2025.3049039/MEDICA-2025-Sensodrive-GmbH-Paper-medica2025.3049039-6kl7ivfjQxCQpKtiJfJK6g.pdf",
+   "note": "Catalog states all SensoJoint units are developed and produced at the Weßling site. Bavarian directory lists 45 site employees, company overview lists 45 in 2026, and 2024 statutory balance sheet disclosures report 41 average staff. Floor area, machine tool brands, and unit output capacity are not disclosed."
+  }
+ ],
+ "business": [
+  {
+   "fact": "41 employees on average in 2024 per statutory balance sheet disclosures; Bavarian business directory and the company overview list 45 employees in 2026, and an earlier DLR spin-off interview cited 50 employees.",
+   "year": 2024,
+   "url": "https://www.keytobavaria.com/company-details/sensodrive-gmbh-31093"
+  },
+  {
+   "fact": "Registered at Munich Local Court (HRB 149405, VAT ID DE231645579) with EUR 25,000 share capital; founded in September 2003 as a self-financed spin-off from the German Aerospace Center (DLR) Institute of Robotics and Mechatronics and remains 100% family-owned.",
+   "year": 2003,
+   "url": "https://www.dlr.de/en/rm/transfer/success-stories/sensodrive"
+  },
+  {
+   "fact": "Classified as a small corporation under German commercial law, filing balance sheets without public revenue or net profit statements. Indexed balance sheet totals were EUR 7.4 million (2022), EUR 6.2 million (2023), and EUR 5.9 million (2024), with EUR 5.0 million equity and an 84.5% equity ratio in 2024.",
+   "year": 2024,
+   "url": "https://www.validatis.de/unternehmen/sensodrive-gmbh-122590aa-ada1-4dfe-b6b1-650abadf7615/"
+  },
+  {
+   "fact": "Sensomotive is an internal business unit and brand of Sensodrive GmbH dedicated to driving simulators and haptic force-feedback hardware, operating under the same Weßling legal entity.",
+   "year": 2026,
+   "url": "https://www.sensomotive.de/impressum.php"
+  },
+  {
+   "fact": "Invested a seven-figure euro sum ahead of the 2022 SensoJoint launch aiming initially to double revenue, and later targeted fivefold revenue growth over five years while noting that standalone torque sensors ship in the tens of thousands a year.",
+   "year": 2025,
+   "url": "https://www.dlr.de/en/rm/transfer/success-stories/sensodrive"
+  },
+  {
+   "fact": "In a DLR interview, Sensodrive stated it developed an ultra-fast robot architecture and licensed it to Stäubli; no SensoJoint actuator purchases by Stäubli are reported.",
+   "url": "https://www.dlr.de/en/rm/transfer/success-stories/sensodrive"
+  },
+  {
+   "fact": "Research and co-development programs (not commercial unit sales): German Aerospace Center (DLR) across ROboMObil SensoStick, Kontur-2 ISS joystick, and SHERP teleoperation; BMW Group two-year joint R&D on an autonomous R 1200 GS motorcycle steering actuator; and the BMBF-funded UNICARagil modular autonomous vehicle consortium (custom 1,300 Nm steering actuators).",
+   "url": "https://www.sensomotive.de/referenzprojekte/referenzprojekte.php"
+  },
+  {
+   "fact": "Academic and research simulator deployments without disclosed commercial purchase terms: LIRMM / CNRS (operates the 14-joint TRX7 cobot and maintains open-source ethercatcpp-sensodrive drivers), Politecnico di Torino (upgraded its research simulator with SensoWheel SD-LC and passive SensoPedals), TECNALIA (used SensoPedals Pro in the EU AWARE2ALL project), RWTH Aachen (SensoWheel and SensoStick in the EMMI project), Chalmers University of Technology, Westfälische Hochschule Bocholt, TU München and University of Regensburg (research hardware provided), and Baltic Racing Team (student sponsorship).",
+   "year": 2025,
+   "url": "https://www.sensomotive.de/aktuell/wir-bringen-autonomes-fahren-auf-die-%C3%BCberholspur-256"
+  },
+  {
+   "fact": "Sells globally through regional distributors including TEGARA Co., Ltd. (Unipos) in Japan and BIHE Consulting in China, and provides direct interfaces for simulator software vendors FORUM8, rFpro, BeamNG, cosin scientific software (FTire), AVSimulation (SCANeR), and IPG CarMaker.",
+   "url": "https://www.sensomotive.de/unsere-partner.php"
+  },
+  {
+   "fact": "Holds patents on compact strain-gauge torque sensors with radially elastic torque transfer elements, including DE102016010549A1 (family US11105695B2, EP3507581B1) and US12584809B2 granted March 2026.",
+   "year": 2026,
+   "url": "https://patents.google.com/patent/US12584809B2/en"
+  }
+ ],
+ "products": [
+  {
+   "family": "SensoJoint and SensoJoint Safe 3000-7000 complete robot drives",
+   "models": "3003-3010 (4-7.8 Nm rated, 9-28 Nm peak, 74.8-90 mm OD, 1.2-1.4 kg); 4003-4010 (8.8-24 Nm rated, 16-54 Nm peak, 90 mm OD, 1.6-1.7 kg); 5005-5016 (33-52 Nm rated, 62-120 Nm peak, 100 mm OD, 1.8-2.1 kg); 6005-6016 (39-67 Nm rated, 98-176 Nm peak, 117 mm OD, 3.0-3.4 kg); 7005-7016 (76-137 Nm rated, 166-372 Nm peak, 145 mm OD, 5.2-5.4 kg); 23 standard models, 24-48 VDC, EtherCAT CoE up to 4 kHz",
+   "price": "",
+   "note": "Ready-to-install hollow-shaft actuators combining frameless BLDC motor, Harmonic Drive gearset, cross-roller output bearing, 19-bit/20-bit single-turn plus 18-bit multi-turn output encoder, brake, servo controller, and integrated output torque sensor. Standard SensoJoint includes STO; SensoJoint Safe adds FSoE SIL3/PLe safety functions (SBT, SS1, SS2, SOS, SP/SLP, SV/SLS, ST/SLT) certified March 2025.",
+   "url": "https://www.medica.de/vis-content/event-medica2025/exh-medica2025.3049039/MEDICA-2025-Sensodrive-GmbH-Paper-medica2025.3049039-6kl7ivfjQxCQpKtiJfJK6g.pdf"
+  },
+  {
+   "family": "SensoUnits drive subassemblies and patented torque sensors",
+   "models": "SensoUnits gear-plus-torque-sensor subassemblies; OEM disc torque sensors (including GMS / BiSS-C options) and custom actuators (e.g. 1,300 Nm UNICARagil steering units)",
+   "price": "",
+   "note": "Modular gear-and-torque-sensor units without motor/electronics plus standalone strain-gauge torque sensors supplied to cobot and medical robot makers.",
+   "url": "https://www.tegakari.net/en/2021/04/sensodrive/"
+  },
+  {
+   "family": "Sensomotive SensoWheel, SensoPedals Pro, and SensoStick",
+   "models": "SensoWheel HT (24/48 Nm, 19 kg), SD-LC (7.5/16.58 Nm, 9 kg), VEM (5/10 Nm, 6 kg) CAN direct-drive steering actuators; SensoPedals Pro active pedals (7005/7008/7010 up to 380/910 N brake); SensoStick 3-DOF EtherCAT joystick (32 N X/Y, 2 Nm Z, 11 kg, 22-bit encoder)",
+   "price": "",
+   "note": "Force-feedback actuators for professional vehicle simulators, ADAS validation, and vehicle teleoperation; active SensoPedals Pro brake units incorporate SensoJoint 7000-series drives.",
+   "url": "https://www.sensomotive.de/produkte/force-feedback-pedale.php"
+  }
+ ],
+ "opinions": [
+  {
+   "says": "TQ-RoboDrive notes that Sensodrive relies on its ILM frameless motors for high torque density, low inertia, compact packaging, and local Bavarian supply chain security in medical and industrial robotics.",
+   "where": "TQ-Group case study",
+   "url": "https://www.tq-group.com/en/products/tq-robodrive/servo-motors-for-medical-industrial-robotics/"
+  },
+  {
+   "says": "Synapticon states that integrating SOMANET Circulo into SensoJoint delivers high-precision torque control and haptic feedback so robot makers can prototype a cobot arm within weeks.",
+   "where": "Synapticon success story",
+   "url": "https://www.synapticon.com/en/motion-control-success-stories/sensodrive-success-story"
+  },
+  {
+   "says": "DLR highlights Sensodrive as a model technology-transfer spin-off that brought space lightweight-robot torque sensing from the institute to industrial cobots and medical systems without venture capital.",
+   "where": "DLR Robotics and Mechatronics success story",
+   "url": "https://www.dlr.de/en/rm/transfer/success-stories/sensodrive"
+  },
+  {
+   "says": "Sensodrive markets SensoJoint Safe as a pre-certified SIL3/PLe plug-and-play drive enabling customers to build compliant cobots and medical robots in under five months and save seven-figure certification costs.",
+   "where": "MEDICA 2025 SensoJoint brochure",
+   "url": "https://www.medica.de/vis-content/event-medica2025/exh-medica2025.3049039/MEDICA-2025-Sensodrive-GmbH-Paper-medica2025.3049039-6kl7ivfjQxCQpKtiJfJK6g.pdf"
+  }
+ ],
+ "shops": [],
+ "documents": [
+  {
+   "title": "MEDICA 2025 SensoJoint and SensoJoint Safe Brochure (24 pages)",
+   "url": "https://www.medica.de/vis-content/event-medica2025/exh-medica2025.3049039/MEDICA-2025-Sensodrive-GmbH-Paper-medica2025.3049039-6kl7ivfjQxCQpKtiJfJK6g.pdf",
+   "read": true
+  },
+  {
+   "title": "Key to Bavaria Company Directory Profile - Sensodrive GmbH",
+   "url": "https://www.keytobavaria.com/company-details/sensodrive-gmbh-31093",
+   "read": true
+  },
+  {
+   "title": "Validatis Commercial Register and Balance Sheet Index - sensodrive GmbH (HRB 149405)",
+   "url": "https://www.validatis.de/unternehmen/sensodrive-gmbh-122590aa-ada1-4dfe-b6b1-650abadf7615/",
+   "read": false
+  },
+  {
+   "title": "North Data Company Profile - Sensodrive GmbH (Amtsgericht München HRB 149405)",
+   "url": "https://www.northdata.com/Sensodrive%20GmbH,%20We%C3%9Fling/Amtsgericht%20M%C3%BCnchen%20HRB%20149405",
+   "read": false
+  },
+  {
+   "title": "DLR Robotics and Mechatronics Success Story - Sensodrive",
+   "url": "https://www.dlr.de/en/rm/transfer/success-stories/sensodrive",
+   "read": true
+  },
+  {
+   "title": "TQ-RoboDrive Case Study - Frameless Servo Motors for Sensodrive",
+   "url": "https://www.tq-group.com/en/products/tq-robodrive/servo-motors-for-medical-industrial-robotics/",
+   "read": true
+  },
+  {
+   "title": "Synapticon Success Story - Sensodrive SOMANET Circulo Integration",
+   "url": "https://www.synapticon.com/en/motion-control-success-stories/sensodrive-success-story",
+   "read": true
+  },
+  {
+   "title": "Sensomotive Reference Projects Overview (Wälischmiller TELBOT, SHERP, UNICARagil, BMW, Kontur-2)",
+   "url": "https://www.sensomotive.de/referenzprojekte/referenzprojekte.php",
+   "read": true
+  },
+  {
+   "title": "Sensomotive 20 Years of Sensodrive Release",
+   "url": "https://www.sensomotive.de/aktuell/20-jahre-sensodrive-247",
+   "read": true
+  },
+  {
+   "title": "LIRMM TRX7 Driver Documentation (14-Joint Cobot Using SensoJoint Drives)",
+   "url": "https://rpc.lirmm.net/rpc-framework/packages/trx7-driver/pages/use.html",
+   "read": true
+  },
+  {
+   "title": "TEGARA Unipos Product Overview - Sensodrive Torque Sensors and SensoUnits",
+   "url": "https://www.tegakari.net/en/2021/04/sensodrive/",
+   "read": true
+  },
+  {
+   "title": "US Patent US12584809B2 - Torque Sensor Device (Sensodrive GmbH)",
+   "url": "https://patents.google.com/patent/US12584809B2/en",
+   "read": true
+  }
+ ],
+ "notes": "1) Corporate registration and ownership: Sensodrive GmbH is registered at Amtsgericht München under HRB 149405 (VAT ID DE231645579, share capital EUR 25,000) and remains 100% family-owned since its 2003 spin-off from DLR. Sensomotive is an internal product division of Sensodrive GmbH rather than a separate subsidiary. 2) Financials: As a small German GmbH, statutory filings disclose balance sheets without revenue or net profit; Validatis indexed total assets of EUR 7.4M (2022), EUR 6.2M (2023), and EUR 5.9M (2024) with EUR 5.0M equity (84.5% ratio) and 41 average staff in 2024. The EUR 5m to <10m turnover band from Key to Bavaria has no stated year and is converted at the 2025 average rate of 0.8867 EUR/USD (1.1278 USD/EUR), giving USD 5.64M to USD 11.28M (geometric midpoint USD 7.975M). 3) Customers vs R&D: Only commercial product integrators (Wälischmiller Engineering, Fernride, FORUM8, Alted) appear as customers; DLR, BMW Group, UNICARagil, LIRMM / CNRS, Politecnico di Torino, TECNALIA, RWTH Aachen, Chalmers University, TU München, University of Regensburg, Westfälische Hochschule Bocholt, and Baltic Racing Team are recorded as R&D partnerships, loans, sponsorships, or academic deployments without confirmed commercial purchase terms.",
+ "searched": [
+  {
+   "looked_for": "Disclosed annual revenue and income statement in German statutory filings (HRB 149405)",
+   "result": "not found"
+  },
+  {
+   "looked_for": "Production floor area, CNC or assembly machinery brands, and yearly plant unit capacity",
+   "result": "not found"
+  },
+  {
+   "looked_for": "Unit prices or distributor catalog pricing for SensoJoint drives and SensoUnits",
+   "result": "not found"
+  },
+  {
+   "looked_for": "Annual shipment counts for SensoJoint complete robot drives or standalone torque sensors",
+   "result": "not found"
+  },
+  {
+   "looked_for": "Supplying legal entity for Harmonic Drive gears (Harmonic Drive SE vs Harmonic Drive Systems) and makers of encoders, cross-roller bearings, brakes, and strain gauges",
+   "result": "not found"
+  },
+  {
+   "looked_for": "Confirmed commercial purchase orders from surgical or industrial robot makers such as Carl Zeiss Meditec, Brainlab, Medineering, or KUKA",
+   "result": "not found"
+  }
+ ]
+}

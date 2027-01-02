@@ -1,0 +1,361 @@
+{
+  "company": "Daran",
+  "local_name": "珠海市大然机器人科技有限公司",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-01",
+  "by": "gemini",
+  "summary": "Zhuhai Daran Robotics develops and sells DrEmpower planetary, harmonic, and hollow rotary joint actuators, standard model controllers, and educational robot systems from Zhuhai and Tianjin. Originating out of Tianjin University in 2015 and incorporated in Zhuhai in 2020, the micro-enterprise employs seven people and reported CNY 3.19 million (USD 443,826) in 2025 turnover. Its joints sell on Taobao and through US resellers TorqueMicro and Robotopian at USD 160 to 1,500, alongside university procurement awards.",
+  "revenue": [
+    {
+      "usd": 443826,
+      "local": "CNY 3.19 million (319万元), 2025 annual turnover",
+      "year": 2025,
+      "scope": "company",
+      "of": "Zhuhai Daran Robotics Science and Technology Co., Ltd. (珠海市大然机器人科技有限公司)",
+      "basis": "reported",
+      "url": "https://www.ccgp-shaanxi.gov.cn/gpx-public-file?accessCode=eyJhbGciOiJNRDUiLCJ0eXBlIjoiMDQifQ==.8ad14c0f0d2707638ca0d7557d4fcd48",
+      "note": "Disclosed in a winning bidder's August 24, 2026 Shaanxi government procurement small-and-medium enterprise declaration (project ZX2026-04-45), which mandates prior-year (2025) annual turnover, total assets (CNY 6.12 million), and staff (7). Converted at the 2025 Federal Reserve annual average of 7.1875 CNY per USD."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 155339,
+      "high_usd": 310678,
+      "year": 2025,
+      "covers": "DrEmpower planetary, harmonic, and hollow rotary joint actuators and motor drives; excludes complete robot arms, legged systems, and sensor training kits",
+      "share_low": 0.35,
+      "share_high": 0.7,
+      "basis": "estimate",
+      "method": "Judgmental estimate because Daran publishes no product-line revenue split: 35% to 70% of Zhuhai Daran's reported 2025 turnover of CNY 3.19 million (USD 443,826 at 7.1875 CNY per USD). DrEmpower actuators cover 26 current catalog models sold via Taobao and US resellers alongside complete collaborative and Aloha robot arms, controllers, and educational training kits (two late-2026 public training and actuator kit awards alone total CNY 608,950).",
+      "url": "https://www.ccgp-shaanxi.gov.cn/gpx-public-file?accessCode=eyJhbGciOiJNRDUiLCJ0eXBlIjoiMDQifQ==.8ad14c0f0d2707638ca0d7557d4fcd48"
+    }
+  ],
+  "units": [],
+  "customers": [
+    {
+      "name": "Great Bay University (大湾区大学)",
+      "buys": "5 sets of Daran Robotics common motor and actuator kits (Dr-QKT kit) at CNY 49,950 per set under Phase 1 robotics teaching equipment tender 0809-26411DGG104014401",
+      "year": 2026,
+      "value": "CNY 249,750",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://gdhualun.com.cn/gonggao/article?id=ca73be80-d903-4ecf-9fa5-261cf34be455",
+      "note": "Awarded December 31, 2026 through winning bidder Yanqi Scientific Instruments (Dongguan) Co., Ltd. (研启科学仪器（东莞）有限公司) as line 1-5 of a CNY 1,210,000 package."
+    }
+  ],
+  "suppliers": [
+    {
+      "name": "SteadyWin",
+      "sells": "Planetary joint actuator hardware co-branded as the DRSTW-PDA series (cap marked DR STEADY WIN) and matching GIM-series housing geometry on PDA-09 and PDA-17",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E5%85%B3%E8%8A%82%E6%89%8B%E5%86%8C-2026.5.11v3_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+      "note": "Daran's May 2026 product manual titles DRSTW-PDA as the Daran-SteadyWin intelligent planetary integrated joint (大然伺泰威智能行星一体化关节) and shows SteadyWin co-branding on the cap; commercial supply terms are not disclosed."
+    },
+    {
+      "name": "STMicroelectronics",
+      "sells": "STM32 microcontroller integrated on DrEmpower M-series joint control boards",
+      "year": 2023,
+      "certainty": "confirmed",
+      "url": "https://github.com/DrRobotTech/drempower-wiki/blob/master/1-%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E5%8F%8A%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6/DrEmpower%E7%B3%BB%E5%88%97%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%20v1.0.pdf",
+      "note": "Identified from the manual's USB DFU firmware flashing procedure requiring STMicroelectronics STM32CubeProgrammer for the motor main controller chip; distributor or board assembler is not named."
+    },
+    {
+      "name": "AMASS (常州艾迈斯电子)",
+      "sells": "XT30PW(2+2)-M, XT30PW+2, and XT30U power and CAN combo connectors used on DrEmpower joints and power breakout boards",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E7%94%B5%E6%BA%90%E5%8F%8A%E7%BC%96%E7%A0%81%E5%99%A8%E4%BE%9B%E7%94%B5%E6%8E%A5%E5%8F%A3%E8%AF%B4%E6%98%8E.pdf",
+      "note": "Connector part codes named in Daran's power/encoder interface manual and v1.0 user manual; distributor is not named."
+    },
+    {
+      "name": "Molex",
+      "sells": "51146-4P and 51146-5P connectors used for UART, USB, and SWD interfaces on G-series and dual-encoder DrEmpower joints",
+      "year": 2023,
+      "certainty": "confirmed",
+      "url": "https://github.com/DrRobotTech/drempower-wiki/blob/master/1-%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E5%8F%8A%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6/DrEmpower%E7%B3%BB%E5%88%97%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%20v1.0.pdf",
+      "note": "Part numbers specified in Daran's v1.0 user manual; distributor is not named."
+    }
+  ],
+  "factories": [
+    {
+      "name": "Zhuhai Hengqin Headquarters (珠海市大然机器人科技有限公司)",
+      "city": "Zhuhai",
+      "country": "CN",
+      "address": "Room 309, Building 18, 1889 Huandao East Road, Hengqin New Area, Zhuhai, Guangdong (communication address also listed as Room 311, Tower A, Building 18, Macau Youth Innovation Valley, Hengqin New Area, Zhuhai)",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2020,
+      "staff": 7,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Corporate headquarters, development, and sales; whether in-house joint assembly takes place on site is unconfirmed",
+      "made_a_year": [],
+      "machines": [],
+      "basis": "reported",
+      "url": "https://www.gasgoo.com/robot/data/2464-珠海市大然机器人科技有限公司/",
+      "note": "Headcount of 7 in 2025 comes from the August 2026 Shaanxi SME declaration (up from 4 insured workers in the 2024 annual filing). Exhibitor profile states R&D, production, and sales, but Macau Youth Innovation Valley is an innovation office complex and co-branded DRSTW-PDA / DRXP-HSA series point to external hardware partners."
+    },
+    {
+      "name": "Tianjin Subsidiary (天津市大然科技有限公司)",
+      "city": "Tianjin",
+      "country": "CN",
+      "address": "No. 2311, Vanke Times Center, 180 Baidi Road, Nankai District, Tianjin",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2015,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Subsidiary operation (90.01% owned by Zhuhai Daran); named as product origin (Tianjin) for Daran training kits on a November 2026 procurement notice, though assembly vs office scope at Nankai is unconfirmed",
+      "made_a_year": [],
+      "machines": [],
+      "basis": "reported",
+      "url": "https://pitchhub.36kr.com/project/1817528874354562",
+      "note": "Founded December 28, 2015 in Tianjin as the original entity before the Zhuhai headquarters formed in September 2020."
+    }
+  ],
+  "business": [
+    {
+      "fact": "7 employees, CNY 3.19 million revenue, and CNY 6.12 million total assets in 2025 were reported for Zhuhai Daran Robotics Science and Technology Co., Ltd. (micro-enterprise tier) in an August 24, 2026 Shaanxi government procurement small-and-medium enterprise declaration for Xi'an Polytechnic University's intelligent robot development system tender (ZX2026-04-45), where Zhuhai Daran was listed as manufacturer of the open-source 6-axis vision robot and collaborative robot systems.",
+      "year": 2025,
+      "url": "https://www.ccgp-shaanxi.gov.cn/gpx-public-file?accessCode=eyJhbGciOiJNRDUiLCJ0eXBlIjoiMDQifQ==.8ad14c0f0d2707638ca0d7557d4fcd48"
+    },
+    {
+      "fact": "Zhuhai Daran Robotics Science and Technology Co., Ltd. (珠海市大然机器人科技有限公司, USCC 91440400MA55B0A630) was incorporated on September 21, 2020 in Hengqin New Area, Zhuhai as an unlisted micro-enterprise with CNY 2.285714 million registered capital, CNY 1.350317 million paid-in capital, and 4 insured employees in its 2024 annual filing.",
+      "year": 2024,
+      "url": "https://www.gasgoo.com/robot/data/2464-珠海市大然机器人科技有限公司/"
+    },
+    {
+      "fact": "Original operating entity Tianjin Daran Technology Co., Ltd. (天津市大然科技有限公司) was founded on December 28, 2015 by doctoral researchers from Tianjin University's International Center for Mechanism and Robotics; Zhuhai Daran holds 90.01% (CNY 1.179334 million subscribed), with the remaining 8.74% and 1.25% held by two individuals.",
+      "year": 2015,
+      "url": "https://pitchhub.36kr.com/project/1817528874354562"
+    },
+    {
+      "fact": "Seed round in December 2015 / May 2016 raised CNY 800,000 (36Kr PitchHub; cited as USD 800,000 in 2018 Lieyun/TOM coverage) from CAS Star (中科创星), Maker Headquarters (创客总部), and Xike Angel Fund (西科天使基金), initially backing metamorphic crawling robots and robot servo actuators.",
+      "year": 2015,
+      "url": "https://pitchhub.36kr.com/project/1817528874354562"
+    },
+    {
+      "fact": "Angel round in April 2018 raised CNY 5 million led by Daosheng Capital (道生资本) with participation from Beijing SmartBest (北京智能佳科技), alongside a strategic cooperation agreement with Alpha Group (奥飞娱乐, 002292.SZ).",
+      "year": 2018,
+      "url": "https://biz.tom.com/syzx/201804/1832980410.html"
+    },
+    {
+      "fact": "Gasgoo lists a 2021 angel financing round following the Zhuhai relocation; institutional backers recorded on public enterprise directories include Hengqin New Area Angel Investment Fund LP and Hangzhou Daosheng Lingjing Equity Investment Fund LP.",
+      "year": 2021,
+      "url": "https://www.gasgoo.com/robot/data/2464-珠海市大然机器人科技有限公司/"
+    },
+    {
+      "fact": "Senior R&D leadership transition and Shenzhen academic link: a co-founder who served as engineering and technical head at Tianjin Daran (2018-2021) and Zhuhai Daran (2021-2024) joined Southern University of Science and Technology (SUSTech) in Shenzhen in January 2024 as an assistant research professor, while the company's chief technical advisor heads SUSTech's Robotics Institute.",
+      "year": 2024,
+      "url": "https://mee.sustech.edu.cn/jiaozhiyuangong/3466.html"
+    },
+    {
+      "fact": "Launched the DRXP-HSA (DR SMPO / 大然新普) co-branded strain-wave integrated joint series in March 2025 via its official Bilibili channel, alongside SteadyWin co-branded DRSTW-PDA planetary joints in its May 2026 catalog and dual-encoder planetary releases in July 2026.",
+      "year": 2025,
+      "url": "https://www.bilibili.com/video/BV1Qo9vYFEY8/"
+    },
+    {
+      "fact": "On November 24, 2026, Shenzhen Second Vocational Technical School awarded CNY 359,200 (20 sets at CNY 17,960 each) through winning bidder Guangdong Xinyuan Information Technology Co., Ltd. for Daran Tech multimodal sensor reconfiguration training kits (Dr-DMTCGQ kit pro), listing Tianjin as place of origin.",
+      "year": 2026,
+      "url": "https://szyd11.com/tender/win/detail?TenderId=24405"
+    },
+    {
+      "fact": "At Sichuan Science and Technology Week on May 23, 2025, a resident student club at Sichuan University National University Science Park exhibited an 8-DOF parallel quadruped robot using eight Daran PDA08 integrated joint motors; commercial purchase terms were not reported.",
+      "year": 2025,
+      "url": "https://spark.scu.edu.cn/detail/805.html"
+    },
+    {
+      "fact": "Company homepage lists Huawei Technologies and 18 Chinese universities (including Beihang, HIT, HUST, SJTU, Tianjin, Wuhan, XJTU, and others) under cooperation cases without verified commercial purchase orders, and Daran sponsored the Shandong University intelligent robotics competition track while co-authoring a Higher Education Press robotics textbook (ISBN 9787040594881).",
+      "year": 2024,
+      "url": "https://www.daran.tech/"
+    },
+    {
+      "fact": "Exhibits DrEmpower integrated joints, standard model controllers, and Aloha robotic arms at ITES China in Shenzhen (booth 2-K17).",
+      "year": 2026,
+      "url": "https://global.iteschina.com/en/exhibitor-list/details/11082"
+    },
+    {
+      "fact": "Open-source robotics project Origin (My-user04/Origin on GitHub) specifies two Daran PD03 CAN-bus joint motors (linking to Daran's Taobao store) for its 2-DOF gimbal BOM.",
+      "year": 2026,
+      "url": "https://raw.githubusercontent.com/My-user04/Origin/main/README.md"
+    }
+  ],
+  "products": [
+    {
+      "family": "PDA Planetary Integrated Joint Series (2026 catalog)",
+      "models": "PDA-01, PDA-03, PDA-04, PDA-06-36, PDA-06-06, PDA-08, PDA-09, PDA-17, PDA-24, PDA-54",
+      "price": "USD 160 (PDA-01), USD 165 (PDA-04), USD 190 (PDA-03), USD 270 (PDA-06-36), USD 540 (PDA-09), USD 615 (PDA-17), USD 700 (PDA-24), USD 780 (PDA-54) at US resellers",
+      "note": "1 to 54 Nm rated torque (3 to 108.5 Nm stall), 6:1 to 36:1 planetary ratios, 183 to 910 g, 53x41 mm to 96x67.5 mm, 24-48 V, CAN bus with impedance, mixed force-position-speed, assist, and power-off zero memory functions.",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E5%85%B3%E8%8A%82%E6%89%8B%E5%86%8C-2026.5.11v3_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf"
+    },
+    {
+      "family": "PDA Dual-Encoder Planetary Series (2026 catalog)",
+      "models": "PDA-01-45-DE, PDA-03-57-DE, PDA-05-57-DE, PDA-10-57-DE, PDA-12-57-DE",
+      "price": "",
+      "note": "1 to 12 Nm rated torque (2.3 to 45 Nm stall), 8:1 to 40:1 ratios, 139 to 411 g, 45x37.9 mm to 57x60 mm, single-turn output-shaft absolute encoder with power-off zero retention; July 2026 launch material claims 0.05 deg positioning accuracy.",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E5%85%B3%E8%8A%82%E6%89%8B%E5%86%8C-2026.5.11v3_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf"
+    },
+    {
+      "family": "HSA Strain-Wave (Harmonic) Series (2026 catalog)",
+      "models": "HSA-16, HSA-40, HSA-60",
+      "price": "",
+      "note": "16, 40, and 60 Nm rated torque (48, 112, and 180 Nm stall), 51:1 and 81:1 ratios, 956 and 1,834 g, 70x89 mm and 90x111.66 mm, 24-48 V CAN bus.",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E5%85%B3%E8%8A%82%E6%89%8B%E5%86%8C-2026.5.11v3_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf"
+    },
+    {
+      "family": "HCA Hollow-Shaft Strain-Wave Series (2026 catalog)",
+      "models": "HCA-20, HCA-60",
+      "price": "USD 1,380 (HCA-20), USD 1,500 (HCA-60) at US resellers",
+      "note": "20 and 60 Nm rated torque (75 and 180 Nm stall), 51:1 and 81:1 ratios, 1,062 and 2,320 g, 70x89 mm and 90x115 mm catalog dimensions (HCA-60 CAD shows ~120.9 mm overall length), 24-48 V CAN bus.",
+      "url": "https://torquemicro.com/collections/daran-motor"
+    },
+    {
+      "family": "DRSTW-PDA Co-Branded Planetary Series (2026 catalog)",
+      "models": "DRSTW-PDA-01, DRSTW-PDA-03 (printed DESTW-PDA-03), DRSTW-PDA-06-36",
+      "price": "",
+      "note": "1, 3, and 6 Nm rated torque (3, 5, and 18 Nm stall), 10:1 and 36:1 planetary ratios, 183 to 329 g, 53x41 mm to 55x51.8 mm, co-branded with SteadyWin (DR STEADY WIN housing).",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E5%85%B3%E8%8A%82%E6%89%8B%E5%86%8C-2026.5.11v3_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf"
+    },
+    {
+      "family": "DRXP-HSA Co-Branded Strain-Wave Series (2026 catalog)",
+      "models": "DRXP-HSA-16, DRXP-HSA-25, DRXP-HSA-32, DRXP-HSA-40, DRXP-HSA-60, DRXP-HSA-80",
+      "price": "",
+      "note": "16 to 80 Nm rated torque (48 to 240 Nm stall), 51:1, 81:1, and 101:1 ratios, 960 g (70x89 mm) and 1,850 g (90x103 mm), co-branded DR SMPO / 大然新普.",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E5%85%B3%E8%8A%82%E6%89%8B%E5%86%8C-2026.5.11v3_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf"
+    },
+    {
+      "family": "Legacy B-Series DrEmpower Joints (v1.2 catalog)",
+      "models": "B16/20/40/60/120-HA-*-M harmonic; B06/09/13/36/54-PA-*-G and B03/09/13/18-PA-*-M multi-turn planetary; B01/03/06-PA-*-G and B0.7/1.2-DA-01-G single-encoder/direct-drive; B06/08/12/25/50-PD-* dual-encoder",
+      "price": "",
+      "note": "26 distinct models in the earlier v1.2 manual; multi-turn series use an internal rechargeable coin battery (approx. 1 month retention), while G-series removes USB/ASCII for higher control-loop rate.",
+      "url": "https://github.com/DrRobotTech/drempower-wiki/blob/master/1-%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E5%8F%8A%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6/DrEmpower%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C%20v1.2.pdf"
+    },
+    {
+      "family": "Robot Standard Model Controller & Open-Source Systems",
+      "models": "Standard Model Controller (标准模型控制器), DrCobot, Open Arm, Aloha Arm, Dr-QKT kit, Dr-DMTCGQ kit pro",
+      "price": "Dr-QKT kit CNY 49,950/set and Dr-DMTCGQ kit pro CNY 17,960/set in 2026 procurement awards",
+      "note": "24-48 V CAN_IN/CAN_OUT controller (250K/500K/1M) supporting Aloha, 6-DOF, 4-DOF, Delta, and SCARA platforms via Python, C, MATLAB, and ROS APIs.",
+      "url": "https://www.daran.tech/"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Community developer rebuilt Daran's official Python protocol into a C++ ROS 2 Humble driver (drempower_sdk) specifically because Python control suffered higher command latency, adding native Linux SocketCAN and preset-plus-broadcast multi-joint synchronization.",
+      "where": "GitHub open-source ROS 2 driver",
+      "url": "https://raw.githubusercontent.com/Zhazsky/drempower_sdk/main/README.md"
+    },
+    {
+      "says": "An open-source tactical gimbal project selected two Daran PD03 joints via CAN bus for zero/low-backlash stabilization, noting that Daran's desktop host software is required beforehand to assign CAN IDs and calibrate mechanical zero points.",
+      "where": "GitHub open-source robotics project",
+      "url": "https://raw.githubusercontent.com/My-user04/Origin/main/README.md"
+    },
+    {
+      "says": "Daran's own firmware enums (AXIS_STATE_*, CONTROL_MODE_IMPEDANCE_CONTROL) reflect an ODrive-derived architecture supporting USB DFU flashing on M-series drives, EtherCAT-via-bridge demos, and rechargeable encoder-memory batteries before dual-encoder models removed battery dependency.",
+      "where": "Official GitHub protocol and manual documentation",
+      "url": "https://raw.githubusercontent.com/DrRobotTech/drempower-wiki/master/4-%E5%BA%93%E5%87%BD%E6%95%B0/linux_c%2B%2B%E7%9A%84python%E5%BA%93%E5%87%BD%E6%95%B0/interface_enums.py"
+    }
+  ],
+  "shops": [
+    {
+      "site": "TorqueMicro",
+      "name": "Daran Motor Collection",
+      "facts": "Carries 10 Daran joint models (PDA-01 at USD 160 to HCA-60 at USD 1,500), all marked available in live catalog JSON.",
+      "url": "https://torquemicro.com/collections/daran-motor"
+    },
+    {
+      "site": "Robotopian",
+      "name": "Daran Motor Collection",
+      "facts": "Carries the same 10 PDA and HCA joint models (USD 160 to USD 1,500), all marked available rather than backordered.",
+      "url": "https://robotopian.com/collections/daran-motor"
+    },
+    {
+      "site": "Taobao (大然机器人官方店)",
+      "name": "Daran Robotics Official Store",
+      "facts": "Direct domestic storefront for planetary and hollow harmonic joints, USB-to-CAN adapters, and harnesses; search summaries show CNY 6 or CNY 18 placeholder deposit prices while SKU selectors and BOM item 765971493511 (PD03) handle unit orders.",
+      "url": "https://www.taobao.com/list/item/ZzFXa295aDN1b3pFY3IvUzNOOEpXdz09.htm"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Daran Intelligent Integrated Joint Product Manual (2026.5.11 v3)",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E5%85%B3%E8%8A%82%E6%89%8B%E5%86%8C-2026.5.11v3_%E5%B7%B2%E5%8E%8B%E7%BC%A9.pdf",
+      "read": true
+    },
+    {
+      "title": "Power and Encoder Power Interface Specification",
+      "url": "https://github.com/DrRobot-2026/DrEmpower/raw/master/%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3/%E7%94%B5%E6%BA%90%E5%8F%8A%E7%BC%96%E7%A0%81%E5%99%A8%E4%BE%9B%E7%94%B5%E6%8E%A5%E5%8F%A3%E8%AF%B4%E6%98%8E.pdf",
+      "read": true
+    },
+    {
+      "title": "DrEmpower Series Selection Manual v1.2",
+      "url": "https://github.com/DrRobotTech/drempower-wiki/blob/master/1-%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E5%8F%8A%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6/DrEmpower%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C%20v1.2.pdf",
+      "read": true
+    },
+    {
+      "title": "DrEmpower Series Motor User Manual v1.0",
+      "url": "https://github.com/DrRobotTech/drempower-wiki/blob/master/1-%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C%E5%8F%8A%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6/DrEmpower%E7%B3%BB%E5%88%97%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%20v1.0.pdf",
+      "read": true
+    },
+    {
+      "title": "DrEmpower Motor CAN Communication Protocol Specification v2.0",
+      "url": "https://github.com/DrRobotTech/drempower-wiki/blob/master/5-%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE/DrEmpower%E7%94%B5%E6%9C%BACAN%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE%E8%AF%B4%E6%98%8E%20v2.0.pdf",
+      "read": true
+    },
+    {
+      "title": "DrEmpower Motor ASCII Communication Protocol Specification v2.0",
+      "url": "https://github.com/DrRobotTech/drempower-wiki/blob/master/5-%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE/DrEmpower%E7%94%B5%E6%9C%BAASCII%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE%E8%AF%B4%E6%98%8E%20v2.0.pdf",
+      "read": true
+    },
+    {
+      "title": "Xi'an Polytechnic University ZX2026-04-45 Winning Bidder SME Declaration (2026-08-24)",
+      "url": "https://www.ccgp-shaanxi.gov.cn/gpx-public-file?accessCode=eyJhbGciOiJNRDUiLCJ0eXBlIjoiMDQifQ==.8ad14c0f0d2707638ca0d7557d4fcd48",
+      "read": true
+    },
+    {
+      "title": "Great Bay University Phase 1 Robotics Equipment Procurement Award (0809-26411DGG104014401)",
+      "url": "https://gdhualun.com.cn/gonggao/article?id=ca73be80-d903-4ecf-9fa5-261cf34be455",
+      "read": true
+    },
+    {
+      "title": "Shenzhen Second Vocational Technical School Training Kit Procurement Award (0722-26FE8157SZF-3)",
+      "url": "https://szyd11.com/tender/win/detail?TenderId=24405",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Annual unit shipments or production capacity for DrEmpower joint actuators",
+      "where": "Company website, GitHub manuals, exhibitor profiles, trade press, and public procurement filings",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Product-line revenue split between standalone joint actuators and complete robot kits",
+      "where": "Company announcements, procurement filings, and distributor catalogs",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Confirmed factory floor area, production equipment list, and local assembly output in Zhuhai or Tianjin",
+      "where": "Exhibitor listings, industrial directories, procurement origin disclosures, and environmental filings",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Full legal identity of the DR SMPO (新普) harmonic joint co-branding partner",
+      "where": "Daran 2026 catalog, Bilibili launch notice, and Chinese transmission supplier searches",
+      "result": "not found"
+    },
+    {
+      "looked_for": "2024 or 2025 insured employee headcount for Tianjin Daran Technology subsidiary",
+      "where": "Public enterprise profiles and university announcements",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Independent long-term durability, backlash measurements, or third-party teardown reviews",
+      "where": "GitHub SDK repositories, Bilibili, robotics forums, and engineering blogs",
+      "result": "not found"
+    }
+  ],
+  "notes": "Zhuhai Daran Robotics acts as the parent headquarters (incorporated September 2020 in Hengqin; 90.01% owner of the original 2015 Tianjin Daran entity). Reported 2025 revenue of CNY 3.19 million and 7 staff come from a formal Shaanxi government procurement SME declaration, while actual actuator share is estimated because Daran also sells full robot arms, controllers, and training kits."
+}
