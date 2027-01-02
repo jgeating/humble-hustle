@@ -1,0 +1,411 @@
+{
+  "company": "Yahboom",
+  "local_name": "深圳市亚博智能科技有限公司",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-02",
+  "by": "gemini",
+  "summary": "Shenzhen Yahboom Technology sells standalone 15-35 kgf·cm serial bus servos, 15-25 kgf·cm PWM digital servos, SG90 micro servos, and 520/310/TT DC geared encoder motors (10 of 247 catalog SKUs) alongside complete STEM/ROS robot kits, edge AI compute boards, cameras, and LiDARs to schools, training institutions, and developers worldwide. Founded in 2015, the private company reported 2024 revenue over CNY 100 million (USD 13.90 million), 100+ staff, and 400,000+ total hardware sets sold yearly.",
+  "revenue": [
+    {
+      "usd": 13897189,
+      "local": "over CNY 100 million",
+      "year": 2024,
+      "scope": "company",
+      "of": "Shenzhen Yahboom Technology Co., Ltd. (full-year milestone)",
+      "basis": "claim",
+      "url": "https://www.yahboom.com/about",
+      "note": "Company timeline states 2024 annual revenue surpassed CNY 100 million across all hardware kits, edge AI boards, sensors, and accessories. Lower threshold converted at the 2024 Federal Reserve G.5A annual average rate of 7.1957 CNY/USD."
+    },
+    {
+      "usd": 1481130,
+      "local": "over CNY 10 million",
+      "year": 2017,
+      "scope": "company",
+      "of": "Shenzhen Yahboom Technology Co., Ltd. (full-year milestone)",
+      "basis": "claim",
+      "url": "https://www.yahboom.com/about",
+      "note": "Company timeline states 2017 annual revenue surpassed CNY 10 million. Lower threshold converted at the 2017 Federal Reserve H.10 daily-rate average of 6.7516 CNY/USD (177 observations)."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 140000,
+      "high_usd": 625000,
+      "year": 2024,
+      "covers": "standalone serial bus servos, PWM digital and SG90 servos, and DC geared encoder motors (excluding complete STEM/ROS robot kits, edge AI compute boards, cameras, LiDARs, and standalone driver boards)",
+      "share_low": 0.01,
+      "share_high": 0.045,
+      "basis": "estimate",
+      "method": "Catalog SKU mix and unit-volume weighting against the 2024 company revenue floor (CNY 100 million / 7.1957 = USD 13,897,189). Yahboom's official purchase API lists 247 unique SKUs: 10 standalone servos and DC gearmotors (4.05% of SKUs), 8 standalone motor/servo driver boards (3.24%), 4 pan-tilt mounts (1.62%), 42 complete robot kits (17.00%), and 183 edge AI compute boards, cameras, LiDARs, sensors, and accessories (74.09%). Scaling the 400,000+ total hardware sets sold annually at 1x to 2x the catalog SKU weight (4% to 8%, yielding 16,000 to 32,000 standalone units/year) across standalone bus/PWM/micro servos and 520/310/TT gearmotors (modeled blended ASP USD 8.75 to 19.53, below complete robot kits and Jetson/RDK boards) gives USD 140,000 to 625,000 (1.0% to 4.5% of the 2024 revenue floor; actuators bundled inside complete robot kits are excluded).",
+      "url": "https://api.yahboom.com/api/purchases"
+    }
+  ],
+  "units": [
+    {
+      "n": 400000,
+      "year": 2026,
+      "what": "400,000+ complete hardware kits, edge AI boards, sensors, and accessories sold a year across all Yahboom product lines (not actuators alone)",
+      "kind": "sold",
+      "basis": "claim",
+      "url": "https://www.yahboom.net/about"
+    },
+    {
+      "n": 5000000,
+      "year": 2026,
+      "what": "5,000,000+ units produced to date across all Yahboom hardware kits, edge AI boards, and accessories (not actuators alone)",
+      "kind": "made",
+      "basis": "claim",
+      "url": "https://www.yahboom.net/about"
+    }
+  ],
+  "customers": [],
+  "suppliers": [
+    {
+      "name": "GDW",
+      "sells": "35 kgf·cm serial bus servo OEM unit and communication protocol platform (sold under GDW/Desheng brand; YB-SD35M specification table carries the GDW watermark and notes upgrading to Desheng's latest protocol)",
+      "year": 2023,
+      "certainty": "claim",
+      "url": "https://www.yahboom.net/study/YB-SD35M/8368"
+    },
+    {
+      "name": "STMicroelectronics",
+      "sells": "STM32F103RCT6 and STM8_32K microcontrollers integrated on Yahboom 4-channel encoder motor drive modules and DOFBOT Pro EVV01 servo control boards",
+      "year": 2025,
+      "certainty": "confirmed",
+      "url": "https://github.com/YahboomTechnology/4-Channel-Motor-Drive-Module"
+    },
+    {
+      "name": "Toshiba",
+      "sells": "TB6612FNG dual-channel full-bridge motor driver IC used on Yahboom motor drive modules",
+      "year": 2024,
+      "certainty": "confirmed",
+      "url": "https://github.com/YahboomTechnology/TB6612FNG-Motor-Drive-Module"
+    }
+  ],
+  "factories": [
+    {
+      "name": "Shenzhen Bao'an Production and Warehousing Base",
+      "city": "Shenzhen",
+      "country": "CN",
+      "address": "5th floor of Building A, Wentao Technology Park, Yingrenshi Village, Shiyan Street, Baoan District, Shenzhen",
+      "floor_m2": 3000,
+      "land_m2": null,
+      "opened": 2025,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "shared assembly, testing, kitting, and warehousing for educational robots, edge AI carrier boards, and servo/motor accessory kits",
+      "made_a_year": [],
+      "makes": [
+        "AI educational robot kits (DOFBOT, ROSMASTER, Muto, Rider-Pi)",
+        "edge AI carrier boards",
+        "multi-channel servo and encoder motor driver boards",
+        "YB-MYV01 Hall encoder PCBs and wiring harnesses"
+      ],
+      "in_house": [
+        "carrier and driver board design",
+        "YB-MYV01 Hall encoder PCB integration on 520 gearmotors",
+        "robot kit assembly, calibration, and kitting",
+        "warehousing and global fulfillment"
+      ],
+      "bought_in": [
+        "serial bus servo OEM units (GDW/Desheng 35 kgf·cm platform and half-duplex UART 15 kgf·cm units)",
+        "brushed 520, 310, and TT DC gearmotors",
+        "STM32 and STM8 microcontrollers",
+        "TB6612FNG and AT8236 motor driver ICs",
+        "Jetson, Raspberry Pi, and D-Robotics compute modules"
+      ],
+      "machines": [],
+      "test_equipment": [
+        "Micsig digital oscilloscope (AB-phase Hall encoder quadrature waveform testing)"
+      ],
+      "certificates": [
+        "ISO 9001",
+        "ISO 14001",
+        "ISO 45001"
+      ],
+      "utilisation": null,
+      "investment": "",
+      "basis": "claim",
+      "url": "https://www.yahboom.com/about"
+    }
+  ],
+  "business": [
+    {
+      "fact": "Over 100 employees in 2023 when the company opened its 1,000 m2 integrated software and hardware R&D center and moved into a Grade-A office building in Shenzhen.",
+      "year": 2023,
+      "url": "https://www.yahboom.com/about"
+    },
+    {
+      "fact": "Founded in December 2015 in Shenzhen as a private open-source hardware, edge AI controller, and educational robotics developer; headquarters and R&D center are at Room 701/704, Unit B, Building 7, Shenzhen International Innovation Valley, Dashi 1st Rd, Xili St, Nanshan District, Shenzhen.",
+      "year": 2015,
+      "url": "https://www.yahboom.net/about"
+    },
+    {
+      "fact": "Established wholly owned subsidiary Yahboom Maker Education in 2018 and a Hong Kong subsidiary in 2020; operates globally through 80+ countries (110+ countries on homepage counter), 7,000+ schools, and 3,000+ training institutions.",
+      "year": 2020,
+      "url": "https://www.yahboom.com/about"
+    },
+    {
+      "fact": "Recognized as a National High-Tech Enterprise (2019), Shenzhen Innovative SME (2022), and Shenzhen Specialized, Refined, and Innovative Enterprise (2023), holding ISO 9001, ISO 14001, and ISO 45001 certificates plus 120+ intellectual property filings.",
+      "year": 2023,
+      "url": "https://www.yahboom.com/about"
+    },
+    {
+      "fact": "Authorized China distributor for Raspberry Pi (since 2017) and first China authorized distributor for micro:bit (since 2018); entered strategic university cooperation with Shenzhen University and dozens of other universities in 2019.",
+      "year": 2019,
+      "url": "https://www.yahboom.com/about"
+    },
+    {
+      "fact": "Co-developed the DOGZILLA-Lite 12-DOF quadruped robot dog jointly with Luwu (using 2.3 kgf·cm 13 g serial bus servos) and distributes Elephant Robotics' myCobot 320-M5 6-axis collaborative arm alongside its own DOFBOT and JetCobot arms.",
+      "year": 2025,
+      "url": "https://www.yahboom.net/study/DOGZILLA-Lite/15282"
+    },
+    {
+      "fact": "Third-party retail distributors carrying Yahboom kits and expansion hardware include Kubii in France and Oz Robotics in the United States.",
+      "year": 2026,
+      "url": "https://www.kubii.com/en/index.php?controller=search&s=yahboom"
+    }
+  ],
+  "products": [
+    {
+      "family": "YB-SD15M Serial Bus Smart Servo",
+      "models": "YB-SD15M (15 kgf·cm, 44.37 x 23.06 x 35.12 mm, 50 g)",
+      "price": "",
+      "note": "6.0-7.4 V half-duplex UART serial bus servo (115200 bps, 0xFF 0xFF packet format, 96-4000 position range over 300 deg, IDs 1-250, broadcast ID 254); >=15 kgf·cm stall torque at 7.4 V, <=0.30 s/60 deg, <=3.2 A stall, metal gears, potentiometer feedback, dual PH2.0-3Pin ports, 3 s stall protection.",
+      "url": "https://www.yahboom.net/study/YB-SD15M/4549"
+    },
+    {
+      "family": "YB-SD35M Serial Bus Smart Servo",
+      "models": "YB-SD35M (35 kgf·cm, 40.0 x 20.0 x 40.5 mm, 61.5 g)",
+      "price": "",
+      "note": "6.0-8.4 V half-duplex TTL bus servo (115200 bps, 0-4096 range over 270 deg +/-10 deg, <=1.0 deg backlash, <=2.0 deg return deviation, Ø6.0x25T dual shaft); >=35 kgf·cm static stall and >=25.0 kgf·cm dynamic torque at 7.4 V, <=0.22 s/60 deg, <=5.0 A stall, Al alloy + PA66 housing, core motor, metal gears, carbon-film pot, OTP/OVP/stall protection.",
+      "url": "https://www.yahboom.net/study/YB-SD35M/8368"
+    },
+    {
+      "family": "15/20/25 kg PWM Digital Metal-Gear Servos",
+      "models": "15 kg, 20 kg, and 25 kg (180 deg and 270 deg variants)",
+      "price": "",
+      "note": "6.0-7.4 V PWM digital servos with metal gears and 30 cm leads for pan-tilt gimbals and DIY robotics.",
+      "url": "https://github.com/YahboomTechnology/15KG-20KG-25KG-Digital-Servo"
+    },
+    {
+      "family": "SG90 & Building-Block Servos/Motors",
+      "models": "SG90 9g servo, 270 deg Building-Block Servo, Building-Block Motor",
+      "price": "",
+      "note": "Lightweight 180 deg PWM micro servos and LEGO-compatible programmable motors/servos for Super:bit and micro:bit kits.",
+      "url": "https://github.com/YahboomTechnology/SG90-Servo"
+    },
+    {
+      "family": "520 & L-Type 520 Brushed DC Geared Encoder Motors",
+      "models": "MD520Z19_12V (1:19, 550 rpm, 3.1 kg·cm), MD520Z30_12V (1:30, 333 rpm, 4.8 kg·cm), MD520Z56_12V (1:56, 205 rpm, 8.3 kg·cm), L-type 520 (1:40, 300 rpm, 10 kg·cm)",
+      "price": "",
+      "note": "12 V permanent-magnet brushed DC gearmotors with 6 mm D-shaft, 11-line AB incremental Hall encoder on YB-MYV01 PCB (3.3-5 V, PH2.0-6Pin, built-in pull-up shaping), 150 g (161 g for L-type 520).",
+      "url": "https://www.yahboom.net/study/Encoder-TT-motor/14079"
+    },
+    {
+      "family": "310 & TT Brushed DC Gearmotors",
+      "models": "MD310Z20_7.4V (7.4 V, 1:20, 450 rpm, >=1.0 kg·cm, 70 g), Encoder TT (6 V, 1:45, 355 rpm, 1.2 kg·cm), TT DC Gearmotor (6 V, 1:48, 245 rpm, 0.8 N·m)",
+      "price": "",
+      "note": "Compact brushed DC drive motors for smart car chassis; MD310Z20_7.4V and Encoder TT include 13-line AB Hall encoders.",
+      "url": "https://www.yahboom.net/study/Encoder-TT-motor/14079"
+    },
+    {
+      "family": "Servo & Motor Driver Electronics (Non-Actuator)",
+      "models": "Bus Servo Debug Board (CH340), 1/8/16/24-Ch Servo Controllers, 4-Ch Encoder Motor Driver (STM32F103RCT6), AT8236 & TB6612FNG 2-Ch Drivers",
+      "price": "",
+      "note": "Control and power interface boards for Yahboom serial bus servos, PWM servos, and Hall-encoder DC motors.",
+      "url": "https://github.com/YahboomTechnology/4-Channel-Motor-Drive-Module"
+    },
+    {
+      "family": "Complete STEM & ROS Robot Kits (Non-Standalone Systems)",
+      "models": "DOFBOT / DOFBOT-Pro / DOFBOT-Ultra (6-DOF arms), JetCobot (7-DOF), Muto RS/S2 (18x 35 kg bus servos), DOGZILLA-Lite / DOGZILLA-Ultra (12-DOF leg servos + 4-DOF arm + 4 FOC hub motors), Rider-Pi, ROSMASTER series",
+      "price": "",
+      "note": "Complete educational and ROS/AI development robots integrating bought-in servos, gearmotors, FOC hub motors (on DOGZILLA-Ultra), cameras, LiDARs, and Jetson/Raspberry Pi/RDK compute modules.",
+      "url": "https://www.yahboom.com/store"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Opinion/issue: A DOFBOT arm user reported repeated 'Servo 1 angle unavailable; no further motion' stops during gamepad trajectory collection, suspecting I2C contention with background OLED/arm services or motor power drop.",
+      "where": "GitHub (kw-physical-ai/dof-bot issue #9)",
+      "url": "https://github.com/kw-physical-ai/dof-bot/issues/9"
+    },
+    {
+      "says": "Opinion/issue: A STEM teacher-training instructor reported 'write_array I2C error' blocking motor control across multiple Raspbot kits during workshop sessions.",
+      "where": "GitHub (YahboomTechnology/Raspbot issue #2)",
+      "url": "https://github.com/YahboomTechnology/Raspbot/issues/2"
+    },
+    {
+      "says": "Opinion/issue: A Jetson Nano developer reported problems trying to use the auxiliary PWM servo header on the DOFBOT expansion board.",
+      "where": "GitHub (JetsonHacksNano/ServoKit issue #8)",
+      "url": "https://github.com/JetsonHacksNano/ServoKit/issues/8"
+    },
+    {
+      "says": "Opinion/issue: A robot car buyer noted Yahboom did not publish torque specifications for the four wheel gearmotors in its UNO R3 DIY robot car kit.",
+      "where": "GitHub (YahboomTechnology/Roboduino issue #1)",
+      "url": "https://github.com/YahboomTechnology/Roboduino/issues/1"
+    },
+    {
+      "says": "Opinion/issue: A MakeCode user reported a UI cursor bug in the 360-degree continuous-rotation servo block of the Yahboom SuperBitLibV2 extension.",
+      "where": "GitHub (YahboomTechnology/SuperBitLibV2 issue #1)",
+      "url": "https://github.com/YahboomTechnology/SuperBitLibV2/issues/1"
+    },
+    {
+      "says": "Opinion/issue: A developer criticized Yahboom's GitHub repositories for storing documentation as binary PDFs and ZIP archives rather than plain-text files.",
+      "where": "GitHub (YahboomTechnology/RPLIDAR_SLAMTEC issue #1)",
+      "url": "https://github.com/YahboomTechnology/RPLIDAR_SLAMTEC/issues/1"
+    }
+  ],
+  "shops": [
+    {
+      "site": "Yahboom Product Center",
+      "name": "亚博智能产品中心",
+      "facts": "Official Chinese product portal cataloging 247 unique SKUs across 9 categories, including 10 standalone servo/motor SKUs and 8 motor/servo driver boards.",
+      "url": "https://www.yahboom.com/store"
+    },
+    {
+      "site": "JD.com",
+      "name": "亚博智能官方旗舰店",
+      "facts": "Official Chinese JD flagship storefront for Yahboom standalone servos, encoder motors, driver boards, and robot kits.",
+      "url": "https://yahboom.jd.com/"
+    },
+    {
+      "site": "Mercado Libre",
+      "name": "YAHBOOM (hkyabozhinengyouxiangonbrr)",
+      "facts": "Official Latin America seller storefront operated under Yahboom's Hong Kong entity.",
+      "url": "https://www.mercadolivre.com.br/pagina/hkyabozhinengyouxiangonbrr"
+    },
+    {
+      "site": "Kubii",
+      "name": "Kubii (France)",
+      "facts": "European electronics distributor stocking Yahboom micro:bit and Tiny:bit kits (e.g., Building:bit Super Kit at EUR 80.79, Tiny:bit car at EUR 39.13).",
+      "url": "https://www.kubii.com/en/index.php?controller=search&s=yahboom"
+    },
+    {
+      "site": "Oz Robotics",
+      "name": "Oz Robotics (US)",
+      "facts": "US electronics retailer carrying Yahboom Raspberry Pi expansion boards.",
+      "url": "https://ozrobotics.com/vendor/yahboom/"
+    }
+  ],
+  "documents": [
+    {
+      "title": "YB-SD15M 15 kg Serial Bus Intelligent Servo Introduction",
+      "url": "https://raw.githubusercontent.com/YahboomTechnology/YB-SD15MBus-servo/master/1.Introduction%20of%2015kg%20bus%20servo/Introduction%20of%2015kg%20bus%20servo.pdf",
+      "read": true
+    },
+    {
+      "title": "YB-SD15M Raspberry Pi Bus Servo Tutorial",
+      "url": "https://raw.githubusercontent.com/YahboomTechnology/YB-SD15MBus-servo/master/6.Code/1.Raspberry%20Pi%20code/Tutorial.pdf",
+      "read": true
+    },
+    {
+      "title": "L-Type 520 Encoder Motor Parameters",
+      "url": "https://raw.githubusercontent.com/YahboomTechnology/L-Type-520Motor/main/1.About%20motor%20parameter/Motor%20parameters.pdf",
+      "read": true
+    },
+    {
+      "title": "1. Introduction to DOGZILLA",
+      "url": "https://raw.githubusercontent.com/YahboomTechnology/DOGZILLA/main/01.Introduction%20to%20DOGZILLA/1.Introduction%20to%20DOGZILLA.pdf",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Audited financial statements and exact 2025-2026 whole-company revenue or standalone actuator revenue",
+      "where": "yahboom.com, yahboom.net, official news/activities",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Named end-user customer sales contracts or full public procurement tender awards",
+      "where": "yahboom.com, ccgp.gov.cn, github.com",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Factory machine tools, SMT line counts, and annual actuator output at Wentao Technology Park",
+      "where": "yahboom.com, yahboom.net, github.com",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Standalone USD product catalog JSON on Yahboom international Shopify store (429 local_rate_limited)",
+      "where": "yahboom.store",
+      "url": "https://www.yahboom.store/products.json",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Distributor catalog and standalone Yahboom servo USD pricing (403 Forbidden)",
+      "where": "robotshop.com",
+      "url": "https://www.robotshop.com/collections/yahboom",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Reddit community discussions and teardowns on Yahboom servos and DOFBOT/DOGZILLA (403 Blocked)",
+      "where": "reddit.com",
+      "url": "https://www.reddit.com/r/ROS/search.json?q=yahboom&restrict_sr=1&limit=25",
+      "result": "refused"
+    },
+    {
+      "looked_for": "US Amazon Yahboom storefront and product listings (429 Too Many Requests)",
+      "where": "amazon.com",
+      "url": "https://www.amazon.com/stores/page/BE84546C-3E18-47E7-838F-A684AAD15872",
+      "result": "refused"
+    },
+    {
+      "looked_for": "eBay standalone Yahboom bus servo and 520 motor pricing (403 Forbidden)",
+      "where": "ebay.com",
+      "url": "https://www.ebay.com/sch/i.html?_nkw=Yahboom+bus+servo",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Alibaba, 1688, and AliExpress Yahboom storefronts (captcha / login wall)",
+      "where": "yahboom.en.alibaba.com, yabozhineng.1688.com, aliexpress.com",
+      "url": "https://yahboom.en.alibaba.com/index.html",
+      "result": "login needed"
+    },
+    {
+      "looked_for": "1688 domestic wholesale Yahboom storefront (captcha / login wall)",
+      "where": "yabozhineng.1688.com",
+      "url": "https://yabozhineng.1688.com/",
+      "result": "login needed"
+    },
+    {
+      "looked_for": "AliExpress official Yahboom store (captcha / login wall)",
+      "where": "aliexpress.com",
+      "url": "https://www.aliexpress.com/store/912535029",
+      "result": "login needed"
+    },
+    {
+      "looked_for": "Tmall official Yahboom flagship store (302 redirect loop / login wall)",
+      "where": "yabozhineng.tmall.com",
+      "url": "https://yabozhineng.tmall.com/shop/view_shop.htm",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Additional distributor listings on PiShop.us and Botland (403 Forbidden) and Hackster reviews (bot block)",
+      "where": "pishop.us, botland.store, hackster.io",
+      "url": "https://www.pishop.us/search.php?search_query=yahboom",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Botland Yahboom distributor listings (403 Forbidden)",
+      "where": "botland.store",
+      "url": "https://botland.store/search?s=yahboom",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Hackster Yahboom community reviews (bot check)",
+      "where": "hackster.io",
+      "url": "https://www.hackster.io/search?q=yahboom",
+      "result": "refused"
+    },
+    {
+      "looked_for": "GDW / Desheng servo manufacturer website (502 Bad Gateway)",
+      "where": "gdwservo.com",
+      "url": "https://www.gdwservo.com/",
+      "result": "not found"
+    }
+  ],
+  "notes": "Private Shenzhen open-source robotics, edge AI hardware, and educational robot maker founded in December 2015; operates a 1,000+ m2 Nanshan R&D center (2023) and 3,000 m2 Bao'an Shiyan production and warehousing base (2025). Standalone actuators represent only 10 of 247 catalog SKUs (serial bus servos, PWM servos, and brushed 520/310/TT DC gearmotors), while the bulk of revenue comes from complete STEM/ROS robot kits, Jetson/Raspberry Pi/RDK edge AI compute kits, cameras, LiDARs, and accessories. Also distributes Elephant Robotics' myCobot 320-M5 and co-developed DOGZILLA-Lite with Luwu; YB-SD35M bus servo spec sheet carries the GDW watermark and references Desheng protocol compatibility."
+}
