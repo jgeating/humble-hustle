@@ -8,7 +8,7 @@ whatever the company or the researcher calls it; the months from April to Septem
 """
 import re
 
-from facts import part_year
+from facts import PARTYEAR, part_year
 
 NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 M = r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
@@ -53,6 +53,9 @@ def worked(r):
 
 def settle(d, hand=()):
     lines = [(k, r) for k in ("revenue", "actuator_revenue") for r in d.get(k) or []]
+    for _, r in lines:                                             # a file may bring its own end month: words that say "January to October" win over it
+        if r.get("to") and PARTYEAR.search(" ".join(str(r.get(k) or "") for k in ("period", "local", "of", "covers"))):
+            del r["to"]
     moved, label, read = [], {}, {id(r): ends(r) for _, r in lines}
     for k, w, e in hand:
         for kk, r in lines:
