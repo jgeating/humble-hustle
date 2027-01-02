@@ -8,7 +8,7 @@
 import json
 import re
 
-PARTYEAR = re.compile(r"first (half|nine|six|quarter)|(second|third|fourth|half|six|nine)[- ](half|quarter|months|year)|months to|half year|\bH[12]\b|\b[12]H|(?<![$€£¥.,~\d–-])(?<!CNY )(?<!USD )(?<!RMB )(?<!EUR )(?<!GBP )(?<!SEK )(?<!KRW )\b(?:[369]M\b|\d\d?M(?= 20\d\d))|\b(?:[1-9]|1[01])[- ]months?(?= (?:cumulative|interim|only|ended|to |of 20|audited|unaudited)|\))|\binterim\b|year to date|\bQ[1-4]\b|Jan(uary)?[-–— ]+(?:\d+[-–— ]+)?(?:to |through )?(Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov)|for January", re.I)
+PARTYEAR = re.compile(r"first (half|nine|six|quarter)|\bJan(?:uary|\.)? ?(?:to|through|[-–—]) ?(?:Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov)[a-z]*\b|(second|third|fourth|half|six|nine)[- ](half|quarter|months|year)|months to|half year|\bH[12]\b|\b[12]H|(?<![$€£¥.,~\d–-])(?<!CNY )(?<!USD )(?<!RMB )(?<!EUR )(?<!GBP )(?<!SEK )(?<!KRW )\b(?:[369]M\b|\d\d?M(?= 20\d\d))|\b(?:[1-9]|1[01])[- ]months?(?= (?:cumulative|interim|only|ended|to |of 20|audited|unaudited)|\))|\binterim\b|year to date|\bQ[1-4]\b|Jan(uary)?[-–— ]+(?:\d+[-–— ]+)?(?:to |through )?(Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov)|for January", re.I)
 FULLYEAR = re.compile(r"\b(?:FY ?\d\d|full[- ](?:financial |fiscal )?year|12 months|twelve months|year (?:ended|to)|Jan(?:uary)?[-–— ]+(?:\d+[-–— ]+)?(?:to )?Dec)", re.I)
 
 
