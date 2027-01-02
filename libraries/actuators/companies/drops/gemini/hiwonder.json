@@ -1,0 +1,447 @@
+{
+  "company": "Hiwonder",
+  "local_name": "深圳市幻尔科技有限公司",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-02",
+  "by": "gemini",
+  "summary": "Shenzhen-based maker of serial bus servos, PWM digital and coreless servos, geared DC motors, and educational AI/ROS robotics kits (295 store SKUs; 27 standalone servo and motor SKUs; no brushless joint modules). Also operates under legacy brands Lobot and LewanSoul. Reported FY 2024 statutory revenue of CNY 23.60 million (USD 3.28 million) with 69 staff; standalone servos and motors are estimated at 10%–25% of sales (USD 0.33M–0.82M), serving universities, schools, and makers globally.",
+  "revenue": [
+    {
+      "usd": 3280126,
+      "local": "CNY 23.6028 million (2,360.28万元; converted at 2024 Fed G.5A annual average 7.1957 CNY/USD)",
+      "year": 2024,
+      "to": 12,
+      "scope": "company",
+      "of": "Shenzhen Hiwonder Technology Co., Ltd. (FY 2024 statutory SME declaration)",
+      "basis": "reported",
+      "url": "https://zzkuaicai.oss-cn-shenzhen.aliyuncs.com/JG-GG-ZX-QY-SMH/2025/12/8/a83d3766-8f2e-4d62-b76a-26828586d9a2.pdf",
+      "note": "Signed SME declaration (中小企业声明函) submitted December 6, 2025 in a South China University of Technology tender; per statutory footnote 1, figures report prior-year (FY 2024) annual revenue, 69 employees, and CNY 32.4775 million total assets."
+    },
+    {
+      "usd": 7500000,
+      "low": 5000000,
+      "high": 10000000,
+      "local": "USD 5 million to USD 10 million (Accio B2B supplier-profile band; FY 2025 statutory revenue unpublished)",
+      "year": 2025,
+      "scope": "company",
+      "of": "Shenzhen Hiwonder Technology Co., Ltd.",
+      "basis": "estimate",
+      "url": "https://www.accio.com/business/hiwonder",
+      "note": "Midpoint USD 7.5M shown from Accio's USD 5M–10M B2B supplier-profile revenue band; FY 2025 official financial statements are unpublished."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 328013,
+      "high_usd": 820032,
+      "year": 2024,
+      "to": 12,
+      "covers": "standalone serial bus servos, PWM digital and coreless servos, building-block servos, and geared DC motors (excluding complete robot kits, robotic arms, and bionic hands; no brushless joint modules)",
+      "share_low": 0.1,
+      "share_high": 0.25,
+      "basis": "estimate",
+      "method": "Estimated from FY 2024 statutory revenue (USD 3,280,126; CNY 23.6028M at 2024 Fed G.5A 7.1957 CNY/USD) using storefront mix and units x ASP arithmetic: Hiwonder's official storefront (295 total SKUs) lists 25 standalone servo SKUs ($5.99–$49.99, median $17.99) and 2 standalone geared DC motor SKUs ($9.99–$12.99), or 27/295 = 9.2% of SKUs, while 257 complete robot kits, arms, hands, cameras, LiDARs, and compute kits sell for $100–$5,129 (domestic tenders show CNY 4,700–24,800 per robot/arm vs CNY 100 ceiling for LD-220MG servos). Modeling standalone volume of ~22,000 units/yr x $15 blended ASP = ~$330k (10% low end, ~1x catalog SKU weight) to ~45,500 units/yr x $18 blended ASP = ~$819k (25% high end, allowing for multi-servo replacement, maker, and LewanSoul/Taobao/B2B orders). Complete robot kits, arms, and bionic hands are excluded.",
+      "url": "https://zzkuaicai.oss-cn-shenzhen.aliyuncs.com/JG-GG-ZX-QY-SMH/2025/12/8/a83d3766-8f2e-4d62-b76a-26828586d9a2.pdf"
+    }
+  ],
+  "units": [],
+  "customers": [
+    {
+      "name": "Shenzhen University",
+      "buys": "ArmPi Ultra 6-axis teaching robotic arm (ArmPiUltra-Pi58G, 1 set) and Aurora 930 Pro kit manufactured by Hiwonder",
+      "year": 2026,
+      "value": "CNY 4,700 (ArmPi Ultra unit); total tender CNY 630,000",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://bidding.szu.edu.cn/info/1024/393019.htm",
+      "note": "Awarded 2026-12-16 (SZUCG20260642EQ) via winning reseller Shanghai Songying Technology Co., Ltd., whose domestic-product declaration names Shenzhen Hiwonder Technology Co., Ltd. (Bao'an COFCO address) as manufacturer."
+    },
+    {
+      "name": "Ningxia University",
+      "buys": "JetArm AI vision robotic arm (1 unit, CNY 24,800) and JetRover ROS robot (1 unit, CNY 12,000) manufactured by Hiwonder",
+      "year": 2026,
+      "value": "CNY 36,800 (Hiwonder items); total tender CNY 342,000",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://www.nxu.edu.cn/info/1422/36419.htm",
+      "note": "Awarded 2026-11-24 (NXBFHJ-ZZQ20261015) via winning reseller Ningxia Ruixin Industry and Trade Co., Ltd."
+    },
+    {
+      "name": "Changchun University of Science and Technology",
+      "buys": "JetAuto Pro flagship ROS robots (2 units @ CNY 11,000 each) manufactured by Hiwonder",
+      "year": 2024,
+      "value": "CNY 22,000 (Hiwonder items); total tender CNY 3,492,000",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "http://www.jl.gov.cn/ggzy/zfcg/zbgg/202409/t20240912_8975173.html",
+      "note": "Awarded 2024-09-12 (SJLDL20240709004GKXM1) via winning reseller Jilin Shang'an Education Technology Co., Ltd."
+    },
+    {
+      "name": "Guangdong Polytechnic",
+      "buys": "AiNex Pro humanoids (33 sets), Aixarm (1 set), Aitony (1 set), Hexpi (1 set), JetArm (1 set), and PuppyPi (1 set) manufactured by Hiwonder",
+      "year": 2021,
+      "value": "CNY 493,800 (Hiwonder items); total tender CNY 799,700",
+      "share": null,
+      "certainty": "confirmed",
+      "url": "https://www.gdpt.edu.cn/a_1/7585",
+      "note": "Awarded 2021-09-06 (粤采招【2021】-047) via winning reseller Guangzhou Yite Information Technology Co., Ltd."
+    }
+  ],
+  "suppliers": [
+    {
+      "name": "Artery Technology",
+      "sells": "AT32F421G8U7 32-bit ARM Cortex-M4 microcontrollers (used on WonderDuck 9-port serial-bus servo power/controller PCB Wonderduck-PWR_V1.0 and NexArm dual-chip controller)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/Hiwonder/wonderduck_hardware"
+    },
+    {
+      "name": "Texas Instruments",
+      "sells": "SN74LVC1G125 and SN74LVC1G126 single-gate bus transceivers for half-duplex serial-bus servo signal buffering (verified on WonderDuck RK3566-EXP schematic)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/Hiwonder/wonderduck_hardware"
+    }
+  ],
+  "factories": [
+    {
+      "name": "Shenzhen Bao'an COFCO Business Park Facility",
+      "city": "Shenzhen",
+      "country": "CN",
+      "address": "4th Floor, Building 1, COFCO Business Park, No. 67, Liuxian 2nd Road, Xin'an Street, Bao'an District, Shenzhen, Guangdong, China (深圳市宝安区新安街道兴东社区67区中粮创智厂区1栋4层)",
+      "floor_m2": 8000,
+      "land_m2": null,
+      "opened": null,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Serial bus servos, PWM digital and coreless servos, servo controllers, robotic arms, and educational AI/ROS robot kits",
+      "made_a_year": [],
+      "makes": [
+        "serial bus servos (HX, HTD, HTS, LX series)",
+        "PWM digital and coreless servos (HPS, LD, LDX, LFD series)",
+        "building-block servos (AiBlock)",
+        "geared DC motors (310, 520, TT)",
+        "servo controllers and BusLinker debuggers",
+        "robotic arms, bionic hands, quadrupeds, hexapods, and humanoids"
+      ],
+      "in_house": [
+        "servo and robot structural design",
+        "servo firmware, inverse kinematics, and RL control software",
+        "final robot and servo assembly and calibration"
+      ],
+      "bought_in": [
+        "32-bit MCUs (Artery Technology AT32F421G8U7)",
+        "bus transceivers and audio codecs (Texas Instruments SN74LVC1G125/126, TLV320AIC3104)",
+        "single-board computers (Raspberry Pi 4B/5, NVIDIA Jetson Nano/Orin, Radxa Zero 3W RK3566, D-Robotics RDK X5)",
+        "3D depth cameras (Orbbec Gemini Plus)",
+        "LiDAR scanners (SLAMTEC RPLIDAR, YDLIDAR G4)",
+        "MEMS IMUs (QST QMI8658B)"
+      ],
+      "machines": [],
+      "test_equipment": [],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "",
+      "basis": "claim",
+      "url": "https://www.hiwonder.com/pages/why-choose-us",
+      "note": "Bao'an address verified on Hiwonder's contact page and Shenzhen University's 2026-12-16 manufacturer declaration (bidding.szu.edu.cn); 8,000 m2 floor area is from Hiwonder's Why Choose Us page (Accio reports 6,700+ m2); 69 staff is company-wide per the FY 2024 SME declaration."
+    }
+  ],
+  "business": [
+    {
+      "fact": "69 employees in 2024 per a signed SME declaration submitted in a South China University of Technology tender (which also reported FY 2024 revenue of CNY 23.6028 million / USD 3.28 million and total assets of CNY 32.4775 million / USD 4.51 million at 2024 Fed G.5A 7.1957 CNY/USD). Earlier press reported nearly 60 staff in May 2018 (30% R&D, 20% after-sales); Liepin lists a 50-99 staff bracket and Accio cites over 110 staff.",
+      "year": 2024,
+      "url": "https://zzkuaicai.oss-cn-shenzhen.aliyuncs.com/JG-GG-ZX-QY-SMH/2025/12/8/a83d3766-8f2e-4d62-b76a-26828586d9a2.pdf"
+    },
+    {
+      "fact": "Legal entity Shenzhen Hiwonder Technology Co., Ltd. (深圳市幻尔科技有限公司; USCC 914403003263608666; registered capital CNY 5.5556 million) was incorporated on January 9, 2015, growing out of a bionic robotics team started in 2012. Formerly named Shenzhen Lehuansuoer Technology Co., Ltd. (深圳市乐幻索尔科技有限公司), it still sells under legacy retail brands Lobot and LewanSoul (e.g., LobotSerialServoControl code and LewanSoul Amazon Japan storefront).",
+      "year": 2015,
+      "url": "https://www.jushenji.com/manufacturers/hiwonder"
+    },
+    {
+      "fact": "Completed a CNY 10 million-scale angel financing round in May 2018 led by Bell AI Education Group (贝尔科教集团; converted as USD 1.51 million at 2018 Fed G.5A 6.6090 CNY/USD; Caplight shows USD 1.57 million). By end-2017 sales had grown nearly 20x vs 2012, and Hiwonder held over 70% Taobao market share in bionic educational robots as of May 2018.",
+      "year": 2018,
+      "url": "https://news.pedaily.cn/201805/431666.shtml"
+    },
+    {
+      "fact": "Holds 56 patents, 35 trademarks, 14 administrative permits, and 1 equity investment, and has participated in 96 public tenders according to corporate database summaries cited in NetEase CNIPA patent coverage (including dual-active-shaft servo robotic arm CN224561218U and split vision module CN225150882U). Hiwonder's website claims over 100 patents.",
+      "year": 2026,
+      "url": "https://www.163.com/dy/article/L2U1MGDE0519QIKK.html"
+    },
+    {
+      "fact": "Established a global headquarters in Hong Kong in 2026 while keeping R&D and manufacturing in Shenzhen, and operates subsidiaries in Hong Kong and Singapore.",
+      "year": 2026,
+      "url": "https://www.hiwonder.com/pages/who-we-are"
+    },
+    {
+      "fact": "Won a direct comparison-procurement award from Shanghai University of Electric Power in Dec 2026 (CNY 74,880.00, 30 Raspberry Pi 5 developer board kits, non-actuator compute kits).",
+      "year": 2026,
+      "url": "https://bxcg.shiep.edu.cn/school_dl_front/web/StatuteD.html?uuid=2b0c47544ae74befae5b18757a27ec80"
+    },
+    {
+      "fact": "Alibaba supplier assessment profile lists 6,796 m2 and 117 staff (distinct from Hiwonder's FY 2024 statutory SME declaration reporting 69 employees and Hiwonder's own 8,000 m2 claim).",
+      "year": 2025,
+      "url": "https://suppliers.alibaba.com/shenzhen-hiwonder-technology-co-ltd_3482890085"
+    },
+    {
+      "fact": "Geographic revenue mix is reported as 40% domestic China, 32% North America, 12% Eastern Europe, and 6% Southeast Asia on Accio (claiming 80+ countries and 2,000+ schools), whereas Made-in-China self-reports 31%–40% exports via export agency and Hiwonder's site claims 100+ countries and 30,000–50,000 schools.",
+      "year": 2026,
+      "url": "https://www.accio.com/business/hiwonder"
+    },
+    {
+      "fact": "In 2025–2026, Hiwonder launched 12-bit 360-degree magnetic-encoder bus servos (HX-30HM, HX-10HM, HX-65HM, HTS-30HM, HX-08LCM) alongside embodied-AI kits (NexArm, SO-ARM101, WonderDuck, RDK-Dino). Hiwonder's hiwonder-SoArm-101 repo documents that HX-30HM shares the exact register table, 4096-step resolution, baud-rate table, and 0xFF 0xFF 1 Mbps protocol of the Feetech STS3215, distinct from Hiwonder's legacy 0x55 0x55 115200 bps potentiometer servos (LX-16A).",
+      "year": 2026,
+      "url": "https://raw.githubusercontent.com/Hiwonder/hiwonder-SoArm-101/main/src/lerobot/motors/hiwonder/tables.py"
+    },
+    {
+      "fact": "Additional unconfirmed-award university tenders and partnerships specifying Hiwonder hardware include Dongguan University of Technology (Oct 2022 online bidding notice specifying 30x LD-220MG servos at CNY 100 ceiling and 10x 16-channel controllers at CNY 230), Qingdao University (2023 TonyPi bid), Nantong University (2024 uHand UNO bid), and partner ROBOPARKS deploying an AiNex humanoid at Carnegie Mellon University LearnLab in July 2026.",
+      "year": 2026,
+      "url": "https://cggl.dgut.edu.cn/info/1040/18150.htm"
+    }
+  ],
+  "products": [
+    {
+      "family": "Magnetic-encoder serial bus servos (HX-HM / HTS-HM / HX-LCM)",
+      "models": "HX-65HM (65 kg·cm dual-motor dual-shaft, $49.99), HX-35HM (35 kg·cm CNC shell, $35.99), HX-30HM (30 kg·cm dual-shaft, $19.99), HTS-30HM (30 kg·cm, $23.99), HX-10HM (10 kg·cm, $17.99), HX-08LCM (8 kg·cm coreless, $34.99)",
+      "price": "$17.99–$49.99",
+      "note": "12-bit (0–4095) 360-degree non-contact magnetic encoder, 32-bit ARM MCU, 1 Mbps half-duplex UART (0xFF 0xFF register protocol on HX-30HM), trapezoidal acceleration/PID, position/speed/load/voltage/temperature/current telemetry.",
+      "url": "https://www.hiwonder.com/products/hx-65hm"
+    },
+    {
+      "family": "High-voltage and standard potentiometer serial bus servos (HTD / HTS / HX / LX)",
+      "models": "HTD-85H (85 kg·cm stainless steel, $39.99), HTD-45H ($24.99), HTD-35H ($22.99), HTD-30H ($19.99), HTS-35H ($21.99), HTS-30HS (0.10 s/60° high-speed, $45.99), HTS-25L ($17.99), HTS-21H ($15.99), HTS-20H ($17.99), HTS-20L ($16.99), HTS-16L ($13.99), HX-35H ($18.99), HX-20L ($16.99), HX-12H ($16.99), HX-08LC (coreless, $34.99), HX-06L ($15.99), LX-225 ($17.99), LX-224/224HV ($15.99/$19.99), LX-824/824HV ($13.99/$17.99), LX-16A ($16.99), LX-15D ($16.99)",
+      "price": "$13.99–$45.99",
+      "note": "Potentiometer-feedback TTL half-duplex serial bus servos (0x55 0x55 framing at 115200 bps, 240-degree servo / 360-degree motor mode, 0.24–0.3 deg resolution, dual/triple daisy-chain ports); 6–8.4 V (L) or 9–12.6 V high-voltage (H/HV).",
+      "url": "https://www.hiwonder.com/products/htd-85h"
+    },
+    {
+      "family": "PWM digital, coreless, and micro servos (HPS / HPD / LD / LDX / LFD)",
+      "models": "HPS-4527SG/4518SG ($28.99–$29.99), HPS-3527SG/3518SG ($26.99–$27.99), HPS-2527SG/2518SG ($24.99–$25.99), HPS-2527/2518/2027/2018 ($14.99–$19.99), HPS-0618SG (micro coreless, $29.99), LD-260MG/LD-60MG (60–70 kg·cm steel gear IP67, $28.99–$29.99), LDX-227/LDX-218 ($14.99–$15.99), LD-220MG ($15.99), LD-3015MG ($13.99), HPD-0127/HPS-0127 ($5.99), LFD-01/01M ($4.99–$6.99)",
+      "price": "$4.99–$29.99",
+      "note": "Standard 500–2500 us PWM digital servos (180-degree or 270-degree control, potentiometer feedback, metal or stainless-steel gears; coreless motors on HPS-*SG series). Made-in-China lists LD-20MG at USD 30/pc for MOQ 100.",
+      "url": "https://www.hiwonder.com/products/hps-4527sg"
+    },
+    {
+      "family": "Building-block servos and Hall-encoder geared DC motors",
+      "models": "AiBlock Building Block TTL Serial Servo ($14.99), AiBlock PWM Servo & Motor ($9.99), 270°/360° Block Servo ($5.99), 520 Hall-encoder DC Gear Motor ($12.99 single), 310 Hall-encoder DC Gear Motor ($9.99), TT Motor ($3.99–$6.99)",
+      "price": "$3.99–$14.99",
+      "note": "LEGO-compatible clutch-protected educational block servos and brushed permanent-magnet DC gear motors with AB-phase Hall encoders for wheeled and tracked chassis.",
+      "url": "https://www.hiwonder.com/products/hall-encoder-dc-geared-motor"
+    },
+    {
+      "family": "Servo controllers, educational robotic arms, bionic hands, and AI/ROS robot kits (downstream systems)",
+      "models": "BusLinker V3.0 ($9.99), LSC-6/16/24/32 controllers ($18.99–$32.99), SO-ARM101 ($269.99–$459.99), NexArm ($249.99–$5,129.99), ArmPi Ultra ($299.99–$939.99), JetArm Pro ($939.99–$2,279.99), TonyPi/TonyPi Pro ($599.99–$1,269.99), AiNex ($729.99–$999.99), PuppyPi ($589.99–$1,279.99), WonderDuck, uHand/AiHand ($99.99–$529.99)",
+      "price": "$9.99–$5,129.99",
+      "note": "Complete educational robotics kits, ROS/LeRobot manipulation platforms, and controller boards built around Hiwonder servos and third-party SBCs/cameras/LiDARs; excluded from standalone actuator revenue.",
+      "url": "https://www.hiwonder.com/pages/lerobot"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Opinion (2017 maker review and teardown): praised LewanSoul/Lobot LX-16A at ~$12 as cost-competitive with PWM servos while offering 17 kg·cm torque (vs 4 kg·cm on Dynamixel XL-320), 0.24 deg resolution, daisy-chained 3-wire bus, and position/temperature feedback; noted setup utility required Windows Administrator mode and default Arduino code conflicted with USB sketch uploads.",
+      "where": "Buildlog.Net Blog",
+      "url": "https://www.buildlog.net/blog/2017/09/lewansoul-lobot-lx-16a-serial-servo-review/"
+    },
+    {
+      "says": "Opinion (open-source Arduino/ESP32 driver notes): noted LX-16A/LX-224/HTS-35H/LX-15D use 3.3 V single-pin half-duplex serial requiring a 74HC126 tri-state buffer or resistor workaround, that BusLinker v2.2 is incompatible with the community driver, and that newer ESP32 toolchains (4.0.0+) broke single-pin open-drain mode.",
+      "where": "GitHub (lx16a-servo README)",
+      "url": "https://github.com/madhephaestus/lx16a-servo"
+    },
+    {
+      "says": "Opinion (user support report, Dec 2026): reported a defective LX-824HV servo (left elbow, ID 6) out of the box on a TonyPi Pro kit purchased via LewanSoul Amazon Japan and requested warranty replacement.",
+      "where": "Hiwonder Community Forum (#1075)",
+      "url": "https://forum.hiwonder.com/t/1075"
+    },
+    {
+      "says": "Opinion (user support report, Jan 2027): reported inability to locate downloadable .sfw firmware files (v3.15) for a replacement HX-10HM magnetic-encoder servo used in SO-ARM101 via ServoStudio v0.1.5.",
+      "where": "Hiwonder Community Forum (#1112)",
+      "url": "https://forum.hiwonder.com/t/1112"
+    },
+    {
+      "says": "Opinion (user support report, Dec 2026): reported one NexArm follower arm suffering recurring frozen or corrupted joint position readings with valid checksums at 1 Mbaud while a second identical unit logged 41 hours (2.41M samples) cleanly; a separate NexArm thread (#1097) reported shoulder ID 2 overshooting a 16-count command by 126 counts under load.",
+      "where": "Hiwonder Community Forum (#1101)",
+      "url": "https://forum.hiwonder.com/t/1101"
+    },
+    {
+      "says": "Opinion (user support report, Dec 2026): reported LeArm AI J1 gripper servo repeatedly stopping 13 raw counts short of commanded target even with empty jaws despite normal voltage and temperature readings.",
+      "where": "Hiwonder Community Forum (#1057)",
+      "url": "https://forum.hiwonder.com/t/1057"
+    }
+  ],
+  "shops": [
+    {
+      "site": "Hiwonder Official Store",
+      "name": "Hiwonder",
+      "facts": "Direct Shopify storefront listing 295 active SKUs (25 standalone servos, 2 geared DC motor SKUs, 11 servo/motor controllers, 257 robot kits/arms/sensors); USD pricing and global shipping (free over $499); website distributor page claims over 100 million units sold globally (unverified marketing figure inconsistent with USD 3.28M FY 2024 revenue).",
+      "url": "https://www.hiwonder.com/"
+    },
+    {
+      "site": "GitHub",
+      "name": "Hiwonder",
+      "facts": "51 public repositories including hiwonder-servo-sdk (HX-30HM protocol/register tables), hiwonder-SoArm-101, lerobot-nexarm, and wonderduck_hardware (STL files and PCB schematics).",
+      "url": "https://github.com/hiwonder"
+    },
+    {
+      "site": "Hiwonder Docs Wiki",
+      "name": "Hiwonder Docs",
+      "facts": "Public technical wiki and learning portal covering PWM/bus servos, servo controllers, BusLinker V3.0, and LeRobot/NexArm/WonderDuck documentation.",
+      "url": "https://wiki.hiwonder.com/docs/6_Servo_Controller.html"
+    }
+  ],
+  "documents": [
+    {
+      "title": "South China University of Technology Tender SME Declaration (深圳市幻尔科技有限公司 中小企业声明函)",
+      "url": "https://zzkuaicai.oss-cn-shenzhen.aliyuncs.com/JG-GG-ZX-QY-SMH/2025/12/8/a83d3766-8f2e-4d62-b76a-26828586d9a2.pdf",
+      "read": true
+    },
+    {
+      "title": "Hiwonder WonderDuck RK3566-EXP V1.0 PCB Schematic",
+      "url": "https://raw.githubusercontent.com/Hiwonder/wonderduck_hardware/main/PCB/SCH_RK3566-EXP_V1.0.pdf",
+      "read": true
+    },
+    {
+      "title": "Hiwonder WonderDuck Power Board V1.0 PCB Schematic (Wonderduck-PWR_V1.0)",
+      "url": "https://raw.githubusercontent.com/Hiwonder/wonderduck_hardware/main/PCB/Wonderduck-PWR_V1.0.pdf",
+      "read": true
+    },
+    {
+      "title": "HX-30HM Serial Bus Servo Communication Protocol v1.0",
+      "url": "https://raw.githubusercontent.com/Hiwonder/hiwonder-servo-sdk/main/docs/protocol.md",
+      "read": true
+    },
+    {
+      "title": "HX-30HM Register Table V3.7",
+      "url": "https://raw.githubusercontent.com/Hiwonder/hiwonder-servo-sdk/main/docs/register_table.md",
+      "read": true
+    },
+    {
+      "title": "LeRobot Hiwonder Motor Register Table Mapping (tables.py)",
+      "url": "https://raw.githubusercontent.com/Hiwonder/hiwonder-SoArm-101/main/src/lerobot/motors/hiwonder/tables.py",
+      "read": true
+    },
+    {
+      "title": "Magnetic Encoder Servo Firmware Flashing Tutorial",
+      "url": "https://wiki.hiwonder.com/projects/LeRobot/en/latest/docs/2_Magnetic%20Encoder%20Servo%20Firmware%20Flashing%20Tutorial.html",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Alibaba supplier profile, verified headcount, floor area, and transaction data",
+      "where": "Alibaba",
+      "url": "https://hiwonder.en.alibaba.com/company_profile.html",
+      "result": "refused"
+    },
+    {
+      "looked_for": "2018 angel financing full 36Kr report",
+      "where": "36Kr",
+      "url": "https://36kr.com/p/5139368",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Chinese and international patent filings (CN109709967B, CN108818565A)",
+      "where": "Google Patents",
+      "url": "https://patents.google.com/patent/CN109709967B/zh",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Distributor catalog and pricing on RobotShop",
+      "where": "RobotShop",
+      "url": "https://www.robotshop.com/collections/hiwonder",
+      "result": "refused"
+    },
+    {
+      "looked_for": "US retail servo listings and reviews on Micro Center",
+      "where": "Micro Center",
+      "url": "https://www.microcenter.com/product/707731/hiwonder-hts-35h-high-voltage-bus-servo-35kg-torque-with-data-feedback",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Distributor listings on Robocraze",
+      "where": "Robocraze",
+      "url": "https://robocraze.com/pages/hiwonder",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Distributor listings on Oz Robotics",
+      "where": "Oz Robotics",
+      "url": "https://ozrobotics.com/vendor/hiwonder/",
+      "result": "refused"
+    },
+    {
+      "looked_for": "User teardowns and servo reviews on Reddit r/robotics",
+      "where": "Reddit",
+      "url": "https://www.reddit.com/r/robotics/comments/10zt89k/hiwonder_servos/",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Private financing and valuation profile on PitchBook",
+      "where": "PitchBook",
+      "url": "https://pitchbook.com/profiles/company/432580-69",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Enterprise IP and qualification records on Qizhidao",
+      "where": "Qizhidao",
+      "url": "https://qiye.qizhidao.com/company/43328579a99792d861c345b6234ef383.html",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Recruitment headcount details on Boss Zhipin",
+      "where": "Zhipin",
+      "url": "https://m.zhipin.com/companys/58c8d8947f964cb21nR43tq6EFA~.html",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Shenzhen MIIT intelligent robot demonstration case notice",
+      "where": "Shenzhen MIIT",
+      "url": "https://gxj.sz.gov.cn/xxgk/xxgkml/qt/tzgg/content/post_10633040.html",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Company profile on EqualOcean / Iyiou",
+      "where": "Iyiou",
+      "url": "https://www.iyiou.com/company/huanerkeji",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Full shareholder breakdown and annual report filings on Qichacha / Tianyancha",
+      "where": "QiChaCha / Tianyancha",
+      "result": "login needed"
+    },
+    {
+      "looked_for": "Made-in-China showroom claims (Longgang address, USD 2.5M-5M self-declared output band, production-line claims)",
+      "where": "Made-in-China (made-in-china.com often refuses automated readers)",
+      "url": "https://www.made-in-china.com/showroom/hiwonder/",
+      "result": "refused"
+    },
+    {
+      "looked_for": "US customs import bills of lading for Hiwonder / Lehuansuoer",
+      "where": "ImportYeti",
+      "result": "not found"
+    },
+    {
+      "looked_for": "FY 2025 or FY 2026 audited revenue and standalone servo revenue split",
+      "where": "Hiwonder website, Chinese tenders, and B2B profiles",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Named internal servo subcomponent suppliers (DC/coreless motors, gears, potentiometers, magnetic encoder ICs)",
+      "where": "Hiwonder datasheets, GitHub SDKs, and PCB schematics",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Named factory CNC/SMT machinery, test equipment, and credible annual unit output",
+      "where": "Hiwonder site, Made-in-China showroom, and Shenzhen government notices",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Brushless, quasi-direct-drive, or strain-wave joint actuators",
+      "where": "Complete 295-SKU Hiwonder storefront catalog and Wiki",
+      "result": "not found"
+    }
+  ],
+  "notes": "Corporate entities & legacy brands: Shenzhen Hiwonder Technology Co., Ltd. (深圳市幻尔科技有限公司; formerly Shenzhen Lehuansuoer Technology Co., Ltd. / 深圳市乐幻索尔科技有限公司) also operates under legacy and parallel retail brands Lobot and LewanSoul (e.g., LobotSerialServoControl driver code and LewanSoul Amazon Japan storefront active in Dec 2026). Financial & FX reconciliation: FY 2024 statutory revenue (CNY 23.6028M -> USD 3,280,126 at 2024 Fed G.5A 7.1957 CNY/USD) and 69 staff from a signed SCUT tender SME declaration sit within Made-in-China's USD 2.5M–$5M annual output band, whereas Accio cites USD 5M–$10M and >110 staff (while Tracxn appears to conflate a 5-person Singapore/Shanghai entity). Hyperbolic marketing/form figures (Hiwonder website claiming >100M units sold globally; Made-in-China claiming 10M robots/yr and 1M LD-20MG servos/month) are inconsistent with USD 3.28M revenue and excluded from units[] and capacity[]. Factory & address reconciliation: Bao'an COFCO Business Park (4th Floor, Bldg 1) is confirmed in both Hiwonder's contact page and Shenzhen University's 2026-12-16 manufacturer declaration; Made-in-China lists an additional Longgang Nanwan Zaohekeng Industrial Park factory address (registered 2019). Facility area differs between Hiwonder's claim (8,000 m2) and Accio's B2B summary (6,700+ m2). Technical note: HX-30HM shares the Feetech STS3215 register table and 1 Mbps 0xFF 0xFF protocol, though whether Feetech or a common IC/motor vendor supplies internals is unverified."
+}

@@ -1,0 +1,387 @@
+{
+  "company": "YHorizon",
+  "local_name": "",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-02",
+  "by": "gemini",
+  "summary": "China-based open-source robotics team in Beijing developing integrated planetary joint actuators (YH-JM1, YH-JM2), Hall position sensors, and robot platforms (YH-R1, YH-ARM). It publishes CAD, PCB files, GD32 firmware, and CAN SDKs under CERN-OHL-S-2.0 and GPLv3 while selling assembled YH-JM1 motors (CNY 399–499) and gear-driver kits via its official shop and Xianyu. Whole-company revenue is unpublished; 96 assembled YH-JM1 units are recorded sold by January 2027, with 400 units in batch production.",
+  "revenue": [
+    {
+      "usd": 0,
+      "local": "Unpublished (private early-stage team raising seed funding; official shop records 96 assembled YH-JM1 units sold at CNY 399–499 by Jan 2027)",
+      "year": 2026,
+      "scope": "company",
+      "of": "YHorizon (Beijing ICP filing 京ICP备2026082831号-1)",
+      "basis": "estimate",
+      "url": "https://yhorizon.tech/en/investors/",
+      "note": "No statutory financial statements or total company revenue are published. Official storefront API telemetry on 2027-01-02 records 96 cumulative assembled YH-JM1 units sold, excluding uncounted driver-gear kits, optional accessories, Hall Lab sensor kits, and Xianyu marketplace sales."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 5643,
+      "high_usd": 7058,
+      "year": 2026,
+      "covers": "assembled YH-JM1 joint motors sold via the official online shop (96 cumulative units recorded on Jan 2, 2027; excludes uncounted gear-driver kits, accessories, Hall sensors, and Xianyu sales)",
+      "share_low": null,
+      "share_high": null,
+      "basis": "estimate",
+      "method": "Lower bound: 96 cumulative assembled YH-JM1 units reported by the official shop catalog endpoint (sold_count 96 on 2027-01-02) multiplied by CNY 399 coupon price = CNY 38,304. Upper bound: 96 units multiplied by CNY 499 list price = CNY 47,904. Converted at the 2026 Federal Reserve H.10 average of 6.7874 CNY/USD (246 business days through Dec 24, 2026). Excludes separate kits, addons, and Xianyu sales; whole-company revenue is unpublished so share_low and share_high are null.",
+      "url": "https://yhorizon.tech/jm/buy.html"
+    }
+  ],
+  "units": [
+    {
+      "n": 96,
+      "year": 2026,
+      "what": "cumulative assembled YH-JM1 joint motors sold via the official online shop (counter read on Jan 2, 2027)",
+      "kind": "sold",
+      "basis": "reported",
+      "url": "https://yhorizon.tech/shop/api/shop?product=yhorizon-jm",
+      "note": "Official buy page displays cumulative sold units (96) and next serial (97) from this endpoint; the page notes serial numbers released by refunds may be reused."
+    },
+    {
+      "n": 400,
+      "year": 2026,
+      "what": "YH-JM1 production joint motor sets in an active pilot batch (in production as of Dec 18, 2026)",
+      "kind": "made",
+      "basis": "claim",
+      "url": "https://www.bilibili.com/video/BV1g6Uez9E1R/",
+      "note": "Stated in the official Bilibili release video description for YH-JM2: the production version of JM1 was in hand and a batch of 400 sets was in mass production."
+    }
+  ],
+  "customers": [],
+  "suppliers": [
+    {
+      "name": "HAITAI (海泰机电)",
+      "sells": "Frameless torque motors (WK4310H magnetic-plate version for YH-JM1 and WK5515H for YH-JM2)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/mechanical/JM1/bom/README.md"
+    },
+    {
+      "name": "Quanzhou CNC (铨州 CNC)",
+      "sells": "CNC-machined 6061 aluminum structural housings and carriers (7-part YH-JM1 kit version)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/mechanical/JM1/bom/README.md"
+    },
+    {
+      "name": "GigaDevice Semiconductor",
+      "sells": "32-bit microcontrollers (GD32F303CCT6 on YH-JM1 and YH-JM2 driver boards; GD32E230G6U6TR on Hall Lab boards)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/BOM_YH-JM1.xlsx"
+    },
+    {
+      "name": "Fortior Technology",
+      "sells": "Three-phase gate driver ICs (FD6288Q on YH-JM1 and YH-JM2 driver boards)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/BOM_YH-JM1.xlsx"
+    },
+    {
+      "name": "MagnTek Microelectronics",
+      "sells": "Magnetic rotary encoder ICs (dual MT6701QT-STD on YH-JM1 driver board)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/BOM_YH-JM1.xlsx"
+    },
+    {
+      "name": "CONNTEK",
+      "sells": "Magnetic rotary encoder ICs (dual KTH7812-X-C-QN16 on YH-JM2 driver board)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM2/BOM_YH-JM2.xlsx"
+    },
+    {
+      "name": "Huashuo Semiconductor",
+      "sells": "60 V N-channel power MOSFETs (HSBB6066, six per YH-JM1 driver board)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/BOM_YH-JM1.xlsx"
+    },
+    {
+      "name": "ALLPOWER",
+      "sells": "Power MOSFETs (APG077N01G, six per YH-JM2 driver board)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM2/BOM_YH-JM2.xlsx"
+    },
+    {
+      "name": "Texas Instruments",
+      "sells": "Current-sense amplifiers and DC-DC power ICs (INA2181A1IDGSR, LMR51610YFDBVR, TPS562242DRLR, TPS7A2433DBVR)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/BOM_YH-JM1.xlsx"
+    },
+    {
+      "name": "SIT",
+      "sells": "CAN bus transceivers (SIT1051A on YH-JM1 and YH-JM2 driver boards)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/BOM_YH-JM1.xlsx"
+    },
+    {
+      "name": "AMASS",
+      "sells": "Combined power and CAN connectors (XT30(2+2)PB-M.G.B on YH-JM1 and YH-JM2 driver boards)",
+      "year": 2026,
+      "certainty": "confirmed",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/BOM_YH-JM1.xlsx"
+    }
+  ],
+  "factories": [
+    {
+      "name": "Beijing Development, Assembly, and Testing Base",
+      "city": "Beijing",
+      "country": "CN",
+      "address": "",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2026,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Joint motor assembly, firmware flashing, ATN2 bench calibration, torque/repeatability testing, and prototype robot integration (YH-JM1, YH-JM2, YH-ARM, YH-R1); CNC machining, steel/POM gear batch manufacturing, and SMT PCB assembly are outsourced to contract factories.",
+      "made_a_year": [],
+      "makes": [
+        "YH-JM1 assembled joint motors",
+        "YH-JM1 driver board and gear kits",
+        "YH-JM2 prototypes",
+        "Hall Lab sensor kits",
+        "YH-ARM 7-DOF prototype arm"
+      ],
+      "in_house": [
+        "Mechanical assembly and press-fitting",
+        "SWD firmware flashing and node verification",
+        "Bench encoder calibration, R/L identification, and current-loop tuning",
+        "Load-arm torque testing and dial-indicator repeatability testing"
+      ],
+      "bought_in": [
+        "Frameless torque motors (WK4310H, WK5515H)",
+        "CNC-machined 6061 aluminum structural parts (Quanzhou CNC for kits; contract factory for production version)",
+        "Quenched 45-steel planetary/sun/ring gears and POM vernier gears (offline contract factory batch machining)",
+        "Driver PCBs and SMT electronics components",
+        "Thin-section bearings (6707VV, 6704ZZ, 6701ZZ, 603ZZ, 4x7x2 flange), dowel pins, radial magnets, and fasteners"
+      ],
+      "machines": [],
+      "test_equipment": [
+        "Oscilloscope (workbench electronics testing)",
+        "24 V and 32 V DC power supplies",
+        "Weight-plate and lever-arm load test rig with 3D-printed mounting fixture",
+        "Dial indicator gauge (repeatability bench)",
+        "PCAN / USB-to-CAN adapter with yfoc-host software"
+      ],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "",
+      "basis": "reported",
+      "url": "https://yhorizon.tech/jm/?lang=en#performance",
+      "note": "Beijing location is confirmed by the ICP registration (京ICP备2026082831号-1) and official Xianyu store shipping origin. Kit gear machining is contracted offline to a factory while kit housings reference Quanzhou CNC tolerances; production housings use a distinct splined sun-pin and three-pin carrier design."
+    }
+  ],
+  "business": [
+    {
+      "fact": "Open-source robotics hardware project initiated in 2026 by a former RoboMaster team captain in Beijing; published YHorizon-JM on GitHub on Sept 20, 2026 after completing a first D57xH52 prototype (3 N·m continuous, 8 N·m peak) shown on Bilibili on Sept 4, 2026.",
+      "year": 2026,
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM"
+    },
+    {
+      "fact": "Raising a seed round via its investor portal to fund small-batch pilot builds, production tolerances and final QA testing, teleoperation hardware and systems, planning/motion-control frameworks, and the Robot-Use Agent (RUA).",
+      "year": 2026,
+      "url": "https://yhorizon.tech/en/investors/"
+    },
+    {
+      "fact": "Website holds Beijing ICP filing 京ICP备2026082831号-1 without disclosing a corporate legal entity name; both the official website checkout (Alipay) and the official Xianyu store (shipping from Beijing) support electronic or tax invoice issuance.",
+      "year": 2026,
+      "url": "https://yhorizon.tech/en/about/"
+    },
+    {
+      "fact": "As of Dec 18, 2026, the team reported receiving mass-production YH-JM1 hardware and having a 400-set initial batch in mass production while fabricating prototypes of its own robot platform.",
+      "year": 2026,
+      "url": "https://www.bilibili.com/video/BV1g6Uez9E1R/"
+    },
+    {
+      "fact": "Dual-licensed model: software (GD32F303 firmware, Rust host, SDK, tools) is under GPLv3 and hardware/docs (STEP, EasyEDA Pro PCB, Gerber, BOM) under CERN-OHL-S-2.0, with a separate written Commercial License offered for closed-source manufacturing or integration.",
+      "year": 2026,
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/COMMERCIAL-LICENSE.md"
+    },
+    {
+      "fact": "Built a 7-DOF left robotic arm prototype shown on Dec 24, 2026 using four CNY 99 DIY joint modules (CNY 396) plus three open-source production YH-JM1 wrist joints and 22 CNC-machined 6061 aluminum structural parts (CNY 219.60 / USD 32.35), totaling just over CNY 1,000 (USD 150+) in prototype BOM cost.",
+      "year": 2026,
+      "url": "https://www.bilibili.com/video/BV1CtSxzXEhe/"
+    },
+    {
+      "fact": "Released YHorizon-HALL-Lab open-source Hall sensor modules on GitHub on Nov 5, 2026 (sold at CNY 99/kit); by Jan 2, 2027, the YHorizon-JM GitHub repository reached 639 stars and 131 forks, and the official Bilibili channel reached 7,648 followers.",
+      "year": 2027,
+      "url": "https://github.com/YHorizon-Robot/YHorizon-HALL-Lab"
+    }
+  ],
+  "products": [
+    {
+      "family": "YH-JM1 (YHorizon-JM1)",
+      "models": "YH-JM1 production open-source (splined sun pin, 3-pin carrier); YH-JM1 Quanzhou CNC kit; firmware motor presets YH_JM (8:1 WK4310H), YH-JM-6006 (6:1), YH-JM-6012 (7.75:1), YH-JM-4310 (10:1)",
+      "price": "CNY 499 (USD 73.52) assembled unit with free shipping, or CNY 399 (USD 58.79) with community/student coupon; CNY 129 (USD 19.01) for 7-piece gear set or driver board alone, CNY 248 (USD 36.54) bundled; optional USB-CAN (CNY 30), DAPLink (CNY 30), 3D-printed fixture (CNY 50), 24 V PSU (CNY 100); early Xianyu listings CNY 500 assembled preorder (CNY 50 deposit) and CNY 258 kit (CNY 77.4 deposit). Converted at 2026 Fed H.10 avg 6.7874 CNY/USD.",
+      "note": "58 mm diameter x 58 mm length, 360 g, 8:1 single-stage planetary reducer, WK4310H 14-pole-pair frameless motor, dual MT6701 encoders with 30/31-tooth vernier (3.875 output turns unambiguous span), GD32F303CCT6 (112 MHz), FD6288Q driver, HSBB6066 60 V MOSFETs, Classic CAN 2.0 (1 Mbps, 1-16 axis 200 Hz sync), 24 V nominal delivery, 1.7 A continuous / 3.2 A short-term / 3.6 A trip phase current, Kt 0.23 N·m/A. Tested at 5 N·m for >5 min at 32 V with 5 arcmin (0.0833 deg) repeatability; 48 V 6-8 N·m and >10 N·m peak are estimates.",
+      "url": "https://yhorizon.tech/jm/?lang=en"
+    },
+    {
+      "family": "YH-JM2 (80 Series)",
+      "models": "YH-JM2",
+      "price": "",
+      "note": "80-series two-stage planetary joint actuator (240/7 approx 34.286:1 ratio: stage 1 14/16/46 m0.5 x stage 2 15/45/105 m0.6) with WK5515H 14-pole-pair frameless motor, dual KTH7812 encoders with 30/31-tooth vernier (+/-162.75 deg span), GD32F303CCT6 (120 MHz), FD6288Q + APG077N01G MOSFETs, Classic CAN 2.0 + USB-C, 2.5 A rated / 5 A command limit / 7.5 A trip, Kt 0.14 N·m/A. Bilibili launch video states 20 N·m rated and 60 N·m peak torque; official site notes dimensions, mass, and bench test data are pending publication.",
+      "url": "https://yhorizon.tech/jm/?lang=en#jm2"
+    },
+    {
+      "family": "Hall Lab",
+      "models": "HallPos (linear displacement) and Encoder (single-turn rotary)",
+      "price": "CNY 99 (USD 14.59 at 2026 Fed H.10 avg 6.7874 CNY/USD) for the two-board kit with free shipping; optional USB-to-RS485 or TTL-to-RS485 adapter CNY 20 each.",
+      "note": "Open-source RS485 Hall-effect position sensor lab using GD32E230G6U6TR MCU, triple SC4703SO-TR linear Hall sensors, and SIT3088 RS485 transceiver; protocol resolution 0.01 mm linear / 0.01 deg rotary.",
+      "url": "https://yhorizon.tech/sensor/?lang=en"
+    },
+    {
+      "family": "YH-R1 / YH-R1-LITE / YH-ARM",
+      "models": "YH-ARM (7-DOF single arm), YH-R1-LITE (fixed-base dual-arm), YH-R1 (omnidirectional mobile dual-arm)",
+      "price": "Design previews only: target prices benchmarked on the website to standard iPhone (YH-ARM), iPhone Pro Max (YH-R1-LITE), and iPhone Duo / USD 3,000 concept film title (YH-R1); final launch prices unconfirmed.",
+      "note": "Robot platforms built around YH-JM joint actuators. YH-ARM targets 60 cm reach and 3 kg payload (prototype left arm demonstrated Dec 2026); YH-R1 adds omni wheels, dual 12S battery packs, 4 synced GMSL cameras, and a 4-channel PCIe-to-CAN-FD adapter.",
+      "url": "https://yhorizon.tech/en/"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Community opinion on Bilibili video comments regarding the CNY 99 DIY joint module noted that off-the-shelf surplus motor prices jumped sharply after publication (commenters cited increases from CNY 58 to over CNY 1,000), raising concern about sustained component supply for DIY builders.",
+      "where": "Bilibili comments (BV1vTC3zJEbR)",
+      "url": "https://www.bilibili.com/video/BV1vTC3zJEbR/"
+    },
+    {
+      "says": "Community opinion on the 7-DOF prototype arm video praised the ~CNY 1,000 total BOM cost compared with commercial joint motors, while questioning whether the CNY 99 DIY actuator parts can stay reliably in stock.",
+      "where": "Bilibili comments (BV1CtSxzXEhe)",
+      "url": "https://www.bilibili.com/video/BV1CtSxzXEhe/"
+    },
+    {
+      "says": "In Bilibili comments on the YH-JM2 release video, one user claimed a firmware bug burned out a driver chip (unverified individual report; another commenter countered that firmware alone would not burn the power rail and advised checking soldering), while buyers asked for student coupon access and YH-JM2 pricing.",
+      "where": "Bilibili comments (BV1g6Uez9E1R)",
+      "url": "https://www.bilibili.com/video/BV1g6Uez9E1R/"
+    },
+    {
+      "says": "A GitHub user reviewing the Quanzhou CNC kit STEP files reported an apparent mismatch between the BOM's Ø3x18 mm planet pins and blind carrier pin holes with ~14 mm bottom-to-bottom spacing, requesting clarification on production pin length and seating.",
+      "where": "GitHub Issues (#3)",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/issues/3"
+    },
+    {
+      "says": "In early Bilibili comments on the initial open-source release, one commenter argued that factoring in all individual DIY part costs approached buying a commercial unit, prompting discussion of kit vs assembled pricing.",
+      "where": "Bilibili comments (BV186hC6XEit)",
+      "url": "https://www.bilibili.com/video/BV186hC6XEit/"
+    }
+  ],
+  "shops": [
+    {
+      "site": "Official Online Store",
+      "name": "YHORIZON Open Hardware Shop",
+      "facts": "Direct CNY checkout via Alipay with free domestic shipping, live sold-unit counter (96 assembled YH-JM1 units sold as of Jan 2, 2027), order lookup, and electronic invoice support. Sells YH-JM1 (CNY 499 / CNY 399 coupon), JM driver board and gear set (CNY 129 each or CNY 248 bundled), and Hall Lab sensor kit (CNY 99).",
+      "url": "https://yhorizon.tech/en/shop/"
+    },
+    {
+      "site": "Xianyu",
+      "name": "YHorizon小铺",
+      "facts": "Official Xianyu shop (Level L3, shipping from Beijing, invoice available) listing the JM driver board and gear kit (early listing CNY 258 / CNY 77.4 deposit, 246 wanted, 3,550 views), JM1 assembled preorder (CNY 500 / CNY 50 deposit, 29 wanted, 593 views), and Hall Lab sensor kit.",
+      "url": "https://m.tb.cn/h.jNge4x4?tk=GeXY6fdh1uc"
+    }
+  ],
+  "documents": [
+    {
+      "title": "YHorizon-JM Repository README (English)",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/README.en.md",
+      "read": true
+    },
+    {
+      "title": "YH-JM1 Engineering Drawing v1 (PDF)",
+      "url": "https://yhorizon.tech/jm/assets/docs/YH-JM1-engineering-drawing-v1.pdf",
+      "read": true
+    },
+    {
+      "title": "SCH_YH-JM1 Schematic (PDF)",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/SCH_YH-JM1.pdf",
+      "read": true
+    },
+    {
+      "title": "SCH_YH-JM2 Schematic (PDF)",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM2/SCH_YH-JM2.pdf",
+      "read": true
+    },
+    {
+      "title": "YHorizon-JM1 Mechanical BOM and Quanzhou CNC Guide",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/mechanical/JM1/bom/README.md",
+      "read": true
+    },
+    {
+      "title": "YHorizon-JM2 Mechanical Models Index",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/mechanical/JM2/README.md",
+      "read": true
+    },
+    {
+      "title": "BOM_YH-JM1 Hardware Bill of Materials (XLSX)",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM1/BOM_YH-JM1.xlsx",
+      "read": true
+    },
+    {
+      "title": "BOM_YH-JM2 Hardware Bill of Materials (XLSX)",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/hardware/JM2/BOM_YH-JM2.xlsx",
+      "read": true
+    },
+    {
+      "title": "YHorizon-JM Commercial License Template",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/COMMERCIAL-LICENSE.md",
+      "read": true
+    },
+    {
+      "title": "YHorizon-JM Current Loop and Commissioning Guides",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/guide/current-loop.md",
+      "read": true
+    },
+    {
+      "title": "YHorizon-JM Multi-Axis Sync Control Guide",
+      "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/main/guide/multi-axis.md",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Corporate legal entity name, shareholder records, and registration details behind ICP filing 京ICP备2026082831号-1",
+      "where": "Official website, GitHub repositories, Bilibili channel, and Chinese ICP/corporate lookup search",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Whole-company annual revenue and financial filings",
+      "where": "Official website investor portal, GitHub repositories, Chinese robotics news, and filings search",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Employee / staff headcount",
+      "where": "Official website, GitHub profile, investor page, and Bilibili/YouTube channels",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Named commercial or institutional customers",
+      "where": "Official website, GitHub repositories and issues, Bilibili videos, and community forums",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Owned factory floor area, CNC machine inventory, and YH-JM2 retail pricing/bench torque",
+      "where": "Official website shop/specs, GitHub mechanical/hardware BOMs, and Bilibili release videos",
+      "result": "not found"
+    },
+    {
+      "looked_for": "SMZDM community teardown/price articles on YHorizon-JM",
+      "where": "smzdm.com",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Alibaba, 1688, Made-in-China, and RoboAtlas company profiles for YHorizon",
+      "where": "B2B marketplaces and RoboAtlas brand route",
+      "result": "not found"
+    }
+  ],
+  "notes": "No distinct Chinese corporate legal name is published (the brand uses YHORIZON / YHorizon / YHorizon-Robot across Chinese and English pages, and YHorizon小铺 on Xianyu; Beijing ICP filing is 京ICP备2026082831号-1). Actuator revenue of USD 5,643–7,058 covers only the 96 cumulative assembled YH-JM1 motors sold on the official storefront at CNY 399–499 (2026 Fed H.10 average 6.7874 CNY/USD) and excludes uncounted gear-driver kits, addons, Hall Lab kits, and Xianyu sales. Early YH-JM1 prototype specs reported on Bilibili (Sept 4, 2026: D57 x H52 mm, 3 N·m continuous, 8 N·m peak, ~9 arcmin repeatability) were superseded in Dec 2026 by the production/kit YH-JM1 spec (Ø58 x 58 mm, 360 g, 5 N·m >5 min at 32 V, 5 arcmin repeatability). All local PDFs and web sources were saved outside the repository in the research scratch directory."
+}
