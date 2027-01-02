@@ -1,0 +1,368 @@
+{
+  "company": "HighTorque Robotics",
+  "local_name": "广州高擎动力科技有限公司",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-02",
+  "by": "gemini",
+  "summary": "Guangzhou startup incorporated in June 2022 (formerly Guangzhou Gaoqing Electromechanical Technology), developing planetary and cycloidal robot joint modules, small bipedal and humanoid robots, and an open six-axis arm. No equity funding is disclosed; operations rely on sales and 2026 bank credit lines, with 102 insured staff in 2025 filings against claims of over 200. About 30% of revenue comes from abroad, roughly half from the US. Neither revenue nor annual joint shipments are disclosed.",
+  "revenue": [],
+  "actuator_revenue": [],
+  "units": [],
+  "customers": [
+    {
+      "name": "Seeed Studio",
+      "certainty": "confirmed",
+      "url": "https://www.seeedstudio.com/Hightorque-HTDW-4438-30-NE-Gear-Motor-p-6482.html",
+      "buys": "US-dollar online electronics distributor stocking and selling HighTorque HTDW-4438-30-NE (USD 189), HTDW-5047-36-NE (USD 189), HTDW-5047-36-NE-JC (USD 199), HTDW-6056-36-NE (USD 219), HTDW-6056-36-NE-JC (USD 229), and USB-to-CANFD adapter boards"
+    },
+    {
+      "name": "Hong Kong University of Science and Technology (Guangzhou)",
+      "certainty": "confirmed",
+      "url": "https://puro.hkust-gz.edu.cn/bid/detail?id=19544",
+      "buys": "Public online-bidding notice HKUSTGZ-26-BG00199 (7 April 2026) awarded 1 HighTorque Pi Plus Pro humanoid robot via winning vendor Guangzhou Ketan Information Technology Co., Ltd. within a CNY 279,930 bundled lab order"
+    },
+    {
+      "name": "Chifeng University",
+      "certainty": "confirmed",
+      "url": "https://www.lfzct.com/info/kam6Ewdwwsge5PkGbAAAAUTig==",
+      "buys": "Public tender result notice ZYYC-H-G-20261031 (27 November 2026) included HighTorque Mini Pi plus in Contract Package 4 of the 2026 Engineering Training Center procurement (unit count and line price are masked with asterisks on the portal)"
+    }
+  ],
+  "suppliers": [
+    {
+      "name": "Rockchip Electronics (瑞芯微)",
+      "certainty": "confirmed",
+      "url": "https://www.hightorque.cn/product?id=2100",
+      "sells": "RK3588S and RK3588 octacore SoCs used on the main controller module of the 7-channel CAN control box, Mini Pi, and Mini Pi Plus"
+    },
+    {
+      "name": "EmbedFire",
+      "certainty": "confirmed",
+      "url": "https://www.hightorque.cn/product?id=2100",
+      "sells": "LubanCat (鲁班猫) RK3588 core board and carrier board forming the upper two boards of HighTorque's 7-channel CAN main control box"
+    },
+    {
+      "name": "STMicroelectronics",
+      "certainty": "confirmed",
+      "url": "https://www.hightorque.cn/product?id=2100",
+      "sells": "STM32F103C8T6 microcontroller on the 7-channel CAN power board and STM32H730VBT6 on HighTorque's FDCAN communication adapter board"
+    },
+    {
+      "name": "Yesense",
+      "certainty": "confirmed",
+      "url": "https://www.hightorque.cn/product?id=2100",
+      "sells": "YIS130 inertial measurement unit integrated into the 7-channel CAN main control box and Mini Pi Plus ROS 2 stack (yesense_imu_ros2)"
+    },
+    {
+      "name": "Intel",
+      "certainty": "confirmed",
+      "url": "https://www.hightorque.cn/pi-plus/",
+      "sells": "RealSense depth camera modules integrated or supported as onboard vision on Mini Pi Plus, Mini Hi, and Panthera-HT"
+    },
+    {
+      "name": "Shenzhen JLC Technology Group (JLCPCB)",
+      "certainty": "confirmed",
+      "url": "https://github.com/HighTorque-Robotics/Panthera-HT_Model",
+      "sells": "5052 anodized aluminum sheet-metal structural links ordered through the JLC ordering assistant per HighTorque's Panthera-HT / xlerobot-HT assembly BOM"
+    },
+    {
+      "name": "NVIDIA",
+      "certainty": "claim",
+      "url": "https://www.hightorque.cn/pi-plus/",
+      "sells": "Jetson Orin NX compute module listed as an optional onboard expansion board for Mini Pi Plus and Mini Hi"
+    }
+  ],
+  "factories": [
+    {
+      "name": "Guangzhou Tianhe R&D, Assembly and Testing Facility",
+      "city": "Guangzhou",
+      "country": "CN",
+      "address": "Room 124, No. 3 Tangdong East Road, Tianhe District, Guangzhou, Guangdong (company registration also lists No. 2-203 Xinjian North Road, Chebei, and recruiting lists Building 2 Room 109, Dasheng Industrial Zone, Tianhe)",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2022,
+      "staff": 102,
+      "owned": false,
+      "capacity": [],
+      "dedicated_to": "Assembly, calibration, aging, and testing of robot joint modules, bipedal/humanoid robots, robotic arms, controllers, and BMS battery packs in leased Tianhe incubator space",
+      "made_a_year": [],
+      "makes": [
+        "Planetary, ultra-thin flat, and hollow cycloidal joint modules",
+        "Mini Pi, Mini Pi Plus, and Mini Hi bipedal and humanoid robots",
+        "Panthera-HT 6-axis robotic arm",
+        "7-channel CAN control box and HTB24/HTB48 BMS battery packs"
+      ],
+      "in_house": [
+        "Joint module assembly, calibration, and FOC firmware tuning",
+        "120-day continuous rated-load durability validation claimed for mass-produced modules",
+        "Per-unit pre-shipment function, accuracy, communication, and batch-consistency testing with serialized records",
+        "7-channel CAN power/communication boards and BMS-protected Li-ion battery packs"
+      ],
+      "bought_in": [
+        "LubanCat RK3588 core/carrier boards, STM32 microcontrollers, and Yesense YIS130 IMUs",
+        "Outsourced 6061 CNC aluminum parts, 5052 sheet-metal links (JLC ordering assistant), PETG-CF FDM prints, and silicone vacuum-cast ABS-like covers",
+        "Standard deep-groove bearings (6000, 6705, 6706, F684), MGN9 linear rails, and XT30(2+2)/XT60 connectors",
+        "Intel RealSense depth cameras"
+      ],
+      "machines": [],
+      "test_equipment": [
+        "In-house torque measurement test bench",
+        "120-day continuous rated-load and thermal-rise test rigs",
+        "End-of-line function, accuracy, and CAN-FD communication inspection benches"
+      ],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "CNY 1 million registered and paid-in capital (June 2022); zero equity VC financing raised; received pure-credit technology loans from Agricultural Bank of China Guangdong Branch in 2026 under asset-light small-tech-firm terms",
+      "basis": "press",
+      "url": "https://gzdaily.dayoo.com/pc/html/2026-09/08/content_869_914551.htm"
+    }
+  ],
+  "business": [
+    {
+      "fact": "Corporate registration and continuity: Guangzhou Gaoqing Power Technology Co., Ltd. (广州高擎动力科技有限公司, USCC 91440106MABPQDFL4B, established 6 June 2022, CNY 1 million registered and paid-in capital, wholly corporate-owned LLC) is the renamed successor to Guangzhou Gaoqing Electromechanical Technology Co., Ltd. (广州高擎机电科技有限公司). R&D began in 2020–2021; the company remains asset-light in leased Tianhe space with branch/team presence also cited in Beijing, Shenzhen, Hangzhou, and Shanghai.",
+      "year": 2022,
+      "url": "https://www.gasgoo.com/robot/data/5935-%E5%B9%BF%E5%B7%9E%E9%AB%98%E6%93%8E%E5%8A%A8%E5%8A%9B%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/"
+    },
+    {
+      "fact": "Staff count discrepancy: 2025 enterprise annual-report data on Gasgoo lists 102 insured employees (and corporate-size Medium), whereas HighTorque's RoboCup presentation and May 2026 press claim around 200 to over 200 employees (>80% R&D, ~80% born after 2000) and innoHere simultaneously displays both '<50' in its table field and 'nearly 200' in its text summary.",
+      "year": 2026,
+      "url": "https://www.gasgoo.com/robot/data/5935-%E5%B9%BF%E5%B7%9E%E9%AB%98%E6%93%8E%E5%8A%A8%E5%8A%9B%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/"
+    },
+    {
+      "fact": "Self-funded with bank credit: Sina Finance (August 2026) and innoHere report zero external venture or equity financing across six years, funded from operations and an earlier profitable programmatic-marketing business; in November 2026 Economic Daily reported that Agricultural Bank of China Guangdong Branch extended pure-credit technology loans with no mortgaged land or plant.",
+      "year": 2026,
+      "url": "https://paper.ce.cn/pad/content/202611/16/content_341992.html"
+    },
+    {
+      "fact": "Export mix and order scale: Guangzhou Daily (8 September 2026) reported overseas markets contribute about 30% of revenue, roughly half from the United States; Red Star News (1 May 2026) reported hundreds of cumulative orders, mostly from foreign research institutes and universities; Jiemian News (20 October 2025) reported four bipedal robots sold on-site at the 138th Canton Fair to buyers from Nepal and India.",
+      "year": 2026,
+      "url": "https://gzdaily.dayoo.com/pc/html/2026-09/08/content_869_914551.htm"
+    },
+    {
+      "fact": "Unverified client vs strategic partner claims — Li Auto and Tsinghua University: innoHere lists Li Auto (理想汽车) and Tsinghua University as major clients, whereas HighTorque's official RoboCup presentation groups both under 'strategic partnerships' alongside Boston Dynamics, Stanford University, XPeng Motors, China Aerospace, Hubo Dynamics, and Honor without disclosed purchase orders.",
+      "year": 2026,
+      "url": "https://robotprogram.robocup.org/wp-content/uploads/2026/02/HighTorque_Intro.pdf"
+    },
+    {
+      "fact": "Boston Dynamics evaluation: Guangzhou Daily (8 September 2026) reported that Boston Dynamics approached HighTorque at ICRA 2025 in Atlanta and asked to take a unit back for secondary development; no commercial supply agreement or purchase order is confirmed.",
+      "year": 2026,
+      "url": "https://gzdaily.dayoo.com/pc/html/2026-09/08/content_869_914551.htm"
+    },
+    {
+      "fact": "RoboCup Humanoid Robot Program partnership and team adoption: official 2026 RoboCup partner offering Mini Pi+ Pro at discounted competition rates (USD 6,750 single vs USD 7,500 MSRP; USD 12,750 for 2; USD 30,000 for 5). All top eight teams at the 2026 RoboCup China Open Small Size League used Pi+ (including Zhejiang University, Huazhong University of Science and Technology, and Tsinghua University); Zhejiang University won the March 2026 RoboCup German Open on Pi+, after which Hamburg Bit-Bots (University of Hamburg) adopted Mini Pi Plus and placed runner-up at RoboCup 2026 Incheon (where half of the Small Division quarter-finalists used Mini Pi Plus).",
+      "year": 2026,
+      "url": "https://robotprogram.robocup.org/2026/02/06/humanoid-robot-program-2026-edition/"
+    },
+    {
+      "fact": "Rental ecosystem and university co-builds without confirmed paid volume: signed strategic framework agreements with Qingtianzu (擎天租, AgiBot rental subsidiary, Oct 2026) and Wanji Yizu (万机易租, Sep 2026, adding a self-operated store on the Wanji Yizu app); collaborated with Beijing Polytechnic University on the 2025 marathon Mini Pi; co-developed courses with Shenlan Academy; and joined Xuchang Vocational Technical College (July 2026) with two partners donating over CNY 3 million in compute, robots, and curriculum.",
+      "year": 2026,
+      "url": "https://www.hightorque.cn/%e9%ab%98%e6%93%8e%e5%8a%a8%e5%8a%9b%e4%b8%8e%e4%b8%87%e6%9c%ba%e6%98%93%e7%a7%9f%e8%be%be%e6%88%90%e6%88%98%e7%95%a5%e5%90%88%e4%bd%9c%ef%bc%8c%e4%bb%a5%e5%bc%80%e6%94%be%e5%b9%b3%e5%8f%b0%e5%85%b1"
+    },
+    {
+      "fact": "Shared ultra-thin joint specifications with Atarrobot (Avatar Intelligent Equipment): Atarrobot lists PU-6035-04-CNE and PU-7033-04-CNE with identical dimensions (115x61.9x37 mm / 558 g; 140.5x71.5x36.9 mm / 808 g) and ratios (35:1 and 33:1) as HighTorque's HTPU-6035-04-CNE and HTPU-7033-04-CNE; whether HighTorque supplies Atarrobot or shares a contract manufacturer is undisclosed.",
+      "year": 2026,
+      "url": "https://www.atarrobot.com/planetary-robot/pu/pu--Ultra-thin-planetary-robot-joint.html"
+    }
+  ],
+  "products": [
+    {
+      "family": "Planetary Servo Joint Modules (HTDW & HTPW Series)",
+      "models": "HTDW-3532-02-DNE (35 mm, 150 g, 32:1, 0.6/21 Nm); HTDW-4530-02-DNE/CNE (formerly 4438-30: 44 mm, 237 g, 30:1, 2/13 Nm); HTDW-5022-02-DNE (50 mm, 322 g, 22:1, 3.5/13 Nm); HTDW-5036-02-DNE/CNE (formerly 5047-36: 50 mm, 323-345 g, 36:1, 6/28 Nm after Dec 2026 33% torque boost); HTDW-6036-02/03-DNE/CNE (formerly 6056-36: 60 mm, 565-570 g, 36:1, 10/48 Nm); HTDW-7535-02-CNE (formerly 7256-35: 75 mm, 850 g, 35:1, 20/76 Nm); HTPW-7507-02-DNE (75 mm, 390 g, 7:1, 3.5/15 Nm); plus legacy 2024 V2.0 models (HTDW-5046-20, HTDW-4538-20/32, HTPW-5047-9, HTPW-4538-8).",
+      "price": "USD 189 (4438-30 / 5047-36), USD 199 (5047-36-JC), USD 219 (6056-36), USD 229 (6056-36-JC) on Seeed Studio (MOQ 10 noted); other sizes RFQ",
+      "note": "Integrated brushless motor, 2-stage planetary gearbox, FOC driver, and dual 14-bit encoders over CAN-FD/CAN. December 2026 launch added 5 new modules and upgraded 10+ models to ±5% torque control accuracy, <=5 arcmin repeatability, 5,000 Hz control rate, <=45 us response, and 12-60 V input (100 V withstand).",
+      "url": "https://www.hightorque.cn/product?id=309"
+    },
+    {
+      "family": "Ultra-Thin Flat Planetary Joint Modules (HTPU Series)",
+      "models": "HTPU-6035-04-CNE (115x61.9x37 mm, 558 g, 35:1, 10 Nm rated / 36 Nm stall, 50/60 rpm, 52 W); HTPU-7033-04-CNE (140.5x71.5x36.9 mm, 808 g, 33:1, 20 Nm rated / 50 Nm stall, 40/48 rpm, 84 W).",
+      "price": "Not listed publicly (RFQ)",
+      "note": "Offset flat planetary architecture designed to embed inside slim robot limbs and exoskeleton links; dual encoders, CAN-FD/CAN.",
+      "url": "https://www.hightorque.cn/product?id=1762"
+    },
+    {
+      "family": "Cycloidal Hollow-Shaft Joint Modules (HTCP, HTDW-CYC, HTCW-CYC)",
+      "models": "HTCP-4531-06-CYC (44x44.9 mm, 237 g, 31:1, 2/10 Nm, 8.5 W); HTCP-5031-06-CYC (50x53 mm, 385 g, 31:1, 4/16 Nm, 21 W); HTDW-102020-03-CYC (102x64 mm, 1,380 g, 20:1, 30 Nm rated, 100 Nm EN / 150 Nm CN stall, 505 W); HTCW-120023-06-CYC (116x63.2 mm, 1,850 g, 23:1, 45/190 Nm, 212 W).",
+      "price": "Not listed publicly (RFQ)",
+      "note": "Hollow-shaft cycloidal actuators with dual encoders and CAN-FD/CAN; note stall torque discrepancy between CN (150 Nm) and EN (100 Nm) product sheets on HTDW-102020-03-CYC.",
+      "url": "https://www.hightorque.cn/product?id=115"
+    },
+    {
+      "family": "Bipedal & Humanoid Robots (Mini Pi, Mini Pi Plus / Pi+, Mini Hi)",
+      "models": "Mini Pi (500 mm, 9.7 kg, 12 DOF, 24 V, 1.5 m/s, HTDW-5036 legs); Mini Pi+ / Mini Pi Plus / Pro (652.5-750 mm across revisions, 10.9-15.15 kg, 22-27 DOF, 24 V, HTDW-5036 legs + HTCP-5031 waist + HTDW-4438/3536 arms); Mini Hi (810-890 mm, 20-21.5 kg, 23-27 DOF, 48 V).",
+      "price": "Mini Pi V6 CNY 26,800 on JD.com (July 2025); Mini Pi+ Pro USD 7,500 retail (USD 6,750 RoboCup team discount), Taobao third-party listings around CNY 40,800; company cites CNY 30,000-60,000 range",
+      "note": "Compact open-SDK research and RoboCup soccer platforms using RK3588 (or optional NVIDIA Jetson Orin NX) and RealSense depth sensing.",
+      "url": "https://www.hightorque.cn/pi-plus/"
+    },
+    {
+      "family": "Panthera-HT 6-DoF Open-Source Robotic Arm",
+      "models": "Panthera-HT (4.35 kg mass, 3.5 kg max payload, 860 mm standing / 460 mm folded reach, 24 V, 36 Nm peak joint torque, uses HTDW-6056-36, HTDW-5036-02, HTDW-4438-30, and HT 3536 gripper actuator).",
+      "price": "About CNY 7,500 open-source DIY BOM / CNY 9,980 list cited in company materials",
+      "note": "Derived from the open-source Ragtime Panthera design; CAD, BOM, and C++/Python/ROS 2/LeRobot SDKs published on GitHub under MIT license.",
+      "url": "https://www.hightorque.cn/product?id=2959"
+    },
+    {
+      "family": "7-Channel CAN Main Control Box & HTB24-03 / HTB48-02 Batteries",
+      "models": "Control Box (140x82x40 mm, RK3588S 16+128 GB, STM32F103C8T6 power board, Yesense YIS130 IMU, 7 XT30(2+2) CAN-FD 5 Mbps channels, 24-50 V); HTB24-03 (21.6 V, 97.2 Wh, 560 g); HTB48-02 (43.2 V, 194.4 Wh, 1,096 g).",
+      "price": "Not listed separately online",
+      "note": "Custom BMS-protected battery packs and multi-channel power/CAN distribution box developed after early third-party LiPo test incidents.",
+      "url": "https://www.hightorque.cn/product?id=2100"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Yizhuang Humanoid Robot Half Marathon field durability: Mini Pi withdrew after a few hundred meters in the 2025 race, and completed over 10 km in April 2026 before retiring early due to insufficient thermal dissipation.",
+      "where": "Red Star News / Phoenix News",
+      "url": "https://news.ifeng.com/c/8slqwjvCXxQ"
+    },
+    {
+      "says": "Early R&D battery safety retrospective: third-party packs from Gens Ace experienced multiple overcharge/overdischarge fires during high-dynamic bipedal development before HighTorque switched to custom BMS-protected HTB battery packs.",
+      "where": "Red Star News / Phoenix News",
+      "url": "https://news.ifeng.com/c/8slqwjvCXxQ"
+    },
+    {
+      "says": "GitHub Issue #2 (Mini_Pi_RL_Baseline): open-source MuJoCo MJCF model allows 200 Nm actuator torque while the matching training URDF caps every leg joint at 21 Nm, creating a nearly 10x torque discrepancy.",
+      "where": "GitHub (HighTorque-Robotics/Mini_Pi_RL_Baseline)",
+      "url": "https://github.com/HighTorque-Robotics/Mini_Pi_RL_Baseline/issues/2"
+    },
+    {
+      "says": "GitHub Panthera-HT_SDK Issues and PRs (#1, #3, #4, #6, #7): users and contributors reported stale CMake Python build scripts, a wheel filename version mismatch, crashes when no serial port is found, and a gripper trajectory JSON replay parsing bug.",
+      "where": "GitHub (HighTorque-Robotics/Panthera-HT_SDK)",
+      "url": "https://github.com/HighTorque-Robotics/Panthera-HT_SDK/issues/1"
+    },
+    {
+      "says": "GitHub Mini-Pi-Plus_BeyondMimic Issues #3, #5, #6: users reported sim-to-sim dance policies still falling after 33,500 iterations, stiffness/damping tuning confusion, and a missing observation entry (motion_anchor_pos_b) in sim2sim deployment.",
+      "where": "GitHub (HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic)",
+      "url": "https://github.com/HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic/issues/3"
+    },
+    {
+      "says": "Part-number rename friction (Panthera-HT_Main Issue #3 & Seeed Studio Bazaar): users struggled to locate BOM part numbers (4438/5047/6056) on HighTorque's website after they were renamed (4530/5036/6036); Seeed still sells under old titles (HTDW-5047) with new SKU text (HTDW-5036-02) and requires MOQ 10.",
+      "where": "GitHub / Seeed Studio",
+      "url": "https://github.com/HighTorque-Robotics/Panthera-HT_Main/issues/3"
+    },
+    {
+      "says": "Hamburg Bit-Bots RoboCup 2026 evaluation: the established custom-hardware team switched to Mini Pi Plus after March 2026 German Open, citing joint torque, stiffness, and open software, and reached runner-up in the Small Division at Incheon.",
+      "where": "HighTorque / RoboCup report",
+      "url": "https://www.hightorquerobotics.com/news/mini-pi-plus-claims-half-of-robocup-quarter-final-spots-reshaping-the-technical-landscape-of-small-size-humanoid-soccer"
+    }
+  ],
+  "shops": [
+    {
+      "site": "HighTorque Official Website (CN)",
+      "name": "HighTorque China Portal (hightorque.cn)",
+      "facts": "Direct Chinese catalog and inquiry portal for planetary, ultra-thin, and cycloidal joint modules, Mini Pi / Pi+ / Hi robots, Panthera-HT arm, control box, and batteries.",
+      "url": "https://www.hightorque.cn/product"
+    },
+    {
+      "site": "HighTorque Official Website (EN)",
+      "name": "HighTorque Global Portal (hightorquerobotics.com)",
+      "facts": "English product catalog and inquiry portal.",
+      "url": "https://www.hightorquerobotics.com/product"
+    },
+    {
+      "site": "Taobao",
+      "name": "HighTorque Taobao Listings",
+      "facts": "Direct Taobao item listings referenced in HighTorque's official Panthera-HT BOM for HTDW-5036-02-CNE (item 939864720391), HT-6056-36 (859316826989), HT-5036-02 (1022726776619), and HTDW-4438-CNE-30 (1020383171534); distributor shops also list Mini Pi Plus Pro around CNY 40,800.",
+      "url": "https://item.taobao.com/item.htm?id=939864720391"
+    },
+    {
+      "site": "Seeed Studio Bazaar",
+      "name": "Seeed Studio Official Distributor",
+      "facts": "Lists HTDW-4438-30-NE (USD 189), HTDW-5047-36-NE (USD 189), HTDW-5047-36-NE-JC (USD 199), HTDW-6056-36-NE (USD 219), HTDW-6056-36-NE-JC (USD 229), and USB-to-CANFD board with MOQ 10 noted on actuator listings.",
+      "url": "https://www.seeedstudio.com/Hightorque-HTDW-4438-30-NE-Gear-Motor-p-6482.html"
+    },
+    {
+      "site": "JD.com",
+      "name": "HighTorque JD.com Flagship Launch",
+      "facts": "Launched Mini Pi V6 bipedal robot on JD.com in July 2025 at CNY 26,800.",
+      "url": "https://www.leaderobot.com/news/5796"
+    },
+    {
+      "site": "RoboCup Humanoid Robot Program",
+      "name": "RoboCup Team Hardware Program",
+      "facts": "Sells Mini Pi+ Pro RoboCup Competition Edition to qualified teams at USD 6,750 (1 unit, 10% off USD 7,500), USD 12,750 (2 units), or USD 30,000 (5 units) with 3-year warranty.",
+      "url": "https://robotprogram.robocup.org/2026/02/06/humanoid-robot-program-2026-edition/"
+    },
+    {
+      "site": "Wanji Yizu App",
+      "name": "Wanji Yizu Brand Flagship Store",
+      "facts": "Self-operated brand rental and purchase storefront established under the September 2026 Wanji Yizu RaaS framework agreement.",
+      "url": "https://www.hightorque.cn/%e9%ab%98%e6%93%8e%e5%8a%a8%e5%8a%9b%e4%b8%8e%e4%b8%87%e6%9c%ba%e6%98%93%e7%a7%9f%e8%be%be%e6%88%90%e6%88%98%e7%95%a5%e5%90%88%e4%bd%9c%ef%bc%8c%e4%bb%a5%e5%bc%80%e6%94%be%e5%b9%b3%e5%8f%b0%e5%85%b1"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Planetary Series Joint Motor User Manual V2.0 (2024.03.01)",
+      "url": "https://www.hightorque.cn/wp-content/uploads/2024/03/2024.03.01-%E8%A1%8C%E6%98%9F%E7%B3%BB%E5%88%97%E5%85%B3%E8%8A%82%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8CV2.0.pdf",
+      "read": true
+    },
+    {
+      "title": "Panthera-HT Parameter Manual A5",
+      "url": "https://github.com/HighTorque-Robotics/Panthera-HT_Main/raw/main/Panthera-HT_Parameter_Manual_A5.pdf",
+      "read": true
+    },
+    {
+      "title": "HighTorque RoboCup 2026 Company & Product Introduction PDF",
+      "url": "https://robotprogram.robocup.org/wp-content/uploads/2026/02/HighTorque_Intro.pdf",
+      "read": true
+    },
+    {
+      "title": "Mini Pi Plus From Scratch Hardware & Interface Documentation",
+      "url": "https://www.hightorque.cn/pi-plus-from-scratch/reference/hardware/",
+      "read": true
+    },
+    {
+      "title": "Panthera-HT 3D CAD, Sheet Metal & Assembly BOM Repository",
+      "url": "https://github.com/HighTorque-Robotics/Panthera-HT_Model",
+      "read": true
+    },
+    {
+      "title": "Panthera-HT Official C++/Python SDK",
+      "url": "https://github.com/HighTorque-Robotics/Panthera-HT_SDK",
+      "read": true
+    },
+    {
+      "title": "hightorque_robot & hightorque_midware ROS 2 / C++ / Python SDK",
+      "url": "https://github.com/HighTorque-Robotics/hightorque_robot",
+      "read": true
+    },
+    {
+      "title": "STM32H730VBT6 Communication Board & FDCAN Examples",
+      "url": "https://github.com/HighTorque-Robotics/motor_fdcan_h730",
+      "read": true
+    },
+    {
+      "title": "Seeed Studio HighTorque Software & FDCAN Protocol Guide",
+      "url": "https://wiki.seeedstudio.com/hightorque_getting_started/",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "audited annual revenue, joint module sales split, and unit shipment totals",
+      "where": "hightorque.cn, hightorquerobotics.com, Sina Finance, Guangzhou Daily, Economic Daily, innoHere, Gasgoo, and WRC 2026 company profile",
+      "result": "not found"
+    },
+    {
+      "looked_for": "factory floor area, machine-tool inventory, environmental impact assessments, and annual production capacity",
+      "where": "Guangzhou Tianhe / Huangpu government notices, Guangzhou Daily, Economic Daily, and hightorque.cn",
+      "result": "not found"
+    },
+    {
+      "looked_for": "verified commercial procurement contracts with Li Auto, Tsinghua University, Boston Dynamics, or Stanford University",
+      "where": "Chifeng tender portal, HKUST(GZ) procurement portal, public Chinese tender searches, innoHere, HighTorque_Intro.pdf",
+      "result": "not found"
+    },
+    {
+      "looked_for": "HighTorque direct Shopify storefront JSON catalog",
+      "where": "https://store.hightorque.cn/products.json?limit=250",
+      "result": "refused"
+    },
+    {
+      "looked_for": "full Chinese corporate registry shareholder/investment dossier",
+      "where": "aiqicha.baidu.com",
+      "result": "login needed"
+    }
+  ],
+  "notes": "Corporate continuity: Guangzhou Gaoqing Power Technology Co., Ltd. (广州高擎动力科技有限公司, USCC 91440106MABPQDFL4B, incorporated 6 June 2022, CNY 1M registered and paid-in capital, wholly corporate-owned LLC) previously operated under the names Guangzhou Gaoqing Electromechanical Technology Co., Ltd. (广州高擎机电科技有限公司) and 广州高擎动力科技有限责任公司, and also trades in English as Gaoqing Electromechanical / GZ Gaoqing EM TECH Co., Ltd / High Torque Technology Co., Ltd. Staff reconciliation: 2025 enterprise annual-report filings show 102 insured employees (Gasgoo), whereas company brochures and May 2026 interviews state ~200 to 200+ staff (>80% R&D) and innoHere shows both <50 and ~200. Financing: zero equity VC rounds raised; backed by operating sales and 2026 Agricultural Bank of China Guangdong Branch pure-credit technology loans. Overseas mix: ~30% of revenue from abroad, roughly half from the US. Naming and hardware notes: HighTorque renamed older HTDW-4438-30-NE / 5047-36-NE / 6056-36-NE / 7256-35-NE joints to HTDW-4530 / 5036 / 6036 / 7535-02-DNE/CNE; Dec 2026 upgrade boosted HTDW-5036 peak torque 33% from 21 to 28 Nm. Note that HTDW-102020-03-CYC lists 150 Nm stall torque on hightorque.cn vs 100 Nm on hightorquerobotics.com, and Mini Pi+ specs vary across revisions (652.5-750 mm height, 10.9-15.15 kg mass, 22-27 DOF). Also note Atarrobot's PU-6035-04-CNE and PU-7033-04-CNE match HighTorque's HTPU-6035-04-CNE and HTPU-7033-04-CNE specifications, without a disclosed supply contract."
+}
