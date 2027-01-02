@@ -36,12 +36,14 @@ def said(x):
 
 
 def apply(d):
-    me, out = d["company"], {"unused": [], "forecast": [], "sale": []}
+    me, out = d["company"], {"unused": [], "used": [], "forecast": [], "sale": []}
     for part, key, put in (("plan", "plan", 1), ("no_sale", "no", None), ("denied", "deny", None)):
         for m in SET[part].get(me) or []:
             hit = [r for r in d.get(m[0]) or [] if (text(r).startswith(m[2]) and m[1] in (None, r.get("year")) if part == "plan" else r["name"] == m[1] and str(r.get("buys") or r.get("sells") or "").startswith(m[3] if len(m) > 3 else ""))]
             if len(hit) != 1:
                 out["unused"].append(f"{me}: {part}: {m[1]} {m[2][:40]}")
+            else:
+                out["used"].append(f"{me}: {part}: {m[1]} {m[2][:40]}")
             for r in hit:
                 r[key] = put or m[2]
     for k in MONEY:
