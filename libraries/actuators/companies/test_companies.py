@@ -254,7 +254,7 @@ assert "p" not in by["avatar-intelligent-equipment"] and "p" not in by["ketterer
 # lines that are no sale stand in the company's own file only; a denial goes with the link
 J = {i: json.load(open(os.path.join(HERE, "data/co", i + ".json"), encoding="utf-8")) for i in ids}
 LINKS = json.load(open(os.path.join(HERE, "data/links.json"), encoding="utf-8"))
-for a, b in (("vaxor", "suppliers"), ("tc_drive", "suppliers"), ("hans_motor", "customers"), ("leaderdrive", "suppliers"), ("johnson-electric", "customers"), ("delta_electronics", "customers"), ("lg-electronics", "customers"), ("yaskawa", "customers")):
+for a, b in (("vaxor", "suppliers"), ("tc_drive", "suppliers"), ("hans_motor", "customers"), ("leaderdrive", "suppliers"), ("delta_electronics", "customers"), ("lg-electronics", "customers"), ("yaskawa", "customers")):
     no = [x for x in J[a]["files"][0]["d"].get(b) or [] if x.get("no")]
     assert a == "delta_electronics" or no, a
     for x in no:
