@@ -24,7 +24,7 @@ sources:
 - **Look at the points before averaging them.** Gear contacts fell into hard and soft ones, and the runs held different shares: the plain average overstated the gain; hard against hard it was 31 % (3 contacts each, one run each).
 - **Average the press going up and coming down:** friction puts them about 2 N·m apart, and it cancels.
 - **Saturation grows with torque.** A bend that arrives and then stays the same size is more likely the instrument.
-- **Lag:** sweep at two speeds with the cancelling torque led by 0 to 8 ms and take the smoothest. One bought drive landed its torque 3.8 ms late whichever way it was sent, and its status message did not show it. Leading by the right time took speed wobble from 0.045 to 0.009 rad/s.
+- **Lag:** sweep at two speeds with the cancelling torque led by 0 to 8 ms and take the smoothest. One bought drive landed its torque 3.8 ms late whichever way it was sent, and its status message did not show it. Leading by the right time took speed wobble from 0.045 to 0.009 rad/s. **Then ask whether it is a delay or a slow response:** if faster waves also come out weaker, a lead alone cannot fix them. Here a 4.5 ms first-order response fitted every sweep to 2 %, a pure delay missed by 11 %. Asking for the torque plus 4.5 ms times its rate of change made the two biggest waves 2 to 5 times smaller again than the lead alone did, at 17 and 29°/s.
 - **A late spring drives a swing.** Add damping of stiffness times lag just to cancel it.
 
 ## Cogging table
@@ -33,7 +33,8 @@ sources:
 2. Use only samples where it slides, take off inertia torque *at the known inertia* (fitting the inertia as well made the waves too small), average both directions.
 3. Repeat with the table on: motion gets smoother and the waves settle. The first pass was up to 20 % low because the rotor stuck and slipped.
 4. Judge by how evenly the output turns with it on and off, not by the torque left over: a lead in the command shows up there as false ripple.
-5. Test the whole chain on a pretend motor whose cogging you know.
+5. Check it at the speed a hand moves, not only in the slow mapping sweep: the correction fades with speed. A wave at the motor's pole-pair count that changes after every switch-on is not cogging, and no table removes it.
+6. Test the whole chain on a pretend motor whose cogging you know.
 
 ## Check it worked
 
