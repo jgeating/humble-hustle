@@ -36,7 +36,7 @@ from text import plain, web                        # noqa: E402
 
 OUT = os.path.join(HERE, "data")
 CERT = ("confirmed", "press", "claim", "rumour", "unsure")     # unsure: called confirmed, but its own words say the sale is not
-SLICE = re.compile(r"\b(line|division|segment|business|modules|products) only\b|(orders|shop) only|\bsegment of\b|\ba floor\b|^over\b", re.I)
+SLICE = re.compile(r"\b(line|division|segment|business|modules|products) only\b|(orders|shop) only|\bsegment of\b|\ba floor\b|\bcounting only\b", re.I)
 GOING = re.compile(r"\bcontinuing\b", re.I)          # what is left after a business is sold is the whole company, not a slice
 APART = re.compile(r"\bis not in it\b", re.I)          # the company that makes the actuators is outside this figure
 
@@ -182,6 +182,8 @@ def whole(d, at=None):
         same = (x.get("scope"), x.get("basis"), whose(x)) == (r.get("scope"), r.get("basis"), whose(r))
         if same and not x.get("plan") and x.get("basis") == "reported" and x.get("usd") and done(x, d) and x.get("year") == (r.get("year") or 0) + 1 and not part_year(x):
             r = x
+    if r:                                                          # a part that is larger than an older "whole" says more: it leads, marked as a part
+        r = next((x for x in past[:past.index(r)] if not part_year(x) and x["usd"] > r["usd"] and (x.get("year") or 0) >= (r.get("year") or 0) and x.get("scope") == r.get("scope")), r)
     r = rs[at] if at is not None else r
     r = r or next((r for r in past if not part_year(r)), None) or next(iter(past), None) or next((r for r in rs if r.get("usd")), None)     # a full year of a part of the company before a part of a year, and a forecast last
     part = bool(r) and not r.get("plan") and (part_year(r) or SLICE.search(txt(r)) and not GOING.search(txt(r)))

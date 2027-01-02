@@ -269,6 +269,7 @@ for r in by.values():                                                          #
         L = far.get(("@" + r["id"], k), [])
         assert (r.get(k) or 0) == len({x for x in L if x}) + L.count(""), (r["id"], k)
 assert by["direct-drive-tech"]["ns"] == 16
+assert all(by[i]["w"].get("nd") for i in ("sonceboz", "keya", "etel", "fourier")) and not any(by[i]["w"].get("p") for i in ("yahboom", "nantong-zhenkang", "suzhou-jodell-robotics")) and by["yahboom"]["w"]["ov"]   # "no year stated" is said on the page; "over CNY 100 million" is the whole company, not a slice
 assert by["sonceboz"]["u"]["n"] == 50000000 and not by["sonceboz"]["u"].get("f")   # "in all plants" is no running total
 assert ("@haozhi", "@ubtech") not in link and sum(bool(e[13]) for e in LINKS["links"]) >= 2
 assert set(LINKS["names"]) <= {k for e in LINKS["links"] for k in e[:2]} and LINKS["ids"]["tesla"] == "tesla"

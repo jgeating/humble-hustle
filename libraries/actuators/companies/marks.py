@@ -50,7 +50,7 @@ def apply(d):
         for r in d.get(k) or []:
             if floor(r):
                 r["over"] = 1
-            if re.search(r"no stated year|fiscal year unstated", str(r.get("of") or "") + str(r.get("local") or "")):
+            if re.search(r"no stated year|no year stated|year (?:covered )?(?:is )?not stated|fiscal year unstated", str(r.get("of") or "") + str(r.get("local") or "")):
                 r["undated"] = 1
             if not r.get("plan") and PLAN.search(" ".join(str(r.get(x) or "") for x in ("local", "of", "covers"))) and not any(text(r).startswith(w) for w in SET["plan_read"].get(me) or []):
                 out["forecast"].append({"company": me, "line": text(r)[:120]})
