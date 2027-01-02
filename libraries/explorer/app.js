@@ -196,7 +196,8 @@ const shared = {
     const v = V[S.tab], d = vDefault(S.tab), a = axes(), h = HIDE[S.tab], hid = Object.fromEntries(Object.entries(h).filter(([, s]) => s.size).map(([k, s]) => [k, sorted(s)]));
     Object.assign(o, { p: v.p, x: a.xk, y: a.yk, l: +a.lx + 2 * +a.ly }); if (v.color !== d.color) o.c = v.color; if (v.lc != null) o.cl = +v.lc; if (v.q) o.q = v.q;
     if (v.minSrc) o.b = v.minSrc; const tri = {}; TRIS.forEach((k) => { if (v[k] !== d[k]) tri[k] = v[k]; }); if (Object.keys(tri).length) o.f = tri; const sw = {}; SWS.forEach((k) => { if (!!v[k] !== !!d[k]) sw[k] = +!!v[k]; }); if (Object.keys(sw).length) o.s = sw;
-    const off = T().type.all.filter((k) => !v.types.has(k)); if (off.length) o.g = off.sort(); if (fitOn()) o.ft = [...v.fit].sort(); // always written: a code without it is older than the robot filter if (Object.keys(v.rng).length) o.r2 = v.rng; if (v.lim.length && LIM && LIM.on(v.lim)) o.n = v.lim; if (Object.keys(hid).length) o.h = hid; if (v.all) o.e = 1; if (!S.useEst) o.ne = 1;
+    // o.ft is always written: a code without it is older than the robot filter
+    const off = T().type.all.filter((k) => !v.types.has(k)); if (off.length) o.g = off.sort(); if (fitOn()) o.ft = [...v.fit].sort(); if (Object.keys(v.rng).length) o.r2 = v.rng; if (v.lim.length && LIM && LIM.on(v.lim)) o.n = v.lim; if (Object.keys(hid).length) o.h = hid; if (v.all) o.e = 1; if (!S.useEst) o.ne = 1;
     if (SB[S.tab] !== "vendor") o.v = SB[S.tab]; if (S.sort) o.k = S.sort; if (S.thr.held && S.thr.thr != null) o.m = SHARE.r5(S.thr.thr); if (S.zoom && S.zoom.k === [S.tab, a.xk, a.yk, +a.lx, +a.ly].join("|")) o.z = [S.zoom.x.map(SHARE.r5), S.zoom.y.map(SHARE.r5)];
     if (!o.z && picking() && (S.view || "plot") === "plot" && S.picks && S.picks.ids) o.u = SHARE.picks.put(S.picks.ids);
     return o;

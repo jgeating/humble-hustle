@@ -8,7 +8,7 @@ The owner's first rules, which the readers applied with the maker's own marketin
   cycloid       only when efficient (about 80 % or more) or easily turned from the output, or with load sensing
 A blank in our data is not proof that something is missing, so "no load sensing found" and "efficiency not published" are groups of their own.
 
-attach(acts) sets derived["fit"] (a code), derived["sense"] ("in" built in, "opt" option) and r["fit"] = {why, url}. A product no reader has seen yet gets
+attach(acts) sets derived["fit"] (a code), derived["sense"] ("in" built in, "opt" option, "sis" only a sister version has it) and r["fit"] = {why, url}. A product no reader has seen yet gets
 rule(r), marked "by": "rule". Size is judged per product: a family may hold both a wrist joint and a 20 kg one.
 """
 import json
@@ -71,6 +71,8 @@ def attach(acts):
             code, why = "big", "Right kind of joint, but over about 8 kg or 180 mm across."
         r["derived"]["fit"] = code
         r["derived"].pop("sense", None)
+        if sense == "opt" and code == "sensor":
+            sense = "sis"   # the reader found the sensor in another version, not as an option of this one
         if sense:
             r["derived"]["sense"] = sense
         r["fit"] = {"why": why, **({"url": url} if url else {}), **({} if f else {"by": "rule"})}

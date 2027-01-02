@@ -74,6 +74,9 @@ main { min-height: 0; display: grid; --wf: 264px; --wr: 300px; grid-template-col
 #filters .cks { display: flex; flex-direction: column; max-height: 260px; overflow: auto; }
 #filters label.ck { display: grid; grid-template-columns: 16px 1fr auto; gap: 5px; align-items: center; padding: 1px 0; cursor: pointer; font-size: 13px; }
 #filters label.ck input { width: auto; margin: 0; } #filters label.ck span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #filters label.ck span:last-child { color: var(--muted); font-size: 12px; }
+#filters details[data-k="fit"] label.ck span:first-of-type { white-space: normal; }
+.fitnil { padding: 8px 12px; border-left: 3px solid var(--warn); border-radius: 8px; background: var(--soft); font-size: 14px; } .fitnil button { margin-left: 8px; } .fitnil[hidden] { display: none; }
+.center[data-view]:has(> .fitnil:not([hidden])) { grid-template-rows: auto auto minmax(0, 1fr) !important; }
 #filters label.ck .dot { margin-right: 5px; vertical-align: -1px; }
 #filters #reset { min-height: 30px; }
 #filters .ax { display: grid; grid-template-columns: 14px 1fr auto; gap: 4px; align-items: center; margin: 0 0 4px; font-size: 13px; color: var(--ink); font-weight: 400; }

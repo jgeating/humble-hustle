@@ -48,7 +48,8 @@ const ENC = { true: ["2nd encoder", "good", "output-side encoder besides the mot
 const FW = { true: ["Field weakening", "good", "the built-in driver can do field weakening"], false: ["No field weakening", "warn", "the built-in driver cannot do field weakening"], null: ["Field weakening ?", "", "the maker does not say whether the built-in driver can do field weakening"] };
 // does it fit a dexterous robot (owner 2027-01-01; actuators/robot_fit.py): the page opens on "yes", the other groups wait behind the filter
 const fitOn = () => S.tab === "actuators" && !!S.meta.fits, fitAll = () => Object.keys(S.meta.fits || {}), fitOf = (r) => r.derived.fit || "unclear";
-const SENSE_TXT = { in: ["Load sensing", "good", "a torque sensor, or a spring that measures load, is built in"], opt: ["Load sensing optional", "warn", "offered as an option or as a sister version: ask for it when you order"] };
+const SENSE_TXT = { in: ["Load sensing", "good", "a torque sensor, or a spring that measures load, is built in"], opt: ["Load sensing optional", "warn", "offered as an option or as a sister version: ask for it when you order"],
+  sis: ["Sister version senses load", "", "this version has no load sensor; another version in the same family does"] };
 const fwOf = (r) => (r.derived.driver ? FW[String(r.derived.fw ?? null)] : ["No driver, or not stated", "", "only joints with a built-in motor driver have an answer"]);
 const encOf = (r) => ENC[String(r.derived.enc2 ?? null)];
 const holOf = (r) => { const x = HOL[String(r.derived.hollow ?? null)]; return r.derived.hollow && r.derived.bore_any_mm ? [`Hollow Ø${fmt(r.derived.bore_any_mm)}`, x[1], x[2]] : x; };
