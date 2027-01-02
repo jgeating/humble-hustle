@@ -94,12 +94,12 @@ def alike(groups):
 
 def zeros(A):
     """Each 0 gets its words, the same in the table, the record and Compare: [what stands for the figure, why]. A 0 by the company's own word is none sold; any other 0 only says that nothing is published."""
-    part = max((a for a in A if a.get("f") == "part" and a["hi"] > 0), key=lambda a: a["y"] or 0, default=None)
     for a in A:
         if a["hi"] <= 0:
+            part = max((b for b in A if b.get("f") == "part" and b["hi"] > 0 and b["k"] == a["k"]), key=lambda b: b["y"] or 0, default=None)
             a["z"] = (["none sold", "by the company's own word"] if a["b"] == "reported" else
                       ["no full-year figure", f"a partial one is published: ${part['hi'] / 1e6:.3g}M in {part['y']}"] if part and a.get("f") != "part" else
-                      ["no figure found", "no sales of its actuators on their own are published"])
+                      ["no figure found", "no yearly total is published"])
     return A
 
 

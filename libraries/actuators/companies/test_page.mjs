@@ -20,6 +20,8 @@ await Promise.all([
     for (const [id, w] of [['tesla', /no figure found/], ['hesai-technology', /no full-year figure[^]*\$25\.3M in 2026/], ['cx_robotics', /none sold/], ['wedali', /at most \$1\d\dk/], ['mdrobot', /no figure found/]]) { // the table, the record and Compare word a zero the same way
       const q = await open('#id=' + id); await q.waitForFunction(() => /Actuator sales a year/i.test(document.querySelector('#pane').innerText)); const pane = await q.innerText('#pane'); check(`${id}: the record`, w.test(pane), pane);
       const [inTable, inCompare] = await q.evaluate((id) => { const r = COMPANIES.row(id); return [COMPANIES.act(r), COMPANIES.fact(r)]; }, id); check(`${id}: the table`, w.test(inTable), inTable); check(`${id}: Compare`, w.test(inCompare), inCompare); await q.close(); }
+    { const q = await open(''); await q.click('[data-kind="joint"]'); const t = await q.evaluate(() => ['spg', 'unitree', 'hesai-technology', 'damiao'].map((id) => COMPANIES.fact(COMPANIES.row(id)))); await q.close();
+      check('Compare with a kind ticked keeps the main figure', /\$9\.8M|\$10M/.test(t[0]) && /at most \$14M/.test(t[1]) && /\$25M.*part/.test(t[2]) && /no figure found/.test(t[3]), t.join(' | ')); }
     check('tesla: no figure found', /no figure found/.test(await row('tesla')) && !/estimated|0%/.test(await row('tesla')), await row('tesla'));
     check('universal robots: its own sales, not its parent\'s', /\$293M/.test(await row('universal-robots')), await row('universal-robots'));
     check('no actuator figure above its whole', !/more than the whole/.test(await p.innerText('.tw')));
