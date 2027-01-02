@@ -1,0 +1,334 @@
+{
+  "company": "Source Robotics",
+  "local_name": "Source robotics d.o.o.",
+  "country": "HR",
+  "side": "elsewhere",
+  "by": "gemini",
+  "researched": "2027-01-02",
+  "summary": "Zagreb-based developer and direct seller of open-source desktop robotic arms, adaptive electric grippers, and closed-loop field-oriented motor controllers. Incorporated in Croatia in February 2024 as a one-employee micro-enterprise, it reported EUR 74,525 of total income in 2024 and EUR 98,804 in 2025, combining hardware sales with public grant activity. No standalone rotary joint modules are sold, and neither a split by product nor any buyer is published.",
+  "revenue": [
+    {
+      "usd": 111429,
+      "local": "EUR 98,804.17 (January to December 2025 statutory total income; FINA summary prints EUR 98,804)",
+      "year": 2025,
+      "scope": "company",
+      "of": "Source robotics d.o.o. (OIB 91353424251)",
+      "basis": "reported",
+      "url": "https://infobiz.fina.hr/tvrtka/source-robotics-d-o-o/OIB-91353424251",
+      "note": "Croatian statutory filing for 2025: FINA Info.BIZ reports EUR 98,804 total income (up 32.58% from 2024), EUR 34,990 net profit, EUR 38,073 operating profit before interest and tax, EUR 41,077 earnings before interest, taxes, depreciation, and amortization, and 1 employee; CompanyWall reports EUR 98,804.17 total income, EUR 59,925.96 expenses, EUR 34,990.39 net profit, EUR 56,765.99 assets, and EUR 50,668.03 equity. Under Croatian accounting rules, statutory total income combines ex-VAT hardware and digital sales with recognized operating subsidies such as the EUR 25,000 National Recovery and Resilience Plan grant active from March 2025 to August 2026. Converted at the 2025 European Central Bank annual average rate of 0.8867 EUR per US dollar."
+    },
+    {
+      "usd": 80646,
+      "local": "EUR 74,525.34 (February 9 to December 31, 2024 founding period statutory total income)",
+      "year": 2024,
+      "scope": "company",
+      "of": "Source robotics d.o.o. (OIB 91353424251)",
+      "basis": "reported",
+      "url": "https://www.companywall.hr/tvrtka/source-robotics-doo/MMT9ndlC",
+      "note": "Croatian statutory filing from incorporation on February 9, 2024 through December 31, 2024: EUR 74,525.34 total income, EUR 35,893.62 total expenses, EUR 34,768.55 net profit, EUR 37,268.55 equity, EUR 46,197.60 assets, EUR 6,592.95 short-term liabilities, zero long-term debt, and 1 employee. Converted at the 2024 European Central Bank annual average rate of 0.9241 EUR per US dollar."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 16714,
+      "high_usd": 61286,
+      "year": 2025,
+      "covers": "Motor control boards, electronics kits without motors, and motorized grippers; robot arms, arm kits and downloads are left out",
+      "share_low": 0.15,
+      "share_high": 0.55,
+      "basis": "estimate",
+      "method": "The company reported EUR 98,804.17 (USD 111,429) of total income in 2025, grants included, and no split by product. It sells no complete robot joints. A guess that boards, electronics kits and grippers make 15% to 55% of it, the rest being robot arms, arm kits, accessories and grants: 0.15 x 111,429 = USD 16,714; 0.55 x 111,429 = USD 61,286.",
+      "url": "https://source-robotics.com/pages/motor-controllers"
+    }
+  ],
+  "units": [],
+  "customers": [],
+  "suppliers": [],
+  "factories": [
+    {
+      "name": "Zagreb Incubator Workshop and Test Facility (ZICER)",
+      "city": "Zagreb",
+      "country": "HR",
+      "address": "Zagrebački inovacijski centar (ZICER), Avenija Dubrovnik 15, Velesajam Pavilion 12, 1st floor, office 37, 10020 Zagreb, Croatia (registered corporate seat at Ulica Julija Knifera 5, 10020 Zagreb, Croatia)",
+      "opened": 2024,
+      "staff": 1,
+      "owned": false,
+      "capacity": [],
+      "dedicated_to": "Hardware design, open-source firmware and software engineering, PETG 3D printing of arm and gripper structural parts, final arm and gripper assembly, and automated end-of-line calibration and CAN testing of motor controller boards",
+      "made_a_year": [],
+      "makes": [
+        "Spectral Micro BLDC motor controllers (end-of-line flashed, calibrated, and CAN-tested in-house)",
+        "STEPFOC closed-loop stepper controllers (end-of-line flashed, calibrated, and CAN-tested in-house)",
+        "PAROL6 Control Boards, SSG-48 and MSG adaptive electric grippers, and assembled PAROL6 arms and kits"
+      ],
+      "in_house": [
+        "PCB, mechanical CAD, and open-source firmware/software engineering",
+        "PETG 3D printing using Bambu Lab HF and 3D Trček filaments",
+        "Automated firmware flashing, EEPROM initialization, motor calibration, and CAN bus verification of every Spectral Micro and STEPFOC board",
+        "Final assembly and kitting of PAROL6, PAR6 beta, SSG-48, and MSG hardware"
+      ],
+      "bought_in": [
+        "Contract-manufactured printed circuit boards and RoHS-certified electronic assemblies",
+        "Off-the-shelf NEMA 17 stepper motors, gimbal brushless motors, planetary gearboxes, HTD 3M belts and pulleys, bearings, linear rails, and fasteners"
+      ],
+      "machines": [
+        {
+          "what": "Custom 3D-printed pogo-pin calibration and CAN bus test jig with center aperture for shaft magnets, ST-Link V2 programmer, USB-to-serial adapter, Arduino-switched 24 V power relay, CANvas USB-to-CAN adapter, and STM32CubeProgrammer Python automation",
+          "count": 1,
+          "url": "https://source-robotics.com/blogs/blog/calibration-jig-for-bldc-motor-controllers"
+        },
+        {
+          "what": "Fused-filament 3D printers producing PETG structural parts and enclosures (Bambu Lab HF PETG and 3D Trček RAL 6005 / light grey PETG materials listed on shop printed kits; printer model and unit count undisclosed)",
+          "url": "https://source-robotics.com/products/parol6-3d-printed-parts-kit"
+        }
+      ],
+      "certificates": [
+        "Self-issued RoHS 3 (Directive 2015/863/EU) compliance declaration dated February 2, 2026 covering PAROL6 control board, CANvas, Spectral Micro, STEPFOC, and RCB mainboard",
+        "Complete PAROL6 robot arm explicitly disclosed as not compliant with EU EMC, RoHS, WEEE, FCC, CE, or UL directives"
+      ],
+      "basis": "reported",
+      "url": "https://source-robotics.com/policies/legal-notice",
+      "note": "Company moved operational workshop space into ZICER Pavilion 12 in January 2025 while retaining Ulica Julija Knifera 5 as its statutory registered seat. Croatian registry reports 1 employee on a working-hours basis in both 2024 and 2025 (two cousins divide engineering and finance/operations per ZICER accelerator interview)."
+    }
+  ],
+  "business": [
+    {
+      "fact": "Full Croatian legal name is Source robotics društvo s ograničenom odgovornošću za robotiku i automatizaciju (Source robotics d.o.o.), registered at the Commercial Court in Zagreb under MBS 081562517, OIB and EU VAT/EORI HR91353424251, statistical MB 05900565, NKD 28.990 (manufacture of special-purpose machinery n.e.c.), with EUR 2,500.00 paid-in share capital and incorporation dated February 9, 2024.",
+      "year": 2024,
+      "url": "https://source-robotics.com/policies/legal-notice"
+    },
+    {
+      "fact": "Credit and registry records show micro-enterprise status, AA+ credit rating on CompanyWall, zero tax debt, zero blocked accounts, active Erste Bank accounts opened February 14, 2024 and June 4, 2025, 1 employee averaging EUR 905.36 gross (EUR 691.69 net) monthly pay in 2024 and EUR 1,500.00 gross (EUR 1,200.00 net) in 2025, and zero public procurement tenders.",
+      "year": 2025,
+      "url": "https://www.companywall.hr/tvrtka/source-robotics-doo/MMT9ndlC"
+    },
+    {
+      "fact": "Selected as a finalist in ZICER's 9th Startup Factory accelerator program in October 2024 and relocated its office into ZICER Pavilion 12 in January 2025; company timeline also notes two startup accelerator wins in October 2024.",
+      "year": 2024,
+      "url": "https://www.zicer.hr/upoznajte-startup-factory-tim-source-robotics-koji-fokus-stavlja-na-stem-obrazovanje/"
+    },
+    {
+      "fact": "Awarded European Union NextGenerationEU funding under Croatia's National Recovery and Resilience Plan (NPOO.C1.1.2.R2-I4.01.0011) for 'Softversko rješenje za PAROL6 V2 robotski manipulator' running March 1, 2025 to August 1, 2026: EUR 25,499.32 total project value with a EUR 25,000.00 non-repayable grant (USD 28,194 at 2025 conversion rate).",
+      "year": 2025,
+      "url": "https://source-robotics.com/pages/eu-projects"
+    },
+    {
+      "fact": "Engineering lineage spans open-source arms Faze4 (2019), CM6 cobot (2021, 2021 Hackaday Prize finalist, now discontinued), and PAROL6 (launched July 2023, 2023 Hackaday Prize entry). PAROL6 mechanical files, BOM, and models carry CERN-OHL-S-2.0 and commander software/API carry GPL-3.0, while PAROL6 Control Board PCB layouts and schematics remain closed-source.",
+      "year": 2026,
+      "url": "https://source-robotics.com/blogs/customer-spotlight/parol6-showcase-student-development-bench"
+    },
+    {
+      "fact": "Marketing claims over 200 PAROL6 arms used worldwide by October 2024 and over 250 on current product pages (an August 2026 arXiv paper cites over 350), mentioning MIT, Stanford, and ETH Zurich without commercial purchase proof; published customer spotlights cover self-printed DIY student builds at the University of Edinburgh and INSA Strasbourg, so all institutional mentions remain unverified as commercial sales.",
+      "year": 2026,
+      "url": "https://source-robotics.com/pages/about-us"
+    },
+    {
+      "fact": "Hardware observed in published Source Robotics documentation and firmware includes STM32F103CB microcontrollers, MT6816 14-bit magnetic encoders, 16 Kbit EEPROM, and inline phase current shunts on Spectral Micro and STEPFOC boards; STM32F446RE MCU, W25Q64FV 64 Mbit flash, and six TMC5160 StepStick driver sockets on PAROL6 Control Board; and STM32F072C8T6 MCU with MCP2551T-I/SN CAN transceiver, NUP2105L TVS diode, and RT9013 regulator on CANvas. Because these chips appear only in hardware documentation without direct vendor supply contracts, no semiconductor makers are listed as suppliers.",
+      "year": 2026,
+      "url": "https://docs.source-robotics.com/Spectral-BLDC-docs/112/01-overview/driver-at-a-glance/"
+    },
+    {
+      "fact": "Published open-source bills of materials for PAROL6, PAR6, SSG-48, and MSG list affiliate links to StepperOnline, AliExpress, and Amazon for NEMA 17 steppers (17HS08-1004S, 17HS16-2004S1, 17HS24-2104S), StepperOnline EG/MGL planetary gearboxes (10:1, 20:1, 25:1), Flashhobby GBM5208-75 gimbal motors, NSK HR32906J/HR32907J tapered bearings, AXK3552 needle bearings, HTD 3M belts, MGN7 rails, OV9732 cameras, and Feetech HLS3606 servos (for DIY RAFT), explicitly allowing third-party equivalents; because no factory procurement relationship is disclosed, those BOM vendors are not listed as confirmed suppliers.",
+      "year": 2026,
+      "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/blob/main/BOM/BOM.md"
+    },
+    {
+      "fact": "Shopify storefront defaults to German 19% VAT pricing, displays Croatian 25% VAT anchor prices under Croatia's September 2026 price-anchoring rule, and ships globally under strict prepayment with no on-invoice credit terms, VAT-exempt quotes for registered EU businesses via email, no US returns, and a February 2, 2026 sole-distributor letter confirming direct-only sales with no third-party distributors.",
+      "year": 2026,
+      "url": "https://source-robotics.com/pages/shipping-policy"
+    },
+    {
+      "fact": "Every Spectral Micro and STEPFOC board is shipped with firmware 103 (without CAN/UART bootloader) after automated calibration and CAN testing on an in-house pogo-pin test fixture; firmware 109 through 112 unified Spectral Micro and STEPFOC versioning, adding CAN/UART bootloader updates, on-drive cogging/encoder calibration (#Cal), configurable watchdog fault responses, and browser-based Motor GUI control.",
+      "year": 2026,
+      "url": "https://source-robotics.com/blogs/blog/2026-recap-new-docs-drivers-raft-and-par6"
+    },
+    {
+      "fact": "Online community ecosystem comprises 43 public repositories on GitHub led by PAROL6-Desktop-robot-arm (3,796 stars, 447 forks), over 3,000 Discord members by November 2026, GitHub Discussions opened in November 2026, a separate web forum, and community-tested builds such as SSG-48 grippers paired with tactile magnetic skin sensors and EMG control.",
+      "year": 2026,
+      "url": "https://github.com/Source-Robotics"
+    },
+    {
+      "fact": "Subsidized PAR6 collaborative arm beta program completed round 1 with roughly 15 to 20 builders and opened round 2 in December 2026 for another 15 to 20 approved testers at EUR 528.36 incl. VAT per kit, targeting a PAR6 release candidate in March 2027 and PAROL6 V2 software reuse later in 2027.",
+      "year": 2026,
+      "url": "https://source-robotics.com/products/par6-beta-kit"
+    }
+  ],
+  "products": [
+    {
+      "family": "Spectral Micro BLDC Controller and Starter Kit",
+      "specs": "39 x 39 mm NEMA 17 rear-mount 3-phase FOC driver (8 g); STM32F103CB MCU, 14-bit MT6816 magnetic encoder, dual-phase inline current sense, 16 Kbit EEPROM, 12–29 V DC (24 V typical), 1.5 A continuous / 2.8 A peak, 80 W max, 25 kHz PWM, 5 kHz control loop, 500 Hz max electrical frequency, CAN 2.0 (1 Mbit/s, switchable 120 Ohm termination) and 3.3 V UART, NTC input, hardware overcurrent/UVLO/thermal shutdown; position, velocity, current/torque, and impedance modes. Net price EUR 72.00 board-only (EUR 85.68 incl. 19% VAT; EUR 90.00 incl. 25% HR VAT) or EUR 130.00 starter kit excluding gimbal motor (EUR 154.70 incl. 19% VAT).",
+      "url": "https://source-robotics.com/products/spectral-micro-bldc-controller"
+    },
+    {
+      "family": "STEPFOC Stepper Controller and Starter Kit",
+      "specs": "39 x 39 mm NEMA 17 rear-mount 2-phase bipolar stepper FOC closed-loop driver; STM32F103CB MCU, 14-bit MT6816 magnetic encoder, dual-phase inline current sense, 16 Kbit EEPROM, 12–29 V DC, 1.5 A continuous / 2.8 A peak, 80 W max, 25 kHz PWM, 6,250 Hz control loop, 600 Hz max electrical frequency, CAN 2.0 (1 Mbit/s) and UART; adds open-loop stepping and Hall homing modes alongside closed-loop FOC, but firmware does not monitor driver fault output. Net price EUR 74.00 board-only (EUR 88.06 incl. 19% VAT; EUR 92.50 incl. 25% HR VAT) or EUR 130.00 starter kit excluding stepper motor (EUR 154.70 incl. 19% VAT).",
+      "url": "https://source-robotics.com/products/stepfoc-stepper-controller"
+    },
+    {
+      "family": "PAROL6 Control Board",
+      "specs": "Compact 6-axis stepper control PCB based on STM32F446RE (180 MHz, 512 KB flash) with W25Q64FV 64 Mbit SPI flash, six StepStick sockets for SPI-configured TMC5160 drivers (32 microsteps, 2.5 A rated / 3.6 A burst, 18–24 V supply, 10–36 V stage rating), USB virtual serial (3 Mbaud command link, 100 Hz control loop), 1 CAN 2.0 transceiver (second CAN unpopulated), 2 isolated inputs, 2 isolated outputs, dedicated E-stop header, and closed-source schematics/PCB. Net price EUR 199.00 bare board (EUR 236.81 incl. 19% VAT; EUR 248.75 incl. 25% HR VAT) or EUR 396.00 with 6 drivers fitted (EUR 495.00 incl. 25% HR VAT).",
+      "url": "https://source-robotics.com/products/parol6-control-board"
+    },
+    {
+      "family": "SSG-48 Adaptive Electric Gripper",
+      "specs": "Open-source two-jaw parallel force-controlled electric gripper powered by a GBM5208-75 gimbal motor and internal Spectral Micro BLDC driver with MGN7 linear rail and dual rack-and-pinion drive (6 mm pitch radius); 48 mm stroke, 0.19 mm position step resolution, 180 mm/s modeled jaw speed, 5–80 N modeled combined normal grip force (computed from assumed 0.325 Nm/A torque constant rather than force calibration), 400–440 g mass, M8 4-pin 24 V/CAN interface, ships without fingers. Net price EUR 650.00 assembled (EUR 773.50 incl. 19% VAT; EUR 812.50 incl. 25% HR VAT).",
+      "url": "https://source-robotics.com/products/compliant-gripper"
+    },
+    {
+      "family": "MSG Compliant AI Stepper Gripper",
+      "specs": "Modular pre-release force-controlled parallel gripper driven by a NEMA 17 stepper (21.5 mm, 40 mm, or 60 mm lengths) and STEPFOC closed-loop driver over 100 mm, 150 mm, or 200 mm MGN7 rails (55 mm, 105 mm, or 155 mm stroke), 31–76 N modeled combined force, up to 190 mm/s jaw speed, 380 g mass (150 mm rail / 21.5 mm motor), M8 4-pin 24 V/CAN interface, and integrated OV9732 camera mount for AI training. Net price from EUR 600.00 assembled (EUR 714.00 incl. 19% VAT); ships without printed jaws.",
+      "url": "https://source-robotics.com/products/msg-gripper"
+    },
+    {
+      "family": "PAROL6 6-Axis Desktop Robotic Arm and Kits",
+      "specs": "Open-source 3D-printed PETG 6-axis desktop arm (408 mm flange reach, 0.5 kg full-workspace / 1.0 kg near-base payload, 0.1 mm claimed repeatability, 5.5 kg, 40 W typical at 24 V 5 A, zero joint encoders or holding brakes) driven by six NEMA 17 steppers, three EG planetary gearboxes (two 20:1, one 10:1), and HTD 3M timing belts controlled by PAROL6 Control Board. Offered fully assembled (EUR 3,000.00 net / EUR 3,570.00 incl. 19% VAT), Full Kit excluding printed parts and PSU (EUR 1,999.00 net / EUR 2,378.81 incl. 19% VAT), Partial Kit excluding steppers, gearboxes, printed parts, and PSU (EUR 999.00 net / EUR 1,188.81 incl. 19% VAT), PETG 3D Printed Parts Kit (EUR 400.00 net / EUR 476.00 incl. 19% VAT), Screw Kit (EUR 49.00 net), and STEP files (EUR 23.00 net).",
+      "url": "https://source-robotics.com/products/parol6-robotic-arm"
+    },
+    {
+      "family": "PAR6 Collaborative Arm and Robot Control Box (Beta)",
+      "specs": "Closed-loop collaborative 6-DOF robot arm upgrading PAROL6 to six distributed STEPFOC CAN drivers over three planetary gearboxes (10:1, 20:1, 25:1) and HTD 3M belts, paired with the open-source Robot Control Box (Raspberry Pi 5 running real-time Ubuntu 24.04 RCB-Runtime and an STM32F103 safety/I-O motherboard). Restricted PAR6 Beta Kit (6x STEPFOC, 6x thermistors, RCB mainboard, distribution/gripper/Hall/Pi PCBs, 2x shaft couplers; excludes steppers, gearboxes, Raspberry Pi 5, bearings, PSU, and prints) sells for EUR 528.36 incl. VAT to approved beta testers ahead of a March 2027 release candidate.",
+      "url": "https://source-robotics.com/products/par6-beta-kit"
+    },
+    {
+      "family": "CANvas USB-to-CAN Adapter and Experimental Open Hardware (RAFT / Wrist)",
+      "specs": "CANvas open-source CAN 2.0A/B adapter (1 Mbit/s, SLCAN/candleLight firmware, STM32F072C8T6, MCP2551T-I/SN, split termination, common-mode choke, TVS protection, USB-C, JST ZH and 3.81 mm terminal block; EUR 40.00 net / EUR 47.60 incl. 19% VAT). Open-source DIY-only projects include the RAFT 5/9-scale PoE+ force-feedback teleoperation arm (7 Feetech HLS3606 servos, Olimex ESP32-POE2, simulation-tested) and the Differential Robot Wrist test bed (two gimbal motors with Spectral Micro drivers).",
+      "url": "https://source-robotics.com/products/canvas-usb-to-can-adapter"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Peer-reviewed survey of 22 open-source hardware robot arms (University of Cambridge and University of Lincoln, November 2026) scored PAROL6 32 overall (9/10 source quality, 8/10 build quality, 9/10 parameter rating on its +/-0.1 mm repeatability claim, 6/10 ease of build, 364 parts, Advanced complexity, USD 1,104 BOM cost), ranking third among medium arms behind Thor (36) and OpenManipulator-X (33), which the authors selected instead to rebuild and bench-test.",
+      "where": "Journal of Open Hardware Vol. 10 No. 1 (doi:10.5206/jkafgt46)",
+      "url": "https://ojs.lib.uwo.ca/index.php/openhardware/article/view/24834"
+    },
+    {
+      "says": "August 2026 academic robotics preprint comparing open 6-DOF manipulators lists PAROL6 as having >=350 builds worldwide but notes its standard custom STM32 board uses one homogeneous open-loop stepper-driver family rather than factory heterogeneous closed-loop drivers, with closed-loop FOC offered only as an optional upgrade.",
+      "where": "arXiv:2608.22799 (cs.RO)",
+      "url": "https://arxiv.org/abs/2608.22799"
+    },
+    {
+      "says": "Community safety pull request #33 on PAROL6-Desktop-robot-arm (January 2027) flagged that on main firmware (bfa5555), reading the E-stop input only copies pin state into the telemetry packet without stopping motion, homing can be spoofed before completing the sequence, and drivers lack defined pull-down state at MCU reset.",
+      "where": "GitHub pull request on PAROL6-Desktop-robot-arm",
+      "url": "https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm/pull/33"
+    },
+    {
+      "says": "A PAROL6 builder assembling a board marked AR6 PCB V1.4 (dated April 2026) reported via GitHub Discussions #12 that BigTreeTech TMC5160T Pro driver modules swap B1/B2 motor-phase silkscreen labels compared with the official manual and sought safety confirmation before powering on; the maintainer confirmed swapped phase labels are harmless and original red-arrow orientation rules stand.",
+      "where": "GitHub Discussions (Source-Robotics)",
+      "url": "https://github.com/orgs/Source-Robotics/discussions/12"
+    },
+    {
+      "says": "Beta documentation and GitHub issues document rough edges across releases: the PAR6 Beta Guide warns that batch-1 RCB motherboards contain hand-cut traces and jumper wires fixing layout errors; an external contributor authored six STEPFOC firmware pull requests (#1-#6) to add CAN node-ID filtering, TX mailbox queuing, joint-limit trips, and velocity-integrator resets; and CM6 issue #1 reported dead motor BOM links after CM6 deprecation.",
+      "where": "GitHub (PAR6, STEPFOC, CM6 repositories)",
+      "url": "https://github.com/Source-Robotics/PAR6-Collaborative-Robot-Arm/blob/main/beta_guide.md"
+    }
+  ],
+  "shops": [
+    {
+      "site": "Source Robotics Direct Store (Shopify)",
+      "name": "source-robotics.com",
+      "facts": "Direct-only e-commerce storefront defaulting to EUR pricing with 19% German VAT, Croatian 25% anchor prices, OSS EU VAT collection, and manual VAT-free quotes for EU B2B VAT IDs. Active catalog spans 24 product URLs across PAROL6 arms/kits/parts, PAR6 beta kit (restricted to approved testers), Spectral Micro and STEPFOC boards/starter kits, SSG-48 (1 black/gray unit in low stock at capture) and pre-release MSG (2 units in low stock) grippers, CANvas (16 in stock), cables, sensors, magnets, and downloadable STEP files.",
+      "url": "https://source-robotics.com/"
+    },
+    {
+      "site": "Source Robotics Motor GUI Web App",
+      "name": "motorgui.com",
+      "facts": "Official WebSerial and CAN browser interface used to flash STEPFOC and Spectral Micro firmware straight from GitHub releases, calibrate motors, tune control loops, and operate SSG-48 and MSG grippers.",
+      "url": "https://motorgui.com/"
+    }
+  ],
+  "documents": [
+    {
+      "title": "FINA Info.BIZ Statutory Financial Profile - Source robotics d.o.o. (OIB 91353424251)",
+      "url": "https://infobiz.fina.hr/tvrtka/source-robotics-d-o-o/OIB-91353424251",
+      "read": true
+    },
+    {
+      "title": "CompanyWall Business Credit and 2024-2025 Financial Summary - Source robotics d.o.o.",
+      "url": "https://www.companywall.hr/tvrtka/source-robotics-doo/MMT9ndlC",
+      "read": true
+    },
+    {
+      "title": "Fininfo.hr Registry Profile - Source robotics d.o.o. (MB 05900565)",
+      "url": "https://www.fininfo.hr/Poduzece/Pregled/source-robotics/Detaljno/899705",
+      "read": true
+    },
+    {
+      "title": "Source Robotics Legal Notice and Registry Details",
+      "url": "https://source-robotics.com/policies/legal-notice",
+      "read": true
+    },
+    {
+      "title": "Source Robotics EU Projects Page (NPOO.C1.1.2.R2-I4.01.0011 Grant Disclosure)",
+      "url": "https://source-robotics.com/pages/eu-projects",
+      "read": true
+    },
+    {
+      "title": "ZICER Startup Factory Interview (October 17, 2024)",
+      "url": "https://www.zicer.hr/upoznajte-startup-factory-tim-source-robotics-koji-fokus-stavlja-na-stem-obrazovanje/",
+      "read": true
+    },
+    {
+      "title": "Source Robotics Self-Issued RoHS 3 Declaration (February 2, 2026 PDF)",
+      "url": "https://cdn.shopify.com/s/files/1/0775/5913/6604/files/Rohs_directive_Source_Robotics.pdf?v=1772528252",
+      "read": true
+    },
+    {
+      "title": "Source Robotics Sole Distributor Confirmation Letter (February 2, 2026 PDF)",
+      "url": "https://cdn.shopify.com/s/files/1/0775/5913/6604/files/Sole_distributor.pdf?v=1772528421",
+      "read": true
+    },
+    {
+      "title": "Calibration Jig for BLDC Motor Controllers (Production Test Workflow)",
+      "url": "https://source-robotics.com/blogs/blog/calibration-jig-for-bldc-motor-controllers",
+      "read": true
+    },
+    {
+      "title": "Source Robotics 2026 Recap: New Docs, Drivers, RAFT, and PAR6",
+      "url": "https://source-robotics.com/blogs/blog/2026-recap-new-docs-drivers-raft-and-par6",
+      "read": true
+    },
+    {
+      "title": "Spectral Micro Manual v112 - Driver at a Glance and Ratings",
+      "url": "https://docs.source-robotics.com/Spectral-BLDC-docs/112/01-overview/driver-at-a-glance/",
+      "read": true
+    },
+    {
+      "title": "STEPFOC Manual v112 - Driver at a Glance and Ratings",
+      "url": "https://docs.source-robotics.com/STEPFOC-docs/112/01-overview/driver-at-a-glance/",
+      "read": true
+    },
+    {
+      "title": "Journal of Open Hardware (2026) - Review and Replication of Open Source Hardware Robot Arms",
+      "url": "https://ojs.lib.uwo.ca/index.php/openhardware/article/view/24834",
+      "read": true
+    },
+    {
+      "title": "arXiv:2608.22799 - Reproducible Vision-Guided 6-DoF Robotic Manipulator",
+      "url": "https://arxiv.org/abs/2608.22799",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Croatian statutory revenue, expenses, balance sheet, and staffing (2024-2025)",
+      "where": "FINA Info.BIZ, CompanyWall Croatia, Fininfo.hr, and Source Robotics legal notice",
+      "result": "Found statutory 2024 (EUR 74,525.34) and 2025 (EUR 98,804.17 / EUR 98,804) figures, net profit, equity, assets, and 1-employee headcount; product-line revenue split between controllers, grippers, and PAROL6 arms is not disclosed."
+    },
+    {
+      "looked_for": "Verified paying commercial buyers and purchase orders",
+      "where": "Source Robotics case studies, blogs, ZICER press releases, GitHub issues/discussions, Journal of Open Hardware, and arXiv literature",
+      "result": "Not found: company materials cite MIT, Stanford, ETH Zurich, and >250 global PAROL6 deployments without separating commercial buyers from DIY builds; customer spotlights cover self-printed university student builds, and public procurement records confirm zero tender bids."
+    },
+    {
+      "looked_for": "External physical motor, gearbox, and bearing supplier contracts vs BOM recommendations",
+      "where": "GitHub BOMs (PAROL6, PAR6, SSG-48, MSG, RAFT), CANvas BOM, firmware headers, and RoHS declarations",
+      "result": "Not found: public BOMs list builder affiliate links (StepperOnline, AliExpress, Amazon) allowing third-party equivalents rather than factory supply contracts, while IC part numbers appear only in technical documentation and firmware."
+    },
+    {
+      "looked_for": "Annual unit production capacity and shipment volumes",
+      "where": "FINA registry, Shopify store stock counts, PAR6 beta documentation, and release notes",
+      "result": "Not found as annual shipment series: only cumulative open-source PAROL6 estimates (>200 Oct 2024, >250 shop pages, >=350 cited externally), 15-20 PAR6 round-1 beta slots, and live store inventory counts are public."
+    }
+  ],
+  "fully_checked": true
+}
