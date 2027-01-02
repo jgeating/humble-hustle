@@ -21,7 +21,7 @@ import reader
 SHARD = 64
 LATE = ("price_orig", "price_currency_orig", "Kt_basis", "R_basis", "R_basis_how", "I_basis", "km_ways", "ts_curve", "qty", "comm", "ip_rating")   # shown only in an open record, both lists
 DETAIL = LATE + ("specs_extra", "sources", "lineage", "links", "maker", "doubts", "notes", "price_breaks", "motor_ref", "integration",
-          "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos", "fw", "fit", "risk_why")
+          "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos", "fw", "fit", "risk_why", "price_route")
 UNUSED = ("flags", "compared", "clears", "clears_extra", "settled", "field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",
           "seller_role", "temp_ambient_min_C", "image_kind", "image_local", "from_actuators", "superseded", "supersedes")  # the viewer never reads these; in data/ only
 UNUSED_DERIVED = ("Trated_per_kg", "J_how", "Km_how", "FoM3")   # how Km was worked out is told in the progress chain
@@ -88,7 +88,7 @@ def write(explorer, meta, acts):
     for p in meta.get("clone_candidates") or []:
         for k in (p.get("a"), p.get("b")):
             twins.setdefault(k, []).append(p)
-    slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED and dv is not None} if k == "derived" else v)
+    slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED and dv is not None and not (dk == "in_focus" and dv is False)} if k == "derived" else v)
              for k, v in r.items() if k not in DETAIL and k not in UNUSED and v not in (None, "", [], {})} for r in ({**a, "est": needed_est(a, own_actuator)} for a in acts)]
     m = {k: v for k, v in meta.items() if k not in META_LAZY}
     m["detail"] = {"dir": "actuators_detail", "shard": SHARD, "n": (len(acts) + SHARD - 1) // SHARD}
@@ -152,7 +152,7 @@ def with_words(j):
 def write_motors(explorer, meta_path, motors):
     """explorer/motors.json (chart and card fields, {words, rows} of by_number) + explorer/motors_detail/NNN.json (MOTOR_DETAIL keys of SHARD
     records each, by position, {"recs": [...]}); meta.json gains "detail_motors": {dir, shard, n}."""
-    slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED and dv is not None} if k == "derived" else v)
+    slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED and dv is not None and not (dk == "in_focus" and dv is False)} if k == "derived" else v)
              for k, v in r.items() if k not in MOTOR_DETAIL and k not in UNUSED and v not in (None, "", [], {}) and k != "kind" and not (k == "km_check" and not v.get("status"))}
             for r in ({**m, "est": needed_est(m, own_motor)} for m in motors)]
     for r in slim:
