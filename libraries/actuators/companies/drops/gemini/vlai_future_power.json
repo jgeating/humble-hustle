@@ -1,0 +1,328 @@
+{
+  "company": "VLAI Future Power",
+  "local_name": "深圳未来动力有限公司（广州未来动力有限公司 / 未来动力）",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-01",
+  "by": "gemini",
+  "summary": "VLAI is a Chinese start-up that sells low-cost two-armed robots, fixed or on wheels, driven by DAMIAO joint motors. In January 2025 it also announced three joint motors of its own, priced from CNY 699. It states nearly 1,000 robots shipped within a year but publishes no sales. Whole sales are guessed at USD 2.5 to 4.9 million, joint motors at 2% to 10% of that.",
+  "revenue": [
+    {
+      "usd": 3684653,
+      "local": "about CNY 16.8 to 33.3 million, midpoint CNY 25.0 million (a guess, for 2026)",
+      "year": 2026,
+      "scope": "group",
+      "of": "Shenzhen Future Dynamics Co., Ltd. and subsidiary Guangzhou Future Dynamics Co., Ltd. (unlisted; bottom-up guess)",
+      "basis": "estimate",
+      "url": "https://news.pedaily.cn/202612/572868.shtml",
+      "note": "A guess: 700 to 950 robots delivered, from the company's 'nearly 1,000 shipped within a year' (December 2026), at a guessed average of CNY 24,000 to 35,000 each. 700 x 24,000 = CNY 16.8 million; 950 x 35,000 = CNY 33.3 million; midpoint CNY 25.0 million, at the 2026 average of 6.7849 CNY per dollar."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 73693,
+      "high_usd": 368465,
+      "year": 2026,
+      "covers": "Joint motors sold on their own (VLAI-8018, B3 and B4); whole two-armed robots are left out",
+      "share_low": 0.02,
+      "share_high": 0.1,
+      "basis": "estimate",
+      "method": "A guess of 2% to 10% of the CNY 25.0 million guessed for the whole company in 2026: CNY 0.5 to 2.5 million, at 6.7849 CNY per dollar. The joint motors were announced as in volume production in January 2025; the company's 2026 statements speak only of robots. No sale of a joint motor on its own is published.",
+      "url": "https://news.pedaily.cn/202501/545759.shtml"
+    }
+  ],
+  "units": [
+    {
+      "n": 1000,
+      "year": 2026,
+      "what": "whole two-armed robots, not joints: nearly 1,000 shipped within a year, as stated in December 2026",
+      "kind": "sold",
+      "basis": "claim",
+      "url": "https://news.pedaily.cn/202612/572868.shtml"
+    }
+  ],
+  "customers": [],
+  "suppliers": [
+    {
+      "name": "DAMIAO (深圳市达妙科技有限公司)",
+      "sells": "Joint motors with planetary gears (DM8009, DM4340 and DM4310) for the arms and grippers of its robots",
+      "year": 2026,
+      "certainty": "claim",
+      "url": "https://raw.githubusercontent.com/VLAIRobotics/K1_air_release/main/publish/modules/src/xarm_ros2/xarm_hardware/include/xarm_hardware/v10_simple_hardware.hpp",
+      "note": "VLAI's own published control software sets these motor types for all seven arm joints and the gripper. The purchase itself is not described."
+    }
+  ],
+  "factories": [
+    {
+      "name": "Shenzhen Headquarters & Robotics Development Office (深圳未来动力有限公司)",
+      "city": "Shenzhen",
+      "country": "CN",
+      "address": "Room 508, Block C, Building 8, Phase 1, Vanke Cloud City, Xingke 1st Street, Xili Subdistrict, Nanshan District, Shenzhen, Guangdong, China (深圳市南山区西丽街道西丽社区兴科一街万科云城一期八栋C座508)",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2025,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Corporate headquarters, dual-arm and mobile robot development, control/VLA software engineering and commercial operations; no standalone manufacturing plant or environmental-impact permit is publicly disclosed",
+      "made_a_year": [],
+      "makes": [
+        "X1 dual-arm robot",
+        "L1 wheeled lift dual-arm robot",
+        "K1 omnidirectional mobile dual-arm robot"
+      ],
+      "in_house": [
+        "Robot mechanical and electrical assembly",
+        "CAN-FD, ROS 2 and VLA control software integration",
+        "Calibration and system testing"
+      ],
+      "bought_in": [
+        "Damiao integrated joint motors (DM8009, DM4340, DM4310, DM10422P) and control boards",
+        "Intel RealSense D435 and D405 cameras",
+        "STM32 chassis control boards and aluminum extrusions"
+      ],
+      "machines": [],
+      "test_equipment": [],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "CNY 537,634 initial registered capital, raised to CNY 623,300 by December 2026",
+      "basis": "reported",
+      "url": "https://www.gasgoo.com/robot/data/1767-%E6%B7%B1%E5%9C%B3%E6%9C%AA%E6%9D%A5%E5%8A%A8%E5%8A%9B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/"
+    },
+    {
+      "name": "Guangzhou Nansha R&D & Incubation Site (广州未来动力有限公司)",
+      "city": "Guangzhou",
+      "country": "CN",
+      "address": "HKUST (Guangzhou) Innovation Achievement Transformation Base, Nansha District, Guangzhou, Guangdong, China (registered also at North 2018-3, Software Building, Nansha IT Park, No. 2 Huanshi Avenue South, Nansha, Guangzhou)",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": 2024,
+      "staff": null,
+      "owned": false,
+      "capacity": [],
+      "dedicated_to": "Original 2024 operating subsidiary inside the HKUST (Guangzhou) Innovation Achievement Transformation Base (a ~20,000 m2 shared incubation park with furnished offices and shell workshop units) for integrated joint motor R&D and Xiaozhi-1 development",
+      "made_a_year": [],
+      "makes": [
+        "VLAI-8018, B3 and B4 integrated joint motors",
+        "Xiaozhi-1 early humanoid prototype"
+      ],
+      "in_house": [
+        "Joint motor R&D and prototype assembly"
+      ],
+      "bought_in": [],
+      "machines": [],
+      "test_equipment": [],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "CNY 1,000,000 registered capital (wholly owned subsidiary of Shenzhen Future Dynamics Co., Ltd.)",
+      "basis": "press",
+      "url": "https://sichuan.scol.com.cn/ggxw/202412/82871570.html"
+    }
+  ],
+  "business": [
+    {
+      "fact": "Guangzhou Future Dynamics Co., Ltd. (广州未来动力有限公司) was founded on 10 April 2024 in Nansha District, Guangzhou with CNY 1,000,000 registered capital (scope: intelligent robot R&D and sales), incubated at the HKUST (Guangzhou) Innovation Achievement Transformation Base; enterprise credit summaries list it as a wholly owned subsidiary of Shenzhen Future Dynamics Co., Ltd. with 12 insured employees.",
+      "year": 2024,
+      "url": "https://m.rccaijing.com/news-7288100930787669448.html"
+    },
+    {
+      "fact": "Shenzhen Future Dynamics Co., Ltd. (深圳未来动力有限公司, USCC 91440300MAEM2KLG2F) was incorporated on 27 May 2025 in Nanshan District, Shenzhen as an unlisted private micro-enterprise (XS); initial registered capital of CNY 537,634 increased to CNY 623,300 by December 2026, with the founder holding 57.02% voting control and 0 insured staff listed on the parent holding entity in corporate registry summaries.",
+      "year": 2026,
+      "url": "https://www.gasgoo.com/robot/data/1767-%E6%B7%B1%E5%9C%B3%E6%9C%AA%E6%9D%A5%E5%8A%A8%E5%8A%9B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/"
+    },
+    {
+      "fact": "Seed round (pre-2025): Exclusive seed investment from the founder of MiraclePlus (奇绩创坛); Guangzhou Daily reported about CNY 2 million for the seed investment.",
+      "year": 2025,
+      "url": "https://huacheng.gz-cmc.com/pages/2026/12/02/eb0ce6ff587d4b21a8c7d1d506cecf36.html"
+    },
+    {
+      "fact": "Angel round (announced 23 January 2025): Several million CNY in Guangzhou Future Dynamics Co., Ltd. from MiraclePlus (奇绩创坛) to expand integrated joint motor R&D, expand the joint portfolio and deliver mass-production orders.",
+      "year": 2025,
+      "url": "https://news.pedaily.cn/202501/545759.shtml"
+    },
+    {
+      "fact": "Angel, Angel+ and Angel++ rounds (announced 1-2 December 2026, amounts undisclosed): Three consecutive rounds in Shenzhen Future Dynamics Co., Ltd. backed by Nanshan Strategic Emerging Industry Investment (南山战新投), MIZUHO LEAGUER USD Fund (瑞穗力合美元基金), Oushi Capital (瓯石资本 / OS Capital), Futian Guidance Fund (福田引导基金) and returning investor MiraclePlus (奇绩创坛), earmarked for capacity expansion and next-generation R&D.",
+      "year": 2026,
+      "url": "https://news.pedaily.cn/202612/572868.shtml"
+    },
+    {
+      "fact": "Core founding and engineering team comes from HKUST (Guangzhou), National Institute of AI (Shanghai Innovation Institute), Fudan University, Tsinghua University and Southern University of Science and Technology, mostly born after 1998, with over 80% having 2-3 years of RoboMaster competition experience; the founder previously led a team that developed five quadruped models and sold nearly 1,000 units.",
+      "year": 2026,
+      "url": "https://news.pedaily.cn/202612/572868.shtml"
+    },
+    {
+      "fact": "Commercial rollout in 2026: launched the X1 dual-arm robot on 5 January 2026 (citing nearly 100 units shipped by launch week), added the L1 wheeled lift platform by May 2026, and released the K1 omnidirectional mobile manipulator on 13 August 2026; by December 2026 the company claimed nearly 1,000 cumulative shipments within a year, 70%-80% embodied-AI client coverage, over 60% repeat/deep cooperation and profitable operations, while announcing upcoming X2 hardware and a token-billed Dexmo API.",
+      "year": 2026,
+      "url": "https://www.aibangbots.com/a/6651"
+    },
+    {
+      "fact": "Open-source lineage and joint-motor sourcing: while website and press statements describe in-house joint motors, VLAI's public GitHub SDK and robot description packages (K1_air_release, l1_air_release, x_air_release, VLAI_robotics_U1L) explicitly configure Damiao integrated motors (DM8009, DM4340, DM4310, DM10422P), bundle Enactic openarm_can (Apache-2.0), and document that the lower pedestal mesh in X1, L1 and K1 is derived from Enactic OpenArm (openarm_assets/mujoco_v2, Apache-2.0).",
+      "year": 2026,
+      "url": "https://github.com/VLAIRobotics/K1_air_release/blob/main/publish/modules/src/xarm_description/meshes/body/v10/visual/pedestal_lower_SOURCE.md"
+    },
+    {
+      "fact": "X1/L1/K1 Pro and Max configurations use Intel RealSense D435 chest and dual D405 wrist cameras, and L1/K1 chassis/lift boards use STMicroelectronics STM32 microcontrollers.",
+      "year": 2026,
+      "url": "https://vlai.cn/x1.html"
+    },
+    {
+      "fact": "The company names users of its robots that include Huawei, China Mobile, FAW-Volkswagen, AgiBot, X Square Robot, Ecovacs, Lens Technology, Anker, Mistral AI, Tsinghua University and the Technical University of Munich. They use whole robots, not joints sold on their own.",
+      "year": 2026,
+      "url": "https://news.pedaily.cn/202612/572868.shtml"
+    }
+  ],
+  "products": [
+    {
+      "family": "VLAI-8018, B3 & B4 Integrated Planetary Joint Motors",
+      "models": "VLAI-8018 (600 g, 36 Nm peak torque, motor + planetary reducer + dual-encoder driver three-in-one); B3 (36 Nm peak torque, 65 Nm/kg torque density, wide-voltage protection); B4 (120 Nm peak torque, 85 Nm/kg torque density, wide-voltage protection)",
+      "price": "B3 CNY 699 (USD 97.25 at 2025 ECB 7.1874 rate); B4 CNY 999 (USD 138.99); VLAI-8018 price not disclosed",
+      "note": "Announced in January 2025 funding coverage with mass production claimed; omitted from the 2026 vlai.cn product catalog, which sells complete X1, L1 and K1 robots.",
+      "url": "https://news.pedaily.cn/202501/545759.shtml"
+    },
+    {
+      "family": "X1 Humanoid Dual-Arm Robot (Base / Air / Developer / Pro / Max)",
+      "models": "X1 (16 DoF across two 7-DoF arms + 1-DoF grippers; 6 kg payload per arm / 12 kg dual-arm, +/-0.02 mm repeatability, <10 ms control latency, 635 mm arm reach, ~4.2 kg single arm, ~15 kg upper-body unit, 800 x 450 x 300 mm)",
+      "price": "CNY 19,800 starting (Base); CNY 24,800 (X1 Air); Pro/Max quote-only",
+      "note": "Uses Damiao DM8009 (J1-J2), DM4340 (J3-J4) and DM4310 (J5-J7, gripper) via CAN-FD; controllers V2 (10 TOPS), V3 (117 TOPS, 8 GB), V5 (138 TOPS, 16 GB); Pro/Max add RealSense D435 chest and dual D405 wrist cameras; ROS 2, MoveIt 2, MuJoCo, Isaac Sim/Lab, LeRobot and OpenPI; next-generation X2 announced December 2026.",
+      "url": "https://vlai.cn/x1.html"
+    },
+    {
+      "family": "L1 Wheeled Lift Dual-Arm Mobile Manipulator (Developer / Pro / Max)",
+      "models": "L1 (16 DoF dual arms + prismatic vertical lift column + 2-wheel differential base; 6 kg/arm / 12 kg combined payload, +/-0.02 mm repeatability, <10 ms latency, 46 x 60 cm base, 106 cm retracted height / 70-160 cm lift range, 30 mm/s lift speed, 2 m/s forward speed, ~38 kg on vlai.cn vs 60 kg net weight on distributor listings)",
+      "price": "CNY 28,800 starting in China; USD 7,948-8,000 (Base/Middle), USD 35,200 (Max), USD 50,000 (Pro) via Robotics Center",
+      "note": "Uses Damiao DM8009/DM4340/DM4310 arm actuators and STM32 mini_car base/lift controller on CAN 2.0/CAN-FD; controllers V2 (10 TOPS), V3 (70 TOPS), V5 (128 TOPS); Pro/Max add chest camera, VR teleop, compliant force control, dual wrist cameras and VLA examples.",
+      "url": "https://vlai.cn/l1.html"
+    },
+    {
+      "family": "K1 Omnidirectional Precision Mobile Manipulator (Developer / Pro / Max / Ultra)",
+      "models": "K1 (25 DoF: dual 7-DoF arms + grippers, 2-DoF waist [45 deg bend, 180 deg rotation], 2-DoF head, vertical lift + 4-wheel omnidirectional base on Pro+ or 2-wheel differential on Base; 6 kg/arm / 12 kg combined payload, +/-0.02 mm repeatability, <10 ms latency, 635 mm arm reach, 1,300-1,700 mm height, ~38 kg, 550 mm width, 3 m/s speed, 30 mm/s lift)",
+      "price": "CNY 19,800 starting in China",
+      "note": "Arms use Damiao DM8009/DM4340/DM4310; head uses two DM4310 (can0); waist uses DM10422P pitch and DM8009 yaw (can1); STM32 V3 chassis telemetry (0x510-0x517 at 200 Hz); controllers V2 (10 TOPS) to V6 (256 TOPS). Release docs note head/waist angular bounds are software limits rather than mechanically verified stops.",
+      "url": "https://vlai.cn/k1.html"
+    },
+    {
+      "family": "Xiaozhi-1 Prototype, U1L Platform & Dexmo API",
+      "models": "Xiaozhi-1 (2025 humanoid prototype), U1L (VLAI_robotics_U1L OpenArm-based CAN software stack) and Dexmo API (announced December 2026 manipulation API)",
+      "price": "Not published (Dexmo API planned token-based billing)",
+      "note": "Xiaozhi-1 was referenced in early 2025 Guangzhou press; VLAI_robotics_U1L adapts Enactic openarm_can for Damiao motors; Dexmo API and X2 were announced in December 2026 as upcoming releases.",
+      "url": "https://github.com/VLAIRobotics/VLAI_robotics_U1L"
+    }
+  ],
+  "opinions": [],
+  "shops": [
+    {
+      "site": "Official Website",
+      "name": "VLAI Robotics (vlai.cn)",
+      "facts": "Bilingual corporate site and mailto enquiry form for X1, L1 and K1 platforms (contact@vlai.cn, hotline 4008885630), plus developer user guide (DVUG.html); no online cart checkout and no standalone VLAI-8018, B3 or B4 motor listings.",
+      "url": "https://vlai.cn/"
+    },
+    {
+      "site": "GitHub",
+      "name": "VLAIRobotics",
+      "facts": "Public GitHub organization created 2026-03-22 hosting 12 software and CAD packages including x_air_release, l1_air_release, K1_air_release, VLAI_robotics_U1L, mechanical-files, VR-Collector-Release, X1_openpi, navigation and vlai_nav.",
+      "url": "https://github.com/VLAIRobotics"
+    },
+    {
+      "site": "Robotics Center",
+      "name": "RoboticsCenter.ai (RCSV)",
+      "facts": "Overseas robotics marketplace listing VLAI L1 Dual-Arm (USD 7,948), L1-Basic (USD 8,000), L1-Middle (USD 8,000), L1-Max (USD 35,200) and L1-Pro (USD 50,000) on 4-6 week backorder with US shipping estimates.",
+      "url": "https://www.roboticscenter.ai/store/brand/vlai"
+    }
+  ],
+  "documents": [
+    {
+      "title": "VLAI Robotics Official Website (Home, X1, L1, K1, Developer User Guide)",
+      "url": "https://vlai.cn/",
+      "read": true
+    },
+    {
+      "title": "Gasgoo Embodied AI Enterprise Profile: Shenzhen Future Dynamics Co., Ltd. (USCC 91440300MAEM2KLG2F)",
+      "url": "https://www.gasgoo.com/robot/data/1767-%E6%B7%B1%E5%9C%B3%E6%9C%AA%E6%9D%A5%E5%8A%A8%E5%8A%9B%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/",
+      "read": true
+    },
+    {
+      "title": "PEdaily Report on VLAI Future Power Angel Round & VLAI-8018 / B3 / B4 Joint Motors (23 Jan 2025)",
+      "url": "https://news.pedaily.cn/202501/545759.shtml",
+      "read": true
+    },
+    {
+      "title": "36Kr HardcoreTech English Report on VLAI Future Power Angel Round & Joint Motors (23 Jan 2025)",
+      "url": "https://eu.36kr.com/en/p/3133910873463301",
+      "read": true
+    },
+    {
+      "title": "PEdaily Report on VLAI Robotics Angel, Angel+ and Angel++ Rounds & Client List (7 Dec 2026)",
+      "url": "https://news.pedaily.cn/202612/572868.shtml",
+      "read": true
+    },
+    {
+      "title": "Gasgoo Seeds Discovery: VLAI Robotics Three Consecutive Funding Rounds (2 Dec 2026)",
+      "url": "https://autonews.gasgoo.com/articles/news/seeds-a-dual-arm-robot-company-closes-three-consecutive-funding-rounds-2128117528882503681",
+      "read": true
+    },
+    {
+      "title": "GlobeNewswire / Yahoo Finance Release: VLAI Robotics Future Power Three Financing Rounds (1 Dec 2026)",
+      "url": "https://finance.yahoo.com/technology/ai/articles/vlai-robotics-future-power-completes-030800962.html",
+      "read": true
+    },
+    {
+      "title": "STAR Market Daily (科创板日报) Report on Shenzhen Future Dynamics Angel Series Financing (5 Dec 2026)",
+      "url": "https://www.chinastarmarket.cn/detail/2553787",
+      "read": true
+    },
+    {
+      "title": "Aibang Bots Report on X1 Dual-Arm Robot Launch & Pricing (6 Jan 2026)",
+      "url": "https://www.aibangbots.com/a/6651",
+      "read": true
+    },
+    {
+      "title": "Leju Finance / Sohu Report on Shenzhen Future Dynamics Capital & Voting Structure (2 Dec 2026)",
+      "url": "https://www.sohu.com/a/1109439026_100032554",
+      "read": true
+    },
+    {
+      "title": "Rui Finance (瑞财经) Note on Guangzhou Future Dynamics Founding & Capital (23 Jan 2025)",
+      "url": "https://m.rccaijing.com/news-7288100930787669448.html",
+      "read": true
+    },
+    {
+      "title": "Sichuan Online Report on HKUST (Guangzhou) Transformation Base & Guangzhou Future Dynamics (29 Dec 2024)",
+      "url": "https://sichuan.scol.com.cn/ggxw/202412/82871570.html",
+      "read": true
+    },
+    {
+      "title": "VLAIRobotics GitHub Packages (K1_air_release, l1_air_release, x_air_release, VLAI_robotics_U1L, mechanical-files)",
+      "url": "https://github.com/VLAIRobotics/K1_air_release",
+      "read": true
+    },
+    {
+      "title": "Robotics Center VLAI Brand & L1 Product Listings",
+      "url": "https://www.roboticscenter.ai/store/brand/vlai",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Audited financial statements, revenue figures, standalone joint-module unit shipments, and exact round amounts",
+      "where": "vlai.cn, Gasgoo, PEdaily, STAR Market Daily, Sohu, 36Kr, Yahoo Finance, GitHub VLAIRobotics",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Manufacturing factory site, environmental-impact assessment (环评) filings, machinery lists, and procurement tenders",
+      "where": "vlai.cn, Google News CN queries, Gasgoo, Shenzhen/Guangzhou public press",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Independent customer reviews, teardown reports, forum feedback, and Alibaba/1688 retail storefronts",
+      "where": "vlai.cn, GitHub VLAIRobotics, Robotics Center, web search",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Full-text automated reads of 36Kr mainland mobile site, EET China, Dealroom, Iyiou, Qichacha, Tianyancha",
+      "where": "m.36kr.com, eet-china.com, app.dealroom.co, iyiou.com, qcc.com, tianyancha.com",
+      "result": "refused"
+    }
+  ],
+  "notes": "Two related Chinese entities: Guangzhou Future Dynamics Co., Ltd. (广州未来动力有限公司, founded April 2024 in Nansha, Guangzhou, CNY 1.0M capital, 12 insured staff in credit summaries) is a wholly owned subsidiary of Shenzhen Future Dynamics Co., Ltd. (深圳未来动力有限公司, USCC 91440300MAEM2KLG2F, founded May 2025 in Nanshan, Shenzhen, CNY 623,300 capital). Unrelated to bankrupt Nanjing quadruped startup Wujing Future Power (无境未来动力 / 无境动力). Despite marketing claims of in-house joint modules, public GitHub SDKs and BOMs for X1, L1 and K1 explicitly configure Damiao DM8009, DM4340, DM4310 and DM10422P motors and reuse Enactic OpenArm Apache-2.0 pedestal geometry and openarm_can software. Estimates use the 2026 ECB period-average rate of 6.7849 CNY/USD and 2025 rate of 7.1874 CNY/USD.",
+  "fully_checked": true
+}

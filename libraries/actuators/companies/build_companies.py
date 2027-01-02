@@ -365,7 +365,7 @@ def build(write=True):
               "capacity_still_to_come": moved, "range_only_in_words": words,
               "actuators_above_the_whole": [r["n"] for r in index if r.get("up")],
               "maybe_one_party": P.doubles(), "parent_also_on_the_list": daughters, "range_ends_not_read": look["ends"], "other_goods_not_read": look["goods"],
-              "forecast_not_read": read["forecast"], "sale_not_read": read["sale"], "marks_without_a_line": read["unused"], "years_moved_to_the_rule": years,
+              "forecast_not_read": read["forecast"], "sale_not_read": read["sale"], "marks_without_a_line": [u for u in dict.fromkeys(read["unused"]) if u not in read["used"]],   # two files may cover one company "years_moved_to_the_rule": years,
               "files_naming_people": named,
               "minor_problems": [{"file": f["file"], "problems": f["soft"]} for f in files if f["soft"]]}
     mk = load(os.path.join(HERE, "markets.json"))                # does it make anything for dexterous robots: read by a person or agent, the filter the page opens with (owner 2027-01-01)

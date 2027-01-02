@@ -41,6 +41,7 @@ def problems(path):
                 if x.get(f) not in (None, "") and x[f] not in ok: out.append(f"{k}[{i}].{f}: {x[f]!r} is not one of {sorted(ok)}")
             for c in x.get("capacity") or [] if k == "factories" else []:
                 if c.get("status") not in ALLOW["status"] or not c.get("url") or not c.get("n"): out.append(f"factories[{i}] capacity needs n, status and url")
+    if any(x.get(k) is not None and not isinstance(x[k], list) for x in d.get("factories") or [] for k in ("machines", "made_a_year", "capacity")): out.append("a factory's machines, made_a_year and capacity are lists")
     for a in d.get("actuator_revenue") or []:
         if (a.get("low_usd") or 0) > (a.get("high_usd") or 0): out.append("actuator_revenue low above high")
         if a.get("basis") != "estimate" and not a.get("url"): out.append("a published actuator_revenue needs its url")
