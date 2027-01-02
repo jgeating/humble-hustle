@@ -1,0 +1,519 @@
+{
+  "company": "MOSRAC",
+  "local_name": "深圳市强和电机有限公司",
+  "country": "CN",
+  "side": "china",
+  "researched": "2027-01-02",
+  "by": "gemini",
+  "summary": "Shenzhen MOSRAC Motor Co., Ltd. is a private Chinese manufacturer in Shenzhen that makes frameless torque motors, housed direct-drive motors, planetary and harmonic robot joint modules, cycloidal reducers, and inductive or magnetic encoders. Founded in 2011 and separated from slip-ring maker Senring Electronics in July 2024, it publishes no audited annual revenue but produced 100,000 frameless torque motors in 2025 (10% exported), implying estimated 2025 sales around USD 7.0 million.",
+  "revenue": [
+    {
+      "usd": 16000000,
+      "local": "est. USD 10.8M-16.0M (2026 latest-year back-solve ceiling from USD 90M cumulative shipped claim)",
+      "year": 2026,
+      "scope": "company",
+      "of": "Shenzhen MOSRAC Motor Co., Ltd. (outside cumulative-shipment back-solve upper case)",
+      "basis": "estimate",
+      "method": "Assumes 10%-20% compound annual revenue growth over ~15 years on MOSRAC's About page claim of USD 90 million cumulative equipment shipped, implying USD 10.8 million (10% growth) to USD 16.0 million (20% growth, set here as the ceiling reference) latest-year whole-company sales.",
+      "url": "https://www.mosrac.com/about-us/"
+    },
+    {
+      "usd": 6956522,
+      "local": "est. CNY 50 million (range CNY 35-75 million)",
+      "year": 2025,
+      "scope": "company",
+      "of": "Shenzhen MOSRAC Motor Co., Ltd. (January to December 2025)",
+      "basis": "estimate",
+      "url": "https://www.cmbi.com.hk/upload/202608/20260817315974.pdf",
+      "note": "Private unlisted company with no audited revenue published. Bottom-up estimate: 100,000 frameless torque motors produced in 2025 per CMB International and China Gongkong Network multiplied by a blended OEM volume price of CNY 300-600/unit equals CNY 30-60 million (anchored between CMB International's CNY 300-360/unit domestic OEM benchmark and MOSRAC's CNY 650-1,288/unit small-lot Baidu Aicaigou list prices), plus ~10-25% for housed DD torque motors, joint modules, cycloidal reducers, and encoders gives CNY 35-75 million (midpoint CNY 50 million). Cross-check: 68 insured employees in the 2025 statutory annual report implies ~CNY 735k per insured worker, or ~CNY 250k per worker on the ~200-employee headcount cited in September 2026 press. Converted at the 2025 Fed G.5A/H.10 annual average rate of 7.1875 CNY/USD."
+    }
+  ],
+  "actuator_revenue": [
+    {
+      "low_usd": 5565218,
+      "high_usd": 6260870,
+      "year": 2025,
+      "covers": "frameless torque motors, housed direct-drive torque motors, micro permanent-magnet synchronous motors, linear-joint motors, planetary and harmonic joint modules, and cycloidal reducers (excluding standalone inductive and magnetic encoders and servo drives)",
+      "share_low": 0.8,
+      "share_high": 0.9,
+      "basis": "estimate",
+      "method": "Company profiles and trade press report MOSRAC focuses 100% on direct-drive motors and motion-control products. Using 2025 output of 100,000 frameless torque motors (CMB International, August 2026; China Gongkong Network, September 2026) at a blended OEM price of CNY 300-600/unit (CNY 30-60 million) plus housed DD motors, integrated planetary/harmonic joint modules, and cycloidal reducers, and subtracting an estimated 10-20% share for standalone inductive/magnetic encoders and drives, yields 80-90% actuator share (CNY 40-45 million on the CNY 50 million midpoint, or USD 5,565,218 to USD 6,260,870) converted at the 2025 Fed G.5A/H.10 annual average rate of 7.1875 CNY/USD for January to December 2025.",
+      "url": "https://www.cmbi.com.hk/upload/202608/20260817315974.pdf"
+    },
+    {
+      "low_usd": 8600000,
+      "high_usd": 15200000,
+      "year": 2026,
+      "covers": "frameless and housed torque motors plus joint modules (excluding inductive and magnetic encoders)",
+      "share_low": 0.538,
+      "share_high": 0.95,
+      "basis": "estimate",
+      "method": "Outside back-solve from MOSRAC's About page claim of USD 90 million cumulative equipment shipped over ~15 years: assuming 10%-20% compound annual revenue growth gives USD 10.8 million to USD 16.0 million latest-year total company sales, and applying 80%-95% torque motor and joint module share yields USD 8.6 million (80% of USD 10.8M, or 53.8% of the USD 16.0M ceiling) to USD 15.2 million (95% of USD 16.0M).",
+      "url": "https://www.mosrac.com/about-us/"
+    }
+  ],
+  "units": [
+    {
+      "n": 100000,
+      "year": 2025,
+      "what": "frameless torque motors produced a year (10% exported)",
+      "kind": "made",
+      "basis": "press",
+      "url": "https://www.cmbi.com.hk/upload/202608/20260817315974.pdf",
+      "note": "Reported at 100,000 units/year for 2025 (10% exported) by CMB International (August 2026), China Gongkong Network (September 2026), Wedoany (April 2026), and MOSRAC's Bizrobot profile (October 2026); a separate Kaifeng Guangming Motor comparison post cites 50,000 units/year (also 10% exported)."
+    },
+    {
+      "n": 200000,
+      "year": 2024,
+      "what": "U25 series frameless torque motors annual production line capacity (mass production began May 2024)",
+      "kind": "capacity",
+      "basis": "claim",
+      "url": "https://www.mosrac.com/resources/news/mosrac-successfully-mass-produced-the-U25-series-frameless-motors.html"
+    }
+  ],
+  "customers": [
+    {
+      "name": "Beijing Humanoid Robot Innovation Center (北京人形机器人创新中心)",
+      "buys": "frameless torque motors for Tiangong humanoid robot joints",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "claim",
+      "url": "https://www.mosrac.cn/dd-motors-news/company-news/141.html",
+      "note": "MOSRAC's official Chinese news posts and 2026 World Robot Conference exhibitor case state it supplies frameless torque motors for the Tiangong and Tiangong Ultra humanoid robots."
+    },
+    {
+      "name": "Midea",
+      "buys": "frameless torque motors for cobot and industrial robot joints",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "press",
+      "url": "https://www.gongkong.com/news/202609/453420.html",
+      "note": "Named as a supply-chain customer by China Gongkong Network, Wedoany, and MOSRAC's Bizrobot profile, and shown in MOSRAC's brochure."
+    },
+    {
+      "name": "Vizum (伟景智能)",
+      "buys": "frameless torque motors for robot joints",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "press",
+      "url": "https://www.gongkong.com/news/202609/453420.html",
+      "note": "Named as a robotics customer by China Gongkong Network and Wedoany, and shown in MOSRAC's brochure."
+    },
+    {
+      "name": "Narwal (云鲸智能)",
+      "buys": "frameless torque motors",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "press",
+      "url": "https://www.gongkong.com/news/202609/453420.html",
+      "note": "Named as a supply-chain customer by China Gongkong Network and MOSRAC's Bizrobot profile, and shown in MOSRAC's brochure."
+    },
+    {
+      "name": "MGI Tech (华大智造)",
+      "buys": "frameless torque motors for medical and life-science automation equipment",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "press",
+      "url": "https://www.gongkong.com/news/202609/453420.html",
+      "note": "Named as a supply-chain customer by China Gongkong Network and MOSRAC's Bizrobot profile, and shown in MOSRAC's brochure; an official MOSRAC Chinese article also details supplying low-noise frameless motors to a gene-sequencer maker."
+    },
+    {
+      "name": "Youibot (优艾智合)",
+      "buys": "frameless torque motors for mobile robot joints",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "press",
+      "url": "https://www.gongkong.com/news/202609/453420.html",
+      "note": "Named as a robotics customer by China Gongkong Network and Wedoany, and shown in MOSRAC's brochure."
+    },
+    {
+      "name": "Tesla",
+      "buys": "U85 series frameless torque motors for humanoid robot joints (uncorroborated self-media post)",
+      "year": 2025,
+      "value": "",
+      "share": null,
+      "certainty": "rumour",
+      "url": "https://i.ifeng.com/c/8lofnLKCI3r",
+      "note": "Single user-uploaded self-media post on a Phoenix News self-media channel alleges batch supply of U85 motors to Tesla Optimus; neither Tesla, MOSRAC's own websites, nor CMB International's August 2026 broker report corroborates this."
+    }
+  ],
+  "suppliers": [],
+  "factories": [
+    {
+      "name": "Fuhai COFCO Robot Technology Park Facility",
+      "city": "Shenzhen",
+      "country": "CN",
+      "address": "Room 301, Building 1, No. 90-1 Dayang Road, Rentian Community, Fuhai Street, Bao'an District, Shenzhen, Guangdong",
+      "floor_m2": 1500,
+      "land_m2": null,
+      "opened": 2024,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Headquarters, R&D, sales, and industrial motor production (ISO 9001 audited address and CNIPA patent assignee address after July 2024 separation from Senring; initial post-separation park area ~1,500 m2)",
+      "made_a_year": [],
+      "makes": [
+        "frameless torque motors",
+        "housed direct-drive torque motors",
+        "robot joint modules",
+        "inductive and magnetic encoders"
+      ],
+      "in_house": [
+        "R&D",
+        "stator core stamping",
+        "winding",
+        "magnet bonding",
+        "vacuum potting",
+        "rotor dynamic balancing",
+        "final assembly",
+        "performance testing"
+      ],
+      "bought_in": [
+        "silicon steel sheets",
+        "NdFeB permanent magnets",
+        "magnet wire",
+        "crossed roller bearings",
+        "encoder ICs"
+      ],
+      "machines": [
+        {
+          "what": "winding machine (imported)",
+          "maker": "",
+          "model": "",
+          "count": null,
+          "url": "https://www.gongkong.com/news/202609/453420.html"
+        },
+        {
+          "what": "laser welding machine",
+          "maker": "",
+          "model": "",
+          "count": null,
+          "url": "https://www.gongkong.com/news/202609/453420.html"
+        }
+      ],
+      "test_equipment": [
+        "torque and speed performance test bench",
+        "insulation resistance tester",
+        "vibration shock and thermal cycling rigs"
+      ],
+      "certificates": [
+        "ISO 9001:2015 (NOA2410409, valid Oct 2024-Oct 2027)",
+        "CE EMC (TBC-C-202405-0272-2)",
+        "REACH SVHC (TBR-C-202405-0272-3)",
+        "RoHS (DTI2025EE101202)"
+      ],
+      "utilisation": null,
+      "investment": "",
+      "basis": "reported",
+      "url": "https://www.mosrac.com/resources/downloads/iso9001-certificate.html"
+    },
+    {
+      "name": "Yanluo Plant",
+      "city": "Shenzhen",
+      "country": "CN",
+      "address": "No. 36 Xingda Road, Yanluo Street, Bao'an District, Shenzhen, Guangdong",
+      "floor_m2": null,
+      "land_m2": null,
+      "opened": null,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Manufacturing plant for motors and magnetic encoders (~20 km from Songgang)",
+      "made_a_year": [],
+      "makes": [
+        "frameless torque motors",
+        "direct-drive torque motors",
+        "magnetic encoders"
+      ],
+      "in_house": [],
+      "bought_in": [],
+      "machines": [],
+      "test_equipment": [],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "",
+      "basis": "reported",
+      "url": "https://www.mosrac.cn/about-us/"
+    },
+    {
+      "name": "Songgang Tantou Plant",
+      "city": "Shenzhen",
+      "country": "CN",
+      "address": "Room 301, Building B52 (Buildings B52-53, Block B), Tantou Western Industrial Zone, Songgang Street, Bao'an District, Shenzhen, Guangdong",
+      "floor_m2": 10000,
+      "land_m2": null,
+      "opened": 2013,
+      "staff": null,
+      "owned": null,
+      "capacity": [],
+      "dedicated_to": "Shenzhen manufacturing, machining, and sales base (official brochure cites ~10,000 m2 here; sister site notes ~10,000 m2 spans Songgang and Yanluo)",
+      "made_a_year": [],
+      "makes": [
+        "frameless torque motors",
+        "housed direct-drive motors",
+        "linear-joint motors",
+        "encoders"
+      ],
+      "in_house": [
+        "precision machining",
+        "winding",
+        "assembly",
+        "quality inspection"
+      ],
+      "bought_in": [],
+      "machines": [
+        {
+          "what": "lathe",
+          "maker": "",
+          "model": "",
+          "count": 100,
+          "url": "https://www.mosrac.com/about-us/"
+        }
+      ],
+      "test_equipment": [],
+      "certificates": [],
+      "utilisation": null,
+      "investment": "",
+      "basis": "reported",
+      "url": "https://www.mosrac.cn/about-mosrac/"
+    }
+  ],
+  "business": [
+    {
+      "fact": "Shenzhen MOSRAC Motor Co., Ltd. (USCC 914403005800890636) was established on August 2, 2011 as an unlisted private limited liability company with CNY 20.10 million registered capital (CNY 1.00 million paid-in), Small (S) enterprise scale, and 68 social-security insured employees in its 2025 annual report.",
+      "year": 2025,
+      "url": "https://www.gasgoo.com/robot/data/5964-%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%BC%BA%E5%92%8C%E7%94%B5%E6%9C%BA%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/"
+    },
+    {
+      "fact": "350 employees (plus over 30 engineers) claimed across two Shenzhen sites on the MOSRAC English website (alongside ~200 staff cited in September 2026 Chinese trade press and 68 insured employees in the 2025 corporate annual report).",
+      "year": 2026,
+      "url": "https://www.mosrac.com/about-us/"
+    },
+    {
+      "fact": "About 200 employees work at MOSRAC according to September 2026 Chinese trade press, while the English company website claims 350+ employees across two Shenzhen locations (including 30+ engineers).",
+      "year": 2026,
+      "url": "https://www.gongkong.com/news/202609/453420.html"
+    },
+    {
+      "fact": "In July 2024, Shenzhen MOSRAC Motor Co., Ltd. separated from its parent company Senring Electronics Co., Ltd. (深圳市森瑞普电子有限公司, a slip-ring manufacturer) and moved into a new ~1,500 m2 office and production facility.",
+      "year": 2024,
+      "url": "https://www.mosrac.com/resources/news/mosrac-welcomes-the-first-client-from-sweden-after-the-new-factory-opened.html"
+    },
+    {
+      "fact": "In July 2026, MOSRAC reports moving into a new dedicated industrial park covering over 16,000 m2 to support expansion including new 12-19 mm ultra-compact motors (exact street address of the 2026 park is not separately published).",
+      "year": 2026,
+      "url": "https://www.mosrac.com/about-us/"
+    },
+    {
+      "fact": "Sister entity Shenzhen Qianghe Transmission Technology Co., Ltd. (深圳市强和传动技术有限公司) operates the Chinese mirror site sharing the Songgang Tantou and Yanluo addresses; English news posts also refer to Shenzhen Mosrac Precision Machinery Co., Ltd.",
+      "year": 2024,
+      "url": "http://www.mosracmotor.cn/about-mosrac/"
+    },
+    {
+      "fact": "Company English website reports cumulative equipment shipped of USD 90,000,000 (an undated cumulative milestone across 15+ years, not one year's revenue).",
+      "year": 2026,
+      "url": "https://www.mosrac.com/about-us/"
+    },
+    {
+      "fact": "Recognized as a National High-Tech Enterprise and National/Guangdong SRDI ('Specialized, Refined, Differential, Innovative') enterprise, holding 11 patents, 1 trademark, 7 administrative licenses, and 2 public bidding records on Tianyancha summaries; 2025-2026 CNIPA patents include CN224459435U (stator core with vacuum-coated insulation film), CN224637919U (potting fixture), CN224737558U (semi-automatic wire-soldering fixture), and CN122932216A (external-winding stator).",
+      "year": 2026,
+      "url": "https://www.gongkong.com/news/202609/453420.html"
+    },
+    {
+      "fact": "Trade press attributes over 25% share of China's domestic collaborative-robot frameless torque motor market to MOSRAC, with process pass rate above 99.8% and exports to Europe, the US, and Japan.",
+      "year": 2026,
+      "url": "https://www.gongkong.com/news/202609/453420.html"
+    },
+    {
+      "fact": "Case studies and company news document anonymous overseas deployments and visits: an Italian collaborative robot maker placing regular orders of 500 pcs/month for customized U38 and U50 motors; a US medical device maker passing UL certification in June 2024 for surgical robots and planning a 1,000-unit initial run; a US 5-axis CNC builder (custom U160); a Belgian photographic equipment maker (custom U130); a Swiss equipment maker (custom U85); a US cobot delegation (June 2024); and a Swedish AGV/robotics buyer visit (August 2024).",
+      "year": 2025,
+      "url": "https://www.mosrac.com/resources/case-studies/the-perfect-alternative-to-the-well-known-german-frameless-torque-motor-brand.html"
+    },
+    {
+      "fact": "Official brochure page 5 prints partner logos for XCC (五洲新春), CSB (长盛轴承), JIECANG (捷昌驱动), KOFON (科峰智能), and Feiyue (飞越) alongside Midea, Vizum, Narwal, MGI, and Youibot; brochure logos alone do not specify whether XCC, CSB, JIECANG, KOFON, or Feiyue are buyers, suppliers, or ecosystem partners.",
+      "year": 2025,
+      "url": "https://www.mosrac.com/uploads/pdf/torque-motors-brochure.pdf"
+    }
+  ],
+  "products": [
+    {
+      "family": "U-Series Frameless Inrunner Torque Motors",
+      "models": "U25, U32, U38, U43, U50, U60, U68, U76, U85, U94, U104, U115, U130, U160, U200",
+      "price": "CNY 650-700/unit listed on Baidu Aicaigou for small-lot standard models (U3815 CNY 650, U6818 CNY 650, OD 60 mm U60 CNY 700)",
+      "note": "Stator OD 25-200 mm, ID 11.6-140 mm, rated torque 0.025-50 Nm, rated speed 100-6,000 rpm, torque ripple <0.5% (<0.3% on U76/U130); vacuum-potted stators rated -40 C to +85 C.",
+      "url": "https://www.mosrac.com/products/frameless-direct-drive-torque-motors/"
+    },
+    {
+      "family": "Ultra-Compact Frameless Inrunner Motors",
+      "models": "U12, U13, U14, U15, U16, U19",
+      "price": "",
+      "note": "Stator OD 12-19 mm, ID 3-7 mm, rated torque 0.00285-0.04 Nm, rated speed 1,500-21,000 rpm, built for robotic dexterous hands and micro grippers.",
+      "url": "https://www.mosrac.com/products/ultra-compact-frameless-motor/"
+    },
+    {
+      "family": "UE-Series Frameless Outrunner Torque Motors",
+      "models": "UE1506, UE2208, UE2608, UE3410, UE4009, UE4014, UE4913, UE4918, UE5819, UE5829, UE6815, UE6830, UE8015, UE8030, UE9017, UE9024, UE10933",
+      "price": "CNY 1,288/unit listed on Baidu Aicaigou for OD 94 mm outrunner frameless motor",
+      "note": "OD 15-109 mm, ID 5-78 mm, 12-48 VDC, rated torque 0.0035-3.85 Nm, rated speed 2,450-7,500 rpm.",
+      "url": "https://www.mosrac.com/products/frameless-outrunner-motor/"
+    },
+    {
+      "family": "Linear-Joint Frameless Motors",
+      "models": "U1625-200, U2527-400, U3834-600, U4672-4000, U5085-6000, U6075-8000",
+      "price": "",
+      "note": "OD 16-60 mm, 12-48 VDC, rated torque 0.02-2.5 Nm, peak torque 0.05-7.5 Nm, 200-8,000 N linear joint force class for humanoid linear actuators.",
+      "url": "https://www.mosrac.com/products/frameless-motor-for-linear-joint/"
+    },
+    {
+      "family": "F-Series Housed Direct-Drive Torque Motors (DD Motors)",
+      "models": "FI-40 to FI-375; FE-80 to FE-263",
+      "price": "",
+      "note": "OD 40-375 mm, ID 6.5-150 mm, 48-220 V, rated torque 0.25-200 Nm, rated speed 60-300 rpm, enclosed crossed roller bearings.",
+      "url": "https://www.mosrac.com/products/housed-direct-drive-torque-motors/"
+    },
+    {
+      "family": "Harmonic & Planetary Integrated Servo Joint Modules",
+      "models": "H08-40, H11-52, H14-70, H17-80, H20-90, H25-110; P05-32, P08-40, P11-52; A3507-2ec to A10010L-2ec",
+      "price": "",
+      "note": "Harmonic modules (OD 40-110 mm, ratios 51-121, 1.0-144 Nm rated, 2.8-220 Nm peak, 15 arcsec backlash, 19-bit dual magnetic encoder); planetary modules (OD 32-120 mm, ratios 6-48, 0.2-40 Nm rated, CAN/EtherCAT).",
+      "url": "https://www.mosrac.com/products/integrated-servo-joint-module/"
+    },
+    {
+      "family": "Dexterous Hand Modules & Micro PMSM Motors",
+      "models": "J1506, K1406, BS1412; D13, DQ13, D15, DQ15",
+      "price": "",
+      "note": "Micro cycloidal/servo hand actuators (J1506 16x19 mm 100:1 0.35 Nm; K1406 14x19x28 mm 83:1 0.25 Nm; BS1412 14 mm linear actuator 10 N rated / 15 N peak) and 13-15 mm micro PMSMs (0.006-0.015 Nm).",
+      "url": "https://www.mosrac.com/products/dexterous-hand-modules/"
+    },
+    {
+      "family": "Cycloidal Bearing Reducers",
+      "models": "J11-52, J14-70, J17-80, J20-100",
+      "price": "",
+      "note": "Ratios 30-122 (shaft) or 31-121 (housing), rated torque 20-100 Nm, max torque 60-240 Nm, max output speed 100 rpm, <=1 arcmin backlash.",
+      "url": "https://www.mosrac.com/products/rv-reducers/"
+    },
+    {
+      "family": "Inductive & Magnetic Absolute Rotary Encoders",
+      "models": "C0214-C1752, D1034-D5690, DP1038-DP4585; S-Series, T-Series, PT-Series",
+      "price": "",
+      "note": "Inductive single and dual encoders (OD 14.8-130 mm, 15-22 bit, +-0.01 to +-0.05 deg accuracy, BiSS-C/SSI/RS-422/RS-485) and ultra-thin single/dual magnetic encoders.",
+      "url": "https://www.mosrac.com/products/inductive-encoder/"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "Open-source motor-control developers list MOSRAC alongside Fulling as a candidate low-cost frameless torque motor supplier for production volumes over 1,000 units, while comparing peers including Kollmorgen, TQ, Tecnotion, Celera Motion, Parker, and CubeMars.",
+      "where": "SimpleFOC Community forum",
+      "url": "https://community.simplefoc.com/t/frameless-motor-manufacturers/7227"
+    },
+    {
+      "says": "Industry comparison article highlights <0.5% torque ripple, -40 C to +85 C potted U-series construction, vertical integration, and >25% domestic collaborative-robot market share, though citing 50,000 frameless units/year vs 100,000 units reported by CMB International and China Gongkong Network.",
+      "where": "Kaifeng Guangming Motor industry comparison",
+      "url": "http://kfgmdj.com/news/106849.html"
+    }
+  ],
+  "shops": [
+    {
+      "site": "Baidu Aicaigou",
+      "name": "深圳市强和电机有限公司 (Baidu Aicaigou storefront)",
+      "facts": "Verified 3-year B2B storefront listing 52 products and 32 posts at Building B52-53 Room 301, Tantou Western Industrial Zone, Songgang, Bao'an, Shenzhen; lists U3815 and U6818 frameless motors at CNY 650/unit, small frameless motor at CNY 660/unit, OD 60 mm thin hollow frameless motor at CNY 700/unit, and OD 94 mm outrunner frameless motor at CNY 1,288/unit.",
+      "url": "https://b2bwiki.baidu.com/shop-blog/51846078"
+    }
+  ],
+  "documents": [
+    {
+      "title": "Mosrac Frameless Motor & Encoder Selection Manual (75 pages)",
+      "url": "https://www.mosrac.com/uploads/pdf/torque-motors-brochure.pdf",
+      "read": true
+    },
+    {
+      "title": "MOSRAC Hollow Integrated Servo Robot Joint Module Catalogue (Harmonic & Planetary)",
+      "url": "https://www.mosrac.com/uploads/pic/product/module/mosrac-integrated-servo-robot-joint-module-catalogue.pdf",
+      "read": true
+    },
+    {
+      "title": "MOSRAC 2025 Professional Planetary Joint Module Selection Manual",
+      "url": "https://www.mosrac.com/uploads/pic/product/s_series/planetary-lntegrated-joint-module-brochure.pdf",
+      "read": true
+    },
+    {
+      "title": "MOSRAC Cycloid Bearing Reducer Datasheet (J11-52 to J20-100)",
+      "url": "https://www.mosrac.com/uploads/pic/product/s_series/rv-reducers.pdf",
+      "read": true
+    },
+    {
+      "title": "MOSRAC Inductive Rotary Absolute Encoder Brochure",
+      "url": "https://www.mosrac.com/uploads/pic/product/s_series/inductive-rotary-absolute-encoder-brochure.pdf",
+      "read": true
+    },
+    {
+      "title": "MOSRAC S Series Magnetic Encoder Data Sheet",
+      "url": "https://www.mosrac.com/uploads/pic/product/s_series/mosrac-s-series-magnetic-encoder-data-sheet.pdf",
+      "read": true
+    },
+    {
+      "title": "MOSRAC T Magnetic Dual Encoder Data Sheet",
+      "url": "https://www.mosrac.com/uploads/pic/product/s_series/mosrac-t-series-magnetic-dual-encoder-data-sheet.pdf",
+      "read": true
+    },
+    {
+      "title": "CMB International Humanoid Robot Industry Research Report (August 14, 2026)",
+      "url": "https://www.cmbi.com.hk/upload/202608/20260817315974.pdf",
+      "read": true
+    },
+    {
+      "title": "CNIPA Utility Model Patent CN224459435U: Frameless Torque Motor Stator Core and Automation Equipment",
+      "url": "https://patentimages.storage.googleapis.com/ca/85/c7/b928830299456e/CN224459435U.pdf",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Audited annual financial statements and statutory annual revenue for Shenzhen MOSRAC Motor Co., Ltd. and Shenzhen Qianghe Transmission Technology Co., Ltd.",
+      "where": "Official websites, CMB International report, Gasgoo, Chinese business press",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Named raw-material and component suppliers (NdFeB magnets, silicon steel laminations, bearings, magnet wire, winding machines, encoder ICs)",
+      "where": "CNIPA patents, Chinese business press, official brochures, product pages",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Public government or university procurement tenders naming MOSRAC as supplier",
+      "where": "Chinese public procurement search queries",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Environmental impact assessment (EIA) notices for Shenzhen Bao'an plants",
+      "where": "Shenzhen EIA search queries",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Made-in-China B2B company profile",
+      "where": "made-in-china.com",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Alibaba storefront profile",
+      "where": "mosrac.en.alibaba.com",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Boss Zhipin and Jobui detailed company profiles",
+      "where": "zhipin.com and jobui.com",
+      "result": "login needed"
+    },
+    {
+      "looked_for": "MOSRAC community posts",
+      "where": "Reddit",
+      "result": "refused"
+    }
+  ],
+  "notes": "Private unlisted Chinese manufacturer: Shenzhen MOSRAC Motor Co., Ltd. (深圳市强和电机有限公司, USCC 914403005800890636, founded August 2, 2011) separated from slip-ring maker Senring Electronics Co., Ltd. (深圳市森瑞普电子有限公司) in July 2024. Sister entity Shenzhen Qianghe Transmission Technology Co., Ltd. (深圳市强和传动技术有限公司, formed March 2024) operates a Chinese mirror site, and English posts also use Shenzhen Mosrac Precision Machinery Co., Ltd. Three Bao'an, Shenzhen addresses appear across official records: Room 301 Bldg 1 No. 90-1 Dayang Rd Fuhai (COFCO Robot Technology Park; ISO 9001/CE/REACH/RoHS/CNIPA patent address; ~1,500 m2 at July 2024 separation), No. 36 Xingda Rd Yanluo (factory address on encoder datasheets), and Bldg B52-53 Tantou Western Industrial Zone Songgang (~10,000 m2 in brochure; English site also reports moving in July 2026 to a >16,000 m2 park whose street address is not published). Staff counts differ across sources: 68 insured employees in the 2025 corporate annual report vs ~200 in Sept 2026 Gongkong press and 300-350+ on English sites. Annual frameless output is reported at 100,000 units in 2025 (10% exported) by CMB International, Gongkong, and Bizrobot vs 50,000/yr in Kaifeng Guangming Motor's comparison; U25 line capacity is 200,000/yr. No audited revenue is published; 2025 CNY 50M estimate (CNY 35-75M range) uses 100,000 units x CNY 300-600 blended OEM ASP plus housed DD motors, joint modules, and encoders, converted at 2025 Fed G.5A/H.10 7.1875 CNY/USD."
+}
