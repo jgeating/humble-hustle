@@ -92,6 +92,17 @@ def alike(groups):
     return [f"{a} / {b}" for i, (a, x) in enumerate(C) for b, y in C[i + 1:] if any(p in q or q in p for p in x for q in y)]
 
 
+def zeros(A):
+    """Each 0 gets its words, the same in the table, the record and Compare: [what stands for the figure, why]. A 0 by the company's own word is none sold; any other 0 only says that nothing is published."""
+    part = max((a for a in A if a.get("f") == "part" and a["hi"] > 0), key=lambda a: a["y"] or 0, default=None)
+    for a in A:
+        if a["hi"] <= 0:
+            a["z"] = (["none sold", "by the company's own word"] if a["b"] == "reported" else
+                      ["no full-year figure", f"a partial one is published: ${part['hi'] / 1e6:.3g}M in {part['y']}"] if part and a.get("f") != "part" else
+                      ["no figure found", "no sales of its actuators on their own are published"])
+    return A
+
+
 def lead(fs):
     """The file the page leads with: checked first, then the one with more in it. The others stay, one click away."""
     return sorted(fs, key=lambda f: (not f["checked"], -len(json.dumps(f["d"])), f["file"]))
@@ -342,13 +353,13 @@ def build(write=True):
     for g in groups:
         f, d, cid = g[0], g[0]["d"], g[0]["id"]
         c = renown.find(known, d["company"])
-        A = actuator(d, look)
+        A = zeros(actuator(d, look))
         h = next((i for f in (None, "plan") for i, a in enumerate(A) if a.get("f") == f and a["hi"] > 0), None)   # the first the researcher gave that is a full year, else a forecast
         if h is None and any(a["hi"] <= 0 and not a.get("f") for a in A):   # nothing published for the actuators alone, but a limit from above is: lead with it
             h = next((i for i, a in enumerate(A) if a.get("f") == "cap" and a["hi"] > 0), None)
         ex = lambda side: sum(1 for e in E if e[0 if side == "c" else 1] == "@" + cid)   # noqa: E731
         names = sorted({n for x in (d.get("customers") or []) + (d.get("suppliers") or []) for r, n in x.get("refs", []) if r})
-        row = {"id": cid, "n": d["company"], "ln": d.get("local_name") or "", "c": d["country"], "cn": int(d["side"] == "china"), "t": d["summary"], "a": A, "h": h, "w": whole(d), "u": facts.units(d), "p": staff(d, c, hand["group_staff"], listed), "o": over.get(cid),
+        row = {"id": cid, "n": d["company"], "ln": d.get("local_name") or "", "c": d["country"], "cn": int(d["side"] == "china"), "t": d["summary"], "a": A, "h": h, "z": next((a["z"] for a in A if a["hi"] <= 0 and not a.get("f")), None) if h is None else None, "w": whole(d), "u": facts.units(d), "p": staff(d, c, hand["group_staff"], listed), "o": over.get(cid),
                "nc": ex("c"), "ns": ex("s"), "nf": len(d.get("factories") or []), "ok": int(f["checked"]), "q": "; ".join(names), "s": renown.score(c, "actuators") if c else 0,
                "e": int(not (any(a["hi"] > 0 for a in A) or d.get("revenue") or d.get("units") or d.get("factories") or ex("c"))), **({"two": len(g)} if len(g) > 1 else {})}
         b = A[h].get("sb") if h is not None else None           # the total this figure's share was worked out from
@@ -359,7 +370,7 @@ def build(write=True):
         index.append({k: v for k, v in row.items() if v not in (None, "") and (k != "e" or v)})
         for x in d.get("factories") or []:
             sites.append(site(x, cid, place(x, towns, missing)))
-        details[cid] = {"files": [{"by": x["d"]["by"], "date": x["d"]["researched"], "ok": x["checked"], **({"stale": 1} if x["stale"] else {}), **({"a": actuator(x["d"], look), "w": whole(x["d"])} if x is not f else {}), "d": strip(x["d"])} for x in g],
+        details[cid] = {"files": [{"by": x["d"]["by"], "date": x["d"]["researched"], "ok": x["checked"], **({"stale": 1} if x["stale"] else {}), **({"a": zeros(actuator(x["d"], look)), "w": whole(x["d"])} if x is not f else {}), "d": strip(x["d"])} for x in g],
                         "a": A, "h": h, "others": [e for e in E if "@" + cid in e[:2] and e[8] != cid]}
     dup = [{"company": g[0]["d"]["company"], "files": [f["file"] for f in g]} for g in groups if len(g) > 1]
     report = {"maybe_one_company": [x for x in alike(groups) if not {x, " / ".join(reversed(x.split(" / ")))} & set(hand["not_one"])], "two_files_on_one_company": dup, "files_left_out": bad, "checked_then_changed": [f["file"] for f in files if f["stale"]],

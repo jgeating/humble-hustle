@@ -97,4 +97,4 @@ alternating Chinese and other, for as long as your weekly allowance lasts; stop 
   fairs (joint modules, strain wave gears, planetary roller screws, linear actuators, servos). Look in ours first, so none is done twice.
 - Companies met on the way, in any country, that the list lacks: add them to your own list's end.
 
-**What a 0 means.** `low_usd` and `high_usd` 0 says "no published sales found", and the page words it "no figure found". It never says the company sells none. If a wider published line caps it (all robot components, say), add that line too: the page then leads with "at most".
+**What a 0 means.** `low_usd` and `high_usd` 0 says "no published sales found", and the page words it "no figure found". Only when the company itself (or its parent) says it sold none, give the 0 the basis "reported": the page then words it "none sold". If a wider published line caps it (all robot components, say), add that line too: the page then leads with "at most".
