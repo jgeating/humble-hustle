@@ -1,0 +1,224 @@
+{
+  "company": "Berkeley Humanoid Lite",
+  "country": "US",
+  "side": "elsewhere",
+  "researched": "2027-01-02",
+  "by": "gemini",
+  "summary": "Open-source humanoid robotics research project from the University of California, Berkeley, not an independent commercial actuator company. It publishes MIT-licensed control code and CC BY-SA 4.0 hardware plans for 15:1 3D-printed PLA cycloidal actuators in 6512 and 5010 sizes, keeping total parts cost for a 22-joint humanoid under USD 5,000. No standalone commercial factory, direct unit sales, or turnkey third-party kits were found.",
+  "revenue": [],
+  "actuator_revenue": [],
+  "units": [],
+  "customers": [],
+  "suppliers": [],
+  "factories": [],
+  "business": [
+    {
+      "fact": "Open-source robotics research project developed by the Hybrid Robotics group and SLICE Lab at the University of California, Berkeley, presented at Robotics: Science and Systems (RSS) 2025 (arXiv:2504.17249, submitted April 24, 2025) and supported in part by US National Science Foundation grants 2303735 (POSE) and 2238346 (CAREER) and the Robotics and AI Institute.",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2504.17249"
+    },
+    {
+      "fact": "Software, simulation, and low-level control code is released under the permissive MIT License, while CAD models, 3D-print files, and URDF, MJCF, and USD robot descriptions are released under the Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) license; an initial documentation release launched April 28, 2025 and project releases v1.0.0 and v1.1.0 followed on September 7, 2025.",
+      "year": 2025,
+      "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite"
+    },
+    {
+      "fact": "Follows the earlier 2024 Berkeley Humanoid (arXiv:2407.21781), a 16 kg bipedal research platform built with custom CNC-machined 9:1 planetary quasi-direct-drive actuators (models 5013, 8513, 8518, and 10413 rated from 9.7 to 81.1 N·m peak torque over EtherCAT, plotted at USD 10,000 with closed hardware CAD on the Lite comparison chart); the 2025 Lite project shifted to desktop 3D-printed PLA cycloidal actuators and off-the-shelf drone motors to remove CNC machining barriers.",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2407.21781"
+    },
+    {
+      "fact": "In the RSS 2025 paper acknowledgment, one university investigator disclosed a financial interest in the Robotics and AI Institute, noting that the investigator and the institute could benefit from commercialization of related research outcomes; however, no standalone startup, commercial product line, or ready-to-buy factory kit for Berkeley Humanoid Lite was established through early 2026.",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2504.17249v1"
+    },
+    {
+      "fact": "Public GitHub repositories under HybridRobotics host berkeley-humanoid-lite (2,504 stars, 410 forks, pushed through March 10, 2026 for Isaac Sim 5 training fixes), berkeley-humanoid-lite-lowlevel (52 stars, 33 forks, pushed through March 2, 2026), and berkeley-humanoid-lite-assets (46 stars, 34 forks, CC BY-SA 4.0), alongside companion Recoil-Motor-Controller-BESC motor firmware (32 stars, 17 forks, MIT License) and ucb-bar/SteamVR-Bridge teleoperation code.",
+      "year": 2026,
+      "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite"
+    },
+    {
+      "fact": "Project materials report a parts cost of USD 4,312 at US market prices (USD 3,236 at China market prices) in paper Table III (April 2025), and USD 4,350.59 (CNY 23,244.19) in the updated online bill-of-materials spreadsheet after adding missing 6803-2RS leg linkage bearings and M2 inserts; the 22 actuators represent USD 3,512 (81 percent of the paper's US parts total), comprising ten 6512 actuators at USD 188 each and twelve 5010 actuators at USD 136 each. These totals cover raw parts only, exclude 3D printers, tools, chargers, motion-capture rigs, and assembly labor, and are not commercial actuator sales prices.",
+      "year": 2025,
+      "url": "https://lite.berkeley-humanoid.org/"
+    },
+    {
+      "fact": "Open-source bill of materials lists commercial off-the-shelf components ordered individually by builders rather than via project supply contracts: MAD Components M6C12 150 KV and 5010 110 KV brushless drone motors (Amazon and Taobao; USD 129 or CNY 888 and USD 84 or CNY 448), STMicroelectronics B-G431B-ESC1 controller boards (DigiKey and Taobao; USD 18.97 or CNY 165), AS5600 magnetic encoders (USD 3.30 or CNY 5.40), MR106-2RS, 6701-2RS, 6811ZZ, 6809ZZ, and 6803-2RS ball bearings (Amazon and Tmall), M2 and M3 brass heat-set inserts, M4 brass hex standoffs, 2020 aluminum torso extrusions, a Beelink Intel N95 mini PC (USD 129), four USB-CAN adapters (USD 68), a BNO085 IMU via Arduino Nano (USD 12.76) or upgraded Hiwonder IM10A USB IMU (USD 89.99 or CNY 248), a 6S 4,000 mAh LiPo battery (USD 70.20), and two LewanSoul servo grippers (USD 35.99 each).",
+      "year": 2025,
+      "url": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/materials-and-parts-bom"
+    },
+    {
+      "fact": "All custom housings, cycloidal disks, eccentric input shafts, output shafts, and limb shells are printed in unreinforced PLA filament (0.12 kg per 6512 actuator and 0.10 kg per 5010 actuator, plus USD 200 of body filament across the robot) on desktop Fused Deposition Modeling printers with at least a 200 x 200 x 200 mm build volume, tuned on Bambu Lab X1C Carbon and verified on Creality Ender-3 V3 SE; parts ship in about one week, print in about one week, and assemble in roughly three days.",
+      "year": 2025,
+      "url": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/3d-printing-instructions"
+    },
+    {
+      "fact": "Deployed in UC Berkeley undergraduate mechatronics teaching (MECENG 102B) to demonstrate cycloidal drives, field-oriented control, and inverted-pendulum feedback, and adopted by open-source robotics contributors including a 2025-2026 ros2_control ONNX bipedal locomotion demonstration.",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2504.17249v1"
+    }
+  ],
+  "products": [
+    {
+      "family": "6512 Modular 3D-Printed Cycloidal Actuator",
+      "models": "6512 (M6C12) 15:1 Cycloidal Actuator — 10 units per full humanoid (8 hip/knee leg joints and 2 shoulder pitch arm joints)",
+      "price": "Open BOM parts cost USD 188.69 (rounded to USD 188 in paper Table I) at US prices, or CNY 1,122.76 (USD 157-158) at China prices; plans-only, not sold commercially",
+      "specs": "Modular proprioceptive joint module pairing a MAD Components M6C12 150 KV delta-wound BLDC outrunner motor (14 pole pairs, 68 mm rotor diameter, 86 g rotor mass, measured 0.1886 Ohm phase resistance, 0.0325 mH phase inductance, 0.0919 N·m/A torque constant, 0.0224 kg·m2 reflected inertia) with a dual-disk 15:1 3D-printed PLA cycloidal gearbox, an embedded M4 x 15 mm brass hex standoff in the input shaft, eight M3 x 55 mm housing through-screws, 13x MR106-2RS, 2x 6701-2RS, and 2x 6811ZZ ball bearings, an AS5600 12-bit (4,096 CPR) I2C motor-shaft encoder, and an STMicroelectronics B-G431B-ESC1 driver. Tested up to 20 N·m static torque (URDF effort limit 20 N·m; firmware operational limits set to 6.0 N·m on leg joints and 1.0-2.0 N·m on shoulder pitch, 20 rad/s motor velocity limit, 20 A current limit), achieving roughly 90 percent gearbox mechanical efficiency across typical operating points, 319.49 N·m/rad mean transmission stiffness (4-10 N·m linear fit), 0.0229 rad maximum fresh backlash (0.0042 rad standard deviation across six prints on two printers), and within plus or minus 0.5 N·m torque tracking error at 1 rad/s.",
+      "url": "https://arxiv.org/html/2504.17249v1"
+    },
+    {
+      "family": "5010 Modular 3D-Printed Cycloidal Actuator",
+      "models": "5010 15:1 Cycloidal Actuator — 12 units per full humanoid (4 ankle joints and 8 arm/wrist joints); supports 5010 110 KV baseline plus 140 KV, 200 KV, 310 KV, and 370 KV motor profiles",
+      "price": "Open BOM parts cost USD 136.36 (rounded to USD 136 in paper Table II) at US prices, or CNY 675.90 (USD 94-95) at China prices; plans-only, not sold commercially",
+      "specs": "Compact joint module pairing a MAD Components 5010 110 KV delta-wound BLDC motor (14 pole pairs, 53 mm rotor diameter, 47 g rotor mass, measured 0.6193 Ohm phase resistance, 0.0850 mH phase inductance, 0.1176 N·m/A torque constant, 0.00743 kg·m2 reflected inertia; also characterized at 0.0913 N·m/A for 140 KV, 0.0659 N·m/A for 200 KV in firmware, and 0.0298 N·m/A for 310 KV) with a dual-disk 15:1 3D-printed PLA cycloidal gearbox, 2x 6809ZZ output bearings, 2x 6701-2RS, 13x MR106-2RS, an M4 x 12 mm brass hex standoff, four M3 x 55 mm housing screws, an AS5600 encoder, and a B-G431B-ESC1 controller. Assigned a 20 N·m URDF effort cap in simulation and 6.0 N·m (ankles) or 1.0-2.0 N·m (arms in firmware; 4.0 N·m in Isaac Lab) operational torque limits, delivering roughly 90 percent cycloidal gearbox mechanical efficiency in dynamometer sweeps.",
+      "url": "https://berkeley-humanoid-lite.gitbook.io/docs/in-depth-contents/motor-characterization"
+    },
+    {
+      "family": "B-G431B-ESC1 Recoil Motor Controller and CAN Bus Stack",
+      "models": "STMicroelectronics B-G431B-ESC1 with Recoil firmware (0x20250226), AS5600 I2C encoder modification, 4-bus USB-CAN topology",
+      "price": "Open BOM parts cost USD 18.97 per B-G431B-ESC1 board and USD 3.30 per AS5600 encoder in the US (CNY 165 and CNY 5.40 in China); not sold directly",
+      "specs": "Repurposes the STM32G431-based B-G431B-ESC1 evaluation board (160 MHz clock, 12-bit ADC, 0.003 Ohm shunt current sensing) with open-source Recoil C firmware executing a 10 kHz field-oriented current loop, 2 kHz position/velocity PD loop, 128-entry encoder flux-offset lookup table, and 1 Mbps CAN 2.0 CANopen-style NMT/SDO/PDO framing supporting up to 63 nodes per bus (four buses polled at 250 Hz by an Intel N95 mini PC). Requires reworking R1/R4 resistors on the AS5600 board for 3.3 V I2C operation (78 microsecond read latency, 12 kHz ceiling) and gluing a diametrically magnetized magnet to the motor shaft.",
+      "url": "https://github.com/T-K-233/Recoil-Motor-Controller-BESC"
+    },
+    {
+      "family": "Berkeley Humanoid Lite Open-Source Humanoid and Modular Morphologies",
+      "models": "22-DOF Humanoid, 12-DOF Biped mode, 5-DOF Bimanual Teleoperation Arm, plus adult-scale 7-DOF-leg, quadruped, centaur-like, and mobile-base layouts",
+      "price": "Open BOM parts cost USD 4,312 in paper Table III (USD 4,350.59 in updated BOM spreadsheet) at US prices, or USD 3,236 (CNY 23,244.19) at China prices; plans-only, no commercial kit",
+      "specs": "0.8 m tall, 16 kg (16.33 kg URDF mass sum) modular research robot combining 10x 6512 actuators, 12x 5010 actuators, two LewanSoul servo grippers, 2020 aluminum extrusion torso, Intel N95 mini PC, BNO085 or IM10A IMU, and a 6S 4,000 mAh LiPo battery providing about 30 minutes of operation. Supports 25 Hz reinforcement-learning locomotion policies trained in Isaac Lab, validated in MuJoCo, and deployed zero-shot in C/Python (using roughly 30 percent of actuator torque capacity in walking tests), plus SteamVR-Bridge inverse-kinematics teleoperation with 3.433 mm end-effector positioning standard deviation over 100 repetitions.",
+      "url": "https://lite.berkeley-humanoid.org/"
+    }
+  ],
+  "opinions": [
+    {
+      "says": "In the 60-hour endurance test lifting a 0.5 kg mass on a 0.5 m pendulum from -45 to +90 degrees at 0.5 Hz, the 6512 3D-printed PLA cycloidal actuator held stable efficiency after an initial dip while backlash increased progressively from plastic tooth wear; Section VI adds that thermal effects on 3D-printed PLA structures during prolonged operation were not thoroughly tested and could degrade mechanical strength and reliability.",
+      "where": "RSS 2025 paper Sections IV-C and VI (arXiv:2504.17249, April 2025)",
+      "url": "https://arxiv.org/html/2504.17249v1"
+    },
+    {
+      "says": "Measured transmission stiffness of the PLA 6512 gearbox (319.49 N·m/rad over 4 to 10 N·m) is far below the 1,468 N·m/rad reported in prior literature for carbon-fiber-reinforced polyamide (PA-CF) 3D-printed cycloidal reducers, and because each actuator carries only a motor-shaft encoder without an output-side encoder, joints must be manually swept to mechanical limits for zero calibration after every power cycle.",
+      "where": "RSS 2025 paper Section IV-B and low-level control documentation (2025)",
+      "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite-lowlevel"
+    },
+    {
+      "says": "Beginning April 2025, multiple builders reported that the baseline MAD Components 5010 110 KV motor was out of stock and discontinued globally, forcing builders to substitute 140 KV, 200 KV, or 310 KV variants and measure motor constants themselves; in October 2025 one community builder reported ordering a 100-unit custom batch of 5010 110 KV motors directly from a Chinese factory.",
+      "where": "GitHub HybridRobotics/berkeley-humanoid-lite issues #1, #3, #30, and #42 (2025)",
+      "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite/issues/3"
+    },
+    {
+      "says": "Project assembly instructions warn that the CAN solder pads on the B-G431B-ESC1 board are very fragile and tear easily from the FR4 PCB under cable strain, while builders must rework surface-mount resistors on AS5600 encoder boards and hot-glue magnets onto shafts. Early builders also encountered duplicated 5010 print files under the 6512 MakerWorld upload, missing M2 inserts and 6803 bearings in the first BOM, mislinked M4 hex standoffs, mislabeled CAD extrusion lengths, and view-only Onshape links blocking STEP exports of the 6512 assembly.",
+      "where": "Berkeley Humanoid Lite GitBook hardware docs and GitHub issues #4, #7, #8, #14, #24, and #37 (2025)",
+      "url": "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/building-the-actuator"
+    },
+    {
+      "says": "Engineering commenters on Hacker News praised the open-source stack while arguing that the paper's normalized torque-to-cost metric is a poor measure of accessibility, that 3D-printed plastic parts are not the best path to lower production cost compared with stamped or extruded metal, and that the comparison plot oddly marked the 2024 Berkeley Humanoid as closed-source.",
+      "where": "Hacker News discussion on Berkeley Humanoid Lite (April 2025)",
+      "url": "https://news.ycombinator.com/item?id=43800002"
+    }
+  ],
+  "shops": [],
+  "documents": [
+    {
+      "title": "arXiv:2504.17249: Demonstrating Berkeley Humanoid Lite: An Open-source, Accessible, and Customizable 3D-printed Humanoid Robot (RSS 2025)",
+      "url": "https://arxiv.org/abs/2504.17249",
+      "read": true
+    },
+    {
+      "title": "Demonstrating Berkeley Humanoid Lite Full Paper HTML (Tables I-III, Actuator Evaluation, Limitations)",
+      "url": "https://arxiv.org/html/2504.17249v1",
+      "read": true
+    },
+    {
+      "title": "Berkeley Humanoid Lite Project Website",
+      "url": "https://lite.berkeley-humanoid.org/",
+      "read": true
+    },
+    {
+      "title": "Berkeley Humanoid Lite Main Codebase and Issues (HybridRobotics/berkeley-humanoid-lite)",
+      "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
+      "read": true
+    },
+    {
+      "title": "Berkeley Humanoid Lite Low-level Control and Joint Configuration (HybridRobotics/berkeley-humanoid-lite-lowlevel)",
+      "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite-lowlevel",
+      "read": true
+    },
+    {
+      "title": "Berkeley Humanoid Lite Robot Description Assets (HybridRobotics/berkeley-humanoid-lite-assets)",
+      "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite-assets",
+      "read": true
+    },
+    {
+      "title": "Recoil Motor Controller Firmware for B-G431B-ESC1 (Motor Profiles and CAN Configuration)",
+      "url": "https://github.com/T-K-233/Recoil-Motor-Controller-BESC",
+      "read": true
+    },
+    {
+      "title": "Berkeley Humanoid Lite GitBook Documentation (BOM, 3D Printing, Assembly, Motor Characterization, CAN Protocol, Releases)",
+      "url": "https://berkeley-humanoid-lite.gitbook.io/docs",
+      "read": true
+    },
+    {
+      "title": "Berkeley Humanoid Lite Official BOM Spreadsheet (M6C12 Actuator, 5010 Actuator, Humanoid)",
+      "url": "https://docs.google.com/spreadsheets/d/1AQEHcH_nPkXYfor2-h7bwNIUMmsePtAm53epnsWgZXc/edit?usp=sharing",
+      "read": true
+    },
+    {
+      "title": "arXiv:2407.21781: Berkeley Humanoid (2024): A Research Platform for Learning-based Control",
+      "url": "https://arxiv.org/abs/2407.21781",
+      "read": true
+    },
+    {
+      "title": "OpenRobotKits Berkeley Humanoid Lite and Actuator Parts Breakdown (checked 2027-01-02)",
+      "url": "https://openrobotkits.com/robots/berkeley-humanoid-lite/",
+      "read": true
+    },
+    {
+      "title": "Hacker News Discussion on Berkeley Humanoid Lite (April 2025)",
+      "url": "https://news.ycombinator.com/item?id=43800002",
+      "read": true
+    }
+  ],
+  "searched": [
+    {
+      "looked_for": "Corporate registration, annual revenue, actuator sales, unit shipment counts, commercial factory facilities, and paid B2B customer or supplier contracts",
+      "where": "Berkeley Humanoid Lite project website, RSS 2025 paper, GitHub organizations, and GitBook documentation",
+      "result": "not found"
+    },
+    {
+      "looked_for": "Turnkey third-party commercial kits, assembled Berkeley Humanoid Lite robots, or ready-made 6512/5010 actuator kits for sale",
+      "where": "OpenRobotKits, Humanoid.guide, HybridRobotics GitHub issues, and web searches for commercial sellers or spinouts",
+      "result": "not found"
+    },
+    {
+      "looked_for": "6509 or 4010 cycloidal actuator models under Berkeley Humanoid Lite",
+      "where": "arXiv:2504.17249 paper, official BOM spreadsheet, Recoil firmware motor profiles, URDF/MJCF assets, and 2024 Berkeley Humanoid paper (arXiv:2407.21781)",
+      "result": "not found"
+    },
+    {
+      "looked_for": "UC Berkeley Engineering news feature on Berkeley Humanoid Lite (November 2025)",
+      "where": "engineering.berkeley.edu",
+      "result": "refused"
+    },
+    {
+      "looked_for": "DigiKey product page for STMicroelectronics B-G431B-ESC1 motor driver",
+      "where": "www.digikey.com",
+      "result": "refused"
+    },
+    {
+      "looked_for": "MakerWorld 3MF print profiles for 6512 and 5010 cycloidal gear actuators",
+      "where": "makerworld.com",
+      "result": "refused"
+    },
+    {
+      "looked_for": "R&D World coverage of Berkeley Humanoid Lite",
+      "where": "www.rdworldonline.com",
+      "result": "refused"
+    },
+    {
+      "looked_for": "Reddit r/robotics builder threads on Berkeley Humanoid Lite",
+      "where": "www.reddit.com",
+      "result": "refused"
+    }
+  ],
+  "notes": "Berkeley Humanoid Lite is a UC Berkeley open-source robotics research hardware and software project (Hybrid Robotics group and SLICE Lab, RSS 2025) rather than an independent commercial company or factory manufacturer. Whole-company sales, actuator sales, unit shipments, customers, suppliers, factory sites, and commercial shops remain empty because the project does not manufacture or sell actuators as a legal business, and off-the-shelf bill-of-materials components (MAD Components M6C12 and 5010 motors, STMicroelectronics B-G431B-ESC1 boards, AS5600 encoders, ball bearings, aluminum extrusions, and Hiwonder or BNO085 IMUs) are documented under business facts and product specifications rather than commercial supplier contracts. Only two modular 15:1 3D-printed PLA cycloidal actuator sizes exist in Berkeley Humanoid Lite: the 6512 (using MAD M6C12 150 KV) and the 5010 (using MAD 5010 110 KV or alternative KV windings); no 6509 or 4010 actuator model appears in the Lite documentation, and the earlier 2024 CNC-machined Berkeley Humanoid (arXiv:2407.21781) used 9:1 planetary actuators (5013, 8513, 8518, and 10413). No turnkey commercial kit or spinout seller was found through early 2026."
+}
